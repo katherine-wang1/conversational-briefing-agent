@@ -43,14 +43,13 @@ def S(sid: str, text: str, kind: str = "story", ref: str | None = "a", cites=Non
 # ---- prompts and payload ------------------------------------------------------------------------
 
 
-def test_write_prompt_v3_is_a_podcast():
+def test_write_prompt_v4_is_a_podcast():
     pr = load_prompt("cos.write_brief")
-    assert pr.version == "3"
+    assert pr.version == "4"
     body = pr.body
-    for must in ("rundown", "Bridges", "Source, aloud", "Background", "Why it matters", "hook", "no screen"):
+    for must in ("rundown", "bridge", "word budget", "one paragraph", "[p:PASSAGE_ID]", "no screen"):
         assert must in body, must
-    assert 'never say "a story picked for you"' in body
-    assert "Never name a section, beat, slot or category" in body
+    assert "Never invent a link" in body and "Never name a system category" in body
     assert load_prompt("cos.claim_check").version == "3"
 
 

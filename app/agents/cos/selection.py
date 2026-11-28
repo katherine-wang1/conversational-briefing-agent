@@ -48,6 +48,7 @@ class ScoredItem:
     features: frozenset[str] = frozenset()  # tokens for redundancy (headline, entities, subtopics)
     update_of: str | None = None
     dive_likelihood: float = 0.0
+    entities: frozenset[str] = frozenset()  # lower-cased names (companies, people, products) for the cap
 
     @property
     def is_update(self) -> bool:
@@ -55,6 +56,16 @@ class ScoredItem:
 
 
 Similarity = Callable[[ScoredItem, ScoredItem], float]
+
+# Places are too broad to count as "the same subject" for the per-entity cap.
+_PLACES = frozenset(
+    "us u.s. usa united states america china eu europe european union uk britain japan india taiwan "
+    "korea south korea germany france canada washington beijing".split()
+)
+
+
+def subjects(c: ScoredItem) -> frozenset[str]:
+    return frozenset(e for e in c.entities if e not in _PLACES)
 
 
 def feature_similarity(a: ScoredItem, b: ScoredItem) -> float:
@@ -203,6 +214,14 @@ def select(
     def chosen() -> list[ScoredItem]:
         return [p[0] for p in picked]
 
+    def over_cap(c: ScoredItem) -> bool:
+        """At most `max_per_entity` brief stories about the same company or person (Kate, 2026-11-28:
+        a brief with four Nvidia stories)."""
+        if cfg.max_per_entity <= 0:
+            return False
+        mine = subjects(c)
+        return any(sum(1 for p in chosen() if e in subjects(p)) >= cfg.max_per_entity for e in mine)
+
     def available(pred: Callable[[ScoredItem], bool]) -> list[ScoredItem]:
         taken = {c.story_ref for c in chosen()}
         n_carry = sum(1 for c in chosen() if c.origin == "carryover")
@@ -212,6 +231,7 @@ def select(
             if c.story_ref not in taken
             and pred(c)
             and not (c.origin == "carryover" and n_carry >= cfg.carryover_max)
+            and not over_cap(c)
         ]
 
     def fill(

@@ -51,6 +51,7 @@ def lead_sids(sentences: list[BriefSentence], leads: dict[str, str]) -> dict[str
 
 
 RUNDOWN_NAMED = 3
+KEEP_WITHOUT_LEAD = 2  # checked sentences that keep a story whose lead and teaser both failed
 
 
 def _number(n: int) -> str:
@@ -112,6 +113,12 @@ def ensure_leads(
             continue  # no sentences left at all: removed below
         t = teasers.get(ref)
         if t is None:
+            left = sum(1 for s in out if s.kind == "story" and s.story_ref == ref)
+            if left >= KEEP_WITHOUT_LEAD:
+                # Its checked sentences still tell the story; keeping it holds the brief's story count.
+                notes.append(f"story {ref} lost its introducing sentence; kept its {left} checked sentences")
+                keep_stories.append(st)
+                continue
             notes.append(f"story {ref} lost its introducing sentence and has no checked teaser: removed")
             out = [s for s in out if s.story_ref != ref]
             continue

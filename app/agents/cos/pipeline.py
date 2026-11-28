@@ -18,7 +18,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from app.agents.cos.brief_notes import add_notes_to_packs, listener_history
+from app.agents.cos.brief_notes import add_notes_to_packs, listener_history, swap_thin_stories
 from app.agents.cos.claim_check import ToCheck, check_claims
 from app.agents.cos.config import CosConfig, cos_config
 from app.agents.cos.llm import CallCtx
@@ -34,6 +34,7 @@ from app.agents.cos.selection import (
     rank_beyond,
     select,
     select_importance_only,
+    subjects,
 )
 from app.agents.cos.spoken import finish_script, lead_sids
 from app.agents.cos.stored_set import build_story_set, listening_order
@@ -52,7 +53,7 @@ from app.common.concurrency import gather_bounded
 from app.config import loader
 from app.config.loader import ExperimentCfg, ExperimentFlags
 from app.contracts.agent_io import OpenQuestion, ShownStory, UserContext
-from app.contracts.brief import BriefScript, BriefSentence, CandidateScores, SourcePack
+from app.contracts.brief import BriefScript, BriefSentence, CandidateScores, SelectedStory, SourcePack
 from app.contracts.common import TokenBudget
 from app.contracts.digest import Digest
 from app.contracts.llm import ModelClient
@@ -85,6 +86,7 @@ def to_scored(item: PoolItem, s: CandidateScores, beats: dict[str, str | None]) 
         features=frozenset(feats),
         update_of=item.update_of,
         dive_likelihood=s.dive_likelihood,
+        entities=frozenset(e.lower().strip() for e in s.entities if e.strip()),
     )
 
 
@@ -256,10 +258,25 @@ async def run_cos_daily(
     ]
 
     by_ref = {it.ref: it for it in pool}
+    # Reserves: the next best stories beyond the brief also get packs, so a brief story whose sources
+    # turn out thin can be swapped for one with material and the brief keeps its K stories (Kate,
+    # 2026-11-28: the story count is a requirement).
+    reserves = [
+        SelectedStory(
+            story_ref=c.story_ref,
+            slot="for_you",
+            rank=len(result.selected) + i + 1,
+            why_tag="for you",
+            mmr_score=float(sc),
+        )
+        for i, (c, sc) in enumerate(
+            [(c, sc) for c, sc in extra if not c.story_ref.startswith("followup:")][: cfg.selection.reserves]
+        )
+    ]
     # Packs are built concurrently, each with its own trace, merged back in selection order.
     # Brief stories get packs at their scored depth; stored-set extras get light packs (scores=None).
-    pack_jobs = [(s.story_ref, scores.get(s.story_ref)) for s in result.selected]
-    pack_jobs += [(ref, None) for ref in extra_pack_refs]
+    pack_jobs = [(s.story_ref, scores.get(s.story_ref)) for s in [*result.selected, *reserves]]
+    pack_jobs += [(ref, None) for ref in extra_pack_refs if ref not in {r.story_ref for r in reserves}]
     subs = [cc.child() for _ in pack_jobs]
     packs: list[SourcePack] = await gather_bounded(
         [
@@ -281,8 +298,18 @@ async def run_cos_daily(
         cc.trace.merge(sub.trace)
     pack_by_ref = {p.story_ref: p for p in packs}
     # Shared story notes as extra citable passages (facts and background) for the brief's stories.
-    brief_refs = {s.story_ref for s in result.selected}
+    brief_refs = {s.story_ref for s in [*result.selected, *reserves]}
     n_noted = await add_notes_to_packs(note_store, [p for p in packs if p.story_ref in brief_refs])
+    result.selected, swaps = swap_thin_stories(
+        result.selected,
+        reserves,
+        pack_by_ref,
+        cfg.selection.min_passages,
+        subjects={c.story_ref: subjects(c) for c in scored},
+        max_per_entity=cfg.selection.max_per_entity,
+    )
+    if swaps:
+        trace.add("C6", "code", swapped_for_reserves=swaps)
     heard = listener_history(
         [s.story_ref for s in result.selected],
         {ref: it.update_of for ref, it in by_ref.items()},
@@ -410,7 +437,9 @@ async def run_cos_daily(
     )
     _trace_story_set(trace, extra_pack_refs)
     _finish_trace(trace, [research, writing], cfg.budget.input_tokens)
-    return script, packs, trace
+    # Reserves that weren't swapped in keep no pack (they were only standing by).
+    unused = {r.story_ref for r in reserves} - {s.story_ref for s in result.selected} - set(extra_pack_refs)
+    return script, [p for p in packs if p.story_ref not in unused], trace
 
 
 def _trace_story_set(trace: RunTrace, extra_pack_refs: list[str]) -> None:

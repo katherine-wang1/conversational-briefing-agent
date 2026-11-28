@@ -98,7 +98,8 @@ async def test_extra_packs_for_top_non_brief_per_user_finds():
     assert rest_finds  # the fixture has a per-user find beyond the brief
     assert extra == rest_finds[:1]
     extra_packs = [p for p in packs if p.story_ref in extra]
-    assert len(extra_packs) == 1 and extra_packs[0].depth == "light"
+    # light, or standard when the find is also one of the brief's reserves (it then gets a full pack)
+    assert len(extra_packs) == 1 and extra_packs[0].depth in ("light", "standard")
     assert {p.story_ref for p in packs} - brief_refs == set(extra)
 
 
@@ -116,4 +117,3 @@ def test_listening_order_follows_the_spoken_sentences():
 
     swapped = BRIEF.model_copy(update={"stories": list(reversed(BRIEF.stories))})
     assert [s.story_ref for s in listening_order(swapped)] == ["st1", "st2"]
-
