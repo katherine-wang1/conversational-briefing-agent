@@ -1,12 +1,22 @@
-import type { Mood } from "../components/Buddy";
 import type { ConvState } from "../session/conversation";
 
-/** What the talk button shows: the character's mood, the big label, a hint, and the pill. */
-interface TalkView {
-  mood: Mood;
-  label: string;
+/** The drive screen's look for each conversation phase. The screen is one tap target; state is
+ * carried by the orb's colour and motion, so there is no visible label while driving. */
+export type DriveState = "ready" | "playing" | "listening" | "thinking" | "speaking";
+
+export interface TalkView {
+  /** Palette and motion of the orb, the room and the companion. */
+  state: DriveState;
+  /** Parked: not in a live turn, so the date, length, menu and a short hint may show. */
+  parked: boolean;
+  /** One quiet line under the orb while parked ("" when nothing to say). */
   hint: string;
-  pill: { text: string; kind: "talk" | "done" | "play" } | null;
+  /** Accessible name of the whole screen (it is one big button). */
+  aria: string;
+  /** The user's voice has been detected while listening (the orb swells). */
+  hearing: boolean;
+  /** Offer "Resume the brief" while parked (paused without auto-resume). */
+  canResume: boolean;
 }
 
 export function talkView(
@@ -14,71 +24,36 @@ export function talkView(
   autoResume: boolean,
   loaded: boolean,
 ): TalkView {
+  const v = (state: DriveState, parked: boolean, hint: string, aria: string, canResume = false): TalkView => ({
+    state,
+    parked,
+    hint,
+    aria,
+    hearing: s.phase === "listening" && s.speechDetected,
+    canResume,
+  });
   switch (s.phase) {
     case "idle":
-      return { mood: "idle", label: loaded ? "" : "Loading…", hint: "", pill: null };
+      return v("ready", true, loaded ? "" : "Getting your brief…", loaded ? "Talk" : "Loading");
     case "ready":
-      return {
-        mood: "ready",
-        label: s.segmentIndex > 0 ? "Resume today's brief" : "Play today's brief",
-        hint: "Then tap me any time to ask a question",
-        pill: null,
-      };
+      return s.segmentIndex > 0
+        ? v("ready", true, "Tap anywhere to resume", "Resume today's brief")
+        : v("ready", true, "Tap anywhere to start", "Play today's brief");
     case "playing":
-      return {
-        mood: "playing",
-        label: "Got a question?",
-        hint: "Tap to talk. I'll pause the brief and listen.",
-        pill: { text: "Tap to talk", kind: "talk" },
-      };
+      return v("playing", false, "", "Tap to ask a question");
     case "listening":
-      return s.speechDetected
-        ? {
-            mood: "hearing",
-            label: "Listening…",
-            hint: "I'll answer when you pause",
-            pill: { text: "I'm done", kind: "done" },
-          }
-        : {
-            mood: "listening",
-            label: "Listening…",
-            hint: "Go ahead, ask me anything",
-            pill: { text: "I'm done", kind: "done" },
-          };
+      return v("listening", false, "", "Listening. Tap when you're done.");
     case "thinking":
-      return { mood: "thinking", label: "Thinking…", hint: "Looking at today's sources", pill: null };
+      return v("thinking", false, "", "Thinking. Tap to ask something else.");
     case "answering":
-      return {
-        mood: "speaking",
-        label: "Speaking…",
-        hint: "Tap to cut in with another question",
-        pill: { text: "Tap to talk", kind: "talk" },
-      };
+      return v("speaking", false, "", "Answering. Tap to cut in.");
     case "paused":
       if (autoResume && (s.pendingResume !== null || s.interruptedAt))
-        return {
-          mood: "resuming",
-          label: "Back to the brief…",
-          hint: "Tap to ask something else",
-          pill: { text: "Tap to talk", kind: "talk" },
-        };
-      return { mood: "idle", label: "Tap to talk", hint: "The brief is paused", pill: { text: "Play", kind: "play" } };
+        return v("playing", false, "", "Going back to the brief. Tap to ask something else.");
+      return v("ready", true, "Paused. Tap to ask a question.", "Tap to ask a question", true);
     case "open_floor":
-      return {
-        mood: "idle",
-        label: "Tap to talk",
-        hint: "That's the brief. Ask about anything.",
-        pill: { text: "Replay", kind: "play" },
-      };
+      return v("ready", true, "That's the brief. Tap to ask about anything.", "Tap to ask a question");
     case "ended":
-      return { mood: "idle", label: "Session ended", hint: "", pill: null };
+      return v("ready", true, "", "Session ended");
   }
-}
-
-/** Accessible name of the whole talk area (it is one big button). */
-export function talkAria(v: TalkView, phase: ConvState["phase"]): string {
-  if (phase === "ready") return v.label;
-  if (phase === "listening") return "Listening. Tap when you're done.";
-  if (phase === "idle" || phase === "ended") return v.label || "Talk";
-  return "Tap to talk";
 }

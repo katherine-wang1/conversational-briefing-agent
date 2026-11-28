@@ -49,7 +49,7 @@ export function LiveLog() {
       >
         <div className="livelog-head">
           <span className="livelog-title">Under the hood</span>
-          <span className="small muted">
+          <span className="small soft">
             {entries.length}
             {entries.length >= LOG_CAP ? " (latest)" : ""}
           </span>
@@ -71,7 +71,7 @@ export function LiveLog() {
           }}
         >
           {entries.length === 0 && (
-            <div className="small muted livelog-empty">Nothing yet. Play the brief or ask something.</div>
+            <div className="small soft livelog-empty">Nothing yet. Play the brief or ask something.</div>
           )}
           {entries.map((e: LogEntry) => (
             <div

@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { RatingRequest } from "../contracts/api";
 import type { BriefStory } from "../contracts/brief";
 import { api } from "../lib/api";
+import { ErrorLine } from "./Page";
 
 function Scale({ value, onChange, label }: { value: number | null; onChange: (v: number) => void; label: string }) {
   return (
@@ -57,6 +58,7 @@ export function RatingSheet({
     <div className="sheet-backdrop">
       <div className="sheet" role="dialog" aria-label="Rate this session" data-testid="rating-sheet">
         <h2>How was today's brief?</h2>
+        <p className="small soft">Thirty seconds. It tunes tomorrow's brief.</p>
         <div className="field">
           <span>Useful overall</span>
           <Scale value={usefulness} onChange={setUsefulness} label="Usefulness" />
@@ -92,7 +94,7 @@ export function RatingSheet({
           <div className="seg">
             {(["too_short", "about_right", "too_long"] as const).map((v) => (
               <button key={v} className={lengthFit === v ? "on" : ""} onClick={() => setLengthFit(v)}>
-                {v.replace("_", " ")}
+                {v === "too_short" ? "Too short" : v === "too_long" ? "Too long" : "About right"}
               </button>
             ))}
           </div>
@@ -103,9 +105,9 @@ export function RatingSheet({
             <Scale value={followup} onChange={setFollowup} label="Follow-up usefulness" />
           </div>
         )}
-        {error && <div className="banner error">{error}</div>}
+        {error && <ErrorLine>{error}</ErrorLine>}
         <div className="row">
-          <button className="grow" onClick={onClose}>
+          <button className="secondary grow" onClick={onClose}>
             Skip
           </button>
           <button className="primary grow" disabled={usefulness === null || busy} onClick={() => void submit()}>

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { OnboardingRequest } from "../contracts/api";
 import { api } from "../lib/api";
+import { CompanionFigure } from "../components/Companion";
+import { ErrorLine } from "../components/Page";
 
 const guessTz = () => {
   try {
@@ -38,8 +40,11 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="page">
-      <h1>Welcome</h1>
+    <div className="page onboarding">
+      <CompanionFigure className="hero-daily" />
+      <h1>
+        Hi, I'm The Daily. <span className="soft">I'll read you the news on your drive, and you can interrupt me any time to ask.</span>
+      </h1>
       <label className="field">
         <span>What do you want to keep up with?</span>
         <textarea
@@ -83,9 +88,10 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         </label>
       </div>
 
-      <label className="check">
+      <label className="check switch-row">
         <input
           type="checkbox"
+          role="switch"
           checked={form.research_consent}
           onChange={(e) => set("research_consent", e.target.checked)}
         />
@@ -95,10 +101,10 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         </span>
       </label>
 
+      {error && <ErrorLine>{error}</ErrorLine>}
       <button className="primary wide" disabled={busy || !form.interests_text.trim()} onClick={() => void submit()}>
-        {busy ? "Saving…" : "Start"}
+        {busy ? "Saving…" : "Make my first brief"}
       </button>
-      {error && <div className="banner error">{error}</div>}
     </div>
   );
 }

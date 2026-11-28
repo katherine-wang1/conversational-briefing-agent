@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { signInDev, signInWithGoogle, signInWithMagicLink } from "../lib/auth";
 import { config, supabaseConfigured } from "../lib/config";
+import { CompanionFigure } from "../components/Companion";
+import { ErrorLine } from "../components/Page";
 
 export function Login() {
   const [email, setEmail] = useState("");
@@ -22,9 +24,11 @@ export function Login() {
   };
 
   return (
-    <div className="login">
-      <h1>Briefing</h1>
-      <p className="muted">Your daily news brief, out loud. Interrupt any time to ask.</p>
+    <div className="page login">
+      <CompanionFigure className="hero-daily" />
+      <h1>
+        The Daily. <span className="soft">Your news, read out loud on the drive. Interrupt any time to ask.</span>
+      </h1>
 
       {supabaseConfigured ? (
         <>
@@ -42,24 +46,24 @@ export function Login() {
           <button className="primary wide" disabled={!email || busy} onClick={() => void magic()}>
             {sent ? "Link sent — check your email" : "Email me a sign-in link"}
           </button>
-          <button className="wide" onClick={() => void signInWithGoogle().catch((e) => setError(String(e)))}>
+          <button className="secondary wide" onClick={() => void signInWithGoogle().catch((e) => setError(String(e)))}>
             Continue with Google
           </button>
-          <p className="muted small">Invite only. Ask Kate for an invite.</p>
+          <p className="small soft">Invite only. Ask Kate for an invite.</p>
         </>
       ) : (
-        <p className="muted small">Supabase isn't configured (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY).</p>
+        <p className="small soft">Supabase isn't configured (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY).</p>
       )}
 
       {config.devBypass && (
         <div className="devbox">
-          <p className="small muted">Development</p>
-          <button className="wide" data-testid="dev-login" onClick={() => signInDev(email.trim() || "dev@example.com")}>
+          <p className="small soft">Development</p>
+          <button className="secondary wide" data-testid="dev-login" onClick={() => signInDev(email.trim() || "dev@example.com")}>
             Dev sign-in (bypass)
           </button>
         </div>
       )}
-      {error && <div className="banner error">{error}</div>}
+      {error && <ErrorLine>{error}</ErrorLine>}
     </div>
   );
 }

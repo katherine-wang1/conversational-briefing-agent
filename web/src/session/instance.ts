@@ -1,11 +1,14 @@
 import { api, resolveWsUrl } from "../lib/api";
 import { auth } from "../lib/auth";
 import { settings } from "../lib/settings";
+import { Store, useStore } from "../lib/store";
 import { Conversation } from "./conversation";
 
 /** One live conversation per page, kept alive across tab switches (audio keeps playing). */
 let conv: Conversation | null = null;
 let unsubscribe: (() => void) | null = null;
+/** The current conversation, observable (it is replaced after a session ends and is rated). */
+const holder = new Store<Conversation | null>(null);
 
 export function getConversation(): Conversation {
   if (!conv) {
@@ -26,6 +29,8 @@ export function getConversation(): Conversation {
     });
     // Handle for the debug panel and the Playwright smoke test.
     (window as unknown as { __conv?: Conversation }).__conv = conv;
+    const created = conv;
+    queueMicrotask(() => holder.set(created));
   }
   return conv;
 }
@@ -35,5 +40,12 @@ export function resetConversation(): Conversation {
   unsubscribe?.();
   unsubscribe = null;
   conv = null;
-  return getConversation();
+  const next = getConversation();
+  holder.set(next);
+  return next;
+}
+
+/** The live conversation, re-rendering when it is replaced. */
+export function useConversation(): Conversation {
+  return useStore(holder) ?? getConversation();
 }

@@ -6,6 +6,7 @@ import { auth, signOut } from "../lib/auth";
 import { settings, type ClientSettings } from "../lib/settings";
 import { useStore } from "../lib/store";
 import { updateSetting } from "../lib/updateSetting";
+import { Page } from "../components/Page";
 
 const VOICES = ["default", "alloy", "verse", "sage"];
 
@@ -16,8 +17,8 @@ export function SettingsScreen({ me }: { me: Me | null }) {
   const set = updateSetting;
 
   return (
-    <div className="page settings">
-      <h1>Settings</h1>
+    <Page title="Settings" className="settings">
+      <h2 className="group">Your brief</h2>
 
       <label className="field">
         <span>Brief time</span>
@@ -48,9 +49,10 @@ export function SettingsScreen({ me }: { me: Me | null }) {
             </button>
           ))}
         </div>
-        <span className="small muted">For the brief and spoken answers. The pitch stays natural.</span>
+        <span className="small soft">For the brief and spoken answers. The pitch stays natural.</span>
       </fieldset>
 
+      <h2 className="group">Talking</h2>
       <fieldset className="field">
         <legend>Speech recognition</legend>
         <div className="seg">
@@ -62,22 +64,27 @@ export function SettingsScreen({ me }: { me: Me | null }) {
           </button>
         </div>
         {!browserSttSupported() && (
-          <span className="small muted">This browser has no Web Speech API; server STT is used.</span>
+          <span className="small soft">This browser has no Web Speech API; server STT is used.</span>
         )}
       </fieldset>
 
-      <label className="check">
-        <input type="checkbox" checked={s.auto_resume} onChange={(e) => set("auto_resume", e.target.checked)} />
-        <span>Go back to the brief automatically after an answer</span>
-      </label>
-
-      <label className="check">
-        <input type="checkbox" checked={s.headphones_mode} onChange={(e) => set("headphones_mode", e.target.checked)} />
+      <label className="check switch-row">
+        <input type="checkbox" role="switch" checked={s.auto_resume} onChange={(e) => set("auto_resume", e.target.checked)} />
         <span>
-          Headphones mode (experimental): keep the mic open and interrupt by just talking. Use with headphones only.
+          Back to the brief after an answer
+          <span className="small soft block">Picks up where you interrupted, without asking.</span>
         </span>
       </label>
 
+      <label className="check switch-row">
+        <input type="checkbox" role="switch" checked={s.headphones_mode} onChange={(e) => set("headphones_mode", e.target.checked)} />
+        <span>
+          Headphones mode
+          <span className="small soft block">Experimental. Keeps the mic open so you can interrupt by talking. Use with headphones only.</span>
+        </span>
+      </label>
+
+      <h2 className="group">Under the hood</h2>
       <label className="check switch-row">
         <input
           type="checkbox"
@@ -88,7 +95,7 @@ export function SettingsScreen({ me }: { me: Me | null }) {
         />
         <span>
           Show what's happening
-          <span className="small muted block">
+          <span className="small soft block">
             A live log next to the player: what I heard, each model call (time, tokens, cost), searches, and audio
             timing.
           </span>
@@ -136,20 +143,20 @@ export function SettingsScreen({ me }: { me: Me | null }) {
             <option value="click">Tap release</option>
           </select>
         </label>
-        <p className="small muted">
+        <p className="small soft">
           Media Session (AirPods controls): {mediaSessionSupported() ? "available" : "not available"} · Secure context:{" "}
           {String(window.isSecureContext)}
         </p>
       </details>
 
-      <div className="field">
-        <span className="small muted">
+      <div className="field signout">
+        <span className="small soft">
           Signed in as {me?.email ?? a.email} {a.via === "dev" && "(dev bypass)"}
         </span>
-        <button className="wide" onClick={() => void signOut()}>
+        <button className="text-btn danger" onClick={() => void signOut()}>
           Sign out
         </button>
       </div>
-    </div>
+    </Page>
   );
 }

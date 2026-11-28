@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import type { HistoryItem } from "../contracts/api";
 import { Sources } from "../components/Sources";
 import { api } from "../lib/api";
+import { ErrorLine, Page } from "../components/Page";
+import { longDate } from "./words";
 
 export function History() {
   const [items, setItems] = useState<HistoryItem[] | null>(null);
@@ -25,34 +27,36 @@ export function History() {
   };
 
   return (
-    <div className="page">
-      <h1>History</h1>
-      {error && <div className="banner error">{error}</div>}
-      {items?.length === 0 && <p className="muted">No past briefs yet.</p>}
+    <Page title="Past briefs">
+      {error && <ErrorLine>{error}</ErrorLine>}
+      {items?.length === 0 && <p className="soft">No past briefs yet.</p>}
       {items?.map((it) => (
-        <div key={it.brief_id} className="card">
-          <button className="card-head" onClick={() => toggle(it.brief_id)}>
-            <span className="title">{it.local_date}</span>
-            <span className="muted small">{it.headlines.length} stories</span>
+        <section key={it.brief_id} className="day">
+          <button className="day-head" onClick={() => toggle(it.brief_id)} aria-expanded={open === it.brief_id}>
+            <span className="day-date">{longDate(it.local_date)}</span>
+            <span className="soft small">
+              {it.headlines.length} stories{it.session_id ? (open === it.brief_id ? " · hide conversation" : " · show conversation") : ""}
+            </span>
           </button>
-          <ul className="small">
+          <ul className="day-stories">
             {it.headlines.map((h) => (
               <li key={h}>{h}</li>
             ))}
           </ul>
-          {open === it.brief_id && it.turns?.length === 0 && <p className="small muted">No conversation.</p>}
+          {open === it.brief_id && it.turns?.length === 0 && <p className="small soft">No conversation that day.</p>}
           {open === it.brief_id && !!it.turns?.length && (
-            <div className="transcript static">
+            <div className="transcript">
               {it.turns.map((t, i) => (
                 <div key={i} className={`line ${t.role}`}>
-                  <span>{t.text}</span>
+                  <span className="who">{t.role === "user" ? "You" : "The Daily"}</span>
+                  <p>{t.text}</p>
                   {t.role === "agent" && <Sources sources={t.sources} citations={t.citations} />}
                 </div>
               ))}
             </div>
           )}
-        </div>
+        </section>
       ))}
-    </div>
+    </Page>
   );
 }

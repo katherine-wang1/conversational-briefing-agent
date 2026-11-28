@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Interest } from "../contracts/brief";
 import { api } from "../lib/api";
+import { ErrorLine, Page } from "../components/Page";
 
 export function Memory() {
   const [items, setItems] = useState<Interest[] | null>(null);
@@ -27,11 +28,9 @@ export function Memory() {
   );
 
   return (
-    <div className="page">
-      <h1>What I know you follow</h1>
-      <p className="muted small">Pinned items always count. Delete anything that's wrong.</p>
-      {error && <div className="banner error">{error}</div>}
-      {items?.length === 0 && <p className="muted">Nothing yet.</p>}
+    <Page title="What I remember" intro="What I know you follow. Pinned topics always make the cut; delete anything that's wrong.">
+      {error && <ErrorLine>{error}</ErrorLine>}
+      {items?.length === 0 && <p className="soft">Nothing yet.</p>}
       <ul className="interests">
         {sorted.map((it) => (
           <li key={it.id} className="interest">
@@ -47,15 +46,17 @@ export function Memory() {
                 }}
               >
                 <input className="grow" autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} />
-                <button type="submit">Save</button>
+                <button type="submit" className="text-btn strong">
+                  Save
+                </button>
               </form>
             ) : (
               <div className="grow">
-                <div>
-                  {it.explicit_pin && "📌 "}
+                <div className="interest-label">
                   {it.label}
+                  {it.explicit_pin && <span className="pin">Pinned</span>}
                 </div>
-                <div className="small muted">
+                <div className="small soft">
                   {it.subtopic} · weight {it.weight.toFixed(2)} · {it.source}
                 </div>
                 <input
@@ -76,6 +77,7 @@ export function Memory() {
             )}
             <div className="actions">
               <button
+                className="text-btn"
                 onClick={() =>
                   void run(async () => replace(await api.patchInterest(it.id, { explicit_pin: !it.explicit_pin })))
                 }
@@ -83,6 +85,7 @@ export function Memory() {
                 {it.explicit_pin ? "Unpin" : "Pin"}
               </button>
               <button
+                className="text-btn"
                 onClick={() => {
                   setEditing(it.id);
                   setDraft(it.label);
@@ -91,7 +94,7 @@ export function Memory() {
                 Edit
               </button>
               <button
-                className="danger"
+                className="text-btn danger"
                 onClick={() =>
                   void run(async () => {
                     await api.deleteInterest(it.id);
@@ -105,6 +108,6 @@ export function Memory() {
           </li>
         ))}
       </ul>
-    </div>
+    </Page>
   );
 }
