@@ -13,8 +13,8 @@ import { talkView } from "./talkView";
 import { longDate, spokenCount, spokenMinutes } from "./words";
 
 /** The drive screen. The whole screen is one button; the orb and the companion carry the state.
- * Date, length, the menu and a hint show only while parked (before, between or after turns).
- * Mid-drive, pulling down from the top edge opens the menu. */
+ * Date, length and a hint show only while parked (before, between or after turns). The menu button
+ * stays in the top corner the whole time; pulling down from the top edge opens the menu too. */
 /** Height of the top strip that only opens the menu (pull down), never talks. */
 const EDGE = 64;
 
@@ -109,12 +109,12 @@ export function Today() {
               )}
             </span>
           </div>
-          <button className="icon-btn" data-chrome onClick={() => navigate("menu")} aria-label="Menu" data-testid="menu-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 9h14M5 15h14" />
-            </svg>
-          </button>
         </header>
+        <button className="icon-btn drive-menu" data-chrome onClick={() => navigate("menu")} aria-label="Menu" data-testid="menu-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 9h14M5 15h14" />
+          </svg>
+        </button>
 
         <Orb ref={orb} hearing={view.hearing} />
         <Companion state={view.state} stage={stage} anchor={orb} />

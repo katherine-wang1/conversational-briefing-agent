@@ -61,6 +61,35 @@ export function briefScript(today = new Date()) {
   };
 }
 
+/** The stored set beyond the brief (GET /briefs/today `more_stories`), best first. Fictional. */
+export function moreStories() {
+  const rows = [
+    ["Halden pushes its inference chip launch to next quarter", "ai", "A packaging supplier missed its qualification date, Halden says."],
+    ["EU AI Office publishes the draft training-data disclosure template", "ai", "Labs would list data sources by category, with a summary of licensed content."],
+    ["Meridian Grid fast-tracks interconnection for 40 battery projects", "energy", "The utility will study the projects as a cluster to cut wait times by a year."],
+    ["Open-source agent framework Relay adds long-term memory", "ai", "Memories are stored as editable notes the user can inspect and delete."],
+    ["Torque Robotics raises $400M for warehouse humanoids", "physical_ai", "The round values the company at $3.1B; pilots start with two retailers."],
+    ["A survey of 600 engineers finds most agent projects stall at evaluation", "ai", "Teams cite missing test sets more often than model quality."],
+    ["Sodium-ion cell prices fall below lithium iron phosphate in China", "energy", "Analysts expect the gap to widen as new lines come online next year."],
+    ["Cobalt-free cathode startup Ferrum signs first automaker deal", "energy", "Ferrum will supply a pilot line for a compact EV planned for 2028."],
+    ["New benchmark tests whether models admit what they don't know", "ai", "Most models answered confidently on a third of questions with no answer."],
+    ["Simulation-trained grasping transfers to five new robot arms", "physical_ai", "The lab released the policy and the simulated scenes."],
+    ["Texas grid sets a winter record for battery discharge", "energy", "Batteries covered 9% of evening peak demand during the cold snap."],
+    ["Chip export rules tightened for two more countries", "ai", "The change covers accelerators above a new performance threshold."],
+    ["Startup Lumen claims a 10x cheaper way to serve long-context models", "ai", "It caches attention across requests that share a prefix."],
+    ["Warehouse operators report fewer injuries after cobot rollouts", "physical_ai", "A study of 120 sites found an 18% drop over two years."],
+  ];
+  return rows.map(([headline, beat, summary], i) => ({
+    story_ref: `more-${i + 1}`,
+    rank: i + 5,
+    headline,
+    summary,
+    beat,
+    url: `https://example.com/story/${i + 1}`,
+    relevance: Math.round((0.82 - i * 0.04) * 100) / 100,
+  }));
+}
+
 /** Citation id -> what the real backend resolves it to (app/agents/voice/citations.py). */
 export const SOURCES = {
   "atl-1": { source: "Northwind AI", url: "https://example.com/northwind/atlas-3", title: "Introducing Atlas-3" },

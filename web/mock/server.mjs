@@ -17,6 +17,7 @@ import {
   history,
   initialInterests,
   initialQuestions,
+  moreStories,
   sourcesFor,
   transcript,
 } from "./fixtures.mjs";
@@ -186,7 +187,7 @@ export function startMockServer({
     }
     if (p === "/api/briefs/today" && m === "GET") {
       if (!db.me.onboarded) return json(res, 409, { status: "onboarding_required", local_date: script.local_date });
-      return json(res, 200, { brief_id: BRIEF_ID, status: "ready", script, manifest });
+      return json(res, 200, { brief_id: BRIEF_ID, status: "ready", script, manifest, more_stories: moreStories() });
     }
     if (p === "/api/sessions" && m === "POST") {
       const id = `sess-${++sessionCounter}`;

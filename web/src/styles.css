@@ -240,6 +240,16 @@ button.secondary {
   gap: 2px;
   padding-top: 4px;
 }
+.drive-menu {
+  position: absolute;
+  z-index: 12;
+  top: calc(var(--top) + 18px);
+  right: calc(var(--gutter) - 10px);
+  transition: opacity 0.5s ease;
+}
+.drive:not(.parked) .drive-menu {
+  opacity: 0.45;
+}
 .drive-date {
   font-size: 13px;
   color: var(--soft);
@@ -621,6 +631,28 @@ h2.group {
   color: var(--faint);
   padding-top: 3px;
 }
+.story-group {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.stories a {
+  text-decoration: none;
+}
+.stories a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+}
+.stories .sum {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--soft);
+}
 .stories em {
   display: block;
   font-style: normal;
@@ -643,16 +675,22 @@ h2.group {
 }
 .menu-links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: -6px;
 }
 .menu-links a {
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
-  padding: 9px 0;
-  font-size: 20px;
-  letter-spacing: -0.02em;
+  gap: 7px;
+  padding: 4px 0;
+  font-size: 16px;
+  color: var(--soft);
+  letter-spacing: -0.01em;
   text-decoration: none;
+}
+.menu-links a:hover {
+  color: var(--fg);
 }
 .menu-links a:active {
   opacity: 0.6;

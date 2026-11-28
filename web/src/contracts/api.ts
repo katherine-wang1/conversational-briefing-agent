@@ -43,6 +43,19 @@ export interface TodayBrief {
   manifest: AudioManifest | null;
   /** While pending (additive): the worker is still gathering today's first news, or writing the brief. */
   stage?: "gathering_news" | "writing";
+  /** Additive: what else today's run found for the user beyond the spoken brief, best first. */
+  more_stories?: MoreStory[];
+}
+
+/** A story from the user's stored set that the spoken brief didn't cover (GET /briefs/today). */
+export interface MoreStory {
+  story_ref: string;
+  rank: number;
+  headline: string;
+  summary: string;
+  beat: string | null;
+  url: string | null;
+  relevance: number | null;
 }
 
 export interface SessionCreated {

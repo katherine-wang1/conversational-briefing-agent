@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
+import type { Me } from "../contracts/api";
 import { Orb } from "../components/Orb";
 import { api } from "../lib/api";
-import { briefSeconds } from "../lib/duration";
 import { navigate, type Route } from "../lib/router";
-import { settings } from "../lib/settings";
 import { useStore } from "../lib/store";
 import { useConversation } from "../session/instance";
 import { useToday } from "../session/today";
-import { greeting, longDate, spokenCount, spokenMinutes } from "./words";
+import { firstName, greeting, longDate } from "./words";
 
-/** Everything that isn't the drive: today's stories, the conversation, and the app's other pages.
+/** Everything that isn't the drive: today's stories (the brief, then everything else the run found,
+ * best first), the conversation, and the app's other pages. Reachable at any time, mid-drive too.
  * No cards or dividers; type size and spacing do the grouping. */
-export function Menu() {
+export function Menu({ me }: { me: Me | null }) {
   const conv = useConversation();
   const s = useStore(conv.state);
-  const st = useStore(settings);
   const { brief } = useToday();
   const [openQs, setOpenQs] = useState(0);
 
@@ -27,7 +26,8 @@ export function Menu() {
 
   const script = brief?.script ?? null;
   const live = !["idle", "ready", "ended"].includes(s.phase);
-  const secs = briefSeconds(brief?.manifest, script, st.playback_rate);
+  const more = brief?.more_stories ?? [];
+  const name = firstName(me?.display_name);
   const badge = openQs + s.openQuestions;
   const startLabel = live ? "Back" : s.segmentIndex > 0 ? "Resume" : "Start";
 
@@ -52,30 +52,10 @@ export function Menu() {
       <section className="menu-hello">
         <span className="eyebrow">{longDate(script?.local_date)}</span>
         <h1>
-          {greeting()}.{" "}
-          <span className="soft">
-            {script
-              ? `${spokenCount(script.stories.length)} stories today, ${spokenMinutes(secs)}.`
-              : brief?.status === "pending"
-                ? "Your brief is on its way."
-                : "No brief yet today."}
-          </span>
+          {greeting()}
+          {name ? `, ${name}` : ""}. <span className="soft">{script ? "Your stories." : brief?.status === "pending" ? "Your stories are on their way." : "No stories yet today."}</span>
         </h1>
       </section>
-
-      {script && script.stories.length > 0 && (
-        <ol className="stories">
-          {script.stories.map((story, i) => (
-            <li key={story.story_ref} className={story.story_ref === s.storyRef && live ? "now" : ""}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                {story.headline}
-                <em>{story.why_tag}</em>
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
 
       <nav className="menu-links">
         {links.map((l) => (
@@ -89,6 +69,56 @@ export function Menu() {
           </a>
         ))}
       </nav>
+
+      {script && script.stories.length > 0 && (
+        <section className="story-group">
+          <h2 className="group">In today's brief</h2>
+          <ol className="stories">
+            {script.stories.map((story, i) => (
+              <li key={story.story_ref} className={story.story_ref === s.storyRef && live ? "now" : ""}>
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  {story.headline}
+                  <em>{story.why_tag}</em>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {more.length > 0 && (
+        <section className="story-group" data-testid="more-stories">
+          <h2 className="group">More for you</h2>
+          <ol className="stories more">
+            {more.map((story, i) => (
+              <li key={story.story_ref}>
+                <span className="num">{String((script?.stories.length ?? 0) + i + 1).padStart(2, "0")}</span>
+                <span>
+                  {story.url ? (
+                    <a href={story.url} target="_blank" rel="noopener noreferrer">
+                      {story.headline}
+                    </a>
+                  ) : (
+                    story.headline
+                  )}
+                  {story.summary && <span className="sum">{story.summary}</span>}
+                  {story.beat && <em>{beatLabel(story.beat)}</em>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
     </div>
   );
+}
+
+/** "physical_ai" -> "Physical AI"; "energy" -> "Energy". */
+function beatLabel(beat: string): string {
+  return beat
+    .split("_")
+    .map((w) => (w === "ai" ? "AI" : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
 }

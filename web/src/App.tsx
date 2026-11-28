@@ -65,7 +65,7 @@ export function App() {
         />
       )}
       {route === "today" && <Today />}
-      {route === "menu" && <Menu />}
+      {route === "menu" && <Menu me={me} />}
       {route === "brief" && <Brief />}
       {route === "history" && <History />}
       {route === "memory" && <Memory />}

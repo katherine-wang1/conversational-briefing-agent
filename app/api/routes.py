@@ -212,6 +212,29 @@ async def onboarding(body: Onboarding, request: Request, user: CurrentUser = Use
 # ---- briefs ----
 
 
+def more_stories(story_set: Any) -> list[dict[str, Any]]:
+    """The stored set beyond the spoken brief, best first (C5 rank): what else today's run found
+    for the user, for the app's menu. Additive to the W-F TodayBrief shape."""
+    stories = (story_set.get("stories") or []) if isinstance(story_set, dict) else []
+    out = []
+    for st in sorted(stories, key=lambda x: x.get("rank") or 0):
+        if st.get("in_brief"):
+            continue
+        urls = st.get("urls") or []
+        out.append(
+            {
+                "story_ref": st.get("story_ref"),
+                "rank": st.get("rank"),
+                "headline": st.get("headline") or "",
+                "summary": st.get("summary") or "",
+                "beat": st.get("beat"),
+                "url": urls[0] if urls else None,
+                "relevance": st.get("relevance"),
+            }
+        )
+    return out
+
+
 async def brief_view(request: Request, b: dict[str, Any]) -> dict[str, Any]:
     manifest = b.get("audio_manifest")
     if manifest:
@@ -232,6 +255,7 @@ async def brief_view(request: Request, b: dict[str, Any]) -> dict[str, Any]:
         "audio_manifest": manifest,
         "manifest": manifest,  # W-F TodayBrief shape
         "ready_at": b.get("ready_at"),
+        "more_stories": more_stories(b.get("story_set")),
     }
 
 

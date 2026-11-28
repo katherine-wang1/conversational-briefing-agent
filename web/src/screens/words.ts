@@ -29,3 +29,8 @@ export function greeting(now = new Date()): string {
   const h = now.getHours();
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
+
+/** "Kate Wang" -> "Kate"; empty or missing -> "". */
+export function firstName(displayName?: string | null): string {
+  return (displayName ?? "").trim().split(/\s+/)[0] ?? "";
+}
