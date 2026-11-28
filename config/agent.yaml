@@ -2,7 +2,7 @@
 budgets:
   newsroom_run: {input_tokens: 80000, fetches: 5}
   cos_daily: {input_tokens: 300000, searches: 12, fetch_per_story: 3}   # 300k since 2026-11-27: one shared safety cap across all steps of a user's run (90k starved C6: docs/e2e/run1_budget90k). No single call is near a context limit
-  voice_turn: {input_tokens: 30000, quick_searches: 2, quick_search_timeout_s: 3}
+  voice_turn: {input_tokens: 30000, quick_searches: 2, quick_search_timeout_s: 5}
   followup: {input_tokens: 50000, searches: 8, fetches: 6}
   memory_reflect: {input_tokens: 20000}
 clustering: {tau: 0.78, tiebreak_band: 0.08, identity_lookback_days: 7}
@@ -11,6 +11,9 @@ selection:
   k_min: 3
   k_max: 8
   seconds_per_story: 40       # K from length_s: ~4 min (240 s) -> 6 stories
+  max_per_entity: 2           # at most two brief stories about one company or person
+  reserves: 2                 # backup stories with packs, swapped in for a brief story with thin sources
+  min_passages: 2
   slots: {big_news: 2, for_you: 3, outside_usual: 1}
   mmr_lambda: 0.7
   min_importance_outside_usual: 50

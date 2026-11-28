@@ -126,6 +126,12 @@ Decisions: D10 licensed full text, D5 note model, D16 free-coverage search provi
 | BR-8 | Quick fallback brief when the full run takes too long (TODO at `app/api/routes.py:257`, TDD §20) | open (low) | Claude | Demo safety | T1.9 |
 | BR-10 | Fact-check bridges: they carry no news facts by rule, but one claimed a link that wasn't there ("Nvidia also shows up…") | open | Claude | Bridges aren't claim-checked | podcast smoke |
 | BR-11 | Run-to-run variance: two rebuilds of the same day pick quite different stories (search results differ) | open | Claude | Hard to compare prompt changes | podcast smoke |
+| BR-12* | Length and story count are requirements: word budget per story, one rewrite when short, reserves swapped in for thin stories, stories kept without their lead | done 2026-11-28 (`docs/smoke/2026-11-28/brief_v4/`) | Claude | Kate: 4 stories in 2.5 min for a 4-minute brief | Kate 2026-11-28 |
+| BR-13* | Brief v4: each story one paragraph, plain handoffs, background only for what an informed listener might not know; 0.7 s pause between stories | done 2026-11-28; Kate to listen | Claude | Kate: forced bridges, lines feel independent, background too basic | Kate 2026-11-28 |
+| BR-14 | At most two brief stories per company or person | done 2026-11-28 | Claude | A v4 run had four Nvidia stories | brief_v4 smoke |
+| BR-15 | Story choice: a big launch in the listener's own area (Claude Ship, agents) lost to off-interest stories | open, needs Kate's export | Claude | Kate 2026-11-28 | Kate 2026-11-28 |
+| VO-8 | Thin note when asked for more: search right away instead of offering a bookmark (voice v6); quick-search timeout 3 → 5 s | done 2026-11-28, unverified live | Claude | Claude Ship had no detail ready | Kate 2026-11-28 |
+| APP-8 | Speech-to-text quality: server transcription with today's story names as hints (browser recognition can't take hints) | open | Claude | "Claude Ship" heard as "clawed ship" | Kate 2026-11-28 |
 | BR-9 | Run follow-up research live once (unit tests only so far) | open | Claude | Bookmarked asks (MEM) depend on it | T1.7 |
 
 Decisions: D11 background knowledge, D12 "outside your usual" slot, D13 brief length and story count.
@@ -283,6 +289,17 @@ How it works today (checked 2026-11-27, see the end of this file) and what to fi
 - Add: redesign the UI to be fully voice-forward (APP-1).
 - Test the memory structure and understand its design. Memory should track the stories given to the user
   (they define what is new to them), their interests, and their specific asks (MEM-1..MEM-4).
+
+
+**2026-11-28, on the first local run (Sonnet v3 brief)**
+- Bridges feel fake and forced; prefer plain "the next story…"; not enough pause between stories.
+- Each line feels generated on its own, not told as one story; key information missing; background too
+  basic (what Nvidia does, that OpenAI makes ChatGPT).
+- A "4 minute" brief came out at 2.5 minutes with 4 stories: length and story count are requirements
+  (top priority, with the bullet above).
+- Speech-to-text mis-transcribed ("Claude Ship" as "clog shit", "clawed ship"), though the agent understood.
+- The Claude Ship story should have been front and centre over other brief stories (a choice problem),
+  and when asked for more, the voice had no detail ready (a detail problem).
 
 ---
 

@@ -173,7 +173,8 @@ async def test_render_brief_audio_writes_wav_segments(tmp_path):
     tts, _ = make(fake)
     manifest = await render_brief_audio(script, tts, LocalDiskStorage(str(tmp_path)))
     assert [s.url.rsplit("/", 1)[-1] for s in manifest.segments] == ["s000.wav", "s001.wav"]
-    assert all(s.duration_ms == 1000 for s in manifest.segments)
+    # s001 starts a story: 700 ms of silence before it (STORY_PAUSE_MS)
+    assert [s.duration_ms for s in manifest.segments] == [1000, 1700]
     assert (tmp_path / manifest.segments[1].url).read_bytes()[:4] == b"RIFF"
     sent = sorted(b["messages"][-1]["content"] for b in fake.bodies)
     assert "<script>It has a 1-million-token context window.</script>" in sent  # citations stripped

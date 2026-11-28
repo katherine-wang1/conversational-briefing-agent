@@ -28,8 +28,10 @@ from app.contracts.agent_io import OpenQuestion
 from app.contracts.brief import BriefSentence, BriefStory, SelectedStory, SourcePack
 from app.contracts.common import BudgetExceeded
 from app.contracts.memory import DeliveryPref, Interest
+from app.speech.sentence_splitter import split_sentences, strip_citations
 
 WORDS_PER_SECOND = 2.5
+EXPAND_BELOW = 0.85  # rewrite once when the stories come in under this share of their word budget
 DEFAULT_OUTRO = "That's the brief. What would you like to dig into?"
 # A number on its own ("24 percent", "1,000 agents", "3.5"), not digits inside a name ("GPT-5", "BWRX-300").
 _NUMBER = re.compile(r"(?<![\w\-.])\d[\d,.]*(?![\w\-])")
@@ -50,10 +52,54 @@ class DraftTeaser(BaseModel):
     cites: list[str] = []
 
 
+class DraftStoryText(BaseModel):
+    """v4 output: one spoken paragraph per story with [p:ID] markers after its sentences."""
+
+    story_ref: str
+    bridge: str = ""
+    text: str
+
+
 class BriefDraft(BaseModel):
-    sentences: list[DraftSentence]
+    # v4 writes `intro` + `stories` (paragraphs) + `outro`; code turns them into `sentences`
+    # (`to_sentences`). v2/v3 drafts (and test fakes) give `sentences` directly.
+    sentences: list[DraftSentence] = []
+    intro: str = ""
+    stories: list[DraftStoryText] = []
+    outro: str = ""
     rundown: list[DraftTeaser] = []
     aliases: dict[str, list[str]] = {}
+
+
+def to_sentences(draft: BriefDraft, packs: dict[str, SourcePack]) -> BriefDraft:
+    """Split v4 paragraphs into cited sentences. A sentence's [p:ID] markers become its cites; a story
+    sentence without markers is cited to all of its story's passages, so the claim check judges it
+    against the whole story instead of code dropping it."""
+    if not draft.stories:
+        return draft
+    out: list[DraftSentence] = []
+    if draft.intro.strip():
+        out += [DraftSentence(text=t, kind="intro") for t in split_sentences(draft.intro)]
+    for st in draft.stories:
+        own = [p.passage_id for p in packs[st.story_ref].passages] if st.story_ref in packs else []
+        if st.bridge.strip():
+            out.append(DraftSentence(text=st.bridge.strip(), story_ref=st.story_ref, kind="transition"))
+        for raw in split_sentences(st.text):
+            text, ids = strip_citations(raw)
+            text = text.strip()
+            if not text:
+                continue
+            ids = [i.strip() for i in ids]
+            out.append(DraftSentence(text=text, story_ref=st.story_ref, cites=ids or own, kind="story"))
+    if draft.outro.strip():
+        out += [DraftSentence(text=t, kind="outro") for t in split_sentences(draft.outro)]
+    return draft.model_copy(update={"sentences": out})
+
+
+def draft_words(draft: BriefDraft) -> int:
+    return sum(
+        word_count(strip_citations(d.text)[0]) for d in draft.sentences if d.kind in ("story", "transition")
+    )
 
 
 @dataclass
@@ -76,6 +122,52 @@ def followup_sentences(answered: list[OpenQuestion]) -> list[tuple[str, list[str
             if s.cites:
                 out.append((s.text, list(s.cites)))
     return out
+
+
+RUNDOWN_WORDS = 40  # greeting, rundown and outro, spoken but not part of the stories
+
+
+_OUTLETS = {
+    "finance.yahoo.com": "Yahoo Finance",
+    "yahoo.com": "Yahoo News",
+    "wsj.com": "The Wall Street Journal",
+    "nytimes.com": "The New York Times",
+    "ft.com": "the Financial Times",
+    "bloomberg.com": "Bloomberg",
+    "reuters.com": "Reuters",
+    "apnews.com": "the Associated Press",
+    "theverge.com": "The Verge",
+    "techcrunch.com": "TechCrunch",
+    "theinformation.com": "The Information",
+    "cnbc.com": "CNBC",
+    "arstechnica.com": "Ars Technica",
+    "wired.com": "Wired",
+    "axios.com": "Axios",
+    "theguardian.com": "The Guardian",
+    "washingtonpost.com": "The Washington Post",
+    "arxiv.org": "arXiv",
+    "datacenterdynamics.com": "DatacenterDynamics",
+    "marketbeat.com": "MarketBeat",
+    "fortune.com": "Fortune",
+}
+
+
+def outlet_name(source: str | None) -> str | None:
+    """A spoken outlet name for a passage source given as a host ("finance.yahoo.com" -> "Yahoo Finance")."""
+    if not source or "." not in source or " " in source:
+        return source
+    host = source.lower().removeprefix("www.")
+    if host in _OUTLETS:
+        return _OUTLETS[host]
+    base = ".".join(host.split(".")[-2:])
+    return _OUTLETS.get(base, source)
+
+
+def word_budget(target_s: int | None, n: int) -> tuple[int, int]:
+    """(total words, words per story) for a brief of `target_s` seconds at WORDS_PER_SECOND."""
+    total = int(round((target_s or 240) * WORDS_PER_SECOND))
+    per = max(40, int(round((total - RUNDOWN_WORDS) / max(n, 1))))
+    return total, per
 
 
 def listener_interests(scores: dict, interests: list[Interest]) -> dict[str, list[str]]:
@@ -108,9 +200,12 @@ def _payload(
         )
     else:
         followups = "Answered follow-up questions: none (do not mention follow-ups)."
+    total, per = word_budget(target_s, len(selected))
     lines = [
         f"Delivery preferences: {prefs or 'none stated'}",
-        f"Target length: about {target_s or 240} seconds of speech.",
+        f"Stories: {len(selected)}. Write all of them.",
+        f"Target length: about {target_s or 240} seconds of speech. Word budget: about {total} words in "
+        f"all; about {per} words for each story's text.",
         followups,
         "",
         "## Stories (in listening order)",
@@ -129,7 +224,7 @@ def _payload(
             for f in pack.facts:
                 lines.append(f"fact: {f.text} [cites: {', '.join(f.passage_ids)}]")
             for p in pack.passages:
-                lines.append(wrap(p.text, id=p.passage_id, source=p.source, kind=p.kind))
+                lines.append(wrap(p.text, id=p.passage_id, source=outlet_name(p.source), kind=p.kind))
             if any(p.kind == "publisher_summary" for p in pack.passages):
                 # Only when such passages exist (the system prompt stays as it is, and its size with it).
                 lines.append(PUBLISHER_SUMMARY_RULE)
@@ -315,11 +410,12 @@ async def write_brief(
     heard: dict[str, str] | None = None,
 ) -> BriefDraft:
     prompt = load_prompt("cos.write_brief")
+    payload = _payload(selected, headlines, packs, delivery, answered, target_s, listener, heard)
     try:
-        return await call_structured(
+        draft = await call_structured(
             cc,
             prompt,
-            _payload(selected, headlines, packs, delivery, answered, target_s, listener, heard),
+            payload,
             BriefDraft,
             step="C7",
             # 6 spoken stories + teasers reached 3.5k output tokens; 4000 truncated a draft
@@ -329,3 +425,26 @@ async def write_brief(
     except (BudgetExceeded, StructuredOutputFailure) as e:
         cc.trace.degraded("C7", f"{type(e).__name__}: deterministic fallback brief")
         return fallback_draft(selected, packs)
+    if not draft.stories:  # an older sentence-list draft: no length pass
+        return draft
+    draft = to_sentences(draft, packs)
+    total, _ = word_budget(target_s, len(selected))
+    words = draft_words(draft)
+    if words >= EXPAND_BELOW * (total - RUNDOWN_WORDS):
+        return draft
+    # Too short (Kate, 2026-11-28: the length is a requirement): one rewrite at the full length.
+    cc.trace.add("C7", "code", expand=f"draft {words} words, budget {total}: rewriting at full length")
+    redo = (
+        payload + f"\n\n## Your first draft was {words} words; the budget is about {total}.\n"
+        "Rewrite the whole brief at the full length: tell each story fully from its passages (more of what "
+        "happened, the numbers and quotes, why, what came before, what happens next), keeping every rule. "
+        "Your first draft, for reference:\n" + draft.model_dump_json(include={"stories"})
+    )
+    try:
+        longer = to_sentences(
+            await call_structured(cc, prompt, redo, BriefDraft, step="C7", max_output_tokens=10000), packs
+        )
+    except (BudgetExceeded, StructuredOutputFailure) as e:
+        cc.trace.degraded("C7", f"{type(e).__name__}: kept the short draft")
+        return draft
+    return longer if draft_words(longer) > words else draft

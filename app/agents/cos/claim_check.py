@@ -58,6 +58,20 @@ def _keeps_qualifiers(text: str, p: Passage) -> bool:
     return hedges <= {h.lower() for h in _HEDGE.findall(text)}
 
 
+MINOR_EDIT = 85  # token_sort_ratio between a rewrite and its sentence
+
+
+def _minor_edit(rewrite: str, s: ToCheck, passages: dict[str, Passage]) -> bool:
+    cited = " ".join(passages[c].text for c in s.cites if c in passages)
+    if fuzz.token_sort_ratio(rewrite, s.text, processor=utils.default_process) < MINOR_EDIT:
+        return False
+    return _numbers(rewrite) <= _numbers(cited) and len(_NEG.findall(rewrite)) == len(_NEG.findall(s.text))
+
+
+def _same(a: str, b: str) -> bool:
+    return utils.default_process(a) == utils.default_process(b)
+
+
 def restates_passage(text: str, cited: list[Passage]) -> bool:
     """True when `text` restates one cited passage: a near copy, or a shortening whose words all come from
     that passage. Either way the passage's numbers, negations and hedges ("may", "plans to",
@@ -153,6 +167,15 @@ async def check_claims(
                 out[s.sid] = CheckOutcome(
                     s.sid, s.text, v.model_copy(update={"rewritten": None, "dropped": False})
                 )
+            elif v.rewritten and _same(v.rewritten, s.text):
+                # "partial", but the rewrite changes nothing: the checker found nothing to remove.
+                out[s.sid] = CheckOutcome(
+                    s.sid, s.text, v.model_copy(update={"rewritten": None, "dropped": False})
+                )
+            elif v.rewritten and _minor_edit(v.rewritten, s, passages):
+                # A light correction of the sentence (same words, numbers all in the cited passages):
+                # take it. The second check rejected such rewrites erratically (2026-11-28 runs).
+                out[s.sid] = CheckOutcome(s.sid, v.rewritten.strip(), v.model_copy(update={"dropped": False}))
             elif v.rewritten and v.rewritten.strip():
                 rewrites.append(ToCheck(s.sid, v.rewritten.strip(), s.cites))
                 out[s.sid] = CheckOutcome(s.sid, None, v.model_copy(update={"dropped": True}))

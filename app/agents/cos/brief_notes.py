@@ -24,7 +24,7 @@ from collections.abc import Iterable
 from urllib.parse import urlsplit
 
 from app.contracts.agent_io import ShownStory
-from app.contracts.brief import Passage, SourcePack
+from app.contracts.brief import Passage, SelectedStory, SourcePack
 from app.contracts.notes import StoryNote
 
 log = logging.getLogger(__name__)
@@ -124,3 +124,44 @@ def listener_history(
         else:
             out[ref] = "new to this listener: give the background they need"
     return out
+
+
+def substance(pack: SourcePack | None) -> int:
+    """Passages a writer can build a story from (background-only note context doesn't count)."""
+    return 0 if pack is None else sum(1 for p in pack.passages if p.kind != "note_context")
+
+
+def swap_thin_stories(
+    selected: list[SelectedStory],
+    reserves: list[SelectedStory],
+    packs: dict[str, SourcePack],
+    min_passages: int,
+    subjects: dict[str, frozenset[str]] | None = None,
+    max_per_entity: int = 0,
+) -> tuple[list[SelectedStory], list[str]]:
+    """Replace brief stories with fewer than `min_passages` usable passages by the next reserve that has
+    enough, keeping the slot position and the per-entity cap. Returns the new selection and notes."""
+    subjects = subjects or {}
+    pool = [r for r in reserves if substance(packs.get(r.story_ref)) >= min_passages]
+    keep = [s for s in selected if substance(packs.get(s.story_ref)) >= min_passages]
+
+    def fits(r: SelectedStory, chosen: list[SelectedStory]) -> bool:
+        return max_per_entity <= 0 or all(
+            sum(1 for c in chosen if e in subjects.get(c.story_ref, frozenset())) < max_per_entity
+            for e in subjects.get(r.story_ref, frozenset())
+        )
+
+    out: list[SelectedStory] = []
+    notes: list[str] = []
+    for s in selected:
+        if substance(packs.get(s.story_ref)) >= min_passages:
+            out.append(s)
+            continue
+        r = next((r for r in pool if fits(r, [*keep, *[o for o in out if o not in keep]])), None)
+        if r is None:
+            out.append(s)
+            continue
+        pool.remove(r)
+        out.append(r.model_copy(update={"rank": s.rank}))
+        notes.append(f"{s.story_ref} ({substance(packs.get(s.story_ref))} passages) -> reserve {r.story_ref}")
+    return out, notes
