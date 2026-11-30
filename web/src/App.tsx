@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Me } from "./contracts/api";
+import { FeedbackSheet } from "./components/FeedbackSheet";
 import { ErrorLine } from "./components/Page";
 import { api } from "./lib/api";
 import { auth } from "./lib/auth";
@@ -15,6 +16,7 @@ import { Onboarding } from "./screens/Onboarding";
 import { Questions } from "./screens/Questions";
 import { SettingsScreen } from "./screens/Settings";
 import { Today } from "./screens/Today";
+import { closeFeedback, feedbackSheet } from "./session/feedback";
 import { reloadToday } from "./session/today";
 
 /** No tab bar: the drive screen is home, and everything else hangs off the menu. */
@@ -23,6 +25,7 @@ export function App() {
   const route = useRoute();
   const [me, setMe] = useState<Me | null>(null);
   const [meError, setMeError] = useState<string | null>(null);
+  const feedback = useStore(feedbackSheet);
 
   const refreshMe = useCallback(async () => {
     try {
@@ -71,6 +74,7 @@ export function App() {
       {route === "memory" && <Memory />}
       {route === "questions" && <Questions />}
       {route === "settings" && <SettingsScreen me={me} />}
+      {feedback && <FeedbackSheet key={JSON.stringify(feedback)} ctx={feedback} onClose={closeFeedback} />}
     </div>
   );
 }

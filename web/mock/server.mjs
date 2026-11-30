@@ -44,6 +44,39 @@ const REQUIRED = {
 };
 const CONTROL_ACTIONS = ["skip", "next", "resume", "end", "play"];
 
+// Session feedback (docs/feedback/CONTRACT.md).
+const FEEDBACK_SOURCES = ["button", "voice", "typed"];
+const FEEDBACK_MOMENTS = ["anytime", "brief_end", "session_end", "in_conversation"];
+const FEEDBACK_FIELDS = ["text", "brief_id", "session_id", "source", "moment", "story_ref"];
+// Keyword rules, first match wins (the real backend's rules may differ; the mock only needs a plausible topic).
+const FEEDBACK_TOPICS = [
+  ["speech_input", /\b(heard|hear me|misheard|transcri|mic|didn't catch)/i],
+  ["audio", /\b(audio|volume|voice sounded|loud|quiet|robotic|pronounc)/i],
+  ["length", /\b(too long|too short|length|shorter|longer|minutes?)\b/i],
+  ["voice_answers", /\b(answer|question|follow-?up)/i],
+  ["story_choice", /\b(stor(y|ies)|topic|relevant|irrelevant|care about|interest)/i],
+  ["brief_writing", /\b(transition|writing|wording|script|tone|phras|summary)/i],
+  ["app", /\b(app|button|screen|menu|tap|crash|bug)\b/i],
+];
+
+/** Validate a POST /api/feedback body; returns an error string or null. */
+export function validateFeedback(b) {
+  if (!b || typeof b !== "object") return "body must be an object";
+  const extra = Object.keys(b).filter((k) => !FEEDBACK_FIELDS.includes(k));
+  if (extra.length) return `unknown fields ${extra.join(",")}`;
+  const text = typeof b.text === "string" ? b.text.trim() : "";
+  if (text.length < 1 || text.length > 4000) return "text must be 1-4000 characters after trimming";
+  if (b.source !== undefined && !FEEDBACK_SOURCES.includes(b.source)) return `bad source ${b.source}`;
+  if (b.moment !== undefined && !FEEDBACK_MOMENTS.includes(b.moment)) return `bad moment ${b.moment}`;
+  for (const k of ["brief_id", "session_id", "story_ref"])
+    if (b[k] !== undefined && b[k] !== null && typeof b[k] !== "string") return `${k} must be a string`;
+  return null;
+}
+
+export function feedbackTopic(text) {
+  return FEEDBACK_TOPICS.find(([, re]) => re.test(text))?.[0] ?? null;
+}
+
 export function validateClientMessage(m) {
   if (!m || typeof m !== "object") return "not an object";
   const fields = CLIENT_FIELDS[m.type];
@@ -98,6 +131,7 @@ export function startMockServer({
     interests: initialInterests(),
     questions: initialQuestions(),
     ratings: [],
+    feedback: [], // oldest first
     sessions: new Map(), // id -> { frames: [] }
   };
   let sessionCounter = 0;
@@ -149,6 +183,7 @@ export function startMockServer({
       return json(res, 200, out);
     }
     if (p === "/__mock/ratings") return json(res, 200, db.ratings);
+    if (p === "/__mock/feedback") return json(res, 200, db.feedback);
 
     if (!p.startsWith("/api/")) return json(res, 404, { detail: "not found" });
     if (!req.headers.authorization?.startsWith("Bearer ")) return json(res, 401, { detail: "missing bearer token" });
@@ -228,6 +263,33 @@ export function startMockServer({
       const body = await readBody(req);
       db.ratings.push(body);
       return json(res, 201, { id: `ra-${db.ratings.length}`, ...body });
+    }
+    if (p === "/api/feedback" && m === "POST") {
+      const body = await readBody(req);
+      const err = validateFeedback(body);
+      if (err) return json(res, 422, { detail: err });
+      // Like the backend: ids that don't exist for the user are a 404 (the client retries without them).
+      if (body.brief_id && body.brief_id !== BRIEF_ID) return json(res, 404, { detail: "brief_not_found" });
+      if (body.session_id && !db.sessions.has(body.session_id)) return json(res, 404, { detail: "session_not_found" });
+      const text = body.text.trim();
+      const row = {
+        id: `fb_${String(db.feedback.length + 1).padStart(4, "0")}`,
+        text,
+        source: body.source ?? "button",
+        moment: body.moment ?? "anytime",
+        topic: feedbackTopic(text),
+        brief_id: body.brief_id ?? BRIEF_ID, // defaults to the user's latest brief
+        session_id: body.session_id ?? null,
+        story_ref: body.story_ref ?? null,
+        created_at: new Date().toISOString(),
+      };
+      db.feedback.push(row);
+      return json(res, 201, { id: row.id, topic: row.topic, created_at: row.created_at });
+    }
+    if (p === "/api/feedback" && m === "GET") {
+      const briefId = url.searchParams.get("brief_id");
+      const rows = db.feedback.filter((f) => !briefId || f.brief_id === briefId).reverse();
+      return json(res, 200, { feedback: rows });
     }
     return json(res, 404, { detail: `no route ${m} ${p}` });
   });

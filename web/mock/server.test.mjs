@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import WebSocket from "ws";
+import { BRIEF_ID } from "./fixtures.mjs";
 import { startMockServer, validateClientMessage } from "./server.mjs";
 
 describe("validateClientMessage", () => {
@@ -93,6 +94,38 @@ describe("mock session server", () => {
     ws.close();
     const kinds = got.filter((m) => m.type === "debug").map((m) => m.kind);
     expect(kinds).toEqual(expect.arrayContaining(["info", "heard", "state", "model", "speak"]));
+  });
+
+  it("stores feedback (POST /api/feedback) and lists it newest first (GET)", async () => {
+    const headers = { Authorization: "Bearer dev", "Content-Type": "application/json" };
+    const post = (body) => fetch(`http://localhost:${port}/api/feedback`, { method: "POST", headers, body: JSON.stringify(body) });
+    const { session_id } = await (await fetch(`http://localhost:${port}/api/sessions`, { method: "POST", headers, body: "{}" })).json();
+    const r1 = await post({ text: "  The transitions felt forced  ", source: "button", moment: "brief_end", brief_id: BRIEF_ID });
+    expect(r1.status).toBe(201);
+    expect(await r1.json()).toEqual({ id: expect.stringMatching(/^fb_/), topic: "brief_writing", created_at: expect.any(String) });
+    const r2 = await post({ text: "Too long today", source: "typed", moment: "anytime", session_id, story_ref: null });
+    expect(r2.status).toBe(201);
+    expect((await post({ text: "No source or moment" })).status).toBe(201); // defaults: button, anytime
+    expect((await post({ text: "   ", source: "button", moment: "anytime" })).status).toBe(422);
+    expect((await post({ text: "x".repeat(4001), source: "button", moment: "anytime" })).status).toBe(422);
+    expect((await post({ text: "hi", source: "shout", moment: "anytime" })).status).toBe(422);
+    expect((await post({ text: "hi", source: "button", moment: "later" })).status).toBe(422);
+    expect((await post({ text: "hi", source: "button", moment: "anytime", mood: "meh" })).status).toBe(422);
+    const gone = await post({ text: "hi", source: "button", moment: "anytime", brief_id: "br_rebuilt" });
+    expect([gone.status, (await gone.json()).detail]).toEqual([404, "brief_not_found"]);
+    const noSession = await post({ text: "hi", source: "button", moment: "anytime", session_id: "se_gone" });
+    expect([noSession.status, (await noSession.json()).detail]).toEqual([404, "session_not_found"]);
+
+    const all = await (await fetch(`http://localhost:${port}/api/feedback`, { headers })).json();
+    expect(all.feedback.map((f) => f.text)).toEqual(["No source or moment", "Too long today", "The transitions felt forced"]);
+    expect(all.feedback[0]).toMatchObject({ source: "button", moment: "anytime" });
+    expect(all.feedback[1]).toMatchObject({ source: "typed", moment: "anytime", topic: "length", session_id, story_ref: null, brief_id: BRIEF_ID });
+    const one = await (await fetch(`http://localhost:${port}/api/feedback?brief_id=${BRIEF_ID}`, { headers })).json();
+    expect(one.feedback).toHaveLength(3);
+    expect((await (await fetch(`http://localhost:${port}/api/feedback?brief_id=other`, { headers })).json()).feedback).toEqual([]);
+    expect(Object.keys(one.feedback[0]).sort()).toEqual(
+      ["brief_id", "created_at", "id", "moment", "session_id", "source", "story_ref", "text", "topic"],
+    );
   });
 
   it("answers a bad frame with an error", async () => {

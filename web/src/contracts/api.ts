@@ -97,4 +97,49 @@ export interface RatingRequest {
   followup_useful: number | null; // 1-5, null if no follow-ups
 }
 
+// Session feedback (docs/feedback/CONTRACT.md).
+export type FeedbackSource = "button" | "voice" | "typed";
+export type FeedbackMoment = "anytime" | "brief_end" | "session_end" | "in_conversation";
+export type FeedbackTopic =
+  | "brief_writing"
+  | "story_choice"
+  | "length"
+  | "voice_answers"
+  | "audio"
+  | "speech_input"
+  | "app";
+
+/** POST /api/feedback. `text` is 1-4000 chars after trimming; the server fills `brief_id` with the
+ * user's latest brief when it is omitted. */
+export interface FeedbackRequest {
+  text: string;
+  brief_id?: string | null;
+  session_id?: string | null;
+  source: FeedbackSource;
+  moment: FeedbackMoment;
+  story_ref?: string | null;
+}
+
+/** 201 response of POST /api/feedback. */
+export interface FeedbackCreated {
+  id: string;
+  topic: FeedbackTopic | null;
+  created_at: string;
+}
+
+/** One row of GET /api/feedback (newest first). */
+export interface FeedbackItem {
+  id: string;
+  text: string;
+  source: FeedbackSource;
+  moment: FeedbackMoment;
+  topic: FeedbackTopic | null;
+  brief_id: string | null;
+  session_id: string | null;
+  story_ref: string | null;
+  created_at: string;
+}
+
+export const FEEDBACK_MAX_CHARS = 4000;
+
 export type { Interest };

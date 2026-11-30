@@ -1,12 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Companion } from "../components/Companion";
+import { FeedbackIcon } from "../components/FeedbackSheet";
 import { LiveLog } from "../components/LiveLog";
 import { Orb } from "../components/Orb";
 import { RatingSheet } from "../components/RatingSheet";
 import { briefSeconds } from "../lib/duration";
+import { cueShown, markCueShown } from "../lib/feedback";
 import { navigate } from "../lib/router";
 import { settings } from "../lib/settings";
 import { useStore } from "../lib/store";
+import { feedbackCue, openFeedback } from "../session/feedback";
 import { resetConversation, useConversation } from "../session/instance";
 import { loadIntoConversation, useToday } from "../session/today";
 import { talkView } from "./talkView";
@@ -23,11 +26,21 @@ export function Today() {
   const s = useStore(conv.state);
   const st = useStore(settings);
   const { brief, error: loadError } = useToday();
+  const cue = useStore(feedbackCue);
   const stage = useRef<HTMLElement>(null);
   const orb = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ y: number; x: number; t: number } | null>(null);
 
   useEffect(() => loadIntoConversation(), [conv]);
+
+  // The brief-end cue: a quiet visual prompt once the brief finishes, at most once per brief.
+  const briefId = brief?.brief_id ?? null;
+  useEffect(() => {
+    if (s.phase === "open_floor" && briefId && !cueShown(briefId)) {
+      markCueShown(briefId);
+      feedbackCue.set(briefId);
+    } else if (s.phase !== "open_floor" && feedbackCue.get()) feedbackCue.set(null);
+  }, [s.phase, briefId]);
 
   const script = brief?.script ?? null;
   const ready = !!brief?.manifest;
@@ -115,6 +128,15 @@ export function Today() {
             <path d="M5 9h14M5 15h14" />
           </svg>
         </button>
+        <button
+          className="icon-btn drive-feedback"
+          data-chrome
+          onClick={() => openFeedback("anytime")}
+          aria-label="Feedback on today's brief"
+          data-testid="feedback-btn"
+        >
+          <FeedbackIcon />
+        </button>
 
         <Orb ref={orb} hearing={view.hearing} />
         <Companion state={view.state} stage={stage} anchor={orb} />
@@ -137,6 +159,19 @@ export function Today() {
             </button>
           )}
           {view.hint && <p className="drive-hint">{view.hint}</p>}
+          {cue && cue === briefId && s.phase === "open_floor" && (
+            <div className="feedback-cue" data-chrome data-testid="feedback-cue">
+              <button className="feedback-cue-open" onClick={() => openFeedback("brief_end")}>
+                <FeedbackIcon />
+                How was today's brief?
+              </button>
+              <button className="feedback-cue-x" onClick={() => feedbackCue.set(null)} aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 7l10 10M17 7L7 17" />
+                </svg>
+              </button>
+            </div>
+          )}
         </footer>
 
         {notice && (
