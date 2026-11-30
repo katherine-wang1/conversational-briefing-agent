@@ -1,6 +1,6 @@
-"""Persistence for a live session: turns, signals, open questions, saved items, session row, and
-the jobs a session triggers. `DbSessionStore` writes in the session owner's scope; `MemorySessionStore`
-is for tests and the simulator."""
+"""Persistence for a live session: turns, signals, open questions, saved items, session feedback,
+the session row, and the jobs a session triggers. `DbSessionStore` writes in the session owner's scope;
+`MemorySessionStore` is for tests and the simulator."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from typing import Any, Protocol
 from uuid import UUID
 
 from app.db.ids import new_id
+from app.feedback import classify_topic
 
 
 class SessionStore(Protocol):
@@ -19,6 +20,10 @@ class SessionStore(Protocol):
     async def create_question(self, question: str, story_ref: str | None, context: dict[str, Any]) -> str: ...
 
     async def save_item(self, story_id: str) -> None: ...
+
+    async def add_feedback(self, text: str, story_ref: str | None, brief_id: str | None) -> dict[str, Any]:
+        """Store spoken session feedback (source voice, moment in_conversation); returns the row."""
+        ...
 
     async def update_session(self, **fields: Any) -> None: ...
 
@@ -32,6 +37,7 @@ class MemorySessionStore:
         self.signals: list[dict[str, Any]] = []
         self.questions: list[dict[str, Any]] = []
         self.saved: list[str] = []
+        self.feedback: list[dict[str, Any]] = []
         self.session: dict[str, Any] = {}
         self.jobs: list[tuple[str, dict[str, Any]]] = []
 
@@ -49,6 +55,20 @@ class MemorySessionStore:
 
     async def save_item(self, story_id: str) -> None:
         self.saved.append(story_id)
+
+    async def add_feedback(self, text: str, story_ref: str | None, brief_id: str | None) -> dict[str, Any]:
+        row = {
+            "id": new_id("fb"),
+            "text": text,
+            "source": "voice",
+            "moment": "in_conversation",
+            "topic": classify_topic(text),
+            "brief_id": brief_id,
+            "session_id": self.session_id,
+            "story_ref": story_ref,
+        }
+        self.feedback.append(row)
+        return row
 
     async def update_session(self, **fields: Any) -> None:
         self.session.update(fields)
@@ -97,6 +117,20 @@ class DbSessionStore:
         async with self._scope() as s:
             await s.saved_items.upsert(
                 conflict=("user_id", "run_id", "story_id"), story_id=story_id, session_id=self.session_id
+            )
+
+    async def add_feedback(self, text: str, story_ref: str | None, brief_id: str | None) -> dict[str, Any]:
+        async with self._scope() as s:
+            if brief_id is None:
+                sess = await s.sessions.get(self.session_id)
+                brief_id = sess["brief_id"] if sess else None
+            return await s.session_feedback.add(
+                text=text,
+                source="voice",
+                moment="in_conversation",
+                brief_id=brief_id,
+                session_id=self.session_id,
+                story_ref=story_ref,
             )
 
     async def update_session(self, **fields: Any) -> None:

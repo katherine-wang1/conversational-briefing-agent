@@ -10,7 +10,15 @@ from app.agents.voice.fake_model import CorpusEchoModel, ScriptedModel, Unavaila
 from app.agents.voice.session import VoiceConfig, VoiceSession, _seconds
 from app.agents.voice.store import MemorySessionStore
 from app.contracts.common import TokenBudget, TraceCtx
-from app.contracts.session import ClientHello, Control, Interrupt, Playback, Utterance, UtteranceAudio
+from app.contracts.session import (
+    ClientHello,
+    Control,
+    DebugSubscribe,
+    Interrupt,
+    Playback,
+    Utterance,
+    UtteranceAudio,
+)
 from app.contracts.tools import ToolContext
 from app.speech.fake import FakeSTT, FakeTTS
 from app.speech.sentence_splitter import SentenceSplitter, split_sentences, strip_citations
@@ -166,6 +174,68 @@ async def test_tools_bookmark_save_preference_and_story_validation():
     assert types[:3] == ["bookmark", "save_for_later", "time_available"]
     tool_msgs = [m for m in model.requests[1].messages if m.role == "tool"]
     assert "unknown story_id" in tool_msgs[-1].content
+
+
+async def test_session_feedback_tool_stores_feedback_and_logs_it():
+    model = ScriptedModel(
+        [
+            [
+                tool_call("session_feedback", text="  that transition was   forced ", story_id="st2"),
+                tool_call("note_preference", kind="delivery_feedback", value="shorter transitions"),
+            ],
+            "Got it, I've noted that.",
+            [tool_call("session_feedback", text="   ")],
+            "Okay.",
+            [tool_call("session_feedback", text="wrong story", story_id="someone-elses-story")],
+            "Okay.",
+            [tool_call("session_feedback", text="the app keeps freezing")],
+            "Noted.",
+        ]
+    )
+    h = Harness(model)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(DebugSubscribe(enabled=True))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Interrupt(segment_id="s1", offset_ms=0))
+    await h.s.handle(Utterance(text="that transition was forced, keep them shorter"))
+    await h.settle()
+    fb = h.store.feedback
+    assert len(fb) == 1
+    row = dict(fb[0])
+    assert row.pop("id").startswith("fb_")
+    assert row == {
+        "text": "that transition was forced",
+        "source": "voice",
+        "moment": "in_conversation",
+        "topic": "brief_writing",
+        "brief_id": "br1",
+        "session_id": "sess1",
+        "story_ref": "st2",
+    }
+    # the preference still goes to memory, separately
+    assert [s["type"] for s in h.store.signals if s["type"] == "delivery_feedback"] == ["delivery_feedback"]
+    tool_msgs = [m for m in model.requests[1].messages if m.role == "tool"]
+    assert tool_msgs[0].content.startswith("feedback saved")
+    logs = [m.text for m in h.of("debug") if m.kind == "tool"]
+    assert any(t.startswith("feedback saved (brief_writing): that transition was forced") for t in logs)
+    answer = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert answer == ["Got it, I've noted that."]
+
+    # empty text and a foreign story id are rejected; nothing is stored
+    await h.s.handle(Utterance(text="hmm"))
+    await h.settle()
+    tool_msgs = [m for m in model.requests[-1].messages if m.role == "tool"]
+    assert "text is required" in tool_msgs[-1].content
+    assert len(h.store.feedback) == 1
+    await h.s.handle(Utterance(text="wrong story"))
+    await h.settle()
+    tool_msgs = [m for m in model.requests[-1].messages if m.role == "tool"]
+    assert "unknown story_id" in tool_msgs[-1].content
+    assert len(h.store.feedback) == 1
+    await h.s.handle(Utterance(text="the app keeps freezing"))
+    await h.settle()
+    assert [f["text"] for f in h.store.feedback] == ["that transition was forced", "the app keeps freezing"]
+    assert h.store.feedback[1]["topic"] == "app" and h.store.feedback[1]["story_ref"] is None
 
 
 async def test_quick_search_filler_timeout_and_limit():

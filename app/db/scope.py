@@ -85,6 +85,7 @@ class Scope:
         ratings: r.RatingsRepo
         experiment_assignments: r.ExperimentAssignmentsRepo
         topic_requests: r.TopicRequestsRepo
+        session_feedback: r.SessionFeedbackRepo
         llm_calls: r.LlmCallsRepo
         headline_observations: r.HeadlineObservationsRepo
         documents: r.DocumentsRepo

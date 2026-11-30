@@ -16,7 +16,9 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 
 from app.contracts.notes import StoryNote
+from app.db.ids import new_id
 from app.db.scope import Scope, ScopeError
+from app.feedback import classify_topic
 
 
 def _jsonable(v: Any) -> Any:
@@ -293,6 +295,35 @@ class TopicRequestsRepo(UserRepo):
     default_order = "created_at"
 
 
+class SessionFeedbackRepo(UserRepo):
+    """Feedback on a brief, a session or the app (docs/feedback/CONTRACT.md)."""
+
+    table = "session_feedback"
+    default_order = "created_at"
+
+    async def add(
+        self,
+        *,
+        text: str,
+        source: str,
+        moment: str,
+        brief_id: str | None = None,
+        session_id: str | None = None,
+        story_ref: str | None = None,
+    ) -> dict[str, Any]:
+        """Store one piece of feedback with a new `fb_` id and its keyword topic."""
+        return await self.insert(
+            id=new_id("fb"),
+            text=text,
+            source=source,
+            moment=moment,
+            topic=classify_topic(text),
+            brief_id=brief_id,
+            session_id=session_id,
+            story_ref=story_ref,
+        )
+
+
 class LlmCallsRepo(Repo):
     """Append from any scope; readable only in a system scope (RLS)."""
 
@@ -333,6 +364,7 @@ USER_TABLES: tuple[str, ...] = (
     "ratings",
     "experiment_assignments",
     "topic_requests",
+    "session_feedback",
 )
 
 
@@ -489,6 +521,7 @@ REPOS: dict[str, type[Repo]] = {
         RatingsRepo,
         ExperimentAssignmentsRepo,
         TopicRequestsRepo,
+        SessionFeedbackRepo,
         LlmCallsRepo,
         HeadlineObservationsRepo,
         DocumentsRepo,

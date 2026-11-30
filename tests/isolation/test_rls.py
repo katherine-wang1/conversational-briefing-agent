@@ -52,6 +52,10 @@ async def seed_user_rows(db: Database, uid: uuid.UUID) -> dict[str, dict[str, An
             local_date=date(2026, 11, 5), arm="full"
         )
         out["topic_requests"] = await s.topic_requests.insert(text="more on batteries")
+        out["session_feedback"] = await s.session_feedback.add(
+            text="the transitions felt forced", source="voice", moment="in_conversation",
+            brief_id=brief["id"], session_id=sess["id"],
+        )  # fmt: skip
     assert set(out) == set(USER_TABLES)
     return out
 
@@ -75,6 +79,7 @@ def _new_row_for(table: str, owner: uuid.UUID, rows: dict[str, dict[str, Any]]) 
         "ratings": {"id": "r" + _ids()},
         "experiment_assignments": {"local_date": date(2026, 1, 3), "arm": "full"},
         "topic_requests": {"text": "x"},
+        "session_feedback": {"id": "fb_" + _ids(), "source": "button", "moment": "anytime", "text": "x"},
     }
     row = dict(base[table])
     row["user_id"] = owner

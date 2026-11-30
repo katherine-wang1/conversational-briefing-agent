@@ -1,6 +1,6 @@
 """Voice tool specs (TDD §12.4). The voice agent can only search, read a stored story's note,
-bookmark, save, note preferences and navigate: it can't send messages, edit memory directly, or
-browse."""
+bookmark, save, note preferences, record session feedback and navigate: it can't send messages,
+edit memory directly, or browse."""
 
 from __future__ import annotations
 
@@ -70,6 +70,24 @@ VOICE_TOOLS: list[ToolSpec] = [
                 "story_id": _story,
             },
             "required": ["kind", "value"],
+        },
+    ),
+    ToolSpec(
+        name="session_feedback",
+        description=(
+            "Record the listener's feedback about the brief, this session or the app itself (not a"
+            " question about the news). Then acknowledge it in one short sentence and carry on."
+        ),
+        parameters={
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string",
+                    "description": "the listener's own words, lightly cleaned, not summarised",
+                },
+                "story_id": _story,
+            },
+            "required": ["text"],
         },
     ),
     ToolSpec(

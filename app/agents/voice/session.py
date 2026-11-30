@@ -73,6 +73,7 @@ from app.contracts.session import (
 )
 from app.contracts.tools import SearchResult, Tool, ToolContext
 from app.db.ids import new_id
+from app.feedback import MAX_TEXT as FEEDBACK_MAX_TEXT
 from app.speech.base import SpeechUnavailable, STTProvider, TTSProvider
 from app.speech.sentence_splitter import SentenceSplitter, strip_citations
 
@@ -807,6 +808,19 @@ class VoiceSession:
                     await self.store.update_session(time_available_s=secs)
             await self._signal(kind, story_ref=story, explicit=True, turn_id=turn_id, value=value)
             return "noted"
+        if call.name == "session_feedback":
+            text = " ".join(str(a.get("text", "")).split())[:FEEDBACK_MAX_TEXT]
+            if not text:
+                return "<tool_error>text is required: the listener's feedback in their own words</tool_error>"
+            row = await self.store.add_feedback(text, story, self.brief.brief_id if self.brief else None)
+            topic = row.get("topic")
+            await self.debug_event(
+                "tool",
+                f"feedback saved{' (' + topic + ')' if topic else ''}: {text[:200]}",
+                name="session_feedback", feedback_id=row.get("id"), topic=topic, story_ref=story,
+                turn_id=turn_id,
+            )
+            return "feedback saved; acknowledge it in one short sentence, then carry on"
         if call.name == "navigate":
             action = a.get("action")
             if action not in NAV_ACTIONS:
