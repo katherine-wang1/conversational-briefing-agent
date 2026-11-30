@@ -238,6 +238,43 @@ async def test_session_feedback_tool_stores_feedback_and_logs_it():
     assert h.store.feedback[1]["topic"] == "app" and h.store.feedback[1]["story_ref"] is None
 
 
+async def test_acknowledged_with_the_record_call_ends_the_turn():
+    """Live 2026-11-30: the model said the acknowledgement in the same round as session_feedback, then
+    said it again after the tool result. A round that spoke and only recorded something ends the turn;
+    a round whose record call failed still gets a follow-up round."""
+    model = ScriptedModel(
+        [
+            ["Got it, I've noted that.", tool_call("session_feedback", text="the voice is a bit fast")],
+            "Got it, I've noted that.",  # must not be used
+        ]
+    )
+    h = Harness(model)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Interrupt(segment_id="s1", offset_ms=0))
+    await h.s.handle(Utterance(text="the voice is a bit fast"))
+    await h.settle()
+    assert len(model.requests) == 1
+    answer = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert answer == ["Got it, I've noted that."]
+    assert [f["text"] for f in h.store.feedback] == ["the voice is a bit fast"]
+
+    model = ScriptedModel(
+        [
+            ["Noted.", tool_call("session_feedback", text="x", story_id="someone-elses-story")],
+            [tool_call("session_feedback", text="that story was off")],
+        ]
+    )
+    h = Harness(model)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Interrupt(segment_id="s1", offset_ms=0))
+    await h.s.handle(Utterance(text="that story was off"))
+    await h.settle()
+    assert len(model.requests) >= 2
+    assert [f["text"] for f in h.store.feedback] == ["that story was off"]
+
+
 async def test_quick_search_filler_timeout_and_limit():
     class SlowSearch:
         name = "search"
@@ -363,6 +400,9 @@ def test_protocol_rejects_garbage(bad):
         "The deal they mean is SoftBank's acquisition of ABB Robotics, so I'll answer from that story.",
         "I should answer about the China block and note the mismatch briefly.",
         'The "that deal" most plausibly refers to the SoftBank and ABB Robotics block, which is story 6.',
+        # live 2026-11-30 (docs/smoke/2026-11-30/feedback-live), said before a session_feedback call
+        "This is feedback about the brief itself, so I'll record it.",
+        "That's a preference, so I'll note it.",
     ],
 )
 def test_meta_sentences_are_detected(text):  # noqa: ANN001
@@ -377,6 +417,8 @@ def test_meta_sentences_are_detected(text):  # noqa: ANN001
         "I should have more on that tomorrow.",
         "The user base grew 40 percent.",
         "It likely refers to a 2025 law.",
+        "Got it, I've noted that.",
+        "This is the feedback loop regulators worried about.",
     ],
 )
 def test_normal_sentences_are_spoken(text):  # noqa: ANN001
@@ -403,3 +445,14 @@ async def test_meta_sentences_are_not_spoken_and_the_turn_asks_for_spoken_words(
     assert tts.calls == ["It was Gridline."]
     assert [m.text for m in h.of("transcript") if m.role == "agent"] == ["It was Gridline."]
     assert model.requests[0].messages[-1].content.endswith(SPOKEN_REMINDER)
+
+
+def test_voice_turn_budget_fits_every_tool_round():
+    """Live 2026-11-30: one voice.turn round was ~27k input tokens (20 stored stories with notes), and
+    the 30k per-turn budget refused the round after any tool call ("Sorry, I can't look into that
+    right now." instead of the acknowledgement). The configured budget must fit max_tool_rounds such
+    rounds."""
+    from app.config import loader
+
+    cfg = VoiceConfig.from_agent_config(loader.agent())
+    assert cfg.turn_input_tokens >= cfg.max_tool_rounds * 30_000

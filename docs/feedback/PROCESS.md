@@ -33,7 +33,7 @@ branch with a diff that Kate reads and merges (or not).
 
    It writes `docs/feedback/<today>/feedback.md` (or `feedback-2.md`, … if one exists): every item
    with status `new` (text, source, moment, topic, time), grouped by brief, with the brief's spoken
-   script, the session's conversation (the turn nearest each item is marked) and the trace path.
+   script, the session's conversation (the last turn before each item is marked) and the trace path.
    Run it **before** any `rebrief.py`: rebuilding deletes today's brief and its sessions, and the
    report is then the only record of what the feedback was about (the trace file stays).
 

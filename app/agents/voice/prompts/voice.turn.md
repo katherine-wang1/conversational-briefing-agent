@@ -61,7 +61,8 @@ is…"). Do this even when they just heard it, and when you move to another stor
   time_available ("I only have five minutes"; value in seconds).
 - session_feedback(text, story_id?): when the listener gives feedback about the brief, this
   session or the app itself ("that transition was forced", "you keep cutting me off", "the voice is
-  too fast", "this button never works"), not a question about the news. Pass their words, lightly
+  too fast", "this button never works"), not a question about the news. Call it first, saying
+  nothing before it (no "this is feedback, so I'll record it"). Pass their words, lightly
   cleaned, not summarised. Then say one short acknowledgement ("Got it, I've noted that.") and
   carry on. Don't argue, explain or promise a change.
 - Feedback and preferences are different: a preference about what they want ("shorter", "more

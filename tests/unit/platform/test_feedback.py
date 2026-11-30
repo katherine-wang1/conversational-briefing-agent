@@ -157,6 +157,13 @@ async def test_feedback_report_groups_evidence_and_marks_reviewed(db: Database, 
             " values ('fb_button1', %s, %s, 'button', 'session_end', 'Too long overall', %s)",
             [uid, bid, t0 + timedelta(minutes=7)],
         )
+        # button feedback in the session before anything was said: no turn is marked for it
+        c.execute(
+            "insert into session_feedback"
+            " (id, user_id, brief_id, session_id, source, moment, text, created_at)"
+            " values ('fb_early', %s, %s, %s, 'typed', 'anytime', 'Intro was slow', %s)",
+            [uid, bid, sid, t0 + timedelta(seconds=30)],
+        )
         c.execute(
             "insert into session_feedback (id, user_id, source, moment, text, status)"
             " values ('fb_old', %s, 'typed', 'anytime', 'old one', 'reviewed')",
@@ -166,7 +173,7 @@ async def test_feedback_report_groups_evidence_and_marks_reviewed(db: Database, 
     path, n, marked = await feedback_report.run(
         db, uid, since=None, mark=False, today=date(2026, 11, 30), base=tmp_path
     )
-    assert path == tmp_path / "2026-11-30" / "feedback.md" and n == 2 and marked == 0
+    assert path == tmp_path / "2026-11-30" / "feedback.md" and n == 3 and marked == 0
     md = path.read_text()
     assert f"## Brief {bid}" in md and "`var/traces/cos/x.json`" in md
     assert f"**{fb_voice['id']}** (voice, in_conversation, topic brief_writing" in md
@@ -179,13 +186,14 @@ async def test_feedback_report_groups_evidence_and_marks_reviewed(db: Database, 
     assert "user: that transition was forced" in marked_lines[0] and fb_voice["id"] in marked_lines[0]
     assert "Got it" in marked_lines[1] and "fb_button1" in marked_lines[1]
     assert "system:" not in md
-    assert feedback_report.ids_in_report(md) == [fb_voice["id"], "fb_button1"]
+    assert "fb_early" not in "".join(marked_lines)
+    assert feedback_report.ids_in_report(md) == ["fb_early", fb_voice["id"], "fb_button1"]
 
     # a second run does not overwrite; --mark-reviewed marks exactly what it reported
     path2, n2, marked2 = await feedback_report.run(
         db, uid, since=date(2026, 1, 1), mark=True, today=date(2026, 11, 30), base=tmp_path
     )
-    assert path2.name == "feedback-2.md" and n2 == 2 and marked2 == 2
+    assert path2.name == "feedback-2.md" and n2 == 3 and marked2 == 3
     path3, n3, _ = await feedback_report.run(
         db, uid, since=None, mark=False, today=date(2026, 11, 30), base=tmp_path
     )

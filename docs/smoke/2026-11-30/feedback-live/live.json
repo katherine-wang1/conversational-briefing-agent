@@ -1,0 +1,421 @@
+{
+ "checks": [
+  {
+   "step": 1,
+   "name": "today's brief ready on the drive screen",
+   "ok": true,
+   "detail": "1 s"
+  },
+  {
+   "step": 1,
+   "name": "GET /api/briefs/today: ready with a manifest",
+   "ok": true,
+   "detail": "br_01m8n54ffg82y6y81nd1q9dzap 2026-11-29 ready"
+  },
+  {
+   "step": 1,
+   "name": "playback started (phase playing, audio advancing, session open)",
+   "ok": true,
+   "detail": "se_01m8n5neatftmgyzaa29e1veex"
+  },
+  {
+   "step": 2,
+   "name": "sheet opens; brief held locally (phase paused, audio paused)",
+   "ok": true,
+   "detail": "{\"phase\":\"paused\",\"held\":true,\"paused\":true}"
+  },
+  {
+   "step": 2,
+   "name": "sheet moment is anytime",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 2,
+   "name": "Send shows 'Got it, thanks.'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 2,
+   "name": "nothing sent on the WebSocket while the sheet was open",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "step": 2,
+   "name": "session_feedback row: typed / anytime / brief + session / topic brief_writing / story_ref",
+   "ok": true,
+   "detail": "{\"id\":\"fb_01m8n5ng4kwejs78zmn09hqg2t\",\"source\":\"typed\",\"moment\":\"anytime\",\"topic\":\"brief_writing\",\"brief_id\":\"br_01m8n54ffg82y6y81nd1q9dzap\",\"session_id\":\"se_01m8n5neatftmgyzaa29e1veex\",\"story_ref\":null,\"text\":\"The transitions between stories felt forced tonight\",\"status\":\"new\"}"
+  },
+  {
+   "step": 2,
+   "name": "brief stays paused after the sheet closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 2,
+   "name": "Resume the brief plays again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 3,
+   "name": "live transcript shows in the text field while listening",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 3,
+   "name": "row: source button / moment anytime / text as spoken / topic voice_answers",
+   "ok": true,
+   "detail": "{\"id\":\"fb_01m8n5nnvsgyd4cw3dz0mv0z7f\",\"source\":\"button\",\"moment\":\"anytime\",\"topic\":\"voice_answers\",\"brief_id\":\"br_01m8n54ffg82y6y81nd1q9dzap\",\"session_id\":\"se_01m8n5neatftmgyzaa29e1veex\",\"story_ref\":null,\"text\":\"the answers to my questions were a bit long\",\"status\":\"new\"}"
+  },
+  {
+   "step": 3,
+   "name": "back on the drive screen, brief resumes",
+   "ok": true,
+   "detail": "paused"
+  },
+  {
+   "step": 4,
+   "name": "agent answered (phase answering)",
+   "ok": true,
+   "detail": "answering"
+  },
+  {
+   "step": 4,
+   "name": "acknowledgement is short (<= 25 words)",
+   "ok": true,
+   "detail": "Got it, I've noted that."
+  },
+  {
+   "step": 4,
+   "name": "row: source voice / moment in_conversation / session + brief set",
+   "ok": true,
+   "detail": "[{\"id\":\"fb_01m8n5ntstyh29ecbdgewa4j8g\",\"source\":\"voice\",\"moment\":\"in_conversation\",\"topic\":\"audio\",\"brief_id\":\"br_01m8n54ffg82y6y81nd1q9dzap\",\"session_id\":\"se_01m8n5neatftmgyzaa29e1veex\",\"story_ref\":null,\"text\":\"That transition felt forced, and the voice is a bit fast.\"}]"
+  },
+  {
+   "step": 4,
+   "name": "brief goes on afterwards",
+   "ok": true,
+   "detail": "playing"
+  },
+  {
+   "step": 4,
+   "name": "news question: listening -> answered -> brief resumes",
+   "ok": true,
+   "detail": "listening answering playing"
+  },
+  {
+   "step": 4,
+   "name": "news question NOT stored as feedback",
+   "ok": true,
+   "detail": "11 -> 11"
+  },
+  {
+   "step": 5,
+   "name": "skipped to the last segment; brief finished (open_floor)",
+   "ok": true,
+   "detail": "open_floor"
+  },
+  {
+   "step": 5,
+   "name": "brief-end cue shows once",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "step": 5,
+   "name": "cue opens the sheet with moment brief_end",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 5,
+   "name": "row: typed / brief_end / topic length",
+   "ok": true,
+   "detail": "{\"id\":\"fb_01m8n5pk821ch8m3v2h96nj3w5\",\"source\":\"typed\",\"moment\":\"brief_end\",\"topic\":\"length\",\"brief_id\":\"br_01m8n54ffg82y6y81nd1q9dzap\",\"session_id\":\"se_01m8n5neatftmgyzaa29e1veex\",\"story_ref\":null,\"text\":\"Good mix of stories today, but it was a bit too long\",\"status\":\"new\"}"
+  },
+  {
+   "step": 5,
+   "name": "cue gone after use",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 5,
+   "name": "after reload, at the end again: no cue for this brief",
+   "ok": true,
+   "detail": "open_floor"
+  },
+  {
+   "step": 6,
+   "name": "rating sheet entry opens the sheet with moment session_end",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 6,
+   "name": "row: typed / session_end / session 2",
+   "ok": true,
+   "detail": "{\"id\":\"fb_01m8n5ps8nf31wqa77kr84mh8x\",\"source\":\"typed\",\"moment\":\"session_end\",\"topic\":\"voice_answers\",\"brief_id\":\"br_01m8n54ffg82y6y81nd1q9dzap\",\"session_id\":\"se_01m8n5pn59j0brmecfs2ntr7kj\",\"story_ref\":null,\"text\":\"Overall a useful session, I liked being able to ask follow-ups\",\"status\":\"new\"}"
+  },
+  {
+   "step": 6,
+   "name": "rating sheet still there afterwards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 7,
+   "name": "GET /api/feedback: all items, newest first",
+   "ok": true,
+   "detail": "13 items: typed/session_end, typed/brief_end, voice/in_conversation, button/anytime, typed/anytime, typed/session_end, typed/brief_end, voice/in_conversation, button/anytime, typed/anytime, voice/in_conversation, button/anytime, typed/anytime"
+  },
+  {
+   "step": 7,
+   "name": "GET /api/feedback?brief_id=: only this brief",
+   "ok": true,
+   "detail": "13"
+  }
+ ],
+ "rows": {
+  "drive": {
+   "id": "fb_01m8n5ng4kwejs78zmn09hqg2t",
+   "source": "typed",
+   "moment": "anytime",
+   "topic": "brief_writing",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "text": "The transitions between stories felt forced tonight",
+   "status": "new"
+  },
+  "menu": {
+   "id": "fb_01m8n5nnvsgyd4cw3dz0mv0z7f",
+   "source": "button",
+   "moment": "anytime",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "text": "the answers to my questions were a bit long",
+   "status": "new"
+  },
+  "voice": [
+   {
+    "id": "fb_01m8n5ntstyh29ecbdgewa4j8g",
+    "source": "voice",
+    "moment": "in_conversation",
+    "topic": "audio",
+    "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+    "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+    "story_ref": null,
+    "text": "That transition felt forced, and the voice is a bit fast."
+   }
+  ],
+  "briefEnd": {
+   "id": "fb_01m8n5pk821ch8m3v2h96nj3w5",
+   "source": "typed",
+   "moment": "brief_end",
+   "topic": "length",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "text": "Good mix of stories today, but it was a bit too long",
+   "status": "new"
+  },
+  "sessionEnd": {
+   "id": "fb_01m8n5ps8nf31wqa77kr84mh8x",
+   "source": "typed",
+   "moment": "session_end",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5pn59j0brmecfs2ntr7kj",
+   "story_ref": null,
+   "text": "Overall a useful session, I liked being able to ask follow-ups",
+   "status": "new"
+  }
+ },
+ "log": [
+  "[http 201] POST http://localhost:8000/api/feedback",
+  "[http 201] POST http://localhost:8000/api/feedback",
+  "[http 201] POST http://localhost:8000/api/feedback",
+  "[http 201] POST http://localhost:8000/api/feedback"
+ ],
+ "briefId": "br_01m8n54ffg82y6y81nd1q9dzap",
+ "sessionId": "se_01m8n5neatftmgyzaa29e1veex",
+ "voiceAck": [
+  "Got it, I've noted that."
+ ],
+ "turnsAfterVoiceFeedback": [
+  {
+   "role": "agent",
+   "seq": 3,
+   "text": "Got it, I've noted that.",
+   "action": "answer"
+  },
+  {
+   "role": "user",
+   "seq": 2,
+   "text": "That transition felt forced, and the voice is a bit fast.",
+   "action": null
+  },
+  {
+   "role": "system",
+   "seq": 1,
+   "text": "",
+   "action": "interrupt"
+  }
+ ],
+ "signals": [],
+ "newsAnswer": "Which story do you mean? You're still on the intro, so I can take the SAP job cuts, the Air Force hack, or the Qwen download numbers. Just tell me which one, and I'll explain who's behind it and why it matters today.",
+ "sessionId2": "se_01m8n5pn59j0brmecfs2ntr7kj",
+ "apiList": [
+  {
+   "id": "fb_01m8n5ps8nf31wqa77kr84mh8x",
+   "text": "Overall a useful session, I liked being able to ask follow-ups",
+   "source": "typed",
+   "moment": "session_end",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5pn59j0brmecfs2ntr7kj",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:49:22.451923Z"
+  },
+  {
+   "id": "fb_01m8n5pk821ch8m3v2h96nj3w5",
+   "text": "Good mix of stories today, but it was a bit too long",
+   "source": "typed",
+   "moment": "brief_end",
+   "topic": "length",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:49:16.287600Z"
+  },
+  {
+   "id": "fb_01m8n5ntstyh29ecbdgewa4j8g",
+   "text": "That transition felt forced, and the voice is a bit fast.",
+   "source": "voice",
+   "moment": "in_conversation",
+   "topic": "audio",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:48:51.257368Z"
+  },
+  {
+   "id": "fb_01m8n5nnvsgyd4cw3dz0mv0z7f",
+   "text": "the answers to my questions were a bit long",
+   "source": "button",
+   "moment": "anytime",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:48:46.199116Z"
+  },
+  {
+   "id": "fb_01m8n5ng4kwejs78zmn09hqg2t",
+   "text": "The transitions between stories felt forced tonight",
+   "source": "typed",
+   "moment": "anytime",
+   "topic": "brief_writing",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5neatftmgyzaa29e1veex",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:48:40.337067Z"
+  },
+  {
+   "id": "fb_01m8n5j0fgd8hyt3w80tvv3qb1",
+   "text": "Overall a useful session, I liked being able to ask follow-ups",
+   "source": "typed",
+   "moment": "session_end",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5hwb3nd9hbh93m77emxq7",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:46:45.996177Z"
+  },
+  {
+   "id": "fb_01m8n5htb9e13vqscb6r5h9xbf",
+   "text": "Good mix of stories today, but it was a bit too long",
+   "source": "typed",
+   "moment": "brief_end",
+   "topic": "length",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5g2ha7yr3v3jspfb6wfet",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:46:39.717369Z"
+  },
+  {
+   "id": "fb_01m8n5gfvydtd306s38sa2gyy6",
+   "text": "That transition felt forced, and the voice is a bit fast.",
+   "source": "voice",
+   "moment": "in_conversation",
+   "topic": "audio",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5g2ha7yr3v3jspfb6wfet",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:45:56.221524Z"
+  },
+  {
+   "id": "fb_01m8n5g9rnnfdma7a3prb92z4j",
+   "text": "the answers to my questions were a bit long",
+   "source": "button",
+   "moment": "anytime",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5g2ha7yr3v3jspfb6wfet",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:45:49.970108Z"
+  },
+  {
+   "id": "fb_01m8n5g4d2y8ntjn30eyr5fx5q",
+   "text": "The transitions between stories felt forced tonight",
+   "source": "typed",
+   "moment": "anytime",
+   "topic": "brief_writing",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5g2ha7yr3v3jspfb6wfet",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:45:44.474478Z"
+  },
+  {
+   "id": "fb_01m8n5bsbxvjwr740bkchqt48y",
+   "text": "That transition felt forced, and the voice is a bit fast.",
+   "source": "voice",
+   "moment": "in_conversation",
+   "topic": "audio",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5bav1a6cm03xw32959t6e",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:43:22.108903Z"
+  },
+  {
+   "id": "fb_01m8n5bjck3hvdwpbcvpcen9hg",
+   "text": "the answers to my questions were a bit long",
+   "source": "button",
+   "moment": "anytime",
+   "topic": "voice_answers",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5bav1a6cm03xw32959t6e",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:43:14.961093Z"
+  },
+  {
+   "id": "fb_01m8n5bcmd1d7zg4v9vb8x3pg9",
+   "text": "The transitions between stories felt forced tonight",
+   "source": "typed",
+   "moment": "anytime",
+   "topic": "brief_writing",
+   "brief_id": "br_01m8n54ffg82y6y81nd1q9dzap",
+   "session_id": "se_01m8n5bav1a6cm03xw32959t6e",
+   "story_ref": null,
+   "created_at": "2026-11-30T02:43:09.067745Z"
+  }
+ ]
+}

@@ -7,7 +7,7 @@
 
 Writes `docs/feedback/<today>/feedback.md` (or feedback-2.md, -3, … if that exists): each new piece of
 feedback (text, source, moment, topic, time), grouped by brief, with that brief's spoken script, the
-conversation turns of the session (the turn nearest the feedback is marked) and the build trace path
+conversation turns of the session (the last turn before each item is marked) and the build trace path
 (`briefs.trace_uri`). `--mark-reviewed` then sets status 'reviewed' on exactly the items in the report.
 `--mark-reviewed-from <report>` writes nothing and marks the items listed in an earlier report (use it
 after working through that report, so items that arrived meanwhile stay 'new').
@@ -79,9 +79,11 @@ def _session_before(sessions: list[dict[str, Any]], at: datetime) -> str | None:
 
 
 def nearest_turn(turns: list[dict[str, Any]], at: datetime) -> str | None:
-    if not turns:
-        return None
-    return min(turns, key=lambda t: abs((t["created_at"] - at).total_seconds()))["id"]
+    """The last turn at or before the feedback: what the listener had just said or heard. Spoken
+    feedback lands on its own utterance; feedback given before anything was said marks nothing (live
+    2026-11-30: closest-in-time marked later, unrelated turns and the agent's reply)."""
+    before = [t for t in turns if t["created_at"] <= at]
+    return max(before, key=lambda t: t["created_at"])["id"] if before else None
 
 
 def trace_path(brief_id: str | None, brief: dict[str, Any] | None) -> str | None:

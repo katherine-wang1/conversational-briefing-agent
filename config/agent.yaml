@@ -2,7 +2,7 @@
 budgets:
   newsroom_run: {input_tokens: 80000, fetches: 5}
   cos_daily: {input_tokens: 300000, searches: 12, fetch_per_story: 3}   # 300k since 2026-11-27: one shared safety cap across all steps of a user's run (90k starved C6: docs/e2e/run1_budget90k). No single call is near a context limit
-  voice_turn: {input_tokens: 30000, quick_searches: 2, quick_search_timeout_s: 5}
+  voice_turn: {input_tokens: 100000, quick_searches: 2, quick_search_timeout_s: 5}   # per turn, all tool rounds: 100k since 2026-11-30, one round's prompt is ~27k with the 20 stored stories, so 30k refused every tool follow-up round (docs/smoke/2026-11-30/feedback-live)
   followup: {input_tokens: 50000, searches: 8, fetches: 6}
   memory_reflect: {input_tokens: 20000}
 clustering: {tau: 0.78, tiebreak_band: 0.08, identity_lookback_days: 7}

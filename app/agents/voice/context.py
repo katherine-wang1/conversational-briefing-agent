@@ -217,7 +217,8 @@ _META = re.compile(
     r"|they(?:'re| are) asking\b|their (?:position|question) is\b"
     r"|i should (?:answer|respond|reply|say|note|mention|ask|clarify|call|use|explain)\b"
     r"|i(?:'ll| will) answer (?:from|based)\b"
-    r"|the (?:deal|story|company|one|question) they mean\b)"
+    r"|the (?:deal|story|company|one|question) they mean\b"
+    r"|(?:this|that)(?:'s| is) (?:feedback|a preference)\b)"
     r"|\b(?:most (?:likely|plausibly)|plausibly) refers to\b|\bposition line\b|\bstory_id\b",
     re.IGNORECASE,
 )

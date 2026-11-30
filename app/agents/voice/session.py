@@ -82,6 +82,10 @@ log = logging.getLogger(__name__)
 Send = Callable[[Any], Awaitable[None]]
 
 
+# Tools that only record something and return nothing the answer needs.
+RECORD_TOOLS = frozenset({"session_feedback", "note_preference", "save_for_later", "bookmark_question"})
+
+
 @dataclass
 class VoiceConfig:
     auto_resume: bool = True
@@ -90,7 +94,7 @@ class VoiceConfig:
     quick_search_timeout_s: float = 3.0
     max_quick_searches: int = 2
     max_tool_rounds: int = 3
-    turn_input_tokens: int = 30_000
+    turn_input_tokens: int = 100_000
     filler: str = "Let me check."
     resume_prompt: str = "Back to the brief?"
     voice: str | None = None
@@ -104,7 +108,7 @@ class VoiceConfig:
             "idle_end_s": v.get("idle_end_s", 90),
             "quick_search_timeout_s": b.get("quick_search_timeout_s", 3),
             "max_quick_searches": b.get("quick_searches", 2),
-            "turn_input_tokens": b.get("input_tokens", 30_000),
+            "turn_input_tokens": b.get("input_tokens", 100_000),
         }
         kw.update(overrides)
         return cls(**kw)
@@ -542,6 +546,7 @@ class VoiceSession:
                 )
                 splitter = SentenceSplitter()
                 round_text: list[str] = []
+                said_before = n_sent
                 calls: list[ToolCall] = []
                 rt0 = time.time()
                 first_ms: int | None = None
@@ -569,6 +574,7 @@ class VoiceSession:
                 if not calls:
                     break
                 messages.append(Message(role="assistant", content="".join(round_text), tool_calls=calls))
+                tool_failed = False
                 for call in calls:
                     sid_arg = self._valid_story(
                         call.arguments.get("story_id") or call.arguments.get("story_ref")
@@ -590,8 +596,14 @@ class VoiceSession:
                             result = await self._quick_search(str(call.arguments.get("query", "")), budget)
                     else:
                         result = await self._run_voice_tool(call, turn_id, nav)
+                    tool_failed = tool_failed or result.startswith("<tool_error>")
                     messages.append(Message(role="tool", tool_call_id=call.id, content=result))
                 if nav:
+                    break
+                # Already spoke this round and only recorded something (feedback, a preference, a
+                # bookmark): the turn is done. Another round would say the acknowledgement again
+                # (live 2026-11-30: "Got it, I've noted that." twice).
+                if n_sent > said_before and not tool_failed and all(c.name in RECORD_TOOLS for c in calls):
                     break
         except asyncio.CancelledError:
             aborted = True
