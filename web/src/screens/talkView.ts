@@ -20,7 +20,7 @@ export interface TalkView {
 }
 
 export function talkView(
-  s: Pick<ConvState, "phase" | "speechDetected" | "pendingResume" | "interruptedAt" | "segmentIndex">,
+  s: Pick<ConvState, "phase" | "speechDetected" | "pendingResume" | "interruptedAt" | "segmentIndex"> & { held?: boolean },
   autoResume: boolean,
   loaded: boolean,
 ): TalkView {
@@ -48,7 +48,7 @@ export function talkView(
     case "answering":
       return v("speaking", false, "", "Answering. Tap to cut in.");
     case "paused":
-      if (autoResume && (s.pendingResume !== null || s.interruptedAt))
+      if (autoResume && !s.held && (s.pendingResume !== null || s.interruptedAt))
         return v("playing", false, "", "Going back to the brief. Tap to ask something else.");
       return v("ready", true, "Paused. Tap to ask a question.", "Tap to ask a question", true);
     case "open_floor":

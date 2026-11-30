@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import type { Me } from "../contracts/api";
+import { FeedbackIcon } from "../components/FeedbackSheet";
 import { Orb } from "../components/Orb";
 import { api } from "../lib/api";
 import { navigate, type Route } from "../lib/router";
 import { useStore } from "../lib/store";
+import { openFeedback } from "../session/feedback";
 import { useConversation } from "../session/instance";
 import { useToday } from "../session/today";
 import { firstName, greeting, longDate } from "./words";
@@ -68,6 +70,10 @@ export function Menu({ me }: { me: Me | null }) {
             )}
           </a>
         ))}
+        <button className="menu-feedback" onClick={() => openFeedback("anytime")} data-testid="menu-feedback">
+          <FeedbackIcon />
+          <span>Feedback</span>
+        </button>
       </nav>
 
       {script && script.stories.length > 0 && (

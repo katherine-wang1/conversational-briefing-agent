@@ -73,6 +73,9 @@ export interface ConvState {
   lastLatencyMs: number | null;
   /** Interrupt tap -> brief audio paused, ms. */
   lastInterruptMs: number | null;
+  /** Paused by the app itself (the feedback sheet), not by a question: never auto-resumes; the
+   * listener resumes. Cleared as soon as the phase leaves "paused". */
+  held: boolean;
 }
 
 const INITIAL: ConvState = {
@@ -93,6 +96,7 @@ const INITIAL: ConvState = {
   vadEngine: null,
   lastLatencyMs: null,
   lastInterruptMs: null,
+  held: false,
 };
 
 export interface ConversationDeps {
@@ -172,6 +176,7 @@ export class Conversation {
   }
 
   private patch(p: Partial<ConvState>) {
+    if (p.phase !== undefined && p.phase !== "paused" && this.s.held) p = { ...p, held: false };
     this.state.patch(p);
   }
 
@@ -639,6 +644,7 @@ export class Conversation {
 
   private afterAnswer() {
     setPlaybackState("paused");
+    if (this.s.held) return; // the feedback sheet is open (or was): the listener resumes
     const seg = this.s.pendingResume;
     if (seg && this.deps.settings().auto_resume) {
       // Short pause, then back to the start of the interrupted sentence (TDD §12.1).
@@ -669,6 +675,47 @@ export class Conversation {
     setPlaybackState("playing");
     this.player?.playFrom(at, 0);
     this.maybeArmBargeIn();
+  }
+
+  /** Hold everything for the feedback sheet: brief or answer audio stops and any listening is
+   * dropped, locally. Nothing is sent to the voice session, and nothing resumes by itself; the
+   * listener resumes from the drive screen ("Resume the brief"). */
+  hold(): void {
+    const phase = this.s.phase;
+    if (phase === "idle" || phase === "ready" || phase === "ended" || phase === "open_floor") return;
+    this.clearResumeTimer();
+    this.clearThinkingTimer();
+    if (phase === "playing") {
+      const pos = this.player?.pause() ?? null;
+      const seg = pos?.segment_id ?? this.player?.segments[this.s.segmentIndex]?.sid ?? null;
+      setPlaybackState("paused");
+      this.patch({ phase: "paused", interruptedAt: null, pendingResume: seg, held: true });
+      debugLog.add("info", `held for feedback at ${seg ?? "-"}`);
+      return;
+    }
+    if (phase === "listening") {
+      this.listenGen++;
+      this.stt?.abort();
+      this.stt = null;
+      this.recorder?.cancel();
+      this.recorder = null;
+      if (!this.deps.settings().headphones_mode) this.releaseMic();
+    }
+    this.acceptingTts = false;
+    this.answers.clear();
+    this.out.stop();
+    setPlaybackState("paused");
+    const seg = this.s.pendingResume ?? this.s.interruptedAt?.segment_id ?? null;
+    const atEnd = !!this.player && this.s.segmentIndex >= this.player.segments.length - 1 && !seg;
+    this.patch({
+      phase: atEnd ? "open_floor" : "paused",
+      interim: "",
+      speechDetected: false,
+      interruptedAt: null,
+      pendingResume: seg,
+      held: !atEnd,
+    });
+    debugLog.add("info", `held for feedback (was ${phase})`);
   }
 
   // ---- navigation ------------------------------------------------------------------------------

@@ -111,6 +111,7 @@ async function main() {
     await scenarioSilero(browser, base);
     await scenarioBargeIn(browser, base);
     await scenarioRating(browser, base);
+    await scenarioFeedback(browser, base);
     await scenarioLiveLog(browser, base);
     validateFramesWithPydantic(await (await fetch(`http://localhost:${MOCK_PORT}/__mock/log`)).json());
   } finally {
@@ -334,6 +335,103 @@ async function scenarioRating(browser, base) {
   await page.waitForSelector('[data-testid="rating-sheet"]', { state: "detached" });
   const ratings = await (await fetch(`http://localhost:${MOCK_PORT}/__mock/ratings`)).json();
   check("rating posted", ratings.length === 1 && ratings[0].usefulness === 4, JSON.stringify(ratings[0]));
+  await page.context().close();
+}
+
+/** Wait for the feedback sheet's confirmation; on an error line, fail with its text. */
+async function waitSent(page) {
+  await page.waitForSelector('[data-testid="feedback-sent"], [data-testid="feedback-sheet"] [role="alert"]', { timeout: 10000 });
+  const err = page.locator('[data-testid="feedback-sheet"] [role="alert"]');
+  if (await err.count()) throw new Error(`feedback send failed: ${await err.textContent()}`);
+}
+
+async function scenarioFeedback(browser, base) {
+  console.log("\n[5b] feedback: sheet from the drive screen, the menu, the brief-end cue and the rating sheet");
+  const mockFeedback = async () => (await fetch(`http://localhost:${MOCK_PORT}/__mock/feedback`)).json();
+  const headers = { Authorization: "Bearer dev" };
+  const { brief_id: briefId } = await (await fetch(`http://localhost:${MOCK_PORT}/api/briefs/today`, { headers })).json();
+  const page = await newPage(browser, base, "?vad=energy");
+  await startAndPlay(page, 1);
+  const framesBefore = (await frames(page)).filter((f) => f.dir === "out" && f.msg.type !== "playback").length;
+  const storyRef = await conv(page, "c.state.get().storyRef");
+  await page.getByTestId("feedback-btn").click();
+  await page.getByTestId("feedback-sheet").waitFor();
+  const held = await conv(page, "({phase: c.state.get().phase, held: c.state.get().held, paused: c.out.el.paused})");
+  check("opening the sheet pauses the brief locally (held, audio paused)", held.phase === "paused" && held.held && held.paused, JSON.stringify(held));
+  await page.getByTestId("feedback-text").fill("The transitions felt forced");
+  await page.getByTestId("feedback-send").click();
+  await waitSent(page);
+  check("send shows 'Got it, thanks'", (await page.getByTestId("feedback-sent").textContent()) === "Got it, thanks.");
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  let fb = await mockFeedback();
+  const sid = await conv(page, "c.state.get().sessionId");
+  check(
+    "feedback posted: typed, anytime, with brief, session and current story",
+    fb.length === 1 &&
+      fb[0].text === "The transitions felt forced" &&
+      fb[0].source === "typed" &&
+      fb[0].moment === "anytime" &&
+      fb[0].brief_id === briefId &&
+      fb[0].session_id === sid &&
+      fb[0].story_ref === storyRef &&
+      fb[0].topic === "brief_writing",
+    JSON.stringify(fb[0]),
+  );
+  const framesAfter = (await frames(page)).filter((f) => f.dir === "out" && f.msg.type !== "playback").length;
+  check("nothing was sent to the voice session while the sheet was open", framesAfter === framesBefore, `${framesBefore} -> ${framesAfter}`);
+  await page.waitForTimeout(1200);
+  check("after closing, the brief stays paused until the listener resumes", (await phase(page)) === "paused");
+  await page.getByRole("button", { name: "Resume the brief" }).click();
+  await waitPhase(page, "playing");
+  check("Resume the brief plays again", true);
+
+  // Menu entry, speech-to-text path.
+  await goto(page, "menu");
+  await page.getByTestId("menu-feedback").click();
+  await page.getByTestId("feedback-sheet").waitFor();
+  await page.evaluate(() => (window.__sttText = "the answers were too long"));
+  await page.getByTestId("feedback-mic").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="feedback-text"]')?.value === "who funded", null, { timeout: 5000 });
+  check("the live transcript shows in the text field", true);
+  await page.getByTestId("feedback-mic").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="feedback-text"]')?.value === "the answers were too long", null, { timeout: 5000 });
+  await page.getByTestId("feedback-send").click();
+  await waitSent(page);
+  fb = await mockFeedback();
+  check("spoken feedback is sent as source 'button'", fb.at(-1)?.source === "button" && fb.at(-1)?.text === "the answers were too long", JSON.stringify(fb.at(-1)));
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  await page.getByTestId("menu-feedback").click();
+  await page.getByTestId("feedback-text").fill("not this");
+  await page.getByTestId("feedback-cancel").click();
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  check("Cancel closes without sending", (await mockFeedback()).length === fb.length);
+  await goto(page, "today");
+
+  // Brief end: the visual cue (once per brief).
+  await page.getByTestId("talk").waitFor();
+  await page.evaluate(() => window.__conv.jumpTo(window.__conv.player.segments.length - 1));
+  await waitPhase(page, "open_floor", 20000);
+  await page.getByTestId("feedback-cue").waitFor({ timeout: 5000 });
+  check("brief end shows the 'How was today's brief?' cue", (await page.getByTestId("feedback-cue").textContent()).includes("How was today's brief?"));
+  const remembered = JSON.parse((await page.evaluate(() => localStorage.getItem("briefing.feedbackCue"))) ?? "[]");
+  check("the cue is remembered for this brief", remembered.includes(briefId), JSON.stringify(remembered));
+  await page.getByTestId("feedback-cue").getByRole("button", { name: "How was today's brief?" }).click();
+  check("the cue opens the sheet with moment brief_end", (await page.getByTestId("feedback-sheet").getAttribute("data-moment")) === "brief_end");
+  await page.getByTestId("feedback-cancel").click();
+  check("the cue does not come back after it was used", (await page.getByTestId("feedback-cue").count()) === 0);
+
+  // End -> rating sheet -> feedback with moment session_end.
+  await goto(page, "brief");
+  await page.getByTestId("end").click();
+  await page.getByTestId("rating-sheet").waitFor();
+  await page.getByTestId("rating-feedback").click();
+  await page.getByTestId("feedback-sheet").waitFor();
+  await page.getByTestId("feedback-text").fill("Good session overall");
+  await page.getByTestId("feedback-send").click();
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  fb = await mockFeedback();
+  check("rating sheet offers feedback with moment session_end", fb.at(-1)?.moment === "session_end", JSON.stringify(fb.at(-1)));
+  check("the rating sheet is still there afterwards", await page.getByTestId("rating-sheet").isVisible());
   await page.context().close();
 }
 

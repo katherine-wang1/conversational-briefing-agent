@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { RatingRequest } from "../contracts/api";
 import type { BriefStory } from "../contracts/brief";
 import { api } from "../lib/api";
+import { openFeedback } from "../session/feedback";
 import { ErrorLine } from "./Page";
 
 function Scale({ value, onChange, label }: { value: number | null; onChange: (v: number) => void; label: string }) {
@@ -59,6 +60,13 @@ export function RatingSheet({
       <div className="sheet" role="dialog" aria-label="Rate this session" data-testid="rating-sheet">
         <h2>How was today's brief?</h2>
         <p className="small soft">Thirty seconds. It tunes tomorrow's brief.</p>
+        <button
+          className="text-btn strong feedback-entry"
+          onClick={() => openFeedback("session_end")}
+          data-testid="rating-feedback"
+        >
+          Or say it in your own words
+        </button>
         <div className="field">
           <span>Useful overall</span>
           <Scale value={usefulness} onChange={setUsefulness} label="Usefulness" />

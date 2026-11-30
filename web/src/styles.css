@@ -1102,6 +1102,160 @@ details[open] {
   background: var(--fg);
   color: var(--bg);
 }
+.feedback-entry {
+  align-self: flex-start;
+  margin-top: -14px;
+}
+
+/* ---- feedback: sheet, drive-screen button, brief-end cue, menu entry ------------------------ */
+.feedback-backdrop {
+  z-index: 60; /* above the rating sheet it can be opened from */
+}
+.feedback-sheet {
+  gap: 18px;
+}
+.feedback-input {
+  position: relative;
+}
+.feedback-input textarea {
+  min-height: 132px;
+  padding-right: 66px;
+}
+.mic-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 4px 14px -6px rgba(10, 12, 30, 0.3);
+  transition: background 0.2s ease, transform 0.2s var(--spring);
+}
+.mic-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Listening uses the drive screen's listening palette. */
+.mic-btn.on {
+  background: linear-gradient(140deg, #ffab8f, #ff8db4);
+  color: #2a0d14;
+  transform: scale(1.06);
+  animation: mic-pulse 1.6s ease-in-out infinite;
+}
+.feedback-input.listening textarea {
+  box-shadow: 0 0 0 2px color-mix(in oklab, #ff8db4 70%, transparent);
+}
+@keyframes mic-pulse {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in oklab, #ff8db4 22%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.on {
+    animation: none;
+  }
+}
+.feedback-note {
+  margin: -10px 0 0;
+}
+.feedback-done {
+  margin: 0;
+  padding: 34px 0 30px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.drive-feedback {
+  position: absolute;
+  z-index: 12;
+  top: calc(var(--top) + 18px);
+  right: calc(var(--gutter) + 30px);
+  transition: opacity 0.5s ease;
+}
+.drive-feedback svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.6;
+}
+.drive:not(.parked) .drive-feedback {
+  opacity: 0.45;
+}
+.feedback-cue {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--raised) 78%, transparent);
+  box-shadow: 0 8px 24px -14px rgba(10, 12, 30, 0.35);
+  animation: cue-in 0.5s var(--spring) both;
+}
+.feedback-cue button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  min-height: 40px;
+  color: var(--fg);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.feedback-cue-open {
+  padding: 0 6px 0 16px;
+}
+.feedback-cue-x {
+  padding: 0 14px 0 6px;
+  color: var(--soft) !important;
+}
+.feedback-cue svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes cue-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.menu-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  font-size: 16px;
+  color: var(--soft);
+  letter-spacing: -0.01em;
+}
+.menu-feedback:hover {
+  color: var(--fg);
+}
+.menu-feedback svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* ---- live log ("under the hood"), only with Settings > Show what's happening ---------------- */
 .livelog {

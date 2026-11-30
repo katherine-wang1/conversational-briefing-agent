@@ -25,6 +25,14 @@ describe("drive screen states", () => {
     });
   });
 
+  it("a hold for the feedback sheet waits for the listener even with auto-resume on", () => {
+    expect(talkView({ ...base, phase: "paused", pendingResume: "s3", held: true }, true, true)).toMatchObject({
+      state: "ready",
+      parked: true,
+      canResume: true,
+    });
+  });
+
   it("offers start / resume before the brief starts", () => {
     expect(talkView({ ...base, phase: "ready" }, true, true).hint).toBe("Tap anywhere to start");
     expect(talkView({ ...base, phase: "ready", segmentIndex: 4 }, true, true).aria).toBe("Resume today's brief");
