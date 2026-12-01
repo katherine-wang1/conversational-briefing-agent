@@ -46,20 +46,20 @@ After the freeze:
 | EP-3 | Replay tools: date-capped search, fetch date recording | Claude | before | done | `eval/runner/replay_tools.py`; leakage counts in each run summary (`replay`) |
 | EP-4 | One real smoke: 1 user × 1 day, `full` (≈ $0.30); not a result | Claude | before | done | `docs/smoke/2026-12-01/eval_smoke/results.md` ($0.365; 6 harness bugs found and fixed) |
 | EP-5 | Graders run on real run records; fix what breaks | Claude | before | done | every code grader returns a value on the real record; pre-fetch grader fixed |
-| EP-6 | Simulator vs voice v6 check | Claude | before | doing | tool capture and stale-message fixes done; still to do: cap repeated preference turns in the simulator |
+| EP-6 | Simulator vs voice v6 check | Claude | before | done | tool capture, stale-message drain, preference statements capped at 2 per session |
 | EP-7 | Panel: beat coverage, `sim_kate` refresh, 9-user eval panel | Claude | before | done | `sim_kate` calibrated from the Dec 1 memory export; eval panel of 9 in the manifests; panel stays AI-only (E8) |
 | EP-8 | Manifests for dev smoke, tune, test arms | Claude | before | done | `eval/runner/manifests/eval-*.yaml` (tune + `full`, `b1`, `b3`, `b4`, `b5`), `smoke-full.yaml` |
-| EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | open | |
+| EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | doing | `scripts/eval_quickstart.sh grade` (no key, done) and `run` (one user-day, ~$0.20); README § Reproducing the evaluation. After the freeze: point `grade` at a frozen run |
 | EP-10 | Hindsight importance labels from coverage [EV-5] | Claude | before | done | `eval/tasks/coverage_labels.py`; `eval/labels/coverage_ai_2026-11-16_2026-11-29.*` (k=2, 142 important stories in 14 days) |
 | EP-11 | Labelling batches: L1 importance, L2 relevance now; L3 after freeze | Claude | before / after | doing | L1 (50 importance) and L2 (99 relevance pairs) in `eval/labels/items_L*.jsonl`; L3 after the freeze |
 | EP-12 | Measured cost estimate | Claude | after EP-4 | done | § Cost estimate (measured) |
 | PR-9 | Failure taxonomy from the feedback logs and smoke runs; eval failures get sorted into it | Claude | before | done | `docs/failure-taxonomy.md` (~45 categories, CSV schema for sorting failures) |
 | PR-10 | Stats, tables and plots scripts, tested on fake run records | Claude | before | done | `eval/analysis/compare_arms.py` (bootstrap CIs, paired Δ vs `full`, cost per user-day) |
-| PR-11 | Shared search cache per day across arms (arms see the same search results) [BR-11] | Claude | before | open | |
+| PR-11 | Shared search cache per day across arms (arms see the same search results) [BR-11] | Claude | before | done | `SearchCache` in `eval/runner/replay_tools.py`, `<runs_dir>/search_cache.jsonl` shared by arms |
 | PR-12 | Freeze checklist: frozen paths and configs, tag names, re-run rules | Claude | before | done | § Freeze checklist below; `scripts/check_freeze.sh` |
 | PR-13 | Latency logging in the live app (voice time to first audio) from Kate's sessions | Claude | before | open | needs a small additive change in `app/agents/voice` — after Kate's voice PR |
 | DL-1 | Report draft: Intro, Related Work (refresh 2025–26), Environment & Data, Methods, architecture figure, Safety & Ethics, AI-use disclosure facts; Results outline | Claude | before | doing | `report/draft.md`: all sections but Results/Discussion drafted; to-verify list below |
-| DL-2 | Demo: deploy [DEMO-1], 3-minute script, seeded demo account, fallback (pre-rendered brief, backup video, offline plan) | both | before | open | |
+| DL-2 | Demo: deploy [DEMO-1], 3-minute script, seeded demo account, fallback (pre-rendered brief, backup video, offline plan) | both | before | doing | `docs/demo-plan.md` (script, setup, fallbacks, checklist); deploy and dry run open |
 | DL-3 | README quick-start checked from a clean clone; tag submitted commit [DEMO-4] | both | after | open | |
 | RUN-1 | Tag `eval-v1`; newsroom digests over all days | Claude | after | open | |
 | RUN-2 | Arms `full`, `b1`, `b5`, then `b3`, `b4` (reuse); injection run (T7) | Claude | after | open | |
