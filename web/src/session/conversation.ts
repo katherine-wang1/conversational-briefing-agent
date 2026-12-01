@@ -208,6 +208,10 @@ export class Conversation {
       },
       resolveAudioUrl,
     );
+    // Report sentences the audio couldn't carry (ARCH-1): folded into a neighbour, or left out.
+    const folded = manifest.segments.flatMap((g) => (g.covers ?? []).map((c) => `${c} (read with ${g.sid})`));
+    if (folded.length) debugLog.add("info", `brief audio: read together with the sentence before: ${folded.join(", ")}`);
+    if (manifest.skipped?.length) debugLog.add("error", `brief audio: left out (TTS refused): ${manifest.skipped.join(", ")}`);
     // Resume where this device left off in this brief (reload, or iOS evicting the tab).
     const saved = loadProgress(manifest.brief_id);
     const at = saved !== null && saved < manifest.segments.length ? saved : 0;

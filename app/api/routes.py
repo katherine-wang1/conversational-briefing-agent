@@ -295,7 +295,9 @@ def more_stories(story_set: Any) -> list[dict[str, Any]]:
 
 
 async def brief_view(request: Request, b: dict[str, Any]) -> dict[str, Any]:
-    manifest = b.get("audio_manifest")
+    # While rendering, `audio_manifest` may hold a failed attempt's partial segments (kept so the job's
+    # retry reuses them): not playable yet.
+    manifest = b.get("audio_manifest") if b.get("status") != "rendering" else None
     if manifest:
         storage = request.app.state.storage
         manifest = {

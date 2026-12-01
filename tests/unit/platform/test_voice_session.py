@@ -403,14 +403,7 @@ def test_protocol_rejects_garbage(bad):
         # live 2026-11-30 (docs/smoke/2026-11-30/feedback-live), said before a session_feedback call
         "This is feedback about the brief itself, so I'll record it.",
         "That's a preference, so I'll note it.",
-        # live 2026-12-01 (docs/smoke/2026-12-01/live), said before a quick_search call
-        "I'll search for recent news on vertical AI startups.",
-        "I'll run a search for that now.",
-        "I'll run one more search, narrowed to Mem0 and the leaderboard.",
-        "Mem0 is the comparison you're after, so I'll search for a direct benchmark on the two.",
-        "I'll check whether MemoraX has published a paper on its system.",
         'The listener said "sure," which answers my offer.',
-        "Okay, I'll look for a direct MemoraX versus Mem0 comparison now.",
         'The "that" here is the MemoraX sweep, so you\'re asking whether anyone independent is backing it.',
     ],
 )
@@ -436,10 +429,79 @@ def test_meta_sentences_are_detected(text):  # noqa: ANN001
         "I can run a search for a Mem0 comparison if you'd like.",
         "The search turned up general commentary rather than specific news.",
         "The deal is worth 2 billion dollars.",
+        # unanchored patterns used to cut these (ARCH-1): they carry the answer
+        "MemoraX leads the benchmark, so you're asking whether anyone independent backs it, and no one has.",
+        "The term most plausibly refers to the 2025 export rule, which bans the sale.",
     ],
 )
 def test_normal_sentences_are_spoken(text):  # noqa: ANN001
     assert not is_meta_sentence(text)
+
+
+# live 2026-12-01 (docs/smoke/2026-12-01/live): plans said before a quick_search call. Since ARCH-1 they
+# are dropped because a lookup call follows them, not by their wording.
+PLANS = [
+    "I'll search for recent news on vertical AI startups.",
+    "I'll run one more search, narrowed to Mem0 and the leaderboard.",
+    "Mem0 is the comparison you're after, so I'll search for a direct benchmark on the two.",
+    "I'll check whether MemoraX has published a paper on its system.",
+    "Okay, I'll look for a direct MemoraX versus Mem0 comparison now.",
+]
+
+
+@pytest.mark.parametrize("plan", PLANS)
+async def test_the_sentence_before_a_lookup_is_not_said(plan):  # noqa: ANN001
+    tts = FakeTTS()
+    model = ScriptedModel(
+        [["Good question. " + plan, tool_call("get_story", story_id="st1")], "It was Gridline [p:p2]."]
+    )
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    assert tts.calls == ["Good question.", "It was Gridline."]
+    said = [m for m in model.requests[1].messages if m.role == "assistant"][-1].content
+    assert said == "Good question."  # the history holds what was said, not the dropped plan
+
+
+async def test_the_same_sentence_without_a_lookup_is_said():
+    tts = FakeTTS()
+    model = ScriptedModel([PLANS[0] + " Then I'll tell you what I find."])
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="anything on vertical AI?"))
+    await h.settle()
+    assert tts.calls[0] == PLANS[0]
+
+
+async def test_an_acknowledgement_before_a_record_tool_is_said():
+    tts = FakeTTS()
+    ack = "Got it, I'll keep you posted on Ergo."
+    model = ScriptedModel([[ack, tool_call("update_interests", edits=[])]])
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="keep me posted on Ergo"))
+    await h.settle()
+    assert tts.calls[0] == ack
+
+
+async def test_tts_gets_the_previous_sentence_as_context():
+    class CtxTTS(FakeTTS):
+        def __init__(self):
+            super().__init__()
+            self.contexts: list[str | None] = []
+
+        async def synthesize(self, text, *, voice=None, context=None):  # noqa: ANN001
+            self.contexts.append(context)
+            return await super().synthesize(text, voice=voice)
+
+    tts = CtxTTS()
+    model = ScriptedModel(["Ergo raised money. She is an adviser to the board."])
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="tell me more"))
+    await h.settle()
+    assert tts.contexts == [None, "Ergo raised money."]
 
 
 def test_spoken_form_hides_the_word_corpus():

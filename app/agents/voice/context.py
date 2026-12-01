@@ -215,6 +215,10 @@ def turn_messages(
 # sentences that are clearly narration about the listener or the prompt (is_meta_sentence).
 SPOKEN_REMINDER = "\n\n(Reply with only the words you say to the listener, addressed as you.)"
 
+# Since ARCH-1 the plan said right before a lookup ("I'll search for that.") is dropped by structure in the
+# session (held until the next streamed event), so this list keeps only narration anchored at the start of
+# a sentence, plus two internal tokens. Unanchored patterns could cut a sentence that also carried the
+# answer ("…, so you're asking whether…").
 _META = re.compile(
     r"^(?:(?:okay|ok|sure|alright|right|great),?\s+)?"
     r"(?:the (?:listener|user) (?:is|was|wants|asked|asks|means|might|seems|probably|said|says|just)\b"
@@ -223,16 +227,9 @@ _META = re.compile(
     r"|i(?:'ll| will) answer (?:from|based)\b"
     r"|the (?:deal|story|company|one|question) they mean\b"
     r"|(?:this|that)(?:'s| is) (?:feedback|a preference)\b"
-    # live 2026-12-01 (docs/smoke/2026-12-01/live): announcing a search the filler already covers
-    r"|i(?:'ll| will) (?:run|do) (?:a |that |the |one more |another )?(?:quick |new )?search\b"
-    r"|i(?:'ll| will) search (?:for|now)\b|i(?:'ll| will) look (?:that|it) up\b"
-    r"|let me (?:search|run a search|look (?:that|it) up)\b|i(?:'ll| will) check (?:whether|if)\b"
-    r"|i(?:'ll| will) look for\b[^.]*\bnow\b"
-    r"|the [\"“']?(?:that|this|it)[\"”']? (?:here )?(?:is|refers to|means)\b)"
-    r"|\bso you(?:'re| are) asking (?:whether|if|about)\b"
-    r"|\bso i(?:'ll| will) (?:(?:run|do) (?:a |one more |another )?(?:quick )?search"
-    r"|search for|look (?:that|it) up)\b"
-    r"|\b(?:most (?:likely|plausibly)|plausibly) refers to\b|\bposition line\b|\bstory_id\b",
+    r"|the [\"“'](?:that|this|it)\b[^\"”']{0,30}[\"”'] (?:here )?"
+    r"(?:is|means|refers to|(?:most )?(?:likely|plausibly) refers to)\b)"
+    r"|\bposition line\b|\bstory_id\b",
     re.IGNORECASE,
 )
 _CORPUS = re.compile(r"\bthe corpus\b", re.IGNORECASE)

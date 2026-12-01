@@ -135,8 +135,10 @@ class AudioSegment(Strict):
     url: str
     duration_ms: int
     story_ref: str | None = None
+    covers: list[str] = []  # later sids spoken in this same audio (a sentence the TTS refused alone)
 
 
 class AudioManifest(Strict):
     brief_id: str
     segments: list[AudioSegment]
+    skipped: list[str] = []  # sids left out of the audio (last resort; ARCH-1)

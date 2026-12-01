@@ -20,7 +20,7 @@ import httpx
 from app.agents.memory.edit import recently_removed_labels
 from app.common.concurrency import gather_bounded, limit_for
 from app.config import loader
-from app.contracts.brief import BriefScript
+from app.contracts.brief import AudioManifest, BriefScript
 from app.contracts.digest import Digest, DigestEntry, StoryFeatures
 from app.contracts.sources import HeadlineObservation
 from app.db.ids import new_id
@@ -36,7 +36,7 @@ from app.jobs.agent_inputs import (
 from app.jobs.deps import Deps
 from app.jobs.ports import UserCtx
 from app.jobs.queue import ON_DEMAND_PRIORITY, Job
-from app.speech.render import render_brief_audio
+from app.speech.render import PartialRender, render_brief_audio
 
 log = logging.getLogger(__name__)
 
@@ -420,7 +420,19 @@ async def tts_render(deps: Deps, job: Job) -> None:
     manifest = None
     if deps.tts is not None:
         script = BriefScript.model_validate(b["script"])
-        manifest = await render_brief_audio(script, deps.tts, deps.storage, voice=None)
+        # A retry reuses the segments an earlier attempt rendered (kept on the brief while rendering).
+        prev = b.get("audio_manifest") if b.get("status") == "rendering" else None
+        done = AudioManifest.model_validate(prev).segments if prev else []
+        try:
+            manifest = await render_brief_audio(script, deps.tts, deps.storage, voice=None, done=done)
+        except PartialRender as e:
+            if e.segments:
+                partial = AudioManifest(brief_id=script.brief_id, segments=e.segments)
+                async with deps.db.user_scope(uid) as s:
+                    await s.briefs.update(b["id"], audio_manifest=partial)
+            raise
+        if manifest.skipped:
+            log.warning("tts_render %s: left out of the audio: %s", b["id"], manifest.skipped)
     else:
         log.info("tts_render %s: no TTS provider configured; brief served without audio", b["id"])
     async with deps.db.user_scope(uid) as s:

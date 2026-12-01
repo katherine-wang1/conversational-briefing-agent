@@ -82,7 +82,7 @@ from app.contracts.session import (
 from app.contracts.tools import SearchResult, Tool, ToolContext
 from app.db.ids import new_id
 from app.feedback import MAX_TEXT as FEEDBACK_MAX_TEXT
-from app.speech.base import SpeechUnavailable, STTProvider, TTSProvider
+from app.speech.base import SpeechMismatch, SpeechUnavailable, STTProvider, TTSProvider
 from app.speech.sentence_splitter import SentenceSplitter, strip_citations
 
 log = logging.getLogger(__name__)
@@ -94,6 +94,10 @@ Send = Callable[[Any], Awaitable[None]]
 RECORD_TOOLS = frozenset(
     {"session_feedback", "note_preference", "save_for_later", "bookmark_question", "update_interests"}
 )
+# Tools that fetch something for the answer. The sentence the model says right before calling one is
+# its plan ("Let me look that up."), not an answer: it is held and discarded (ARCH-1); the session
+# says its own filler while a search runs.
+LOOKUP_TOOLS = frozenset({"quick_search", "get_story"})
 
 
 @dataclass
@@ -486,16 +490,18 @@ class VoiceSession:
         story_hits: set[str] = set()
         aborted = False
 
-        async def speak(sentence: str) -> None:
+        async def speak(sentence: str) -> bool:
+            """Say one sentence; False when it was not said (empty, or narration about the listener)."""
             nonlocal n_sent
             clean, cites = strip_citations(sentence)
             if not clean:
-                return
+                return False
             clean = spoken_form(clean)
             if is_meta_sentence(clean):
                 log.info("voice turn %s: dropped a meta sentence: %r", turn_id, clean[:200])
                 await self.debug_event("drop", f"dropped a meta sentence: {clean[:200]}", turn_id=turn_id)
-                return
+                return False
+            before = spoken[-1] if spoken else None
             if "first_sentence_ms" not in timings:
                 timings["first_sentence_ms"] = int((time.time() - t0) * 1000)
                 if end_of_speech_ts:
@@ -516,11 +522,20 @@ class VoiceSession:
             if self.tts is not None and not self.text_mode:
                 ts0 = time.time()
                 try:
-                    audio = await self.tts.synthesize(clean, voice=self.cfg.voice)
+                    # The previous sentence is context for a retry (never read): a sentence read alone
+                    # can be refused by the chat-model TTS (ARCH-1).
+                    audio = await self.tts.synthesize(clean, voice=self.cfg.voice, context=before)
+                except SpeechMismatch as e:
+                    log.warning("voice turn %s: TTS would not read %r: %s", turn_id, clean[:200], e)
+                    await self._error("tts_failed", "That sentence couldn't be read aloud; it's on screen.")
+                    await self.debug_event(
+                        "error", f"TTS refused a sentence (shown, not spoken): {clean[:200]}"
+                    )
+                    return True
                 except SpeechUnavailable as e:
                     await self._error("tts_failed", str(e))
                     await self.debug_event("error", f"TTS failed: {e}"[:300])
-                    return
+                    return True
                 tts_ms = int((time.time() - ts0) * 1000)
                 await self.debug_event(
                     "tts", f"TTS #{n_sent}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
@@ -535,6 +550,33 @@ class VoiceSession:
                         data_b64=base64.b64encode(audio.data).decode(),
                     )
                 )
+            return True
+
+        async def release(held: list[str], said: list[str]) -> None:
+            for h in held:
+                if await speak(h):
+                    said.append(h)
+            held.clear()
+
+        async def take_rest(held: list[str], said: list[str], splitter: SentenceSplitter) -> None:
+            """The splitter's unfinished text is the newest sentence: what was held before it is said."""
+            rest = [r for r in splitter.flush() if r.strip()]
+            if rest:
+                await release(held, said)
+                held.extend(rest[-1:])
+                for r in rest[:-1]:  # never more than one in practice
+                    if await speak(r):
+                        said.append(r)
+
+        async def discard_preamble(held: list[str], names: list[str]) -> None:
+            """Drop the held sentence(s) when the next event is a lookup call: they were its plan."""
+            if not held or not any(n in LOOKUP_TOOLS for n in names):
+                return
+            for h in held:
+                log.info("voice turn %s: dropped the plan before a lookup: %r", turn_id, h[:200])
+                note = f"not said (plan before {', '.join(names)}): {h[:200]}"
+                await self.debug_event("drop", note, turn_id=turn_id)
+            held.clear()
 
         messages = turn_messages(
             self._prefix,
@@ -559,21 +601,27 @@ class VoiceSession:
                     cache_namespace=self.run_id,
                 )
                 splitter = SentenceSplitter()
-                round_text: list[str] = []
+                round_said: list[str] = []  # what was actually said this round (the model's history)
                 said_before = n_sent
                 calls: list[ToolCall] = []
                 rt0 = time.time()
                 first_ms: int | None = None
+                # Each finished sentence waits for the model's next event (ARCH-1): more text means it was
+                # part of the answer and is said; a lookup tool call means it was the plan for that call
+                # ("Let me look that up.") and is dropped. Costs only the gap to the next token.
+                held: list[str] = []
                 async for ev in self.model.stream(req):
                     if first_ms is None and ev.type in ("text_delta", "tool_call"):
                         first_ms = int((time.time() - rt0) * 1000)
                     if ev.type == "done" and ev.response:
                         await self._debug_model(ev.response, round_no, first_ms)
                     if ev.type == "text_delta" and ev.text:
-                        round_text.append(ev.text)
                         for s in splitter.feed(ev.text):
-                            await speak(s)
+                            await release(held, round_said)
+                            held.append(s)
                     elif ev.type == "tool_call" and ev.tool_call:
+                        await take_rest(held, round_said, splitter)
+                        await discard_preamble(held, [ev.tool_call.name])
                         calls.append(ev.tool_call)
                     elif ev.type == "done" and ev.response:
                         if "ttft_ms" not in timings:
@@ -583,11 +631,12 @@ class VoiceSession:
                                 calls.append(c)
                     elif ev.type == "error":
                         raise RuntimeError(ev.error or "model error")
-                for s in splitter.flush():
-                    await speak(s)
+                await take_rest(held, round_said, splitter)
+                await discard_preamble(held, [c.name for c in calls])
+                await release(held, round_said)
                 if not calls:
                     break
-                messages.append(Message(role="assistant", content="".join(round_text), tool_calls=calls))
+                messages.append(Message(role="assistant", content=" ".join(round_said), tool_calls=calls))
                 tool_failed = False
                 for call in calls:
                     sid_arg = self._valid_story(
