@@ -115,7 +115,7 @@ async def main(out: Path, day: str) -> None:
             ["Per-user run (C1–C8) and voice", f"model {model_of('cos.write_brief')}"],
             ["Search provider", os.environ.get("SEARCH_PROVIDER") or "none"],
             ["Anthropic key", "not used (unset for this run)"],
-            ["User", "synthetic test user (`tests/unit/cos/fixtures.py`), following all three beats"],
+            ["User", f"synthetic test user (`tests/unit/cos/fixtures.py`), following {', '.join(BEATS)}"],
         ],
     )
 
@@ -434,5 +434,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--day", default=f"e2e-{datetime.now(UTC):%Y-%m-%d}")
+    ap.add_argument("--beats", default=",".join(BEATS), help="comma-separated beats (fewer = cheaper)")
     a = ap.parse_args()
+    BEATS = tuple(b.strip() for b in a.beats.split(",") if b.strip())  # noqa: N816 (module setting)
     asyncio.run(main(a.out, a.day))
