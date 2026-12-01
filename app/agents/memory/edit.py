@@ -47,6 +47,7 @@ SIGNAL_FOR_OP: dict[str, str] = {
     "unpin": "less_like",
     "remove": "stop_covering",
 }
+LESS_FLOOR = 0.1  # lowest weight a "less" change leaves
 CREATING_OPS = frozenset({"add", "more", "pin"})  # create the interest when it doesn't exist yet
 UNCLEAR_SUMMARY = "I couldn't tell what to change. Which interests should I add, drop, or turn up or down?"
 FAILED_SUMMARY = "Sorry, I couldn't work that out just now. Could you try again?"
@@ -167,7 +168,9 @@ def apply_interest_changes(
         elif ch.op == "more":
             upd["weight"] = before + cfg.eta_explicit
         elif ch.op == "less":
-            upd["weight"] = max(0.0, before - cfg.eta_explicit)
+            # "Less" lowers an interest but keeps it (Kate asks for "less", not "remove"): halve it, never
+            # below LESS_FLOOR, so it isn't dropped later by the weight floor.
+            upd["weight"] = max(min(before, LESS_FLOOR), before * 0.5)
         elif ch.op == "pin":
             upd["explicit_pin"] = True
         elif ch.op == "unpin":

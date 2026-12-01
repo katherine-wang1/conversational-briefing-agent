@@ -86,13 +86,13 @@ def test_more_less_pin_unpin_by_id_or_label():
     ]
     new, applied, _ = apply_interest_changes(KATE, changes, now=NOW, cfg=CFG)
     assert by_label(new, "agent memory research").weight == pytest.approx(0.59)
-    assert by_label(new, "open-weight models").weight == pytest.approx(0.145)
+    assert by_label(new, "open-weight models").weight == pytest.approx(0.2225)  # "less" halves (floor 0.1)
     assert by_label(new, "AI agents").explicit_pin and by_label(new, "AI agents").weight == pytest.approx(
         0.215
     )
     assert [(a.op, a.label, round(a.before, 3), round(a.after, 3)) for a in applied] == [
         ("more", "agent memory research", 0.29, 0.59),
-        ("less", "open-weight models", 0.445, 0.145),
+        ("less", "open-weight models", 0.445, 0.223),
         ("pin", "AI agents", 0.215, 0.215),
     ]
     new, _, _ = apply_interest_changes(new, [ch("unpin", interest_id="i_agents")], now=NOW, cfg=CFG)
