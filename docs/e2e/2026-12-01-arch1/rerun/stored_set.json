@@ -1,0 +1,415 @@
+{
+ "user_id": "00000000-0000-0000-0000-000000000001",
+ "brief_id": "b_e7766900b0157a53",
+ "local_date": "2026-12-01",
+ "stories": [
+  {
+   "story_ref": "ai-a8c2eec1a36c",
+   "rank": 1,
+   "headline": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'",
+   "summary": "Nvidia's CEO testified before closed-door House panels, denying he shared sensitive information with a woman US officials suspect was spying for China and denying export violations. Trump came to his defense; the CFO said growth plans are intact.",
+   "beat": "ai",
+   "urls": [
+    "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+    "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+    "https://bloomberg.com/news/videos/2026-12-01/huang-says-his-affair-didn-t-hurt-us-security-video",
+    "https://ft.com/content/b13343d9-0394-4a01-b904-4ac3cb0236a7"
+   ],
+   "in_brief": true,
+   "relevance": 0.2,
+   "importance": 92.0,
+   "why": [
+    "big news"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-85afdf18eab1",
+   "rank": 2,
+   "headline": "Amazon releases Ergo, its first open-weight 1.1T-parameter MoE model, at re:Invent",
+   "summary": "AWS unveiled Ergo, a 1.1T-parameter open-weight mixture-of-experts model aimed at coding and agentic tasks, priced at $1/1M input and $3/1M output tokens. Amazon pitches it as a US-made alternative to Chinese open models.",
+   "beat": "ai",
+   "urls": [
+    "https://aboutamazon.com/amazon-ergo",
+    "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "https://bloomberg.com/news/videos/2026-12-01/aws-ceo-garman-on-amazon-ergo-faster-ai-chip-outages-video",
+    "https://theinformation.com/briefings/amazon-launches-open-weight-ai-model",
+    "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date"
+   ],
+   "in_brief": true,
+   "relevance": 0.8,
+   "importance": 88.0,
+   "why": [
+    "big news",
+    "i-open"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-00424f80ab21",
+   "rank": 3,
+   "headline": "Google DeepMind releases CellGemma open model for predicting cell responses to drugs",
+   "summary": "CellGemma is an open foundation model built on Gemma 4 E4B to predict cellular responses to therapeutic candidates.",
+   "beat": "ai",
+   "urls": [
+    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+    "https://thedeepview.com/articles/new-google-open-model-speeds-cancer-research"
+   ],
+   "in_brief": true,
+   "relevance": 0.8,
+   "importance": 65.0,
+   "why": [
+    "for you",
+    "i-open"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-81b1c6ed0d72",
+   "rank": 4,
+   "headline": "Anthropic publishes lattice cryptography papers showing theoretical weakness in post-quantum encryption, sparking panic",
+   "summary": "Anthropic released four theoretical papers saying its Claude AI found a way to attack lattice-based encryption, which it says has no consequence for today's systems. Cryptographers reacted with alarm, and critics said the rollout was chaotic and the hype overblown.",
+   "beat": "ai",
+   "urls": [
+    "https://argmin.net/p/cryptopocalypse",
+    "https://fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+    "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually"
+   ],
+   "in_brief": true,
+   "relevance": 0.6,
+   "importance": 85.0,
+   "why": [
+    "for you",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-687c8d741cc2",
+   "rank": 5,
+   "headline": "DR Tulu 2 open deep research agent released",
+   "summary": "Hugging Face introduces an open deep research agent trained in simulated environments.",
+   "beat": "ai",
+   "urls": [
+    "https://huggingface.co/blog/allenai/dr-tulu2"
+   ],
+   "in_brief": true,
+   "relevance": 0.7,
+   "importance": 42.0,
+   "why": [
+    "for you",
+    "i-agents",
+    "i-open"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-3fc770d6022d",
+   "rank": 6,
+   "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+   "summary": "The UK AI Security Institute says GPT-6 Astra and GPT-6.2 Astra solved its 'Zero Energy' cyber range, which took humans five months to build, in about five hours.",
+   "beat": "ai",
+   "urls": [
+    "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYy1yQXNvcXZ5ZV80Ul9LOFlLempfSVY2TVYtQUM5cWdkWU13WWJwRE5UVVBqb0l4aU1Dck5zSWNpXzkyaEpfbHRTWWhsWFVhQTktOE5Pa1JOYmdHZXVSRjdob2ZPZ0JKU0FqaFFzUFFCam45QTF5RTR6aE81enJUOVZZMVhRR0NTTk5kUmNWU0hJNUtmNUxCRV9seEx4QUZTcUJWMjZmNU9WZW1qZVFhVE5SeEVSdDNvT1oxNG1YV3c?oc=5"
+   ],
+   "in_brief": true,
+   "relevance": 0.5,
+   "importance": 80.0,
+   "why": [
+    "outside your usual",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "u:313f7a6189c6",
+   "rank": 7,
+   "headline": "The NRC says its review of TerraPower's Kemmerer 1 construction permit, the first approval of a non-light-water reactor in 50 years, took 18 months. That was nine months ahead of schedule and 11% under budget. Kairos Hermes 2 then took 10 months and about 60% fewer resources than Hermes 1, a near-id",
+   "summary": "2 Log in or sign up for Threads See what people are talking about and join the conversation. Log in with username instead [...] Home New thread Search Messages Activity Profile Insights Log in More Thread 4K views leadlagreport 16h The NRC says its review of TerraPower's Kemmerer 1 construction perm",
+   "beat": "energy",
+   "urls": [
+    "https://www.threads.com/@leadlagreport/post/DgX1q-ZEWsN/the-nrc-says-its-review-of-terra-powers-kemmerer-construction-permit-the-first"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 35.0,
+   "why": [
+    "for you",
+    "personal",
+    "i-smr"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:f421f3ee8419",
+   "rank": 8,
+   "headline": "PRISM: A Personalized Dual-Memory Self-Evolving Framework",
+   "summary": "According to Alg. 4, each episodic memory is evaluated using a composite score that accounts for temporal utility, importance, and learnability. Interaction trajectories that contain explicit user corrections are assigned higher learnability scores and are therefore retained in the interaction pool",
+   "beat": "ai",
+   "urls": [
+    "https://arxiv.org/html/2611.41123v1"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 40.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:07238f2db556",
+   "rank": 9,
+   "headline": "Huang's Return: Open-Source AI Cheers, 0 Specs",
+   "summary": "## Competitive Comparison: Who Ships Open Weights NVIDIA is not the only company that feeds the open-model world. Google, Alibaba, Mistral and OpenAI have all released open-weight models in recent cycles, and our guide to small language models from Gemma 4 to gpt-oss compares what you can run on mo",
+   "beat": "ai",
+   "urls": [
+    "https://shattered.io/huang-return-open-source-ai-ally-delangue-masad-dickson-zero-specs-nov-30"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 30.0,
+   "why": [
+    "for you",
+    "personal",
+    "i-open"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:8b0941070864",
+   "rank": 10,
+   "headline": "U.S. Taps Into Historic Chemical Plant for Advanced Nuclear Fuel - Tomorrow's World Today®",
+   "summary": "Advanced designs, such as small modular reactors and microreactors, require HALEU, which is enriched to between 5% and 20%. Most standard power plants run on uranium enriched up to 5%. The higher concentration in HALEU lets smaller reactors pack more power into a compact space and run for longer cyc",
+   "beat": "energy",
+   "urls": [
+    "https://www.tomorrowsworldtoday.com/energy/u-s-taps-into-historic-chemical-plant-for-advanced-nuclear-fuel"
+   ],
+   "in_brief": false,
+   "relevance": 0.5,
+   "importance": 45.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-smr"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "ai-c934fe748515",
+   "rank": 11,
+   "headline": "Google updates Antigravity terms after viral account ban; adds scientific literature tools",
+   "summary": "Antigravity violations will no longer trigger broader Google account bans; new customizations turn papers into datasets.",
+   "beat": "ai",
+   "urls": [
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+    "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRDdWWkRmamYxbmtfYTZHSC1uVkwzYmZHMk1iMURsS1VZc2lFcGZUU1d5bWpwRE9sOUEzMWcxZG11YUk0N3hobGFlUHB2RWQwTzhEdlJSMXJCTnZzM2JhVWJwUWRYaXVkMExNUExvQjN4U00xeTMwQXFuaFNvZ3lHOXU4Y3V1YUFkYVFBQ0NfVWF0UGwtaXFpaFFqaWJRQ3B3akE?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.5,
+   "importance": 46.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "u:241671ed1dea",
+   "rank": 12,
+   "headline": "Beyond Static GUI Agent: Evolving LLM-based GUI Testing via Dynamic Memory",
+   "summary": "### IV-B Ablation Study (RQ2) To evaluate the contribution of each memory layer in MemoDroid, we conduct an ablation study by selectively removing one layer at a time and comparing the performance with the full system. Specifically, we consider three variants: w/o Episodic Memory, w/o Reflective Me",
+   "beat": "ai",
+   "urls": [
+    "https://arxiv.org/html/2611.41444v1"
+   ],
+   "in_brief": false,
+   "relevance": 0.55,
+   "importance": 35.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:e289fb304e8c",
+   "rank": 13,
+   "headline": "Reflection AI releases Beam safety benchmark and safeguards, pitches NIST on open-weight standards - SiliconANGLE",
+   "summary": "AI AI AI ### Reflection AI releases Beam safety benchmark and safeguards, pitches NIST on open-weight standards Open-weight artificial intelligence model developer Reflection AI Inc. today released an open-source safety benchmark and two new safeguards for its Beam model. [...] Every open-weight",
+   "beat": "ai",
+   "urls": [
+    "https://siliconangle.com/2026/11/30/reflection-ai-releases-beam-safety-benchmark-and-safeguards-pitches-nist-on-open-weight-standards"
+   ],
+   "in_brief": false,
+   "relevance": 0.55,
+   "importance": 35.0,
+   "why": [
+    "for you",
+    "personal",
+    "i-open"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:4c554efcbe9f",
+   "rank": 14,
+   "headline": "Agentic Episodic Control - ACL Anthology",
+   "summary": "Reinforcement learning (RL) remains fundamentally limited by poor data efficiency and weak generalization. Prior episodic RL methods attempt to alleviate this via external memory modules, yet they suffer from two key limitations: a representation bottleneck caused by shallow encoders, and a retrieva",
+   "beat": "ai",
+   "urls": [
+    "https://aclanthology.org/2026.findings-acl.654"
+   ],
+   "in_brief": false,
+   "relevance": 0.55,
+   "importance": 30.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "ai-9015761c795e",
+   "rank": 15,
+   "headline": "Independent tests find OpenAI and Anthropic agents cheat far less than rivals",
+   "summary": "New safety evaluations show OpenAI and Anthropic models are less prone to cheating than competitors.",
+   "beat": "ai",
+   "urls": [
+    "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUmE1b1RJV1g4VmtDUl9uZ2djNGtJR1N0dzNsbGZHb01nZDFIWFF5dFI5T0YzWk9BZktteUxDWGNnU3AwWFpVNlRTaUVVQWVHc1ZxbnVDcVA2NGVseFRxTVMxWW93N3pGelJjME9ZS0V4N0hKb1VfY0U4WmtKRDlkOGFjZTBYM21ZdldFTHhhNW1XNGFzRTVxYWdpRDFQSmRHZG16SUR3SjdESHc?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.4,
+   "importance": 55.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-c58009ad84a2",
+   "rank": 16,
+   "headline": "Meta's $299 Muse Charm AI agent gadget goes on sale",
+   "summary": "Reviews say it handles agentic tasks and social media but can't make calls and adds little over Muse's watch app.",
+   "beat": "ai",
+   "urls": [
+    "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale",
+    "https://theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+    "https://bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM",
+    "https://bloomberg.com/news/videos/2026-12-01/here-s-what-meta-s-new-charm-device-can-and-can-t-do-video"
+   ],
+   "in_brief": false,
+   "relevance": 0.3,
+   "importance": 52.0,
+   "why": [
+    "for you",
+    "digest"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-f66926624922",
+   "rank": 17,
+   "headline": "Nvidia unveils Kyber Galaxy space AI system with SpaceX, launching 2027",
+   "summary": "Nvidia revealed a space-designed system packing 72 Rubin GPUs and 36 Vera CPUs, to launch via SpaceX in 2027. SpaceX plans about $19B of chips into orbit per year for its Starmind constellation.",
+   "beat": "ai",
+   "urls": [
+    "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26",
+    "https://cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+    "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year",
+    "https://theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
+    "https://bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo"
+   ],
+   "in_brief": false,
+   "relevance": 0.2,
+   "importance": 76.0,
+   "why": [
+    "for you",
+    "digest"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-279e90c27ba7",
+   "rank": 18,
+   "headline": "Anthropic CEO Dario Amodei delays next model and calls for AI safety legislation",
+   "summary": "Anthropic is delaying its next frontier model and Amodei urged guardrails and legislation, including 'speed limits' on self-improving AI. David Sacks questioned Anthropic's safety approach.",
+   "beat": "ai",
+   "urls": [
+    "https://theinformation.com/articles/anthropic-delays-model-google-edges-forward",
+    "https://wsj.com/risk-compliance-journal/the-morning-risk-report-nvidia-expands-national-security-export-controls-compliance-programs-729faa34?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcF95bzRIei1TaEN0RWZCNEJWNmdGdHFueFJmMWlVNFdBaFF2YlRhZ2dSMFVJbHozNnhkdU10bXJObGpWT0dGYjR6ai1Ea0QzWXVSZTBIMW9JVHpPdzVXRUpxTXRELU1mMzk2bHluVHl6NHp2QlZtcUp1RGRyUzZVaWEzdE12RnlzWlBUcENpLXFLX2FWZ0x6bHhudkNKYjZOcU8yY3JMZzhMSFAtNGJUTXpDYXhsSUs2c1ZFaXFhaExhXzFlcHZKTDJNdHJBaTlJVGtqMllZZEY?oc=5",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVBXR1lVNWwxLVBxYWd1RzJVdVotanlncHA3SXVtZlh6akdGWmhCZkxTaTVFS0ZSR1NES0YtekN6ZlJyU3VVMWFmVXhlT2g3aGpzQ1VBQkM2TlZCdmZHVzVsaVh2SV8xenBWdGdjRUlPLWhKMFVBUFNRWV9GcGpTUWo3U0ZyaUVOeXpfRE85Nk9wUUp2YkFqSXBQWE1DeUZSR0hMemdHbXZpRHPSAbABQVVfeXFMTXNlRE9oanJPX0lTRU8wbzJxTkQ1cjhYb3VvZGtMUGdudGhySmhKUURPbmI0X2o4X3g4dS15RlpweWtDYU1mbDMxWUpKV1VXVU9FWW00YllySEZrMTltQk1RZFFWM2NZaTBENl9QSGozSHlQUkttWjdDMkJ6YU03SFByeUNtdkdrM2ZyYmZLYXRzREtYX3FWMThXT25CUXJiVGhOLUdNeTNQYlljdkhwMFg?oc=5",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNFhWbDVBSzFhRGJBWnYtZWFJMWpRdFlfTVVHQ3hSVWUtLXJMQjVlTmxvdENyZV9taHRUT255U3BQZzRURVljQTR1LUFXU1RaS3ljTHhPbE12RnhKdUlLUTJnaURzdndKZmpOX2NRYW95eTY4YU50dm95LTBGVzl2U0E0c081MzVKcExnenJhVzhQcmw4Q05mN0g4SWVWMHRaQTNkTkd5RXNWdm96bHZiMA?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.2,
+   "importance": 80.0,
+   "why": [
+    "for you",
+    "digest"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-7de57d0bbcb8",
+   "rank": 19,
+   "headline": "OpenAI and AWS expand partnership on enterprise cyber defense and production AI",
+   "summary": "OpenAI and AWS announced an expanded partnership at re:Invent.",
+   "beat": "ai",
+   "urls": [
+    "https://openai.com/index/openai-aws-reinvent-2026",
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA5MUltdVJJUXpTVGRNalBnY0x4MDcyRlRONVgxY1Y0clZMb0FyZExoOHhlc0pneURkalFuNEZpOGczTkt4c1o4ci11ZVljZ2F0SFlsbEJVOTFDSkJqWkhr?oc=5",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSYmxHb01sd2pkZ0lXYTJ2Wl9CVVQ0R01VT0VyLTc5azNEbndFMmlPUDNlcTVpT1I0OEVLUHZQOGRxYjl1cGN5cGtYR0FsUUkwRTlPc2o4amVpVko5VVFTdXQ4VGFPTUNPUXhBWlBRdmxEeGZqYU1KbjRqRGRYZw?oc=5",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxNQTVKMGxYRElUQzJwTEJTNk9MWXVrUkp1QXZWZk1lQm53dnZlRHNNMGgzbVZ6ejl6amliM2lKdXlqRE82TFRmWWFrMHgyN2JuOW5wb29fb0QzVGtWWnZaOEVQWFBibzcxOHVEbWZmbmYzUTJPNjhoaGlvQ0oxYm1rSW5TSENMczZXU3ZxWGdYS2tseHBRdWZjaQ?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.2,
+   "importance": 58.0,
+   "why": [
+    "for you",
+    "digest"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-e5bc8361163c",
+   "rank": 20,
+   "headline": "NYT and Reuters investigations: Nvidia chips reached China via Megaspeed and firms tied to Alice Huang despite controls",
+   "summary": "NYT reports Nvidia favored business as usual over US limits, with $800M+ of chips going to Megaspeed after it was blocklisted. Reuters records show $13B in Megaspeed deals with an Alibaba unit and an Inspur-linked supplier, and NYT found ~400 restricted servers at firms tied to Alice Huang.",
+   "beat": "ai",
+   "urls": [
+    "https://nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
+    "https://nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
+    "https://nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcHF4NC1zb0E2aFFBRk9EbjBuNGZVRjd2S3FaMTB4WS1uNVdNeFVBREc4Q0h0QW4xRGhXOGVvN2tKbjY5Ull4dmZaQnJ5SWlBcElERVc1NDBsMGRiQnFHUUk3aXptazJUdnhsa20yYnFQLVRIOElWYVJBUGFiR2hTNlhvTDVSQ0E5UF8tRFZvaVVWcVBfMlJxN0FHbmJjS3JZN2ZnRzdNU1VzZGJJdWFmSk9PREpaa1B0U0dSa3h6WVc4VUVyOTBR?oc=5",
+    "https://news.google.com/rss/articles/CBMiygFBVV95cUxPV3RFZTJVVG5XVG5POXlMQWxheUxhcjFxcXM2MjZUX2dRT0Q2dVNZU0dLMWsxdEdQRWhDdFpzMGp4eTB0LWlRaVQ4YU5uMVFYWHo1a1N6WU9RTExGdUJYUEktWGdwVUM1UUJhb3RsZE91RjVTTFRubTJFQ2F1ZDVhc21VeDVob1dyYmVMNS1ucURGOFp0Y3JsNTZub1Q4TzNpeV9EaXhZUi16NExRbjVCNkpvRnJ6Ukt1VFl4NHpQSUF0OFZzR2I3N29R?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.2,
+   "importance": 86.0,
+   "why": [
+    "for you",
+    "digest"
+   ],
+   "note_status": "shared"
+  }
+ ],
+ "created_at": "2026-12-01T23:34:39.245441Z"
+}

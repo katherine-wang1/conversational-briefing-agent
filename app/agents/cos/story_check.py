@@ -26,6 +26,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -41,10 +42,20 @@ from app.contracts.common import BudgetExceeded
 from app.speech.sentence_splitter import split_sentences, strip_citations
 
 MAX_RESERVE_TRIES = 2  # reserves written and checked per dropped story
+MAX_REPAIRS = 2  # rewrites per story before it is dropped (live 2026-12-01: a fix can add a new loose claim)
+
+
+class StoryVerdict(BaseModel):
+    """The reason comes before the verdict so the model decides after reasoning (live 2026-12-01: verdicts
+    of "partial" whose own reason ended "marking as supported on reread")."""
+
+    sid: str
+    reason: str | None = ""
+    verdict: Literal["supported", "partial", "unsupported"]
 
 
 class StoryChecks(BaseModel):
-    checks: list[ClaimCheck]
+    checks: list[StoryVerdict]
 
 
 class StoryRewrite(BaseModel):
@@ -208,7 +219,10 @@ async def check_story(cc: CallCtx, unit: StoryUnit, ctx: StoryContext) -> dict[s
     except (BudgetExceeded, StructuredOutputFailure) as e:
         cc.trace.degraded("C8", f"{type(e).__name__}: story {unit.ref} kept unchecked")
         return None
-    got = {c.sid: c for c in res.checks}
+    got = {
+        c.sid: ClaimCheck(sid=c.sid, verdict=c.verdict, reason=c.reason if c.verdict != "supported" else None)
+        for c in res.checks
+    }
     # A sentence the checker left out counts as unsupported.
     out = {
         s.sid: got.get(s.sid) or ClaimCheck(sid=s.sid, verdict="unsupported", reason="no verdict")
@@ -339,41 +353,38 @@ async def settle_story(cc: CallCtx, unit: StoryUnit, ctx: StoryContext, *, first
     if not flagged and not short:
         return StoryOutcome(unit.ref, unit, "kept", teaser_ok=_teaser_ok(unit, verdicts))
 
-    rw = await write_story(
-        cc,
-        unit.ref,
-        ctx,
-        unit,
-        _issues(flagged, (have, ctx.words_per_story) if short else None),
-        bridge=not first,
-    )
-    new = to_unit(rw, unit.ref, ctx, unit, "r") if rw is not None else None
-    if new is not None and ctx.check:
-        v2 = await check_story(cc, new, ctx)
-        if v2 is not None and not _flags(new, v2):
-            return StoryOutcome(
-                unit.ref, new, "repaired" if flagged else "lengthened", flagged, _teaser_ok(new, v2)
-            )
-        why = "re-check failed" if v2 is not None else "re-check didn't run"
-        if v2 is not None:
-            flagged = flagged + [dict(f, after_repair=True) for f in _flags(new, v2)]
-    elif new is not None:
-        longer = sum(word_count(s.text) for s in new.body) > have
-        return StoryOutcome(unit.ref, new if longer else unit, "lengthened" if longer else "kept", flagged)
-    else:
-        why = "rewrite failed"
-    if any(not f.get("after_repair") for f in flagged):
-        return StoryOutcome(
-            unit.ref, None, "dropped", flagged, False, [f"story {unit.ref} dropped whole: {why}"]
+    current, issues_flagged = unit, flagged
+    short_by = (have, ctx.words_per_story) if short else None
+    why = "rewrite failed"
+    for attempt in range(MAX_REPAIRS):
+        rw = await write_story(
+            cc, unit.ref, ctx, current, _issues(issues_flagged, short_by), bridge=not first
         )
-    return StoryOutcome(
-        unit.ref,
-        unit,
-        "kept",
-        flagged,
-        _teaser_ok(unit, verdicts),
-        [f"story {unit.ref}: longer rewrite not used ({why})"],
-    )
+        new = to_unit(rw, unit.ref, ctx, unit, f"r{attempt}") if rw is not None else None
+        if new is None:
+            why = "rewrite failed"
+            break
+        if not ctx.check:
+            longer = sum(word_count(s.text) for s in new.body) > have
+            status = "lengthened" if longer else "kept"
+            return StoryOutcome(unit.ref, new if longer else unit, status, flagged)
+        v2 = await check_story(cc, new, ctx)
+        if v2 is None:
+            why = "re-check didn't run"
+            break
+        again = _flags(new, v2)
+        if not again:
+            status = "repaired" if flagged else "lengthened"
+            return StoryOutcome(unit.ref, new, status, flagged, _teaser_ok(new, v2))
+        flagged = flagged + [dict(f, after_repair=attempt + 1) for f in again]
+        # The next rewrite starts from this one, with what is still wrong (length is no longer the issue).
+        current, issues_flagged, short_by = new, again, None
+        why = f"still unsupported after {attempt + 1} repairs"
+    if any(not f.get("after_repair") for f in flagged):
+        note = f"story {unit.ref} dropped whole: {why}"
+        return StoryOutcome(unit.ref, None, "dropped", flagged, False, [note])
+    note = f"story {unit.ref}: longer rewrite not used ({why})"
+    return StoryOutcome(unit.ref, unit, "kept", flagged, _teaser_ok(unit, verdicts), [note])
 
 
 async def write_reserve(cc: CallCtx, ref: str, ctx: StoryContext, *, first: bool) -> StoryOutcome:

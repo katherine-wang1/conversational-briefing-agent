@@ -1,0 +1,33 @@
+interrupted story 2: Amazon releases Ergo, its first open-weight 1.1T-parameter MoE model, at re:Invent at s009
+
+>>> Has anyone else reported on this, and what's the latest since this morning?
+  state THINKING awaiting_reply=False
+  [drop] not said (plan before quick_search): On the Amazon Ergo story: let me check what other outlets have reported since this morning.
+  [tool] tool call quick_search(query='Amazon Ergo open-weight model latest reaction', story_id='ai-85afdf18eab1')
+  state SPEAKING_ANSWER awaiting_reply=False
+  SAID: Let me check.
+  [tool] search 'Amazon Ergo open-weight model latest reaction': 5 hits in 2494 ms
+  SAID: On the Ergo story, yes, others have covered it.
+  SAID: VentureBeat reports that Jeff Bezos promoted the release to developers on X, and that early reaction centered on Amazon moving from proprietary models to open weights.
+  SAID: Amazon's Peter DeSantis told CNBC that AWS customers want US-developed open-weight models, given uncertainty over security, regulation and continued access to foreign models.
+  SAID: The newest item I have is from MLQ, which notes that Amazon's own benchmark table shows Kimi ahead on some measures, and that the 2,200-tokens-per-second Turbo mode is in limited preview with pricing still to come.
+  SAID: I didn't find anything newer than that, so that's the latest I can give you.
+  SAID: Want me to go back to the brief, or dig into the benchmarks?
+  [info] turn done: 7 sentences in 6131 ms, first after 1754 ms
+  [info] brief held: waiting for a reply to: Want me to go back to the brief, or dig into the benchmarks?
+  state OPEN_FLOOR awaiting_reply=True
+
+>>> Sure.
+  state THINKING awaiting_reply=True
+  [info] "Sure." answers: Want me to go back to the brief, or dig into the benchmarks?
+  state SPEAKING_ANSWER awaiting_reply=False
+  SAID: Which one would you like, the benchmarks or the brief?
+  SAID: You offered both, and I want to be sure I pick the right one.
+  [info] turn done: 2 sentences in 1245 ms, first after 1245 ms
+  state OPEN_FLOOR awaiting_reply=False
+  RESUME BRIEF at s009
+  state PLAYING_BRIEF awaiting_reply=False
+
+>>> Okay, go on.
+  [info] "Okay, go on." taken as resume
+  RESUME BRIEF at s009

@@ -1,0 +1,223 @@
+[
+ {
+  "utterance": "Tell me more about Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'. Why does it matter?",
+  "answer": [
+   {
+    "text": "On the Jensen Huang testimony story: Nvidia's chief told lawmakers in a closed-door hearing on Capitol Hill that he did not believe Alice Huang was a Chinese intelligence asset or spy.",
+    "citations": [
+     "13593b82778af4907725b612d67c6538:703-887"
+    ],
+    "sources": [
+     {
+      "passage_id": "13593b82778af4907725b612d67c6538:703-887",
+      "source": "bbc.co.uk",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "Alice Huang is not related to him; she is a former executive at Megaspeed, a Singapore-based Nvidia customer, and is alleged to have worked with Chinese intelligence.",
+    "citations": [
+     "13593b82778af4907725b612d67c6538:920-1100"
+    ],
+    "sources": [
+     {
+      "passage_id": "13593b82778af4907725b612d67c6538:920-1100",
+      "source": "bbc.co.uk",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "He said he never gave her sensitive or confidential information, and that he never received a defensive intelligence briefing about her from the US government.",
+    "citations": [
+     "13593b82778af4907725b612d67c6538:171-292",
+     "13593b82778af4907725b612d67c6538:703-887"
+    ],
+    "sources": [
+     {
+      "passage_id": "13593b82778af4907725b612d67c6538:171-292",
+      "source": "bbc.co.uk",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "Two House committees were questioning him about whether Nvidia chips were reaching China despite US export controls.",
+    "citations": [
+     "n:ai-a8c2eec1a36c:f2"
+    ],
+    "sources": [
+     {
+      "passage_id": "n:ai-a8c2eec1a36c:f2",
+      "source": "bbc.co.uk",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "Huang also said Nvidia has not sold restricted chips to any customer it believed would divert them to China, and China has called the allegations groundless speculation.",
+    "citations": [
+     "13593b82778af4907725b612d67c6538:1224-1370",
+     "13593b82778af4907725b612d67c6538:1101-1223"
+    ],
+    "sources": [
+     {
+      "passage_id": "13593b82778af4907725b612d67c6538:1224-1370",
+      "source": "bbc.co.uk",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "It matters because the hearing sits on a national security question: whether advanced American AI chips got to China in breach of US restrictions.",
+    "citations": [],
+    "sources": []
+   },
+   {
+    "text": "Nvidia's chips are in high demand worldwide, so the answer affects the company, its investors and US policymakers.",
+    "citations": [
+     "n:ai-a8c2eec1a36c:ctx"
+    ],
+    "sources": [
+     {
+      "passage_id": "n:ai-a8c2eec1a36c:ctx",
+      "source": "background",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "The \"serious mistakes\" in the headline refer to his personal life, not the chips; in his prepared statement he admitted being unfaithful to his wife.",
+    "citations": [
+     "n:ai-a8c2eec1a36c:f3"
+    ],
+    "sources": [
+     {
+      "passage_id": "n:ai-a8c2eec1a36c:f3",
+      "source": "bbc.co.uk",
+      "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+      "title": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'"
+     }
+    ]
+   },
+   {
+    "text": "Want the background on export controls, or shall I go back to the brief?",
+    "citations": [],
+    "sources": []
+   }
+  ],
+  "debug": [
+   "say #1: On the Jensen Huang testimony story: Nvidia's chief told lawmakers in a closed-door hearing on Capitol Hill that he did not believe Alice Huang was a Chinese intelligence asset or spy.  [bbc.co.uk]",
+   "say #2: Alice Huang is not related to him; she is a former executive at Megaspeed, a Singapore-based Nvidia customer, and is alleged to have worked with Chinese intelligence.  [bbc.co.uk]",
+   "say #3: He said he never gave her sensitive or confidential information, and that he never received a defensive intelligence briefing about her from the US government.  [bbc.co.uk]",
+   "say #4: Two House committees were questioning him about whether Nvidia chips were reaching China despite US export controls.  [bbc.co.uk]",
+   "say #5: Huang also said Nvidia has not sold restricted chips to any customer it believed would divert them to China, and China has called the allegations groundless speculation.  [bbc.co.uk]",
+   "say #6: It matters because the hearing sits on a national security question: whether advanced American AI chips got to China in breach of US restrictions.",
+   "say #7: Nvidia's chips are in high demand worldwide, so the answer affects the company, its investors and US policymakers.  [background]",
+   "voice.turn round 1: anthropic/claude-haiku-5.5 \u00b7 3642 ms (first token 885 ms) \u00b7 32105 in (0 cached) / 613 out \u00b7 $0.0043 (session $0.0043)",
+   "say #8: The \"serious mistakes\" in the headline refer to his personal life, not the chips; in his prepared statement he admitted being unfaithful to his wife.  [bbc.co.uk]",
+   "say #9: Want the background on export controls, or shall I go back to the brief?"
+  ],
+  "s": 3.6,
+  "signals": []
+ },
+ {
+  "utterance": "What's the story with Google DeepMind releases CellGemma open model for predicting cell responses to drugs?",
+  "answer": [
+   {
+    "text": "On the CellGemma story: Google DeepMind has released CellGemma, an open foundation model built on Gemma 4 E4B, designed to predict how cells respond to therapeutic candidates.",
+    "citations": [],
+    "sources": []
+   },
+   {
+    "text": "That's the extent of what my notes hold right now.",
+    "citations": [],
+    "sources": []
+   },
+   {
+    "text": "I don't have the article body or details on benchmarks, access terms or who is using it.",
+    "citations": [],
+    "sources": []
+   },
+   {
+    "text": "I can run a search for more detail on it if you'd like, or bookmark the question for your next brief.",
+    "citations": [],
+    "sources": []
+   }
+  ],
+  "debug": [
+   "say #1: On the CellGemma story: Google DeepMind has released CellGemma, an open foundation model built on Gemma 4 E4B, designed to predict how cells respond to therapeutic candidates.",
+   "say #2: That's the extent of what my notes hold right now.",
+   "voice.turn round 1: anthropic/claude-haiku-5.5 \u00b7 1734 ms (first token 976 ms) \u00b7 32082 in (31895 cached) / 135 out \u00b7 $0.0004 (session $0.0004)",
+   "say #3: I don't have the article body or details on benchmarks, access terms or who is using it.",
+   "say #4: I can run a search for more detail on it if you'd like, or bookmark the question for your next brief."
+  ],
+  "s": 1.7,
+  "signals": []
+ },
+ {
+  "utterance": "What else happened today that I should know about?",
+  "answer": [
+   {
+    "text": "Beyond the three stories in the brief, there's a fair bit more.",
+    "citations": [],
+    "sources": []
+   },
+   {
+    "text": "The biggest one is that UK's AI Security Institute reports OpenAI's GPT-6 Astra models solved its hardest cyber range test, which took human experts five months to build, in about five hours.",
+    "citations": [
+     "6a8566a694fd4bc765f5a7fae27eea02:0-222"
+    ],
+    "sources": [
+     {
+      "passage_id": "6a8566a694fd4bc765f5a7fae27eea02:0-222",
+      "source": "theguardian.com",
+      "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+      "title": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test"
+     }
+    ]
+   },
+   {
+    "text": "Anthropic also published lattice cryptography papers, and the experts I have say they pose no practical threat to today's encryption.",
+    "citations": [
+     "29fbcb43cdc4fbe2d715f02802f24940:1351-1793"
+    ],
+    "sources": [
+     {
+      "passage_id": "29fbcb43cdc4fbe2d715f02802f24940:1351-1793",
+      "source": "technologyreview.com",
+      "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+      "title": "Anthropic publishes lattice cryptography papers showing theoretical weakness in post-quantum encryption, sparking panic"
+     }
+    ]
+   },
+   {
+    "text": "Other stories include Meta's $299 Muse Charm AI agent gadget going on sale, and reports that OpenAI is on track to burn about $45 billion this year.",
+    "citations": [],
+    "sources": []
+   },
+   {
+    "text": "Which one would you like to hear more about?",
+    "citations": [],
+    "sources": []
+   }
+  ],
+  "debug": [
+   "say #1: Beyond the three stories in the brief, there's a fair bit more.",
+   "say #2: The biggest one is that UK's AI Security Institute reports OpenAI's GPT-6 Astra models solved its hardest cyber range test, which took human experts five months to build, in about five hours.  [theguardian.com]",
+   "say #3: Anthropic also published lattice cryptography papers, and the experts I have say they pose no practical threat to today's encryption.  [technologyreview.com]",
+   "voice.turn round 1: anthropic/claude-haiku-5.5 \u00b7 2009 ms (first token 960 ms) \u00b7 32059 in (31895 cached) / 254 out \u00b7 $0.0005 (session $0.0005)",
+   "say #4: Other stories include Meta's $299 Muse Charm AI agent gadget going on sale, and reports that OpenAI is on track to burn about $45 billion this year.",
+   "say #5: Which one would you like to hear more about?"
+  ],
+  "s": 2.0,
+  "signals": []
+ }
+]

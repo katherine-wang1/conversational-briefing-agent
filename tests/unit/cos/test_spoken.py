@@ -275,3 +275,20 @@ async def test_no_single_sentence_is_ever_dropped():
     story_sents = [s for s in script.sentences if s.kind == "story"]
     base_sents = [s for s in base.sentences if s.kind == "story"]
     assert [s.text for s in story_sents] == [s.text for s in base_sents]
+
+
+async def test_a_second_repair_can_save_the_story():
+    base = await _first_story_ref()
+    ref = base.stories[0].story_ref
+    client = _client(
+        **{
+            "cos.claim_check": claim_text_handler(("The detail behind " + ref, "loosely")),
+            "cos.write_story": [story_handler("{ref} was loosely fixed."), story_handler()],
+        }
+    )
+    script, packs, trace, *_ = await run(client=client)
+    in_story = [s for s in script.sentences if s.story_ref == ref and s.kind == "story"]
+    assert [s.text for s in in_story] == [f"{ref} was fixed from its passages."]
+    rec = next(e.detail for e in trace.of("C8", "code") if "stories" in e.detail)
+    assert rec["repaired"] == [ref] and rec["stories"][ref]["flagged"][-1]["after_repair"] == 1
+    check_grounded(script, packs)

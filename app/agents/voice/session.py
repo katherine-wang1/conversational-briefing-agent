@@ -479,6 +479,7 @@ class VoiceSession:
     async def _run_turn(self, text: str, end_of_speech_ts: float | None) -> None:
         t0 = time.time()
         turn_id = new_id("t")
+        asked, self.awaiting_reply = self.awaiting_reply, None
         await self.set_state("THINKING")
         target = self._story_of(self._current_sid()) if not self.brief_completed else None
         await self.store.add_turn(
@@ -603,7 +604,6 @@ class VoiceSession:
                 await self.debug_event("drop", note, turn_id=turn_id)
             held.clear()
 
-        asked, self.awaiting_reply = self.awaiting_reply, None
         if asked and is_bare_reply(text):
             await self.debug_event("info", f'"{text}" answers: {asked[:120]}', answers=asked)
         messages = turn_messages(
@@ -725,8 +725,10 @@ class VoiceSession:
             if answer:
                 self.history.append(("agent", answer))
             # An answer that ends by asking the listener something keeps the brief paused (VO-11).
-            if not aborted and spoken and spoken[-1].rstrip().endswith("?"):
-                self.awaiting_reply = spoken[-1].strip()
+            # Live 2026-12-01: "Which one would you like…? You offered both, and…" asks, then explains.
+            if not aborted:
+                q = next((x for x in reversed(spoken[-2:]) if x.rstrip().endswith("?")), None)
+                self.awaiting_reply = q.strip() if q else None
             await asyncio.shield(
                 self._finish_turn(turn_id, answer, citations, timings, aborted, target, story_hits)
             )

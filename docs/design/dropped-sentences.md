@@ -159,4 +159,20 @@ spoken sentence as context.
 
 **Live checks (2026-12-01).** TTS, `openai/gpt-audio-mini`: "Newer reports suggest she is an asset of
 China's Ministry of State Security." refused 3 of 3 times read alone, read correctly 3 of 3 times with the
-previous sentence as context ($0.008). Brief and voice runs: `docs/e2e/2026-12-01-arch1/`.
+previous sentence as context ($0.008). Brief and voice runs: `docs/e2e/2026-12-01-arch1/` (ai beat only).
+
+- **First run** (`run_log.md`, `brief_script.txt`): 3 of 6 stories. Three stories failed their re-check
+  after one repair and were dropped whole; the one reserve tried failed too. Causes: the checker gave
+  "partial" verdicts whose own reasons ended "marking as supported on reread" (verdict written before the
+  reasoning), and a rewrite that fixed the flagged claims sometimes added a new loose one.
+- **Fixes:** `cos.check_story` v2 writes `reason` before `verdict` and says faithful paraphrase and rounded
+  figures are supported; up to two repairs per story (`MAX_REPAIRS`) before it is dropped.
+- **Re-run** of the per-user brief on the same digest and notes (`rerun/`, $0.14): 6 of 6 stories, none
+  dropped. One story repaired in two rounds: a real error (a quote attributed to the NCSC instead of the
+  AI Security Institute) was fixed.
+- **Voice** (`rerun/voice_check.txt`, $0.007): the plan before a search ("let me check what other outlets
+  have reported…") was not said; the session's "Let me check." filler was. An answer ending with a
+  question held the brief; "Okay, go on." resumed at the interrupted sentence with no model call. Found and
+  fixed: a question followed by one more sentence ("Which one would you like? You offered both, and…")
+  did not hold the brief; now a question in either of the last two sentences does.
+- Total live spend for these checks: about $0.48.

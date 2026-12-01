@@ -597,3 +597,12 @@ def test_resume_and_reply_matchers():
         assert is_bare_reply(t), t
     for t in ("sure, what about Nvidia?", "yes I want more on Ergo", "go on"):
         assert not is_bare_reply(t), t
+
+
+async def test_a_question_followed_by_one_more_sentence_still_holds_the_brief():
+    model = ScriptedModel(["Which one would you like? You offered both, so I want to pick the right one."])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="sure"))
+    await h.settle()
+    assert h.of("resume_brief") == [] and h.s.awaiting_reply == "Which one would you like?"
+    assert h.of("state")[-1].awaiting_reply is True
