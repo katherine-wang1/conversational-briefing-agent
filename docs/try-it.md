@@ -4,18 +4,14 @@ For Kate, 2026-11-27: run the whole system live and get a feel for it. About 10 
 about $0.45 of OpenRouter for the first day (the shared newsroom is most of it), then about $0.10 per
 rebuilt brief.
 
-## 1. Get the branch
+## 1. Get the latest code
 
 ```bash
-git fetch origin claude/sweet-curie-r8ufht
+git checkout main
 ```
 
 ```bash
-git checkout claude/sweet-curie-r8ufht
-```
-
-```bash
-git pull
+git pull origin main
 ```
 
 ## 2. Run it
