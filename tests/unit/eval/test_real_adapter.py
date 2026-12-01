@@ -108,3 +108,31 @@ async def test_session_and_memory_update_in_process(tmp_path):
     snap = await agent.memory_update(user_id, session_id, ctx)
     assert snap.user_id == user_id
     assert [s.story_ref for s in agent.users[user_id].history] == [s.story_ref for s in BRIEF.stories]
+
+
+def test_compare_arms_on_fake_runs(tmp_path):
+    import asyncio as _a
+
+    from eval.analysis.compare_arms import compare, run_units
+    from eval.runner.fakes import FakeAgent
+    from eval.runner.manifest import RunManifest
+    from eval.runner.runner import run_manifest
+    from eval.sim.profile import load_panel
+
+    for arm in ("full", "b1_importance_only"):
+        m = RunManifest(
+            run_id=f"f-{arm}",
+            experiment=arm,
+            seed=1,
+            window={"start": "2026-11-21", "days": 2, "slice": "test"},
+            users=["sim_t01", "sim_kate"],
+            panel_split="all",
+            concurrency=1,
+            brief_time_utc="15:00",
+        )
+        asyncio_run = _a.run
+        asyncio_run(run_manifest(m, FakeAgent(), scripted_sim_client(), tmp_path))
+    profiles = {p.id: p for p in load_panel()}
+    units = {r: run_units(r, profiles, runs_dir=tmp_path) for r in ("f-full", "f-b1_importance_only")}
+    md = compare(["f-full", "f-b1_importance_only"], "f-full", units, n_resamples=200)
+    assert "Relevance to hidden interests" in md and "`f-b1_importance_only`" in md

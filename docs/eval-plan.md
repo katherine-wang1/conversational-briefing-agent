@@ -33,22 +33,22 @@ After the freeze:
 
 | ID | Task | Owner | Freeze | Status | Output |
 |---|---|---|---|---|---|
-| EP-1 | Rebuild Nov 16–30 + collect live days daily to Dec 6, into `eval/days/` (gzip, committed); per-day count table | Claude | before | doing | `eval/days/`, `scripts/collect_eval_days.sh` |
-| EP-2 | Real runner adapter `eval/runner/real.py` (in process, no Postgres) | Claude | before | open | |
-| EP-3 | Replay tools: date-capped search, fetch date recording | Claude | before | open | |
+| EP-1 | Rebuild Nov 16–30 + collect live days daily to Dec 6, into `eval/days/` (gzip, committed); per-day count table | Claude | before | doing | `eval/days/` (Nov 16–30 rebuilt, Dec 1 live; README with counts; no arXiv: API 403 from the cloud), `scripts/collect_eval_days.sh`. Live days Dec 2–6 still to collect |
+| EP-2 | Real runner adapter `eval/runner/real.py` (in process, no Postgres) | Claude | before | done | `eval/runner/real.py`; `tests/unit/eval/test_real_adapter.py` |
+| EP-3 | Replay tools: date-capped search, fetch date recording | Claude | before | done | `eval/runner/replay_tools.py`; leakage counts in each run summary (`replay`) |
 | EP-4 | One real smoke: 1 user × 1 day, `full` (≈ $0.30); not a result | Claude | before | open | |
 | EP-5 | Graders run on real run records; fix what breaks | Claude | before | open | |
 | EP-6 | Simulator vs voice v6 check | Claude | before | open | |
-| EP-7 | Panel: beat coverage, `sim_kate` refresh, 9-user eval panel | Claude | before | open | |
-| EP-8 | Manifests for dev smoke, tune, test arms | Claude | before | open | |
+| EP-7 | Panel: beat coverage, `sim_kate` refresh, 9-user eval panel | Claude | before | done | `sim_kate` calibrated from the Dec 1 memory export; eval panel of 9 in the manifests; panel stays AI-only (E8) |
+| EP-8 | Manifests for dev smoke, tune, test arms | Claude | before | done | `eval/runner/manifests/eval-*.yaml` (tune + `full`, `b1`, `b3`, `b4`, `b5`), `smoke-full.yaml` |
 | EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | open | |
-| EP-10 | Hindsight importance labels from coverage [EV-5] | Claude | before | open | |
-| EP-11 | Labelling batches: L1 importance, L2 relevance now; L3 after freeze | Claude | before / after | open | |
+| EP-10 | Hindsight importance labels from coverage [EV-5] | Claude | before | done | `eval/tasks/coverage_labels.py`; `eval/labels/coverage_ai_2026-11-16_2026-11-29.*` (k=2, 142 important stories in 14 days) |
+| EP-11 | Labelling batches: L1 importance, L2 relevance now; L3 after freeze | Claude | before / after | doing | L1 (50 importance) and L2 (99 relevance pairs) in `eval/labels/items_L*.jsonl`; L3 after the freeze |
 | EP-12 | Measured cost estimate | Claude | after EP-4 | open | |
 | PR-9 | Failure taxonomy from the feedback logs and smoke runs; eval failures get sorted into it | Claude | before | open | |
 | PR-10 | Stats, tables and plots scripts, tested on fake run records | Claude | before | open | |
 | PR-11 | Shared search cache per day across arms (arms see the same search results) [BR-11] | Claude | before | open | |
-| PR-12 | Freeze checklist: frozen paths and configs, tag names, re-run rules | Claude | before | open | |
+| PR-12 | Freeze checklist: frozen paths and configs, tag names, re-run rules | Claude | before | done | § Freeze checklist below; `scripts/check_freeze.sh` |
 | PR-13 | Latency logging in the live app (voice time to first audio) from Kate's sessions | Claude | before | open | needs a small additive change in `app/agents/voice` — after Kate's voice PR |
 | DL-1 | Report draft: Intro, Related Work (refresh 2025–26), Environment & Data, Methods, architecture figure, Safety & Ethics, AI-use disclosure facts; Results outline | Claude | before | open | `report/` |
 | DL-2 | Demo: deploy [DEMO-1], 3-minute script, seeded demo account, fallback (pre-rendered brief, backup video, offline plan) | both | before | open | |
@@ -60,6 +60,13 @@ After the freeze:
 | RUN-5 | Results and Discussion written | both | after | open | |
 
 Progress notes (newest first):
+
+- 2026-12-01 late: adapter, replay tools, days, labels, labelling batches, manifests and freeze
+  checklist done (see rows). Found and fixed on the way: the simulator read the brief's own queued
+  sentences as the agent's answer; profiles' 07:00 brief time came before the 14:00 news; eval roles
+  pointed at Tinker; the editor newsroom needs the `newsroom` extra (numpy) installed. arXiv's API
+  answers 403 from the cloud container. `b3` doesn't reuse `full`'s scores yet (the adapter re-runs
+  C1–C8 with the exploration slot off), so it costs as much as `full`.
 
 - 2026-12-01: plan written; EP-1 collection started.
 
@@ -157,23 +164,9 @@ Rules: work on `claude/determined-mendel-wh00ev`; stay out of `web/`, `app/agent
 and push often; log spend per step. Stop spending once total live spend reaches $2 and leave the rest
 queued.
 
-| ID | Task | Done when |
-|---|---|---|
-| EP-1 | Rebuild Nov 16–30 (3 beats) and collect today; store as gzip JSONL under `eval/days/` with a per-day count table (a datasheet stub) | Files committed; table of items per beat-day |
-| EP-2 | Real runner adapter `eval/runner/real.py` (implements `AgentEntryPoints`) in process, no Postgres: newsroom from stored observations, `run_cos_daily`, `VoiceSession` text mode with `MemorySessionStore`, memory update with in-memory snapshots, `InMemoryNoteStore`. Arms via `config/experiments/*.yaml` | Unit test with the fake model client passes |
-| EP-3 | Replay tools: search wrapper (`until` = sim clock, drop later and undated hits, count drops); fetch wrapper that records `published` vs sim day | Unit tests |
-| EP-4 | First real smoke: 1 user × 1 day, `full`, simulated session included (≈ $0.20–0.40) | A `DayRecord` on disk; the problems it shows are written down |
-| EP-5 | Run the graders over the smoke record (`eval/graders/from_run.py`); fix what breaks against today's brief and pack shapes (e.g. missing subtopics on brief stories) | Every code grader returns a number |
-| EP-6 | Simulator vs voice v6 check (from EP-4's transcript); fix the simulator, not the agent | Notes plus fixes |
-| EP-7 | Panel update: beat coverage, `sim_kate` refresh, `panel_eval` list of 9 | Coverage check passes |
-| EP-8 | Manifests: `dev-smoke`, `tune-*`, `test-{full,b1,b3,b4,b5}` with the chosen days | `python -m eval.runner validate` passes |
-| EP-9 | Quick-start eval path for graders: one committed day, one user, `full`; runs from the call cache with no keys when the cache is warm, else with an OpenRouter key | Command in README; runs from a clean checkout |
-| EP-10 | Report skeleton (`report/`, ICLR template): Intro, Related Work (from the proposal), Environment & Data, Methods, Safety & Ethics, Authorship, AI-use disclosure drafted; Results as an outline with table shells | Drafts committed |
-| EP-11 | Labelling batches ready for Kate: L2 relevance pairs (100 story × profile from rebuilt days, no agent needed), importance spot check (50), L3 faithfulness claims from smoke outputs | Batches load in `eval/labeling` |
-| EP-12 | Cost estimate for the full evaluation from EP-4's ledger | Table in this file |
-
-Order: EP-1 (runs in the background) → EP-3 → EP-2 → EP-4 → EP-5/EP-6 → EP-7, EP-8 → EP-9 → EP-10,
-EP-11 while runs or collection proceed. If EP-4 is blocked, EP-10 and EP-11 still go ahead.
+The tasks are the `before` rows of the tracker above (EP-1…EP-12, PR-9…PR-13, DL-1). Order used: collect
+days → replay tools → adapter → one real smoke → graders and simulator fixes → panel and manifests →
+labels and labelling batches → quick-start, report, analysis scripts.
 
 ### Phase 1 — Kate back (Dec 1–3)
 
