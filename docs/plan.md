@@ -5,7 +5,7 @@ The one file for open work: tasks, decisions and Kate's feedback. Consolidated o
 `docs/TODO.md` (now `docs/archive/TODO-midpoint.md`). The 2026-11-27 versions of the first two are in `docs/archive/` (stubs at the old paths); this file is current.
 `docs/architecture-revisit.md` stays as design rationale.
 
-Branch: `claude/sweet-curie-r8ufht`. Owners: **Kate** (accounts, keys, decisions, listening, rating),
+Branch: `main` (the 2026-11-26 to 12-01 work was squash-merged from `claude/sweet-curie-r8ufht`; next work on a fresh branch). Owners: **Kate** (accounts, keys, decisions, listening, rating),
 **Claude** (code, docs, runs), **both**. Status: `open`, `doing`, `blocked`, `done`, `dropped`.
 IDs are per area (NR, SN, BR, MEM, VO, APP, COST, EV, DEMO); "was" gives the old ID so earlier references
 still resolve (F# and D# from open-decisions, Q# and task numbers from next-session, T#.# from TODO, A1–A3
