@@ -3,7 +3,8 @@
  * audio frame; decides when the user started talking and when they stopped.
  *
  * - speech starts after `onsetMs` of (mostly) voiced frames;
- * - speech ends after `silenceMs` of continuous silence (default 700 ms);
+ * - speech ends after `silenceMs` of continuous silence (default 1400 ms), or after the longer
+ *   `holdSilenceMs` while `holdIf()` says the speaker is mid-thought (trailing "um", "on", "and"…);
  * - the utterance is capped at `maxUtteranceMs` (default 30 s);
  * - if nobody speaks within `noSpeechTimeoutMs`, it ends with reason "no_speech".
  */
@@ -13,6 +14,9 @@ export interface EndpointerOptions {
   maxUtteranceMs: number;
   noSpeechTimeoutMs: number;
   onsetMs: number;
+  /** Longer silence allowed while `holdIf()` is true (e.g. the words so far end on a filler). */
+  holdSilenceMs?: number;
+  holdIf?: () => boolean;
 }
 
 export type EndpointEvent =
@@ -44,6 +48,13 @@ export class Endpointer {
     this.done = false;
   }
 
+  /** Keep waiting past `silenceMs` (up to `holdSilenceMs`) while the speaker seems mid-thought. */
+  private holding(): boolean {
+    const { holdSilenceMs, holdIf, silenceMs } = this.opts;
+    if (!holdSilenceMs || holdSilenceMs <= silenceMs || !holdIf) return false;
+    return this.silenceRun < holdSilenceMs && holdIf();
+  }
+
   feed(isSpeech: boolean, frameMs: number): EndpointEvent[] {
     if (this.done) return [];
     const out: EndpointEvent[] = [];
@@ -63,7 +74,7 @@ export class Endpointer {
       }
     } else {
       this.silenceRun = isSpeech ? 0 : this.silenceRun + frameMs;
-      if (this.silenceRun >= this.opts.silenceMs) {
+      if (this.silenceRun >= this.opts.silenceMs && !this.holding()) {
         this.done = true;
         out.push({
           type: "end",

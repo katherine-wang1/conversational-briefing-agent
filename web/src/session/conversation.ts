@@ -7,6 +7,7 @@ import type { CitationSource, ServerMessage, SessionState } from "../contracts/s
 import { AnswerQueue } from "../audio/answerQueue";
 import { BriefPlayer, type Position } from "../audio/briefPlayer";
 import { BrowserStt, browserSttSupported } from "../audio/browserStt";
+import { trailsOff } from "../audio/trailing";
 import { Endpointer, type EndpointEvent } from "../audio/endpointer";
 import {
   installMediaSession,
@@ -407,6 +408,9 @@ export class Conversation {
       maxUtteranceMs: st.max_utterance_ms,
       noSpeechTimeoutMs: st.no_speech_timeout_ms,
       onsetMs: 90,
+      // Mid-thought ("um", "curious on"): wait longer. Needs words, so browser STT only.
+      holdSilenceMs: st.hold_silence_ms,
+      holdIf: () => (this.stt ? trailsOff(this.stt.text()) : false),
     });
     if (source === "voice") ep.feed(true, ep.opts.onsetMs); // barge-in already heard the onset
     this.frameHandler = (isSpeech, frameMs) => {

@@ -71,3 +71,35 @@ describe("Endpointer", () => {
     expect(ev.at(-1)).toMatchObject({ reason: "silence", atMs: 700 });
   });
 });
+
+describe("Endpointer hold while mid-thought", () => {
+  const base = { silenceMs: 700, maxUtteranceMs: 30_000, noSpeechTimeoutMs: 8_000, onsetMs: 90, holdSilenceMs: 2000 };
+  function feedAll(ep: Endpointer, pattern: [boolean, number][]): EndpointEvent[] {
+    const out: EndpointEvent[] = [];
+    for (const [s, ms] of pattern) for (let t = 0; t < ms; t += 20) out.push(...ep.feed(s, 20));
+    return out;
+  }
+
+  it("waits the longer window while holdIf is true", () => {
+    const ep = new Endpointer({ ...base, holdIf: () => true });
+    const ev = feedAll(ep, [[true, 500], [false, 1500], [true, 500], [false, 2500]]);
+    const end = ev.find((e) => e.type === "end") as Extract<EndpointEvent, { type: "end" }>;
+    expect(end.reason).toBe("silence");
+    expect(end.atMs).toBe(500 + 1500 + 500 + 2000);
+  });
+
+  it("ends at the normal window when holdIf is false", () => {
+    const ep = new Endpointer({ ...base, holdIf: () => false });
+    const ev = feedAll(ep, [[true, 500], [false, 1500]]);
+    expect((ev[1] as Extract<EndpointEvent, { type: "end" }>).atMs).toBe(1200);
+  });
+
+  it("re-evaluates holdIf as words arrive", () => {
+    let mid = true;
+    const ep = new Endpointer({ ...base, holdIf: () => mid });
+    feedAll(ep, [[true, 500], [false, 900]]);
+    expect(ep.ended).toBe(false);
+    mid = false; // the final words came in and finish the thought
+    expect(ep.feed(false, 20).map((e) => e.type)).toEqual(["end"]);
+  });
+});

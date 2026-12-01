@@ -55,7 +55,7 @@ memory:
   explicit_add_min_weight: 0.5   # explicit adds start >= max(this, median onboarding weight)
   suppress_after_remove_d: 30    # an explicit removal blocks implicit re-adds of that label this long
 voice:
-  vad_silence_ms: 700
+  vad_silence_ms: 1400   # web default; 2200 while the words trail off (web/src/audio/trailing.ts)
   max_utterance_s: 30
   auto_resume_delay_s: 1.5
   idle_end_s: 90

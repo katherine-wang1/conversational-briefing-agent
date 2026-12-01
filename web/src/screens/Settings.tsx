@@ -119,7 +119,7 @@ export function SettingsScreen({ me }: { me: Me | null }) {
           <input
             type="range"
             min={300}
-            max={2000}
+            max={3000}
             step={50}
             value={s.silence_ms}
             onChange={(e) => set("silence_ms", Number(e.target.value))}
