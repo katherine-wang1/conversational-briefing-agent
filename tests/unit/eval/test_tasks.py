@@ -123,7 +123,7 @@ async def test_t3_generate_for_pack_keeps_only_valid_items():
     assert len(rejects) == 1 and all(not i.human_checked for i in items)
     assert items[0].supporting_text.startswith("Acme raised")
     assert client.requests[0].role == "eval.qgen"
-    assert loader.models().for_role("eval.qgen").provider == "tinker"
+    assert loader.models().for_role("eval.qgen").provider == "openrouter"  # OpenRouter only (2026-12-01)
 
 
 # ---- hindsight labels ----

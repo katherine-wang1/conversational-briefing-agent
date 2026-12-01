@@ -23,6 +23,7 @@ Factory for the CLI: `python -m eval.runner run --manifest m.yaml --agent eval.r
 from __future__ import annotations
 
 import asyncio
+import gzip
 import json
 import os
 from dataclasses import dataclass, field
@@ -52,6 +53,7 @@ from app.contracts.digest import Digest
 from app.contracts.memory import MemorySignal, MemorySnapshot, SessionContext
 from app.contracts.notes import StoryNote
 from app.contracts.session import ClientMessage, ServerMessage
+from app.contracts.sources import HeadlineObservation
 from app.contracts.tools import ToolContext
 from app.jobs.agent_inputs import shown_from_script
 from eval.runner.interfaces import DailyBrief, RunContext
@@ -61,6 +63,19 @@ from eval.runner.traces import RUNS_DIR
 DAYS_DIR = Path(os.environ.get("EVAL_DAYS_DIR", "eval/days"))
 HISTORY_DAYS = 14
 PRIOR_SESSIONS = 10
+
+
+def load_day_observations(days_dir: Path, d: date, beat: str) -> list[HeadlineObservation]:
+    """A collected evaluation day's observations (`eval/days/<day>/<beat>/observations.jsonl[.gz]`)."""
+    base = days_dir / d.isoformat() / beat
+    gz, plain = base / "observations.jsonl.gz", base / "observations.jsonl"
+    if gz.exists():
+        text = gzip.decompress(gz.read_bytes()).decode()
+    elif plain.exists():
+        text = plain.read_text()
+    else:
+        raise FileNotFoundError(f"no collected observations for {d} {beat} in {days_dir}")
+    return [HeadlineObservation.model_validate_json(x) for x in text.splitlines() if x]
 
 
 # ---- in-process transport -------------------------------------------------------------------------
@@ -150,10 +165,7 @@ class RealAgent:
         return self.runs_dir / ctx.digests_run_id / "notes" / f"{d.isoformat()}_{beat}.json"
 
     async def newsroom_run(self, beat: str, at: datetime, ctx: RunContext) -> Digest:
-        from eval.newsroom_compare.arms import load_observations
-
-        os.environ["NEWSROOM_COMPARE_DIR"] = str(self.days_dir)
-        obs = load_observations(at.date().isoformat(), beat)
+        obs = load_day_observations(self.days_dir, at.date(), beat)
         digest, _trace = await run_newsroom(
             beat, at, obs, self.client, {}, None, run_id=f"{ctx.digests_run_id}-{beat}"
         )

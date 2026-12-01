@@ -21,11 +21,11 @@ roles:
   memory.onboarding_extract: {provider: openrouter, model: TBD}
   memory.interest_edit: {provider: openrouter, model: TBD}   # interests by talking (POST /api/memory/interests/propose)
   followup.research: {provider: openrouter, model: TBD}
-  sim.user: {provider: tinker, model: inkling-small}
-  sim.rate: {provider: tinker, model: inkling-small}
-  judge.faithfulness: {provider: tinker, model: inkling-small}
-  judge.relevance: {provider: tinker, model: inkling-small}
-  judge.packaging: {provider: tinker, model: inkling-small}
-  judge.qa: {provider: tinker, model: inkling-small}
-  judge.injection: {provider: tinker, model: inkling-small}
-  eval.qgen: {provider: tinker, model: inkling-small}   # T3 curated-question generation (W-G)
+  sim.user: {provider: openrouter, model: TBD}   # eval roles off Tinker 2026-12-01: OpenRouter only (docs/eval-plan.md E5)
+  sim.rate: {provider: openrouter, model: TBD}
+  judge.faithfulness: {provider: openrouter, model: TBD}
+  judge.relevance: {provider: openrouter, model: TBD}
+  judge.packaging: {provider: openrouter, model: TBD}
+  judge.qa: {provider: openrouter, model: TBD}
+  judge.injection: {provider: openrouter, model: TBD}
+  eval.qgen: {provider: openrouter, model: TBD}   # T3 curated-question generation (W-G)

@@ -210,6 +210,33 @@ EP-11 while runs or collection proceed. If EP-4 is blocked, EP-10 and EP-11 stil
 - Dec 9: demo. Dec 10: polish, README quick-start checked from a clean clone, tag the submitted
   commit (DEMO-4). Dec 11: submit.
 
+## Freeze checklist (PR-12)
+
+Two tags. **`eval-v1`**: the newsroom and per-user pipeline (selection and writing results, T1/T2/T4).
+**`eval-v2`**: adds the voice agent (QA, pre-fetch, latency, T3; RQ4). `eval-v2` may equal `eval-v1`
+if the voice PRs slip.
+
+Frozen at `eval-v1` (`scripts/check_freeze.sh eval-v1` checks it): `app/agents/{newsroom,cos,memory,prompts}`,
+`app/tools`, `app/sources`, `app/llm`, `app/contracts`, `config/{agent.yaml,models.yaml,beats,taxonomy.yaml,experiments}`,
+`eval/runner/real.py`, `eval/runner/replay_tools.py`, `eval/sim`. At `eval-v2`, also `app/agents/voice`.
+Not frozen: `web/`, `app/api`, deploy, docs, `eval/graders`, `eval/analysis`. Changing a grader means
+re-grading every arm (cheap: no agent calls), never re-running them.
+
+Before tagging:
+1. Kate's pipeline PRs merged to `main`; D19/D20 decided (they change memory).
+2. Unit tests pass; one smoke (`eval/runner/manifests/smoke-full.yaml`) passes on the candidate commit.
+3. `config/models.yaml` has no role that depends on a key we don't have (no Tinker, no Anthropic).
+4. Tag on `main`: `git tag eval-v1 && git push origin eval-v1` (Kate, or Claude with her OK).
+
+Each run:
+1. `scripts/check_freeze.sh eval-v1` (or `eval-v2 voice`) passes.
+2. Run from a clean checkout of the tag (`git worktree add ../eval-v1 eval-v1`); the run manifest records
+   `git_sha`.
+3. Report the run's spend from the ledger.
+
+If something must change after the freeze (a crash, a wrong config): fix it, tag `eval-v1.1`, re-run
+**every arm the change touches** on all days, and say so in the report. Never mix arms across tags.
+
 ## Decisions taken by default (Kate can override)
 
 | # | Default | Why |
@@ -221,6 +248,9 @@ EP-11 while runs or collection proceed. If EP-4 is blocked, EP-10 and EP-11 stil
 | E5 | Simulator and judges on Haiku 5.5 via OpenRouter; judge on Sonnet if κ < 0.6 | Cost |
 | E6 | Two freezes (pipeline, then voice) as above | Kate's voice PRs shouldn't block selection results |
 | E7 | Phase 0 spend cap $2 | Kate's rule: tell her before more than ~$2 |
+| E8 | Evaluate on the **AI beat only** (newsroom, briefs and panel); the product's three beats are a stated scope limit | The panel is AI-only by design (PRD §9; `validate_taxonomy`), and it cuts newsroom and notes cost by about 3× |
+| E9 | Simulator and judge roles on OpenRouter (Haiku), moved off Tinker in `config/models.yaml` | OpenRouter-only rule; no Tinker key in the cloud |
+| E10 | Newsroom at 14:00 UTC, briefs at 15:00 UTC (7 am Pacific) for every simulated user (`brief_time_utc` in the manifest) | Matches the collection time; profiles' 07:00 would be before the news |
 
 ## Cost estimate (to be replaced by EP-12's measured numbers)
 
