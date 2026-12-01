@@ -184,12 +184,15 @@ which shows that models' prior knowledge also leaks in the other direction.
 ### 3.3 Hindsight importance labels
 
 The editor newsroom does not cluster stories, so importance labels come from coverage, computed
-offline and never shown to the agent: observations from day *d* to *d*+2 are grouped by title
-similarity and shared entities (reusing the classic newsroom's clustering), and a story is
-*important* if at least *k* distinct, non-aggregator domains cover it within 48 hours, with *k* set on
-tune days so that about 10–15 stories per day qualify. Kate spot-checks 50 labels
-**[TODO: k, stories per day, spot-check agreement]**. (The proposal's primary label was Hacker News
-score; rebuilt days have no HN front-page signal, so coverage is primary [confirm].)
+offline and never shown to the agent (`eval/tasks/coverage_labels.py`): headlines published from
+the day before the window to two days after it are linked when their titles are similar (token-sort
+ratio ≥ 72) and they were published within 48 hours of each other, and connected groups are stories.
+A story is *important* if at least *k* distinct outlets (for Google News items, the publisher) cover
+it; *k* is calibrated so that about 12 stories a day qualify, which gives *k* = 2 and 142 important
+stories over Nov 16–29. Title matching splits some multi-day sagas into several stories, so the
+labels are conservative. Kate spot-checks 50 labels, half from each stratum
+**[TODO: spot-check agreement]**. The proposal's primary label was Hacker News score; rebuilt days
+have no front-page signal, so coverage is the primary label.
 
 ### 3.4 Simulated users
 
@@ -203,8 +206,10 @@ profile for that day and its remaining time, and lets the brief play, interrupts
 preference, saves, skips or ends; about 15% of its questions are unanswerable from the prepared
 material by design. It never sees scores, memory or labels; a separate call rates each story 1–5. We
 use 9 users: 6 test profiles, a profile calibrated to the real user, and two scenario users (sudden
-drift; rushed) **[TODO: list and beat coverage]**. [verify: the calibrated profile is still a
-placeholder in the repo and must be written from Kate's onboarding and sessions before the runs.]
+drift; rushed): `sim_t01`–`sim_t06`, `sim_kate`, `sim_s_drift` and `sim_s_rushed`. All hidden
+interests are AI-beat subtopics, and the evaluation runs on the AI beat. `sim_kate` is calibrated from
+the real user's memory after a week of use (her onboarding, explicit and voice-edited interests);
+her interests outside the AI beat (physical AI, world models) are latent keyword interests.
 
 ### 3.5 Real use
 
@@ -386,8 +391,7 @@ newsroom and per-user pipeline (selection and writing), and a later `eval-v2` fo
 (**[TODO: whether eval-v2 happened]**). Arms share one search cache per day, so they see the same
 search results. Code graders compute importance recall, relevance against hidden weights, topic
 entropy, latent discovery, interest recovery, packaging adherence, pre-fetch hit rate and latency.
-LLM judges (Haiku via OpenRouter, Sonnet if κ < 0.6 [verify: models.yaml still lists Tinker for
-judges]) score relevance, citation faithfulness (atomic claims against the cited passages only) and
+LLM judges (Haiku via OpenRouter, Sonnet if κ < 0.6) score relevance, citation faithfulness (atomic claims against the cited passages only) and
 QA correctness; each is validated against Kate's labels (100 items per judge) with accuracy and
 Cohen's κ. Confidence intervals come from a cluster bootstrap over users (10,000 resamples), with
 comparisons paired on (user, day).
