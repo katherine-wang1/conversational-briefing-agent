@@ -160,12 +160,18 @@ class RealAgent:
         days_dir: Path = DAYS_DIR,
         runs_dir: Path = RUNS_DIR,
         notes: bool = True,
+        search_cache: Path | None = None,  # default: <runs_dir>/search_cache.jsonl (shared by arms)
     ):
         from app.tools import build_tools
 
         self.client = model_client
         self.replay_log = ReplayLog()
-        self.tools = replay_tools(tools if tools is not None else build_tools(ledger=None), self.replay_log)
+        cache = search_cache if search_cache is not None else runs_dir / "search_cache.jsonl"
+        self.tools = replay_tools(
+            tools if tools is not None else build_tools(ledger=None),
+            self.replay_log,
+            search_cache=cache or None,
+        )
         self.days_dir = days_dir
         self.runs_dir = runs_dir
         self.write_notes = notes

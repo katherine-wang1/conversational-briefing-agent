@@ -136,3 +136,15 @@ def test_compare_arms_on_fake_runs(tmp_path):
     units = {r: run_units(r, profiles, runs_dir=tmp_path) for r in ("f-full", "f-b1_importance_only")}
     md = compare(["f-full", "f-b1_importance_only"], "f-full", units, n_resamples=200)
     assert "Relevance to hidden interests" in md and "`f-b1_importance_only`" in md
+
+
+async def test_search_cache_shared_across_agents(tmp_path):
+    path = tmp_path / "search_cache.jsonl"
+    inner = FakeSearch()
+    a = replay_tools({"search": inner}, ReplayLog(), search_cache=path)
+    await a["search"](_ctx(), query="Acme  battery", since=NOW - timedelta(days=1))
+    log_b = ReplayLog()
+    b = replay_tools({"search": inner}, log_b, search_cache=path)  # a second arm, new process
+    res = await b["search"](_ctx(), query="acme battery", since=NOW - timedelta(days=1))
+    assert len(inner.kwargs) == 1 and log_b.cache_hits == 1
+    assert [h.title for h in res.data.hits] == ["before"]  # cached after the date cap

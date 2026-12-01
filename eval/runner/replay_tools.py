@@ -14,10 +14,13 @@ hindsight leakage:
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
+from app.contracts.sources import SearchHit
 from app.contracts.tools import SearchResult, ToolContext, ToolResult
 
 
@@ -28,6 +31,7 @@ def _aware(d: datetime) -> datetime:
 @dataclass
 class ReplayLog:
     searches: int = 0
+    cache_hits: int = 0
     hits_kept: int = 0
     hits_dropped_later: int = 0
     hits_dropped_undated: int = 0
@@ -39,6 +43,7 @@ class ReplayLog:
         dated = sum(1 for f in self.fetches if f.get("published_at"))
         return {
             "searches": self.searches,
+            "search_cache_hits": self.cache_hits,
             "hits_kept": self.hits_kept,
             "hits_dropped_later": self.hits_dropped_later,
             "hits_dropped_undated": self.hits_dropped_undated,
@@ -59,8 +64,57 @@ class _Wrapped:
         return getattr(self.inner, item)
 
 
+class SearchCache:
+    """Search results shared across arms and re-runs (PR-11): the same query on the same simulated day
+    returns the same hits, so differences between arms aren't search noise. Append-only JSONL."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.mem: dict[str, list[dict]] = {}
+        if path.exists():
+            for line in path.read_text().splitlines():
+                if line:
+                    r = json.loads(line)
+                    self.mem[r["key"]] = r["hits"]
+
+    @staticmethod
+    def key(kwargs: dict[str, Any], now: datetime) -> str:
+        since = kwargs.get("since")
+        since = since.isoformat()[:13] if isinstance(since, datetime) else str(since or "")[:13]
+        q = " ".join(str(kwargs.get("query", "")).lower().split())
+        return f"{now.date().isoformat()}|{q}|{since}|{kwargs.get('max_results', 8)}"
+
+    def get(self, key: str) -> list[SearchHit] | None:
+        hits = self.mem.get(key)
+        return None if hits is None else [SearchHit.model_validate(h) for h in hits]
+
+    def put(self, key: str, hits: list[SearchHit]) -> None:
+        rows = [h.model_dump(mode="json") for h in hits]
+        self.mem[key] = rows
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a") as f:
+            f.write(json.dumps({"key": key, "hits": rows}) + "\n")
+
+
 class DateCappedSearch(_Wrapped):
+    cache: SearchCache | None = None
+
     async def __call__(self, ctx: ToolContext, **kwargs: Any) -> ToolResult:
+        if self.cache is not None:
+            key = SearchCache.key(kwargs, _aware(ctx.now))
+            hits = self.cache.get(key)
+            if hits is not None:
+                self.log.searches += 1
+                self.log.cache_hits += 1
+                self.log.calls.append(self.name)
+                return ToolResult(tool=self.name, ok=True, data=SearchResult(hits=hits))
+            res = await self._live(ctx, **kwargs)
+            if res.ok and isinstance(res.data, SearchResult):
+                self.cache.put(key, res.data.hits)
+            return res
+        return await self._live(ctx, **kwargs)
+
+    async def _live(self, ctx: ToolContext, **kwargs: Any) -> ToolResult:
         now = _aware(ctx.now)
         until = kwargs.get("until")
         if (
@@ -109,12 +163,14 @@ class Counted(_Wrapped):
         return await self.inner(ctx, **kwargs)
 
 
-def replay_tools(tools: dict[str, Any], log: ReplayLog) -> dict[str, Any]:
+def replay_tools(tools: dict[str, Any], log: ReplayLog, search_cache: Path | None = None) -> dict[str, Any]:
     """Wrap a tool dict (from `app.tools.build_tools`) for replaying past days with live backends."""
     out: dict[str, Any] = {}
     for name, t in tools.items():
         if name == "search":
             out[name] = DateCappedSearch(t, log)
+            if search_cache is not None:
+                out[name].cache = SearchCache(search_cache)
         elif name == "fetch":
             out[name] = RecordedFetch(t, log)
         else:

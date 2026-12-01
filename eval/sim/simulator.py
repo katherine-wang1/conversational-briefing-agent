@@ -44,6 +44,7 @@ PROMPTS = Path(__file__).resolve().parent / "prompts"
 ActionName = Literal["interrupt", "ask", "say_pref", "save", "skip", "end", "let_play"]
 QUESTION_ACTIONS = {"interrupt", "ask"}
 SPEAKING_ACTIONS = {"interrupt", "ask", "say_pref", "save"}
+MAX_PREFS = 2  # preference statements per session
 TERMINAL_STATES = {"OPEN_FLOOR", "LISTENING", "PLAYING_BRIEF", "ENDED", "READY"}
 
 
@@ -359,6 +360,8 @@ class Simulator:
     def _allow(self, action: str) -> bool:
         if action in QUESTION_ACTIONS:
             return sum(1 for _ in self._log.questions) < self._log.max_questions
+        if action == "say_pref":  # the first real run repeated "keep X / skip Y" four times in a row
+            return sum(1 for t in self._log.turns if t.actor == "user" and t.action == "say_pref") < MAX_PREFS
         return True
 
     def _allowed_brief(self) -> list[str]:
