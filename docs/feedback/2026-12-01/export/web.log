@@ -1,0 +1,291 @@
+INFO:     Started server process [25551]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51723 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51725 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /workbox-9c191d2f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /assets/index-Dt7knTcJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /assets/index-Bu1Rr4U9.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /assets/dist-C9TRaElQ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/memory/interests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51730 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52140 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52144 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52144 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52144 - "GET /workbox-9c191d2f.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52144 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52144 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52144 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52144 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52195 - "GET /vad/silero_vad_v5.onnx HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52193 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52195 - "GET /vad/ort-wasm-simd-threaded.mjs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52193 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s001.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52195 - "GET /vad/ort-wasm-simd-threaded.wasm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52197 - "WebSocket /ws/session/se_01m8sj0ybc7h7399t5008c2adh?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52195 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s002.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52199 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s003.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52201 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s004.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52203 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s005.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52203 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s006.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s007.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52207 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s008.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52209 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s009.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52209 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s010.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52211 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s011.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52213 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s012.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52215 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s013.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52217 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s014.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s015.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s016.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s017.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52221 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s018.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52225 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s019.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52227 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s020.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52230 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s021.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52233 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s022.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52233 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s023.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52233 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s024.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52235 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s025.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52239 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s026.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52241 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s027.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52241 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s028.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52243 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s029.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52246 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s030.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52246 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s031.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52248 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s032.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52250 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s033.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52252 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s034.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52252 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s035.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52254 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s036.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52256 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s037.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52258 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s038.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52260 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s039.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52260 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s040.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52262 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s041.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52265 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s042.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52267 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s043.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52269 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s044.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52269 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s045.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52272 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+WARNING:app.speech.openrouter_audio:tts output rejected (attempt 1): transcript 34 words off
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52476 - "POST /api/feedback HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52476 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52479 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52479 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52479 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /api/memory/interests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "DELETE /api/memory/interests/i_5e8f298031 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:52484 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52486 - "PATCH /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52486 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s000.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52488 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "GET /api/history?days=14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "GET /api/memory/interests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52491 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52493 - "GET /vad/silero_vad_v5.onnx HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52491 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52491 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s001.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52495 - "WebSocket /ws/session/se_01m8sjz8gar8d2d8qpdkzpwz27?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52491 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s002.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52491 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52510 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52512 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52512 - "GET /api/history?days=14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52512 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52516 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [25551]
