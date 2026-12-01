@@ -1,25 +1,35 @@
-# PLACEHOLDER (W-G). Not Kate's real preferences.
-# TDD §17.3: sim_kate is built from Kate's onboarding, her first week of real sessions and a short
-# interview. Until then these values are neutral placeholders so the schema and runner can load the
-# file. `placeholder: true` excludes it from the coverage check and from any reported result.
+# sim_kate (EP-7, docs/eval-plan.md). Calibrated from Kate's live memory export of 2026-12-01
+# (docs/feedback/2026-12-01-run2/memory.json: onboarding, explicit and voice-edited interests) and her
+# feedback log in docs/plan.md. Not yet from an interview; the simulator validity check (RUN-K2:
+# sim_kate's choices vs Kate's on ~10 real briefs) is what tells us how far to trust it.
+# Interests outside the AI beat (physical AI, world models) are latent keyword interests, since the
+# evaluation runs on the AI beat only (E8).
 id: sim_kate
 split: kate
 role: generalist
-persona: "PLACEHOLDER: to be written from Kate's onboarding and interview."
-onboarding: "PLACEHOLDER: copy Kate's onboarding text here."
+persona: >-
+  Stanford student who builds AI agents and is weighing work at AI startups. Follows the big labs and
+  enterprise AI closely, wants to know what a model or product launch actually changes, prefers real
+  developments (releases, deals, funding) over commentary, and gets bored when one company dominates.
+onboarding: >-
+  AI agents and agent memory research, open-weight models, and what the big labs like Anthropic and
+  OpenAI are shipping. Also enterprise AI startups and how companies actually adopt AI.
 hidden_interests:
-  - {subtopic: frontier-models, weight: 0.25}
-  - {subtopic: agents-and-tools, weight: 0.25}
-  - {subtopic: research-methods, weight: 0.25}
-  - {subtopic: products-and-apps, weight: 0.25}
-latent_interests: []
-delivery: {length_s: 300, depth: standard, technicality: medium, style: balanced}
+  - {subtopic: business-and-funding, weight: 0.30, keywords: [enterprise AI, AI startup, forward deployed]}
+  - {subtopic: frontier-models, weight: 0.25, entities: [Anthropic, OpenAI]}
+  - {subtopic: agents-and-tools, weight: 0.25, keywords: [agent memory, AI agents]}
+  - {subtopic: open-models, weight: 0.10}
+  - {subtopic: products-and-apps, weight: 0.10, entities: [Claude]}
+latent_interests:
+  - {keywords: [physical AI, humanoid, robotics startup], weight: 0.15}
+  - {keywords: [world model], weight: 0.10}
+delivery: {length_s: 240, depth: standard, technicality: medium, style: balanced}
 drift: []
 behavior:
-  explicitness: 0.5
-  followup_rate: 0.5
-  time_budget_s: {dist: mixture, rushed_p: 0.3, rushed: [90, 180], relaxed: [300, 600]}
-  exploration_openness: 0.5
+  explicitness: 0.7          # she states preferences and edits interests by voice
+  followup_rate: 0.6         # interrupts to ask for more and for comparisons
+  time_budget_s: {dist: mixture, rushed_p: 0.3, rushed: [120, 240], relaxed: [360, 720]}
+  exploration_openness: 0.6
   noise: 0.1
 calibrated_to: kate
-placeholder: true
+placeholder: false
