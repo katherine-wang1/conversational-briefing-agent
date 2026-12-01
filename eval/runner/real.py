@@ -109,6 +109,19 @@ class InProcessTransport:
             return None
 
 
+class _TrackedSession(VoiceSession):
+    """VoiceSession that also logs its own voice tools (get_story, bookmark_question, update_interests,
+    save...) in the replay log, so per-turn tool attribution sees them; core tools (search, fetch) are
+    logged by the replay wrappers."""
+
+    eval_log: ReplayLog | None = None
+
+    async def _run_voice_tool(self, call, turn_id, nav):  # noqa: ANN001, ANN202
+        if self.eval_log is not None:
+            self.eval_log.calls.append(call.name)
+        return await super()._run_voice_tool(call, turn_id, nav)
+
+
 # ---- per-user state -------------------------------------------------------------------------------
 
 
@@ -253,7 +266,7 @@ class RealAgent:
             )
 
         calls_before = len(self.replay_log.calls)
-        session = VoiceSession(
+        session = _TrackedSession(
             session_id=session_id,
             user_id=None,
             brief=daily.brief,
@@ -269,6 +282,7 @@ class RealAgent:
             note_store=self._note_store(ctx, daily.brief.local_date, []),
             interests=store.interests,
         )
+        session.eval_log = self.replay_log
         transport.session = session
         u.briefs[session_id] = daily
         u.sessions[session_id] = {

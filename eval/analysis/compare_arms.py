@@ -43,18 +43,6 @@ METRICS: list[tuple[str, str]] = [
 ]
 
 
-def _ledger_costs(ledger: Path, run_id: str) -> dict[str, float]:
-    """Agent spend per user for a run (ledger rows whose run_id is the run's, with a user)."""
-    out: dict[str, float] = defaultdict(float)
-    if not ledger.exists():
-        return out
-    for line in ledger.read_text().splitlines():
-        r = json.loads(line)
-        if r.get("run_id") == run_id and r.get("user_id"):
-            out[str(r["user_id"])] += float(r.get("cost_usd") or 0)
-    return out
-
-
 def run_units(
     run_id: str,
     profiles: Mapping[str, SimProfile],
@@ -115,11 +103,17 @@ def run_units(
     for pid, v in lat.per_user_surfaced_share.items():
         if v is not None:
             u["latent_discovery"][(pid, "all")] = v
-    if ledger is not None:
-        costs = _ledger_costs(ledger, run_id)
-        for (pid, _d), rec in recs.items():
-            if rec.user_id in costs and days_by_user[pid]:
-                u["cost_usd"][(pid, "all")] = costs[rec.user_id] / days_by_user[pid]
+    if ledger is not None and ledger.exists():
+        # Synthetic users have no UUID, so ledger rows carry the run id but no user: per user-day cost
+        # is the run's per-user spend (run_id == this run; shared newsroom rows excluded) / user-days.
+        total = sum(
+            float(r.get("cost_usd") or 0)
+            for r in map(json.loads, ledger.read_text().splitlines())
+            if r.get("run_id") == run_id
+        )
+        n = sum(days_by_user.values())
+        for pid in days_by_user:
+            u["cost_usd"][(pid, "all")] = total / n if n else 0.0
     return u
 
 

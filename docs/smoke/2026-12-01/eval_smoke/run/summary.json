@@ -1,0 +1,25 @@
+{
+  "days_failed": 0,
+  "days_ok": 1,
+  "experiment": "full",
+  "replay": {
+    "fetches": 151,
+    "fetches_dated": 99,
+    "fetches_newer_than_sim": 7,
+    "hits_dropped_later": 9,
+    "hits_dropped_undated": 20,
+    "hits_kept": 59,
+    "searches": 29
+  },
+  "run_id": "smoke-full-s1",
+  "seed": 1,
+  "users": [
+    {
+      "days_failed": 0,
+      "days_ok": 1,
+      "profile_id": "sim_t01",
+      "user_id": "smoke-full-s1:sim_t01"
+    }
+  ],
+  "wall_s": 291.54
+}

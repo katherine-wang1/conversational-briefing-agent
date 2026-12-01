@@ -10,6 +10,14 @@ needs the frozen tag.
 
 ## Kate: what needs you
 
+**Check in the report draft** (`report/draft.md`, from the drafting agent): (1) robots.txt: the draft
+used to say it's respected, but no robots.txt check exists in the app, so it's flagged; (2) privacy claims
+(no raw audio stored server-side, browser STT sends audio to the browser vendor, export/delete
+work when deployed); (3) the "98 isolation tests" figure is from the midpoint; (4) citations marked
+`[verify]` (Sharma et al. 2024, RecAgent, AgentDojo, LoCoMo, Rashkin et al. 2023, MemoryBank) and the
+new ones listed at the end of its Related Work; (5) whether Safety/Ethics counts toward the 8 pages;
+(6) wording on the newsroom choice (D1); (7) model training cutoffs vs the evaluation days.
+
 Before the freeze (any time now):
 
 - [ ] PR-1 Mentor feedback on the midway report: anything about evaluation to build in?
@@ -36,21 +44,21 @@ After the freeze:
 | EP-1 | Rebuild Nov 16–30 + collect live days daily to Dec 6, into `eval/days/` (gzip, committed); per-day count table | Claude | before | doing | `eval/days/` (Nov 16–30 rebuilt, Dec 1 live; README with counts; no arXiv: API 403 from the cloud), `scripts/collect_eval_days.sh`. Live days Dec 2–6 still to collect |
 | EP-2 | Real runner adapter `eval/runner/real.py` (in process, no Postgres) | Claude | before | done | `eval/runner/real.py`; `tests/unit/eval/test_real_adapter.py` |
 | EP-3 | Replay tools: date-capped search, fetch date recording | Claude | before | done | `eval/runner/replay_tools.py`; leakage counts in each run summary (`replay`) |
-| EP-4 | One real smoke: 1 user × 1 day, `full` (≈ $0.30); not a result | Claude | before | open | |
-| EP-5 | Graders run on real run records; fix what breaks | Claude | before | open | |
-| EP-6 | Simulator vs voice v6 check | Claude | before | open | |
+| EP-4 | One real smoke: 1 user × 1 day, `full` (≈ $0.30); not a result | Claude | before | done | `docs/smoke/2026-12-01/eval_smoke/results.md` ($0.365; 6 harness bugs found and fixed) |
+| EP-5 | Graders run on real run records; fix what breaks | Claude | before | done | every code grader returns a value on the real record; pre-fetch grader fixed |
+| EP-6 | Simulator vs voice v6 check | Claude | before | doing | tool capture and stale-message fixes done; still to do: cap repeated preference turns in the simulator |
 | EP-7 | Panel: beat coverage, `sim_kate` refresh, 9-user eval panel | Claude | before | done | `sim_kate` calibrated from the Dec 1 memory export; eval panel of 9 in the manifests; panel stays AI-only (E8) |
 | EP-8 | Manifests for dev smoke, tune, test arms | Claude | before | done | `eval/runner/manifests/eval-*.yaml` (tune + `full`, `b1`, `b3`, `b4`, `b5`), `smoke-full.yaml` |
 | EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | open | |
 | EP-10 | Hindsight importance labels from coverage [EV-5] | Claude | before | done | `eval/tasks/coverage_labels.py`; `eval/labels/coverage_ai_2026-11-16_2026-11-29.*` (k=2, 142 important stories in 14 days) |
 | EP-11 | Labelling batches: L1 importance, L2 relevance now; L3 after freeze | Claude | before / after | doing | L1 (50 importance) and L2 (99 relevance pairs) in `eval/labels/items_L*.jsonl`; L3 after the freeze |
-| EP-12 | Measured cost estimate | Claude | after EP-4 | open | |
-| PR-9 | Failure taxonomy from the feedback logs and smoke runs; eval failures get sorted into it | Claude | before | open | |
-| PR-10 | Stats, tables and plots scripts, tested on fake run records | Claude | before | open | |
+| EP-12 | Measured cost estimate | Claude | after EP-4 | done | § Cost estimate (measured) |
+| PR-9 | Failure taxonomy from the feedback logs and smoke runs; eval failures get sorted into it | Claude | before | done | `docs/failure-taxonomy.md` (~45 categories, CSV schema for sorting failures) |
+| PR-10 | Stats, tables and plots scripts, tested on fake run records | Claude | before | done | `eval/analysis/compare_arms.py` (bootstrap CIs, paired Δ vs `full`, cost per user-day) |
 | PR-11 | Shared search cache per day across arms (arms see the same search results) [BR-11] | Claude | before | open | |
 | PR-12 | Freeze checklist: frozen paths and configs, tag names, re-run rules | Claude | before | done | § Freeze checklist below; `scripts/check_freeze.sh` |
 | PR-13 | Latency logging in the live app (voice time to first audio) from Kate's sessions | Claude | before | open | needs a small additive change in `app/agents/voice` — after Kate's voice PR |
-| DL-1 | Report draft: Intro, Related Work (refresh 2025–26), Environment & Data, Methods, architecture figure, Safety & Ethics, AI-use disclosure facts; Results outline | Claude | before | open | `report/` |
+| DL-1 | Report draft: Intro, Related Work (refresh 2025–26), Environment & Data, Methods, architecture figure, Safety & Ethics, AI-use disclosure facts; Results outline | Claude | before | doing | `report/draft.md`: all sections but Results/Discussion drafted; to-verify list below |
 | DL-2 | Demo: deploy [DEMO-1], 3-minute script, seeded demo account, fallback (pre-rendered brief, backup video, offline plan) | both | before | open | |
 | DL-3 | README quick-start checked from a clean clone; tag submitted commit [DEMO-4] | both | after | open | |
 | RUN-1 | Tag `eval-v1`; newsroom digests over all days | Claude | after | open | |
@@ -60,6 +68,10 @@ After the freeze:
 | RUN-5 | Results and Discussion written | both | after | open | |
 
 Progress notes (newest first):
+
+- 2026-12-01, later: first real run passed (EP-4; $0.365). Report draft and failure taxonomy merged
+  (DL-1, PR-9). Arm comparison script works on real records (PR-10). Measured cost: ~$47 for the
+  whole evaluation (§ Cost estimate).
 
 - 2026-12-01 late: adapter, replay tools, days, labels, labelling batches, manifests and freeze
   checklist done (see rows). Found and fixed on the way: the simulator read the brief's own queued
@@ -245,18 +257,22 @@ If something must change after the freeze (a crash, a wrong config): fix it, tag
 | E9 | Simulator and judge roles on OpenRouter (Haiku), moved off Tinker in `config/models.yaml` | OpenRouter-only rule; no Tinker key in the cloud |
 | E10 | Newsroom at 14:00 UTC, briefs at 15:00 UTC (7 am Pacific) for every simulated user (`brief_time_utc` in the manifest) | Matches the collection time; profiles' 07:00 would be before the news |
 
-## Cost estimate (to be replaced by EP-12's measured numbers)
+## Cost estimate (measured, EP-12)
+
+From the smoke run (`docs/smoke/2026-12-01/eval_smoke/`): `full` costs **$0.10 per user-day** (agent
+$0.096 + simulator $0.004); the newsroom costs **~$0.105 per day for the AI beat** (editor $0.09 + notes).
 
 | Item | Estimate |
 |---|---|
-| Newsroom + story notes, ~20 days × 3 beats | ~$5 |
-| `full`: 9 users × ~15 days × ~$0.15 (brief + session + simulator + memory) | ~$20 |
-| `b1` (~$0.12), `b5` (~$0.05) per user-day | ~$16 + ~$7 |
-| `b3`, `b4` (C5 onward / sessions only) | ~$8 |
-| Judges, injection run, tune-day runs | ~$8 |
-| **Total** | **~$60–65** (OpenRouter course credits: $200) |
-
-Cuts if needed: 10 test days instead of 15, 6 users instead of 9, `b3` on half the days.
+| Newsroom + notes, AI beat, 15 days (tune + test), shared by all arms | ~$1.6 |
+| Tune slice: `full`, 9 users × 5 days | ~$4.5 |
+| `full`: 9 users × 10 test days | ~$9 |
+| `b1` (no C1–C4 scoring calls, same writer) | ~$8 |
+| `b5` naive (one call + search) | ~$3 |
+| `b3` (re-runs C1–C8 until score reuse is wired) | ~$9 |
+| `b4` (sessions only) | ~$2 |
+| Judges (faithfulness, QA, relevance) on Haiku, injection run | ~$10 |
+| **Total** | **~$47** (OpenRouter course credits $200); +~$30 for a second `full` seed or 5 more live days |
 
 ## Risks
 
