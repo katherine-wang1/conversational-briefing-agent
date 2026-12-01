@@ -259,6 +259,9 @@ async def test_b5_naive_pipeline():
     assert script.sentences[-1].kind == "outro"
     assert packs[0].passages[0].passage_id == story.cites[0]
     assert script.arm == "b5_naive"
+    # no pool or ranking in the naive arm: the stored set is the brief
+    assert [s.story_ref for s in trace.story_set.stories] == [s.story_ref for s in script.stories]
+    assert all(s.in_brief for s in trace.story_set.stories)
 
 
 async def test_b5_naive_respects_search_cap():
@@ -350,8 +353,10 @@ async def test_answered_followups_open_the_brief():
     script, packs, *_ = await run(
         open_questions=[q, q_open], client=FakeModelClient(handlers(**{"cos.plan": plan}))
     )
-    assert [s.kind for s in script.sentences[:2]] == ["intro", "followup_answer"]
-    assert script.sentences[1].cites == ["fq:0-20"]
+    # greeting, the code-built rundown, then the answers before any story
+    assert [s.kind for s in script.sentences[:3]] == ["intro", "intro", "followup_answer"]
+    assert script.sentences[1].text.startswith("You have six stories today")
+    assert script.sentences[2].cites == ["fq:0-20"]
     assert any(pk.story_ref == "followup:q1" for pk in packs)
     assert "Who funds Hooli?" in seen[0]  # open questions feed personal search
 

@@ -43,7 +43,9 @@ npm run check        # all of the above except e2e:prod
 | `src/audio/mediaSession.ts` | AirPods / headphone / lock-screen controls → interrupt |
 | `src/session/conversation.ts` | The client state machine: play, interrupt, listen, send, answer, resume (stage 1 and 2) |
 | `src/session/socket.ts` | `/ws/session/{id}` with hello on (re)connect and backoff |
-| `src/screens/*` | Login, Onboarding, Today, History, Memory, Open questions, Settings; `components/RatingSheet` |
+| `src/screens/Today.tsx` | The drive screen: the whole screen is one tap target; `components/Orb` and `components/Companion` ("The Daily") carry the state (`talkView.ts`). Pull down from the top edge for the menu |
+| `src/screens/*` | Menu (today's stories + links), Brief (transcript, sources, skip/next/speed, type a question, end), Login, Onboarding, History, Memory, Open questions, Settings; `components/RatingSheet` |
+| `src/session/today.ts` | Today's brief, polled once and shared by the drive screen, menu and brief page |
 | `mock/` | Mock backend: REST (TDD §11), WebSocket protocol, fake MP3 "TTS" |
 | `e2e/smoke.mjs` | Playwright smoke test |
 

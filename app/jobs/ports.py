@@ -67,6 +67,7 @@ class AgentPorts(Protocol):
         flags: Any,
         model_client: ModelClient | None,
         tools: dict[str, Any],
+        note_store: Any = None,
     ) -> tuple[BriefScript, list[SourcePack], Any]: ...
 
     async def memory_update(
@@ -79,6 +80,7 @@ class AgentPorts(Protocol):
         prior_sessions: list[SessionOutcome] = (),  # type: ignore[assignment]
         now: datetime | None = None,
         job_id: str | None = None,
+        suppressed: list[str] = (),  # type: ignore[assignment]  # labels explicitly removed recently
     ) -> tuple[MemorySnapshot, MemoryUpdateReport | None]: ...
 
     async def extract_onboarding(
@@ -124,7 +126,7 @@ class StubAgents:
         return digest, {"stub": True}
 
     async def run_cos_daily(
-        self, user_ctx, digests, memory, history, open_questions, flags, model_client, tools
+        self, user_ctx, digests, memory, history, open_questions, flags, model_client, tools, note_store=None
     ):  # noqa: ANN001,E501
         entries = sorted((e for d in digests for e in d.entries), key=lambda e: -e.importance)[:4]
         local_date: date = user_ctx["local_date"]
@@ -267,7 +269,7 @@ class RealAgents:
         )
 
     async def run_cos_daily(
-        self, user_ctx, digests, memory, history, open_questions, flags, model_client, tools
+        self, user_ctx, digests, memory, history, open_questions, flags, model_client, tools, note_store=None
     ):  # noqa: ANN001
         uc = user_context(user_ctx)
         script, packs, trace = await self.cos.run_cos_daily(
@@ -279,11 +281,12 @@ class RealAgents:
             _experiment(uc.arm, flags),
             self._need(model_client),
             tools,
+            note_store=note_store,
         )
         return script, packs, trace
 
     async def memory_update(
-        self, memory, session, flags, model_client, *, prior_sessions=(), now=None, job_id=None
+        self, memory, session, flags, model_client, *, prior_sessions=(), now=None, job_id=None, suppressed=()
     ):  # noqa: ANN001
         new, report, _proposal, _trace = await self.memory.update_memory_after_session(
             memory,
@@ -294,6 +297,7 @@ class RealAgents:
             now=now or datetime.now(UTC),
             run_id=memory.run_id,
             job_id=job_id,
+            suppressed=list(suppressed),
         )
         return new, report
 

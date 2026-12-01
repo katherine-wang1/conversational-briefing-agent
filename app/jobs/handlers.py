@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
+from app.agents.memory.edit import recently_removed_labels
+from app.common.concurrency import gather_bounded, limit_for
 from app.config import loader
 from app.contracts.brief import BriefScript
 from app.contracts.digest import Digest, DigestEntry, StoryFeatures
@@ -143,6 +145,31 @@ async def save_digest(s: Any, digest: Digest) -> None:
         )
 
 
+async def collect_observations(
+    deps: Deps, ctx: Any, beat_id: str, sources: list[Any], at: datetime
+) -> list[HeadlineObservation]:
+    """N1: call every headline source of the beat (bounded concurrency), merged in config order.
+
+    A source that returns an error result is logged and skipped. A source that raises still fails the
+    job (as the sequential loop did), after the other sources have finished.
+    """
+    tool = deps.tools["headline_source"]
+    results = await gather_bounded(
+        [lambda src=src: tool(ctx, source_id=src.id, at=at) for src in sources],
+        limit_for("headline_sources"),
+        return_exceptions=True,
+    )
+    observations: list[HeadlineObservation] = []
+    for src, r in zip(sources, results, strict=True):
+        if isinstance(r, BaseException):
+            raise r
+        if r.ok:
+            observations.extend(r.data.observations)
+        else:
+            log.warning("newsroom %s: source %s skipped: %s", beat_id, src.id, r.error)
+    return observations
+
+
 @handler("newsroom_run")
 async def newsroom_run(deps: Deps, job: Job) -> None:
     beat_id = job.payload["beat"]
@@ -154,13 +181,7 @@ async def newsroom_run(deps: Deps, job: Job) -> None:
     async with deps.db.system_scope() as s:
         await s.newsroom_runs.insert(id=run_row_id, beat=beat_id, at=at, status="running")
     ctx = deps.tool_ctx(budget=budget_for("newsroom_run"), job_id=job.id, role="newsroom")
-    observations: list[HeadlineObservation] = []
-    for src in beat.headline_sources:
-        r = await deps.tools["headline_source"](ctx, source_id=src.id, at=at)
-        if r.ok:
-            observations.extend(r.data.observations)
-        else:
-            log.warning("newsroom %s: source %s skipped: %s", beat_id, src.id, r.error)
+    observations = await collect_observations(deps, ctx, beat_id, beat.headline_sources, at)
     if not observations:
         # Don't publish an empty digest over the last good one (e.g. source adapters not wired yet).
         async with deps.db.system_scope() as s:
@@ -168,8 +189,8 @@ async def newsroom_run(deps: Deps, job: Job) -> None:
         log.warning("newsroom %s at %s: no observations from any source; digest not updated", beat_id, at)
         return
     async with deps.db.system_scope() as s:
-        for o in observations:
-            await s.headline_observations.insert(id=new_id("ob"), **o.model_dump())
+        rows = [{"id": new_id("ob"), **o.model_dump()} for o in observations]
+        await s.headline_observations.insert_many(rows)
         history = await newsroom_history(s, beat_id, at)
         prev = await s.digests.latest(beat_id, at, real_only=_real(deps))
     digest, trace = await deps.ports.run_newsroom(
@@ -189,6 +210,42 @@ async def newsroom_run(deps: Deps, job: Job) -> None:
         await s.newsroom_runs.update(
             run_row_id, status="done", trace_uri=save_trace(deps, "newsroom", digest.digest_id, trace)
         )
+    await write_digest_notes(deps, digest, job_id=str(job.id))
+
+
+async def write_digest_notes(deps: Deps, digest: Digest, *, job_id: str | None = None) -> int:
+    """Shared story notes for the new digest (`story_notes` in config/agent.yaml), stored in `story_notes`.
+
+    Skipped without a model client (no key: the quick start still works) or with placeholder agents. A
+    failure is logged and never fails the newsroom job: the digest is already saved. Returns notes stored.
+    """
+    from app.agents.newsroom.note_store import DbNoteStore
+    from app.agents.newsroom.notes import StoryNotesSettings, write_story_notes
+
+    st = StoryNotesSettings.from_config()
+    if not st.enabled:
+        return 0
+    if deps.model_client is None or not _real(deps):
+        log.info("story notes for %s skipped: no model client configured", digest.digest_id)
+        return 0
+    store = DbNoteStore(deps.db, run_id=digest.run_id)
+    try:
+        run = await write_story_notes(
+            digest,
+            deps.model_client,
+            deps.tools,
+            settings=st,
+            now=deps.clock(),
+            job_id=job_id,
+            existing=store,
+        )
+        n = await store.put_many(run.notes)
+    except Exception:
+        log.exception("story notes for %s failed; digest kept without notes", digest.digest_id)
+        return 0
+    save_trace(deps, "notes", digest.digest_id, run.trace)
+    log.info("story notes for %s: %s", digest.digest_id, run.summary())
+    return n
 
 
 # ---- chief of staff -------------------------------------------------------------------------------------
@@ -275,6 +332,15 @@ async def wait_for_news(deps: Deps, uid: UUID) -> None:
         waited += NEWS_POLL_S
 
 
+def _cos_note_store(deps: Deps, uid: Any) -> Any:
+    """Shared story notes for the brief writer (read in the user's scope); None if unavailable."""
+    try:
+        from app.agents.newsroom.note_store import DbNoteStore
+    except ImportError:
+        return None
+    return DbNoteStore(deps.db, uid, run_id="live")
+
+
 @handler("cos_daily")
 async def cos_daily(deps: Deps, job: Job) -> None:
     uid = _need_user(job)
@@ -318,8 +384,12 @@ async def cos_daily(deps: Deps, job: Job) -> None:
         flags_for(arm),
         deps.model_client,
         deps.tools,
+        note_store=_cos_note_store(deps, uid),
     )
     script = script.model_copy(update={"brief_id": brief_id, "user_id": str(uid)})
+    story_set = getattr(trace, "story_set", None)  # UserStorySet from the real agent; None from stubs
+    if story_set is not None:
+        story_set = story_set.model_copy(update={"brief_id": brief_id, "user_id": str(uid)})
     async with deps.db.user_scope(uid) as s:
         await s.briefs.upsert(
             conflict=("user_id", "run_id", "local_date", "arm"),
@@ -328,6 +398,7 @@ async def cos_daily(deps: Deps, job: Job) -> None:
             arm=arm,
             status="rendering",
             script=script,
+            story_set=story_set,
             trace_uri=save_trace(deps, "cos", brief_id, trace),
         )
         for p in packs:
@@ -370,6 +441,7 @@ async def memory_update(deps: Deps, job: Job) -> None:
         record, brief = got
         memory = await load_memory(s, deps.clock().date())
         prior = await prior_outcomes(s, sid)
+        suppressed = await recently_removed_labels(s, deps.clock())
     new_memory, report = await deps.ports.memory_update(
         memory,
         record,
@@ -378,6 +450,7 @@ async def memory_update(deps: Deps, job: Job) -> None:
         prior_sessions=prior,
         now=deps.clock(),
         job_id=str(job.id),
+        suppressed=suppressed,
     )
     async with deps.db.user_scope(uid) as s:
         await save_memory(s, new_memory)

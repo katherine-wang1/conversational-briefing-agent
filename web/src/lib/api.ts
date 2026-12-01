@@ -1,5 +1,10 @@
 import type {
+  FeedbackCreated,
+  FeedbackItem,
+  FeedbackRequest,
   HistoryItem,
+  InterestChange,
+  InterestProposal,
   Me,
   OnboardingRequest,
   OpenQuestion,
@@ -18,6 +23,7 @@ import {
   questionFromApi,
   questionsFromApi,
   turnsFromApi,
+  unwrapList,
 } from "./normalize";
 
 export class ApiError extends Error {
@@ -72,6 +78,19 @@ export const api = {
     request<Interest>("PATCH", `/api/memory/interests/${encodeURIComponent(id)}`, patch),
   deleteInterest: (id: string) =>
     request<void>("DELETE", `/api/memory/interests/${encodeURIComponent(id)}`),
+  /** Turn "drop robotics, more on enterprise AI" into proposed changes. Nothing is saved. */
+  proposeInterestChanges: async (text: string): Promise<InterestProposal> => {
+    const raw = await request<Partial<InterestProposal> | null>("POST", "/api/memory/interests/propose", {
+      text: text.trim(),
+    });
+    const out: InterestProposal = { changes: Array.isArray(raw?.changes) ? raw.changes : [], summary: raw?.summary ?? "" };
+    if (raw?.error) out.error = raw.error;
+    return out;
+  },
+  /** Apply (possibly trimmed) proposed changes, sent back exactly as propose returned them;
+   * returns the updated interests (the response is `{interests, applied}`). */
+  applyInterestChanges: async (changes: InterestChange[]): Promise<Interest[]> =>
+    interestsFromApi(await request<unknown>("POST", "/api/memory/interests/apply", { changes })),
   questions: async (): Promise<OpenQuestion[]> => questionsFromApi(await request<unknown>("GET", "/api/questions")),
   dismissQuestion: async (id: string): Promise<OpenQuestion> =>
     questionFromApi(
@@ -80,7 +99,34 @@ export const api = {
       }),
     ),
   rate: (body: RatingRequest) => request<void>("POST", "/api/ratings", body),
+  /** A 404 means the given brief or session no longer exists for the user (e.g. the brief was
+   * rebuilt): retry once without them, so the server attaches the latest brief and nothing is lost. */
+  postFeedback: async (req: FeedbackRequest): Promise<FeedbackCreated> => {
+    const body = feedbackBody(req);
+    try {
+      return await request<FeedbackCreated>("POST", "/api/feedback", body);
+    } catch (err) {
+      if (!(err instanceof ApiError) || err.status !== 404 || (!body.brief_id && !body.session_id)) throw err;
+      return request<FeedbackCreated>("POST", "/api/feedback", { ...body, brief_id: undefined, session_id: undefined });
+    }
+  },
+  /** The user's feedback, newest first; only one brief's when `briefId` is given. */
+  listFeedback: async (briefId?: string | null): Promise<FeedbackItem[]> =>
+    unwrapList<FeedbackItem>(
+      await request<unknown>("GET", `/api/feedback${briefId ? `?brief_id=${encodeURIComponent(briefId)}` : ""}`),
+      "feedback",
+    ),
 };
+
+/** POST /api/feedback body: text trimmed, optional ids left out when unknown (the server then
+ * attaches the user's latest brief). */
+export function feedbackBody(req: FeedbackRequest): FeedbackRequest {
+  const body: FeedbackRequest = { text: req.text.trim(), source: req.source, moment: req.moment };
+  if (req.brief_id) body.brief_id = req.brief_id;
+  if (req.session_id) body.session_id = req.session_id;
+  if (req.story_ref) body.story_ref = req.story_ref;
+  return body;
+}
 
 /** Resolve the WebSocket URL from POST /api/sessions. Browsers can't set headers on a WebSocket,
  * so the bearer token goes in the `token` query parameter.

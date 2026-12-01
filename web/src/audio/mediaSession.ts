@@ -2,7 +2,8 @@
  * Media Session wiring: AirPods squeeze / headphone button / lock-screen controls.
  *
  * iOS sends `pause` while our element is playing and `play` while it is paused, so:
- *   pause (brief or answer playing)  -> interrupt (open the mic)
+ *   pause / stop                     -> the stop control (brief paused, answer stopped)
+ *   play  after a stop               -> resume the brief
  *   play  while listening            -> "done talking" (end the utterance now)
  *   play  otherwise                  -> interrupt (talk) if a session is live
  *   nexttrack                        -> next story

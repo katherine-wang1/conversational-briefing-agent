@@ -111,6 +111,9 @@ async function main() {
     await scenarioSilero(browser, base);
     await scenarioBargeIn(browser, base);
     await scenarioRating(browser, base);
+    await scenarioFeedback(browser, base);
+    await scenarioStop(browser, base);
+    await scenarioMemoryEdit(browser, base);
     await scenarioLiveLog(browser, base);
     validateFramesWithPydantic(await (await fetch(`http://localhost:${MOCK_PORT}/__mock/log`)).json());
   } finally {
@@ -153,6 +156,10 @@ async function startAndPlay(page, minSegment = 1) {
   );
 }
 
+const goto = (page, route) => page.evaluate((r) => (window.location.hash = `/${r}`), route);
+const transcriptHas = (page, text) =>
+  page.waitForFunction((t) => window.__conv.state.get().transcript.some((l) => l.text.includes(t)), text, { timeout: 15000 });
+
 async function tapTalk(page) {
   // pointerdown is what interrupts; a real tap also clicks.
   await page.getByTestId("talk").click();
@@ -165,7 +172,7 @@ async function scenarioBrowserStt(browser, base) {
   check("brief audio is playing on the single audio element", await conv(page, "!c.out.el.paused && c.out.owner === 'brief'"));
   const rate = await conv(page, "({r: c.out.el.playbackRate, p: c.out.el.preservesPitch, seg: c.state.get().segmentIndex})");
   check("brief plays at the default 1.2x with pitch preserved, after segment changes", rate.r === 1.2 && rate.p === true, JSON.stringify(rate));
-  check("talk button offers 'Tap to talk' while playing", (await page.getByTestId("interrupt-btn").textContent()) === "Tap to talk");
+  check("the drive screen says 'Tap to ask a question' while playing", (await page.getByTestId("talk").getAttribute("aria-label")) === "Tap to ask a question");
   await page.waitForTimeout(2200);
   const playbacks = (await frames(page)).filter((f) => f.dir === "out" && f.msg.type === "playback");
   check("playback reported (segment changes + every 2 s)", playbacks.length >= 3, `${playbacks.length} frames`);
@@ -200,8 +207,10 @@ async function scenarioBrowserStt(browser, base) {
   check("answer audio plays through the queue", await conv(page, "c.out.owner === 'answer' && !c.out.el.paused"));
   const latency = await conv(page, "c.state.get().lastLatencyMs");
   check("end-of-speech -> first answer audio measured", typeof latency === "number", `${latency} ms against mock`);
+  await transcriptHas(page, "Halden Ventures");
+  await goto(page, "brief");
   await page.waitForFunction(() => document.querySelector('[data-testid="transcript"]')?.textContent.includes("Halden Ventures"));
-  check("agent transcript shown with citations", (await page.locator(".cite").count()) > 0);
+  check("agent transcript shown with citations (brief page)", (await page.locator(".cite").count()) > 0);
   const cite = await page.locator("a.cite").first().evaluate((a) => ({ text: a.textContent, href: a.href }));
   check(
     "citations show the source name with a link, not a passage id",
@@ -209,6 +218,8 @@ async function scenarioBrowserStt(browser, base) {
     JSON.stringify(cite),
   );
   check("answer audio plays at the same speed", await conv(page, "c.out.el.playbackRate === 1.2"));
+  await goto(page, "today");
+  await page.getByTestId("talk").waitFor();
 
   await waitPhase(page, "playing", 15000);
   const segAfter = await conv(page, "c.state.get().segmentIndex");
@@ -227,27 +238,32 @@ async function scenarioBrowserStt(browser, base) {
   const answerIntr = (await frames(page)).filter((f) => f.dir === "out" && f.msg.type === "interrupt").at(-1)?.msg;
   check("answer interrupt sends segment_id null", answerIntr?.segment_id === null, JSON.stringify(answerIntr));
   await waitPhase(page, "answering", 12000);
-  await page.waitForFunction(() => document.querySelector('[data-testid="transcript"]')?.textContent.includes("arXiv paper"));
+  await transcriptHas(page, "arXiv paper");
   check("second question answered after interrupting the first answer", true);
   await page.waitForFunction(() => window.__conv.state.get().phase !== "answering", null, { timeout: 15000 });
   const endPhase = await phase(page);
   check("after answering an answer-interrupt, client returns to paused/open floor", ["paused", "open_floor", "playing"].includes(endPhase), endPhase);
 
   // Skip / next controls.
-  if (endPhase === "paused") await page.getByRole("button", { name: "Back to the brief" }).click();
+  await goto(page, "brief");
+  if (endPhase === "paused") await page.getByRole("button", { name: "Resume the brief" }).click();
   await waitPhase(page, "playing");
   const before = await conv(page, "c.state.get().storyRef");
   await page.getByTestId("skip").click();
   await page.waitForTimeout(300);
   const after = await conv(page, "c.state.get().storyRef");
   check("skip jumps to the next story", before !== after, `${before} -> ${after}`);
+  await goto(page, "today");
 
-  // Media Session: AirPods/headphone "pause" maps to interrupt.
-  await page.evaluate(() => window.__conv.interrupt("media"));
-  check("media-session pause handler path interrupts", (await phase(page)) === "listening");
+  // Media Session: AirPods/headphone "pause" is the stop control; "play" then resumes.
+  await page.evaluate(() => window.__conv.mediaPause());
+  const mp = await conv(page, "({phase: c.state.get().phase, held: c.state.get().held, paused: c.out.el.paused})");
+  check("media-session pause stops like the stop control (paused, held)", mp.phase === "paused" && mp.held && mp.paused, JSON.stringify(mp));
+  await page.evaluate(() => window.__conv.mediaPlay());
+  await waitPhase(page, "playing");
+  check("media-session play resumes the brief", true);
   const hasHandlers = await page.evaluate(() => "mediaSession" in navigator);
   check("Media Session API available in Chromium", hasHandlers);
-  await waitPhase(page, "thinking", 8000);
   await page.context().close();
 }
 
@@ -255,8 +271,8 @@ async function scenarioServerStt(browser, base) {
   console.log("\n[2] server STT: utterance_audio (MediaRecorder webm/opus)");
   const page = await newPage(browser, base, "?vad=energy&stt=server");
   await startAndPlay(page, 1);
-  await page.getByTestId("interrupt-btn").click(); // the "Tap to talk" pill
-  check("the 'Tap to talk' pill interrupts", (await phase(page)) === "listening");
+  await tapTalk(page);
+  check("tapping the drive screen interrupts", (await phase(page)) === "listening");
   await waitPhase(page, "thinking", 10000);
   await page.waitForFunction(
     () => window.__conv.frames.some((f) => f.dir === "out" && f.msg.type === "utterance_audio"),
@@ -266,7 +282,7 @@ async function scenarioServerStt(browser, base) {
   const ua = (await frames(page)).find((f) => f.msg.type === "utterance_audio")?.msg;
   check("utterance_audio sent", !!ua && ua.format === "webm/opus", ua?.format);
   check("no webkitSpeechRecognition used in server mode", !(await page.evaluate("window.__sttStarts")));
-  await page.waitForFunction(() => document.querySelector('[data-testid="transcript"]')?.textContent.includes("(server STT)"));
+  await transcriptHas(page, "(server STT)");
   check("server-transcribed text replaces the pending user line", true);
   await waitPhase(page, "playing", 15000);
   check("brief resumed after server-STT answer", true);
@@ -316,6 +332,7 @@ async function scenarioRating(browser, base) {
   console.log("\n[5] end session -> rating sheet");
   const page = await newPage(browser, base, "?vad=energy");
   await startAndPlay(page, 0);
+  await goto(page, "brief");
   await page.getByTestId("end").click();
   await page.getByTestId("rating-sheet").waitFor();
   await page.getByRole("radio", { name: "4" }).first().click();
@@ -323,6 +340,250 @@ async function scenarioRating(browser, base) {
   await page.waitForSelector('[data-testid="rating-sheet"]', { state: "detached" });
   const ratings = await (await fetch(`http://localhost:${MOCK_PORT}/__mock/ratings`)).json();
   check("rating posted", ratings.length === 1 && ratings[0].usefulness === 4, JSON.stringify(ratings[0]));
+  await page.context().close();
+}
+
+/** Wait for the feedback sheet's confirmation; on an error line, fail with its text. */
+async function waitSent(page) {
+  await page.waitForSelector('[data-testid="feedback-sent"], [data-testid="feedback-sheet"] [role="alert"]', { timeout: 10000 });
+  const err = page.locator('[data-testid="feedback-sheet"] [role="alert"]');
+  if (await err.count()) throw new Error(`feedback send failed: ${await err.textContent()}`);
+}
+
+async function scenarioFeedback(browser, base) {
+  console.log("\n[5b] feedback: sheet from the drive screen, the menu, the brief-end cue and the rating sheet");
+  const mockFeedback = async () => (await fetch(`http://localhost:${MOCK_PORT}/__mock/feedback`)).json();
+  const headers = { Authorization: "Bearer dev" };
+  const { brief_id: briefId } = await (await fetch(`http://localhost:${MOCK_PORT}/api/briefs/today`, { headers })).json();
+  const page = await newPage(browser, base, "?vad=energy");
+  await startAndPlay(page, 1);
+  const framesBefore = (await frames(page)).filter((f) => f.dir === "out" && f.msg.type !== "playback").length;
+  const storyRef = await conv(page, "c.state.get().storyRef");
+  await page.getByTestId("feedback-btn").click();
+  await page.getByTestId("feedback-sheet").waitFor();
+  const held = await conv(page, "({phase: c.state.get().phase, held: c.state.get().held, paused: c.out.el.paused})");
+  check("opening the sheet pauses the brief locally (held, audio paused)", held.phase === "paused" && held.held && held.paused, JSON.stringify(held));
+  await page.getByTestId("feedback-text").fill("The transitions felt forced");
+  await page.getByTestId("feedback-send").click();
+  await waitSent(page);
+  check("send shows 'Got it, thanks'", (await page.getByTestId("feedback-sent").textContent()) === "Got it, thanks.");
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  let fb = await mockFeedback();
+  const sid = await conv(page, "c.state.get().sessionId");
+  check(
+    "feedback posted: typed, anytime, with brief, session and current story",
+    fb.length === 1 &&
+      fb[0].text === "The transitions felt forced" &&
+      fb[0].source === "typed" &&
+      fb[0].moment === "anytime" &&
+      fb[0].brief_id === briefId &&
+      fb[0].session_id === sid &&
+      fb[0].story_ref === storyRef &&
+      fb[0].topic === "brief_writing",
+    JSON.stringify(fb[0]),
+  );
+  const framesAfter = (await frames(page)).filter((f) => f.dir === "out" && f.msg.type !== "playback").length;
+  check("nothing was sent to the voice session while the sheet was open", framesAfter === framesBefore, `${framesBefore} -> ${framesAfter}`);
+  await page.waitForTimeout(1200);
+  check("after closing, the brief stays paused until the listener resumes", (await phase(page)) === "paused");
+  await page.getByRole("button", { name: "Resume the brief" }).click();
+  await waitPhase(page, "playing");
+  check("Resume the brief plays again", true);
+
+  // Menu entry, speech-to-text path.
+  await goto(page, "menu");
+  await page.getByTestId("menu-feedback").click();
+  await page.getByTestId("feedback-sheet").waitFor();
+  await page.evaluate(() => (window.__sttText = "the answers were too long"));
+  await page.getByTestId("feedback-mic").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="feedback-text"]')?.value === "who funded", null, { timeout: 5000 });
+  check("the live transcript shows in the text field", true);
+  await page.getByTestId("feedback-mic").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="feedback-text"]')?.value === "the answers were too long", null, { timeout: 5000 });
+  await page.getByTestId("feedback-send").click();
+  await waitSent(page);
+  fb = await mockFeedback();
+  check("spoken feedback is sent as source 'button'", fb.at(-1)?.source === "button" && fb.at(-1)?.text === "the answers were too long", JSON.stringify(fb.at(-1)));
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  await page.getByTestId("menu-feedback").click();
+  await page.getByTestId("feedback-text").fill("not this");
+  await page.getByTestId("feedback-cancel").click();
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  check("Cancel closes without sending", (await mockFeedback()).length === fb.length);
+  await goto(page, "today");
+
+  // Brief end: the visual cue (once per brief).
+  await page.getByTestId("talk").waitFor();
+  await page.evaluate(() => window.__conv.jumpTo(window.__conv.player.segments.length - 1));
+  await waitPhase(page, "open_floor", 20000);
+  await page.getByTestId("feedback-cue").waitFor({ timeout: 5000 });
+  check("brief end shows the 'How was today's brief?' cue", (await page.getByTestId("feedback-cue").textContent()).includes("How was today's brief?"));
+  const remembered = JSON.parse((await page.evaluate(() => localStorage.getItem("briefing.feedbackCue"))) ?? "[]");
+  check("the cue is remembered for this brief", remembered.includes(briefId), JSON.stringify(remembered));
+  await page.getByTestId("feedback-cue").getByRole("button", { name: "How was today's brief?" }).click();
+  check("the cue opens the sheet with moment brief_end", (await page.getByTestId("feedback-sheet").getAttribute("data-moment")) === "brief_end");
+  await page.getByTestId("feedback-cancel").click();
+  check("the cue does not come back after it was used", (await page.getByTestId("feedback-cue").count()) === 0);
+
+  // End -> rating sheet -> feedback with moment session_end.
+  await goto(page, "brief");
+  await page.getByTestId("end").click();
+  await page.getByTestId("rating-sheet").waitFor();
+  await page.getByTestId("rating-feedback").click();
+  await page.getByTestId("feedback-sheet").waitFor();
+  await page.getByTestId("feedback-text").fill("Good session overall");
+  await page.getByTestId("feedback-send").click();
+  await page.waitForSelector('[data-testid="feedback-sheet"]', { state: "detached" });
+  fb = await mockFeedback();
+  check("rating sheet offers feedback with moment session_end", fb.at(-1)?.moment === "session_end", JSON.stringify(fb.at(-1)));
+  check("the rating sheet is still there afterwards", await page.getByTestId("rating-sheet").isVisible());
+  await page.context().close();
+}
+
+const sentFrames = async (page) => (await frames(page)).filter((f) => f.dir === "out" && f.msg.type !== "playback");
+const held = (page) => conv(page, "({phase: c.state.get().phase, held: c.state.get().held, paused: c.out.el.paused})");
+
+async function scenarioStop(browser, base) {
+  console.log("\n[5c] stop control: pause the brief, stop an answer, the menu pauses, Resume, saying 'stop'");
+  const page = await newPage(browser, base, "?vad=energy&stt=browser");
+  await startAndPlay(page, 1);
+  const ctl = page.getByTestId("stop-control");
+  check("the stop control shows while the brief plays", (await ctl.getAttribute("data-action")) === "pause" && (await ctl.getAttribute("aria-label")) === "Pause the brief");
+  let before = (await sentFrames(page)).length;
+  await ctl.click();
+  let h = await held(page);
+  check("stop pauses the brief at once (held, audio paused)", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  check("stopping sends nothing to the voice session", (await sentFrames(page)).length === before);
+  check("the control turns into Resume", (await ctl.getAttribute("data-action")) === "resume" && (await ctl.textContent()) === "Resume");
+  await page.waitForTimeout(1200);
+  check("the brief stays paused (no auto-resume)", (await phase(page)) === "paused");
+  await ctl.click();
+  await waitPhase(page, "playing");
+  check("Resume plays the brief again", (await conv(page, "c.out.owner")) === "brief");
+
+  // Stop an answer mid-sentence; the server's resume_brief must not restart the brief.
+  await page.waitForTimeout(500);
+  await page.evaluate(() => (window.__sttText = "who funded that?"));
+  await tapTalk(page);
+  await waitPhase(page, "answering", 12000);
+  await page.waitForTimeout(150);
+  check("while answering the control says Stop", (await ctl.getAttribute("data-action")) === "stop");
+  await ctl.click();
+  h = await held(page);
+  check("stop silences the answer at once", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  await page.waitForTimeout(1500);
+  check("after stopping an answer the brief does not resume by itself", (await phase(page)) === "paused");
+  await page.getByRole("button", { name: "Resume the brief" }).click();
+  await waitPhase(page, "playing");
+
+  // Opening the menu pauses; coming back offers Resume instead of playing.
+  await page.waitForFunction(() => window.__conv.out.el.currentTime > 0.3 && !window.__conv.out.el.paused);
+  before = (await sentFrames(page)).length;
+  await page.getByTestId("menu-btn").click();
+  await page.getByTestId("menu").waitFor();
+  h = await held(page);
+  check("opening the menu pauses the brief", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  check("pausing for the menu sends nothing to the voice session", (await sentFrames(page)).length === before);
+  await page.waitForTimeout(800);
+  await page.getByTestId("menu-start").click();
+  await page.getByTestId("talk").waitFor();
+  await page.waitForTimeout(600);
+  check("back on the drive screen: still paused, Resume offered", (await phase(page)) === "paused" && (await ctl.getAttribute("data-action")) === "resume");
+  await ctl.click();
+  await waitPhase(page, "playing");
+
+  // An answer playing when the menu opens stops too.
+  await page.evaluate(() => (window.__sttText = "which model held up best?"));
+  await tapTalk(page);
+  await waitPhase(page, "answering", 12000);
+  await goto(page, "settings");
+  await page.waitForTimeout(200);
+  h = await held(page);
+  check("opening another page stops the answer", h.phase === "paused" && h.paused, JSON.stringify(h));
+  await goto(page, "today");
+  await page.getByRole("button", { name: "Resume the brief" }).click();
+  await waitPhase(page, "playing");
+
+  // The brief page keeps playing and shows the floating control.
+  await goto(page, "brief");
+  await page.getByTestId("stop-float").waitFor();
+  check("the brief page keeps playing, with a floating Pause", (await phase(page)) === "playing");
+  await page.getByTestId("stop-float").click();
+  h = await held(page);
+  check("the floating control pauses the brief", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  await goto(page, "today");
+  await ctl.click();
+  await waitPhase(page, "playing");
+
+  // Saying "stop": taken locally, never sent as a question.
+  await page.waitForTimeout(400);
+  await page.evaluate(() => (window.__sttText = "Stop."));
+  const utterancesBefore = (await sentFrames(page)).filter((f) => f.msg.type === "utterance").length;
+  await tapTalk(page);
+  await page.waitForFunction(() => window.__conv.state.get().phase === "paused", null, { timeout: 10000 });
+  h = await held(page);
+  check("saying 'stop' while listening stops (held, paused)", h.phase === "paused" && h.held, JSON.stringify(h));
+  check("'stop' is not sent as a question", (await sentFrames(page)).filter((f) => f.msg.type === "utterance").length === utterancesBefore);
+  await page.waitForTimeout(1000);
+  check("after a spoken stop the brief stays paused", (await phase(page)) === "paused");
+  await page.context().close();
+}
+
+async function scenarioMemoryEdit(browser, base) {
+  console.log("\n[5d] memory: tell me what to change -> proposed changes -> remove one -> apply");
+  const mockChanges = async () => (await fetch(`http://localhost:${MOCK_PORT}/__mock/interest-changes`)).json();
+  const page = await newPage(browser, base, "?vad=energy");
+  await goto(page, "memory");
+  await page.getByTestId("interest-edit").waitFor();
+  await page.getByTestId("interest").first().waitFor();
+  const labels = () => page.locator('[data-testid="interest"] .interest-label').allTextContents();
+  check("the interest list shows", (await labels()).some((l) => l.includes("grid-scale batteries")));
+
+  // An error keeps the words.
+  await page.getByTestId("interest-edit-text").fill("mock-fail drop batteries");
+  await page.getByTestId("interest-edit-send").click();
+  await page.locator('[data-testid="interest-edit"] [role="alert"]').waitFor();
+  check(
+    "a model failure (200 + error) shows the apology and keeps the words",
+    (await page.getByTestId("interest-edit-text").inputValue()) === "mock-fail drop batteries" &&
+      (await page.locator('[data-testid="interest-edit"] [role="alert"]').textContent()).startsWith("Sorry"),
+  );
+  await page.getByTestId("interest-edit-text").fill("mock-500 drop batteries");
+  await page.getByTestId("interest-edit-send").click();
+  await page.locator('[data-testid="interest-edit"] [role="alert"]', { hasText: "(500)" }).waitFor();
+  check("a server error keeps the words and shows an error", (await page.getByTestId("interest-edit-text").inputValue()) === "mock-500 drop batteries");
+
+  // Speak it: the live transcript shows in the box.
+  await page.getByTestId("interest-edit-text").fill("");
+  const said = "Drop batteries, more on agent memory, add Enterprise AI startups";
+  await page.evaluate((t) => (window.__sttText = t), said);
+  await page.getByTestId("interest-edit-mic").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="interest-edit-text"]')?.value === "who funded", null, { timeout: 5000 });
+  check("the live transcript shows in the box", true);
+  await page.getByTestId("interest-edit-mic").click();
+  await page.waitForFunction((t) => document.querySelector('[data-testid="interest-edit-text"]')?.value === t, said, { timeout: 5000 });
+  await page.getByTestId("interest-edit-send").click();
+  await page.getByTestId("interest-changes").waitFor();
+  const ops = await page.getByTestId("interest-change").evaluateAll((els) => els.map((e) => e.dataset.op));
+  check("propose shows the before/after changes", JSON.stringify(ops) === JSON.stringify(["remove", "more", "add"]), JSON.stringify(ops));
+  check("the summary is shown", (await page.getByTestId("interest-edit-summary").textContent()).startsWith("I'll drop grid-scale batteries"));
+  check("weights read as words", (await page.getByTestId("interest-change").nth(1).locator(".change-weights").textContent()).includes("high"));
+  check("nothing is saved before Apply", (await mockChanges()).length === 0);
+  await page.getByTestId("interest-change-remove").nth(1).click();
+  check("a change can be removed", (await page.getByTestId("interest-change").count()) === 2);
+  await page.getByTestId("interest-edit-apply").click();
+  await page.getByTestId("interest-edit-done").waitFor();
+  const applied = await mockChanges();
+  check("apply sends only the kept changes", JSON.stringify(applied.map((c) => c.op)) === JSON.stringify(["remove", "add"]), JSON.stringify(applied.map((c) => c.op)));
+  const after = await labels();
+  check("the list refreshes: batteries gone, new interest added", !after.some((l) => l.includes("batteries")) && after.some((l) => l.includes("Enterprise AI startups")), JSON.stringify(after));
+
+  // Cancel discards.
+  await page.getByTestId("interest-edit-text").fill("unpin agent memory");
+  await page.getByTestId("interest-edit-send").click();
+  await page.getByTestId("interest-changes").waitFor();
+  await page.getByTestId("interest-edit-cancel").click();
+  check("Cancel discards the proposal", (await page.getByTestId("interest-changes").count()) === 0 && (await mockChanges()).length === 2);
   await page.context().close();
 }
 
@@ -348,7 +609,7 @@ async function scenarioLiveLog(browser, base) {
   await page.goto(`${base}/?vad=energy#/today`);
   await page.waitForSelector('[data-phase="ready"]', { timeout: 15000 });
   await page.getByTestId("livelog").waitFor();
-  const [player, panel] = await Promise.all([page.locator(".today").boundingBox(), page.getByTestId("livelog").boundingBox()]);
+  const [player, panel] = await Promise.all([page.locator(".drive").boundingBox(), page.getByTestId("livelog").boundingBox()]);
   check("desktop: the log is a side panel next to the player", panel.x >= player.x + player.width - 1 && panel.height > 300, `${JSON.stringify(player)} ${JSON.stringify(panel)}`);
   await startAndPlay(page, 1);
   check("playback at the chosen 1.3x", await conv(page, "c.out.el.playbackRate === 1.3"));

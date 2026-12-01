@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { OpenQuestion } from "../contracts/api";
 import { api } from "../lib/api";
+import { ErrorLine, Page } from "../components/Page";
 
 export function Questions() {
   const [items, setItems] = useState<OpenQuestion[] | null>(null);
@@ -22,25 +23,25 @@ export function Questions() {
   const visible = items?.filter((q) => q.status !== "dismissed") ?? [];
 
   return (
-    <div className="page">
-      <h1>Open questions</h1>
-      <p className="muted small">Things you asked that I'm still looking into. Answers come in your next brief.</p>
-      {error && <div className="banner error">{error}</div>}
-      {items && visible.length === 0 && <p className="muted">No open questions.</p>}
-      {visible.map((q) => (
-        <div key={q.id} className="card">
-          <div>{q.question}</div>
-          <div className="small muted">
-            <span className={`status ${q.status}`}>{q.status}</span> · asked {new Date(q.created_at).toLocaleDateString()}
-          </div>
-          {q.answer && <div className="answer">{q.answer.text}</div>}
-          {q.status !== "answered" && (
-            <button className="ghost small" onClick={() => void dismiss(q.id)}>
-              Dismiss
-            </button>
-          )}
-        </div>
-      ))}
-    </div>
+    <Page title="Open questions" intro="Things you asked that I'm still looking into. Answers come in your next brief.">
+      {error && <ErrorLine>{error}</ErrorLine>}
+      {items && visible.length === 0 && <p className="soft">Nothing open right now.</p>}
+      <div className="qs">
+        {visible.map((q) => (
+          <section key={q.id} className="q">
+            <p className="q-text">{q.question}</p>
+            <p className="small soft">
+              <span className={`status ${q.status}`}>{q.status}</span> · asked {new Date(q.created_at).toLocaleDateString()}
+            </p>
+            {q.answer && <p className="answer">{q.answer.text}</p>}
+            {q.status !== "answered" && (
+              <button className="text-btn small" onClick={() => void dismiss(q.id)}>
+                Dismiss
+              </button>
+            )}
+          </section>
+        ))}
+      </div>
+    </Page>
   );
 }

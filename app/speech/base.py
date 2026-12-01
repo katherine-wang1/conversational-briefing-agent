@@ -11,6 +11,11 @@ class SpeechUnavailable(RuntimeError):
     """No provider configured (missing key) or the provider failed."""
 
 
+class SpeechMismatch(SpeechUnavailable):
+    """The provider answered, but its audio doesn't say the text (e.g. the audio model refused or
+    replied to a sentence instead of reading it). A problem with that one text, not the provider."""
+
+
 class TtsAudio(BaseModel):
     data: bytes
     format: str = "mp3"

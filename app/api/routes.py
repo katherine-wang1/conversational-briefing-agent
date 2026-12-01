@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -9,15 +10,25 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
+from app.agents.memory.edit import (
+    FAILED_SUMMARY,
+    InterestEditFailed,
+    apply_interest_edits,
+    propose_interest_changes,
+)
 from app.agents.voice.citations import CitationIndex, load_titles, pack_doc_ids
 from app.api.auth import CurrentUser
 from app.api.deps import current_user
 from app.contracts.brief import SourcePack
+from app.contracts.memory import InterestChange
 from app.db.ids import new_id
+from app.db.memory_io import load_memory
 from app.db.repos import USER_TABLES
+from app.feedback import MAX_TEXT
 from app.jobs.handlers import local_today, news_pending
 from app.jobs.queue import ON_DEMAND_PRIORITY, JobQueue
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
 User = Depends(current_user)
 
@@ -72,7 +83,7 @@ class Onboarding(BaseModel):
     check_tz = field_validator("timezone")(_validate_tz)
 
 
-LENGTH_PREF_S = {"short": 180, "medium": 300, "long": 600}
+LENGTH_PREF_S = {"short": 120, "medium": 240, "long": 420}  # the app labels: ~2, ~4, ~7 min
 
 
 class SessionCreate(BaseModel):
@@ -86,6 +97,22 @@ class InterestPatch(BaseModel):
     explicit_pin: bool | None = None
 
 
+class InterestsProposeIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+    @field_validator("text")
+    @classmethod
+    def _text(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("text must not be blank")
+        return v
+
+
+class InterestsApplyIn(BaseModel):
+    changes: list[InterestChange] = Field(max_length=50)
+
+
 class QuestionPatch(BaseModel):
     status: Literal["dismissed"]
 
@@ -97,6 +124,38 @@ class RatingIn(BaseModel):
     learned_new: bool | None = None
     length_fit: Literal["too_short", "right", "about_right", "too_long"] | None = None
     followup_useful: int | None = Field(default=None, ge=1, le=5)
+
+
+class FeedbackIn(BaseModel):
+    """docs/feedback/CONTRACT.md: POST /api/feedback."""
+
+    text: str
+    brief_id: str | None = Field(default=None, max_length=200)
+    session_id: str | None = Field(default=None, max_length=200)
+    source: Literal["button", "voice", "typed"] = "button"
+    moment: Literal["anytime", "brief_end", "session_end", "in_conversation"] = "anytime"
+    story_ref: str | None = Field(default=None, max_length=200)
+
+    @field_validator("text")
+    @classmethod
+    def _text(cls, v: str) -> str:
+        v = v.strip()
+        if not 1 <= len(v) <= MAX_TEXT:
+            raise ValueError(f"text must be 1-{MAX_TEXT} characters after trimming")
+        return v
+
+
+FEEDBACK_FIELDS = (
+    "id",
+    "text",
+    "source",
+    "moment",
+    "topic",
+    "brief_id",
+    "session_id",
+    "story_ref",
+    "created_at",
+)
 
 
 # ---- me ----
@@ -212,6 +271,29 @@ async def onboarding(body: Onboarding, request: Request, user: CurrentUser = Use
 # ---- briefs ----
 
 
+def more_stories(story_set: Any) -> list[dict[str, Any]]:
+    """The stored set beyond the spoken brief, best first (C5 rank): what else today's run found
+    for the user, for the app's menu. Additive to the W-F TodayBrief shape."""
+    stories = (story_set.get("stories") or []) if isinstance(story_set, dict) else []
+    out = []
+    for st in sorted(stories, key=lambda x: x.get("rank") or 0):
+        if st.get("in_brief"):
+            continue
+        urls = st.get("urls") or []
+        out.append(
+            {
+                "story_ref": st.get("story_ref"),
+                "rank": st.get("rank"),
+                "headline": st.get("headline") or "",
+                "summary": st.get("summary") or "",
+                "beat": st.get("beat"),
+                "url": urls[0] if urls else None,
+                "relevance": st.get("relevance"),
+            }
+        )
+    return out
+
+
 async def brief_view(request: Request, b: dict[str, Any]) -> dict[str, Any]:
     manifest = b.get("audio_manifest")
     if manifest:
@@ -232,6 +314,7 @@ async def brief_view(request: Request, b: dict[str, Any]) -> dict[str, Any]:
         "audio_manifest": manifest,
         "manifest": manifest,  # W-F TodayBrief shape
         "ready_at": b.get("ready_at"),
+        "more_stories": more_stories(b.get("story_set")),
     }
 
 
@@ -344,6 +427,36 @@ async def list_interests(request: Request, user: CurrentUser = User) -> dict[str
         return {"interests": await s.interests.list(run_id="live", order_by="weight", desc=True)}
 
 
+@router.post("/memory/interests/propose")
+async def propose_interests(
+    body: InterestsProposeIn, request: Request, user: CurrentUser = User
+) -> dict[str, Any]:
+    """docs/feedback/INTERESTS_CONTRACT.md: the user's words → proposed changes. Nothing is saved."""
+    now = datetime.now(UTC)
+    async with _db(request).user_scope(user.user_id) as s:
+        memory = await load_memory(s, now.date())
+    try:
+        changes, summary = await propose_interest_changes(
+            body.text, memory, model_client=request.app.state.memory_model, now=now, run_id=memory.run_id
+        )
+    except InterestEditFailed:
+        return {"changes": [], "summary": FAILED_SUMMARY, "error": "model_failed"}
+    except Exception:  # noqa: BLE001 - provider down / not configured: same shape, nothing saved
+        log.warning("interests propose: model call failed", exc_info=True)
+        return {"changes": [], "summary": FAILED_SUMMARY, "error": "model_unavailable"}
+    return {"changes": [c.model_dump() for c in changes], "summary": summary}
+
+
+@router.post("/memory/interests/apply")
+async def apply_interests(
+    body: InterestsApplyIn, request: Request, user: CurrentUser = User
+) -> dict[str, Any]:
+    """Apply changes as explicit edits through the memory rules (audit rows in memory_signals)."""
+    async with _db(request).user_scope(user.user_id) as s:
+        applied, rows = await apply_interest_edits(s, body.changes, now=datetime.now(UTC))
+    return {"interests": rows, "applied": [c.model_dump() for c in applied]}
+
+
 @router.patch("/memory/interests/{interest_id}")
 async def patch_interest(interest_id: str, body: InterestPatch, request: Request, user: CurrentUser = User):  # noqa: ANN201
     fields = body.model_dump(exclude_none=True)
@@ -391,6 +504,48 @@ async def post_rating(body: RatingIn, request: Request, user: CurrentUser = User
         if body.session_id and await s.sessions.get(body.session_id) is None:
             raise HTTPException(404, "session_not_found")
         return await s.ratings.insert(id=new_id("ra"), **body.model_dump())
+
+
+# ---- session feedback (docs/feedback/CONTRACT.md) ----
+
+
+@router.post("/feedback", status_code=201)
+async def post_feedback(body: FeedbackIn, request: Request, user: CurrentUser = User) -> dict[str, Any]:
+    async with _db(request).user_scope(user.user_id) as s:
+        brief_id = body.brief_id
+        if body.session_id:
+            sess = await s.sessions.get(body.session_id)
+            if sess is None:
+                raise HTTPException(404, "session_not_found")
+            brief_id = brief_id or sess["brief_id"]
+        if brief_id:
+            if await s.briefs.get(brief_id) is None:
+                raise HTTPException(404, "brief_not_found")
+        else:  # default: the user's latest brief (none yet: stored without one)
+            latest = await s.fetch_one(
+                "select id from briefs where run_id = 'live'"
+                " order by local_date desc, created_at desc limit 1"
+            )
+            brief_id = latest["id"] if latest else None
+        row = await s.session_feedback.add(
+            text=body.text,
+            source=body.source,
+            moment=body.moment,
+            brief_id=brief_id,
+            session_id=body.session_id,
+            story_ref=body.story_ref,
+        )
+    return {"id": row["id"], "topic": row["topic"], "created_at": row["created_at"]}
+
+
+@router.get("/feedback")
+async def list_feedback(request: Request, brief_id: str | None = None, user: CurrentUser = User) -> dict:
+    where: dict[str, Any] = {"run_id": "live"}
+    if brief_id:
+        where["brief_id"] = brief_id
+    async with _db(request).user_scope(user.user_id) as s:
+        rows = await s.session_feedback.list(order_by="created_at", desc=True, **where)
+    return {"feedback": [{k: r[k] for k in FEEDBACK_FIELDS} for r in rows]}
 
 
 # ---- export ----

@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-/** Tiny hash router (#/today, #/memory, ...): works in a home-screen PWA without server rewrites. */
-export type Route = "today" | "history" | "memory" | "questions" | "settings" | "onboarding";
+/** Tiny hash router (#/today is the drive screen, #/menu, #/brief, #/memory, ...): works in a home-screen PWA without server rewrites. */
+export type Route = "today" | "menu" | "brief" | "history" | "memory" | "questions" | "settings" | "onboarding";
 
-const ROUTES: Route[] = ["today", "history", "memory", "questions", "settings", "onboarding"];
+const ROUTES: Route[] = ["today", "menu", "brief", "history", "memory", "questions", "settings", "onboarding"];
 
 function current(): Route {
   const h = window.location.hash.replace(/^#\/?/, "").split("?")[0];

@@ -1,5 +1,8 @@
 """Chief-of-staff daily run (TDD §8): `run_cos_daily` → (BriefScript, source packs, trace).
 
+The per-user stored set (brief stories + the next best by the C5 ranking, `stored_set_size`) comes
+back as `trace.story_set` (a `UserStorySet`), so the return shape stays the same for every caller.
+
 Steps C1–C8 (C9 audio render and C10 persistence belong to the job handler). Experiment arms:
 - `personalization=false` (B1): no C1–C4; digest stories by importance only (`select_importance_only`).
 - `slots.outside_usual=0` (B3): via `selection_overrides` in the experiment config.
@@ -12,6 +15,10 @@ Steps C1–C8 (C9 audio render and C10 persistence belong to the job handler). E
 
 from __future__ import annotations
 
+from dataclasses import replace
+from typing import TYPE_CHECKING
+
+from app.agents.cos.brief_notes import add_notes_to_packs, listener_history, swap_thin_stories
 from app.agents.cos.claim_check import ToCheck, check_claims
 from app.agents.cos.config import CosConfig, cos_config
 from app.agents.cos.llm import CallCtx
@@ -21,19 +28,40 @@ from app.agents.cos.plan import plan_searches
 from app.agents.cos.pool import PoolItem, build_pool
 from app.agents.cos.score import score_pool
 from app.agents.cos.search_loop import run_search_loop
-from app.agents.cos.selection import ScoredItem, k_from_length, select, select_importance_only
+from app.agents.cos.selection import (
+    ScoredItem,
+    k_from_length,
+    rank_beyond,
+    select,
+    select_importance_only,
+    subjects,
+)
+from app.agents.cos.spoken import finish_script, lead_sids
+from app.agents.cos.stored_set import build_story_set, listening_order
 from app.agents.cos.text import short_hash, tokens
 from app.agents.cos.trace import RunTrace
-from app.agents.cos.write import DEFAULT_OUTRO, assemble, est_duration_s, followup_sentences, write_brief
+from app.agents.cos.write import (
+    assemble,
+    draft_leads,
+    est_duration_s,
+    followup_sentences,
+    listener_interests,
+    teasers,
+    write_brief,
+)
+from app.common.concurrency import gather_bounded
 from app.config import loader
 from app.config.loader import ExperimentCfg, ExperimentFlags
 from app.contracts.agent_io import OpenQuestion, ShownStory, UserContext
-from app.contracts.brief import BriefScript, BriefSentence, CandidateScores, SourcePack
+from app.contracts.brief import BriefScript, BriefSentence, CandidateScores, SelectedStory, SourcePack
 from app.contracts.common import TokenBudget
 from app.contracts.digest import Digest
 from app.contracts.llm import ModelClient
 from app.contracts.memory import MemorySnapshot
 from app.contracts.tools import Tool
+
+if TYPE_CHECKING:
+    from app.agents.newsroom.note_store import NoteStore
 
 
 def subtopic_beats() -> dict[str, str | None]:
@@ -58,6 +86,7 @@ def to_scored(item: PoolItem, s: CandidateScores, beats: dict[str, str | None]) 
         features=frozenset(feats),
         update_of=item.update_of,
         dive_likelihood=s.dive_likelihood,
+        entities=frozenset(e.lower().strip() for e in s.entities if e.strip()),
     )
 
 
@@ -95,6 +124,7 @@ async def run_cos_daily(
     tools: dict[str, Tool],
     *,
     agent_cfg: dict | None = None,
+    note_store: NoteStore | None = None,
 ) -> tuple[BriefScript, list[SourcePack], RunTrace]:
     cfg = cos_config(flags, agent_cfg)
     arm = user_ctx.arm if cfg.arm == "custom" else cfg.arm
@@ -120,6 +150,20 @@ async def run_cos_daily(
             cc, user_ctx, memory, tools, max_searches=cfg.budget.searches, k_target=k
         )
         script = script.model_copy(update={"brief_id": brief_id(user_ctx)})
+        # The naive arm has no pool or ranking: its stored set is just the brief.
+        trace.story_set = build_story_set(
+            user_id=user_ctx.user_id,
+            brief_id=script.brief_id,
+            local_date=user_ctx.local_date.isoformat(),
+            created_at=user_ctx.now,
+            brief_stories=listening_order(script),
+            selected=[],
+            extra=[],
+            pool={},
+            scores={},
+            size=cfg.stored_set_size,
+        )
+        _trace_story_set(trace, [])
         _finish_trace(trace, [budget], cfg.budget.input_tokens)
         return script, packs, trace
 
@@ -144,9 +188,8 @@ async def run_cos_daily(
             pool_max=cfg.pool_max,
         )
         scores = {it.ref: importance_only_scores(it, cfg) for it in pool}
-        result = select_importance_only(
-            [to_scored(it, scores[it.ref], beats) for it in pool], cfg.selection, k=k
-        )
+        scored = [to_scored(it, scores[it.ref], beats) for it in pool]
+        result = select_importance_only(scored, cfg.selection, k=k)
     else:
         plan = await plan_searches(cc, memory, open_questions, history, followed)
         trace.add("C1", "code", queries=[q.model_dump() for q in plan.queries])
@@ -159,6 +202,7 @@ async def run_cos_daily(
             max_searches=cfg.budget.searches,
             lookback_days=cfg.search_lookback_days,
             max_rounds=cfg.max_refine_rounds,
+            concurrency=cfg.concurrency.cos_search_queries,
         )
         trace.add("C2", "code", searches_used=sstate.used, finds=len(finds))
         pool, notes = build_pool(
@@ -179,9 +223,8 @@ async def run_cos_daily(
             batch_size=cfg.score_batch_size,
             newsroom_separation=cfg.flags.newsroom_separation,
         )
-        result = select(
-            [to_scored(it, scores[it.ref], beats) for it in pool], cfg.selection, k=k, followed_beats=followed
-        )
+        scored = [to_scored(it, scores[it.ref], beats) for it in pool]
+        result = select(scored, cfg.selection, k=k, followed_beats=followed)
     trace.add(
         "C3",
         "code",
@@ -199,22 +242,80 @@ async def run_cos_daily(
         scores={ref: s.model_dump() for ref, s in scores.items()},
     )
 
+    # The stored set's ranking beyond the brief (same C5 ranking; see stored_set.py).
+    extra = rank_beyond(
+        scored,
+        result.refs,
+        # Ranked well past the set size, so the shared/per-user balance (stored_set.min_shared_share)
+        # can reach further down either list.
+        3 * max(0, cfg.stored_set_size - len(result.selected)),
+        importance_only=not cfg.flags.personalization,
+        lam=cfg.selection.mmr_lambda,
+    )
+    # Optional light packs for the top non-brief per-user finds (no shared note exists for them).
+    extra_pack_refs = [c.story_ref for c, _ in extra if c.story_ref.startswith("u:")][
+        : max(0, cfg.stored_set_extra_packs)
+    ]
+
     by_ref = {it.ref: it for it in pool}
-    packs: list[SourcePack] = []
-    for s in result.selected:
-        packs.append(
-            await build_pack(
-                cc,
-                by_ref[s.story_ref],
-                scores.get(s.story_ref),
+    # Reserves: the next best stories beyond the brief also get packs, so a brief story whose sources
+    # turn out thin can be swapped for one with material and the brief keeps its K stories (Kate,
+    # 2026-11-28: the story count is a requirement).
+    reserves = [
+        SelectedStory(
+            story_ref=c.story_ref,
+            slot="for_you",
+            rank=len(result.selected) + i + 1,
+            why_tag="for you",
+            mmr_score=float(sc),
+        )
+        for i, (c, sc) in enumerate(
+            [(c, sc) for c, sc in extra if not c.story_ref.startswith("followup:")][: cfg.selection.reserves]
+        )
+    ]
+    # Packs are built concurrently, each with its own trace, merged back in selection order.
+    # Brief stories get packs at their scored depth; stored-set extras get light packs (scores=None).
+    pack_jobs = [(s.story_ref, scores.get(s.story_ref)) for s in [*result.selected, *reserves]]
+    pack_jobs += [(ref, None) for ref in extra_pack_refs if ref not in {r.story_ref for r in reserves}]
+    subs = [cc.child() for _ in pack_jobs]
+    packs: list[SourcePack] = await gather_bounded(
+        [
+            lambda ref=ref, sc=sc, sub=sub: build_pack(
+                sub,
+                by_ref[ref],
+                sc,
                 tools,
                 mode=user_ctx.mode,
                 now=user_ctx.now,
                 cfg=cfg,
                 history=history,
             )
-        )
+            for (ref, sc), sub in zip(pack_jobs, subs, strict=True)
+        ],
+        cfg.concurrency.cos_packs,
+    )  # type: ignore[assignment]
+    for sub in subs:
+        cc.trace.merge(sub.trace)
     pack_by_ref = {p.story_ref: p for p in packs}
+    # Shared story notes as extra citable passages (facts and background) for the brief's stories.
+    brief_refs = {s.story_ref for s in [*result.selected, *reserves]}
+    n_noted = await add_notes_to_packs(note_store, [p for p in packs if p.story_ref in brief_refs])
+    result.selected, swaps = swap_thin_stories(
+        result.selected,
+        reserves,
+        pack_by_ref,
+        cfg.selection.min_passages,
+        subjects={c.story_ref: subjects(c) for c in scored},
+        max_per_entity=cfg.selection.max_per_entity,
+    )
+    if swaps:
+        trace.add("C6", "code", swapped_for_reserves=swaps)
+    heard = listener_history(
+        [s.story_ref for s in result.selected],
+        {ref: it.update_of for ref, it in by_ref.items()},
+        {ref: it.origin for ref, it in by_ref.items()},
+        history,
+    )
 
     answered = [
         q for q in open_questions if q.status == "answered" and q.answer and q.attached_to_brief is None
@@ -242,19 +343,46 @@ async def run_cos_daily(
         memory.delivery,
         answered,
         int(length_s) if length_s else None,
+        listener=listener_interests(scores, memory.interests),
+        heard=heard,
     )
     sentences, stories, wnotes = assemble(
         draft, result.selected, headlines, pack_by_ref, followup_sentences(answered), entities
     )
-    trace.add("C7", "code", notes=wnotes, n_sentences=len(sentences))
+    rundown = teasers(draft, result.selected, pack_by_ref)
+    leads = lead_sids(sentences, draft_leads(draft))
+    trace.add(
+        "C7",
+        "code",
+        notes=wnotes,
+        n_sentences=len(sentences),
+        teasers=sorted(rundown),
+        notes_added=n_noted,
+        listener_history=heard,
+    )
 
     if cfg.flags.claim_check:
         passages = {p.passage_id: p for pk in packs for p in pk.passages}
+        # A story sentence is also judged against its story's note passages: the writer often cites one
+        # note fact while a detail comes from a sibling fact of the same note (all already checked
+        # against their sources), and a cite-only check then drops a correct headline.
+        note_ids = {
+            pk.story_ref: [p.passage_id for p in pk.passages if p.kind in ("note_fact", "note_context")]
+            for pk in packs
+        }
+
+        def check_cites(s: BriefSentence) -> list[str]:
+            if s.kind != "story" or not s.story_ref:
+                return s.cites
+            return list(dict.fromkeys([*s.cites, *note_ids.get(s.story_ref, [])]))
+
         to_check = [
-            ToCheck(s.sid, s.text, s.cites)
+            ToCheck(s.sid, s.text, check_cites(s))
             for s in sentences
             if s.kind == "story" or (s.cites and s.kind != "followup_answer")
         ]
+        # Rundown teasers are claims too: checked like sentences, under the sid "r:<story_ref>".
+        to_check += [ToCheck(f"r:{t.story_ref}", t.text, t.cites) for t in rundown.values()]
         outcomes = {o.sid: o for o in await check_claims(cc, to_check, passages)}
         kept = []
         for s in sentences:
@@ -263,15 +391,24 @@ async def run_cos_daily(
                 kept.append(s)
             elif o.text is not None:
                 kept.append(s.model_copy(update={"text": o.text}))
-        trace.add("C8", "code", checks=[o.record.model_dump() for o in outcomes.values()])
+        trace.add(
+            "C8",
+            "code",
+            checks=[o.record.model_dump() for o in outcomes.values()],
+            dropped_text={c.sid: c.text for c in to_check if outcomes[c.sid].text is None},
+        )
         sentences = kept
+        rundown = {
+            ref: replace(t, text=o.text.strip().rstrip(".!?;,: "))
+            for ref, t in rundown.items()
+            if (o := outcomes.get(f"r:{ref}")) is not None and o.text
+        }
         live = {s.story_ref for s in sentences if s.kind == "story"}
         stories = [st for st in stories if st.story_ref in live]
-        sentences = [
-            s for s in sentences if s.kind != "transition" or s.story_ref is None or s.story_ref in live
-        ]
-        if not sentences or sentences[-1].kind != "outro":
-            sentences.append(BriefSentence(sid="tmp", text=DEFAULT_OUTRO, kind="outro"))
+
+    fin = finish_script(sentences, stories, leads, rundown)
+    sentences, stories = fin.sentences, fin.stories
+    trace.add("C8", "code", spoken=fin.notes)
 
     sentences = _renumber(sentences)
     script = BriefScript(
@@ -283,8 +420,41 @@ async def run_cos_daily(
         sentences=sentences,
         est_duration_s=est_duration_s(sentences),
     )
+    trace.story_set = build_story_set(
+        user_id=user_ctx.user_id,
+        brief_id=script.brief_id,
+        local_date=user_ctx.local_date.isoformat(),
+        created_at=user_ctx.now,
+        brief_stories=listening_order(script),
+        selected=result.selected,
+        extra=extra,
+        pool=by_ref,
+        scores=scores,
+        size=cfg.stored_set_size,
+        beats={c.story_ref: c.beat for c in scored},
+        extra_why="big news" if not cfg.flags.personalization else "for you",
+        min_shared_share=cfg.stored_set_min_shared,
+    )
+    _trace_story_set(trace, extra_pack_refs)
     _finish_trace(trace, [research, writing], cfg.budget.input_tokens)
-    return script, packs, trace
+    # Reserves that weren't swapped in keep no pack (they were only standing by).
+    unused = {r.story_ref for r in reserves} - {s.story_ref for s in result.selected} - set(extra_pack_refs)
+    return script, [p for p in packs if p.story_ref not in unused], trace
+
+
+def _trace_story_set(trace: RunTrace, extra_pack_refs: list[str]) -> None:
+    ss = trace.story_set
+    if ss is None:
+        return
+    trace.add(
+        "stored_set",
+        "code",
+        size=len(ss.stories),
+        in_brief=[s.story_ref for s in ss.stories if s.in_brief],
+        rest=[s.story_ref for s in ss.stories if not s.in_brief],
+        per_user=[s.story_ref for s in ss.stories if s.note_status == "per_user"],
+        extra_packs=extra_pack_refs,
+    )
 
 
 def _finish_trace(trace: RunTrace, budgets: list[TokenBudget], total_input: int) -> None:

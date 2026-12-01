@@ -1,0 +1,217 @@
+INFO:     Started server process [43518]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53195 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53197 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s001.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53200 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /workbox-9c191d2f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /assets/index-BcIawQpN.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "GET /assets/dist-VZmGXoaO.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53201 - "GET /assets/dist-C9TRaElQ.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53200 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53200 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s002.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53212 - "WebSocket /ws/session/se_01m8srea59tptxrmt6a7f9kqg5?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53214 - "GET /assets/dist-C9TRaElQ.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53214 - "GET /assets/dist-C9TRaElQ.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53214 - "GET /assets/dist-C9TRaElQ.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53214 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53214 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53216 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53216 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53216 - "GET /workbox-9c191d2f.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53216 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53220 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53216 - "GET /vad/silero_vad_v5.onnx HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53216 - "GET /vad/ort-wasm-simd-threaded.mjs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53216 - "GET /vad/ort-wasm-simd-threaded.wasm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53225 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s003.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53232 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s004.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53243 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s005.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53243 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s006.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53245 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8shnzmxk84gkqb6bwgxdjwx/s007.wav HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+WARNING:app.speech.openrouter_audio:tts output rejected (attempt 1): transcript 39 words off
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:53313 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53343 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53348 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53358 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53397 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53531 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53546 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53550 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53552 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53702 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53728 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53730 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53732 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53734 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53746 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53749 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53751 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53753 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53755 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53757 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53759 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53765 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53768 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53813 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53947 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53950 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53955 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53957 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53976 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53984 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53989 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:53993 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54106 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54169 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54171 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54173 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54224 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54356 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54358 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54360 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54367 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54378 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54380 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54382 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54386 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54388 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54390 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54409 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54492 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54590 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54738 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54773 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54940 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54957 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54959 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:54962 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55047 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55147 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55151 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55155 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55198 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55328 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55336 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55350 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     127.0.0.1:55356 - "WebSocket /ws/session/se_01m8srez7axbgnrvba6daewv7c?token=dev" 403
+INFO:     connection rejected (403 Forbidden)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [43518]

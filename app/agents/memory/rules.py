@@ -15,7 +15,10 @@ to a `MemorySnapshot` in this order:
    `dive` / `followup` / `save_for_later` signal (engaged stories always count as heard). Once per story.
 4. **Ops**, in proposal order. Interests are matched by entity (if both have one), else by label
    (case-insensitive).
-   - explicit `add` / `reinforce`: `w += η_e` (creates the interest if missing, source `explicit`)
+   - explicit `add` / `reinforce`: `w += η_e` (creates the interest if missing, source `explicit`).
+     A new interest (any explicit op) starts at `explicit_add_weight` = max(η_e, `explicit_add_min_weight`,
+     the user's median onboarding weight), and an explicit `add` never leaves an existing interest
+     below it: an interest the user asked for is at least as strong as one from onboarding.
    - explicit `weaken`: `w -= η_e` (floored at 0)
    - explicit `pin` / `unpin` / `remove`: set / clear `explicit_pin`, delete the interest
    - implicit `add` / `reinforce`: `w += η_i · s(signal)` with `s` from `implicit_strength`
@@ -24,11 +27,15 @@ to a `MemorySnapshot` in this order:
      of the last `window` sessions with `o = 1.0` (current session included when its `o = 1.0`).
      A3 removes this condition.
    - implicit `pin` / `unpin` / `remove`, and any op whose signal is `not_reached`, are ignored.
+   - implicit `add` / `reinforce` that would re-create an interest whose label is in `suppressed`
+     (explicitly removed in the last `suppress_after_remove_d` days; the caller passes them) is ignored.
 5. **Blend** for implicit-sourced interests (`implicit`, `exploration`) whose exposure changed this
    session: `w ← (1 − β)·w + β·e`, `e = (engaged_n + a) / (shown_n + a + b)` (Beta prior, β = 0.3).
 6. **Concentration guard**: no subtopic may hold more than `max_subtopic_share` of total weight. Over-share
    groups are scaled down exactly (water-filling); groups containing a pinned interest are exempt. Interests
-   in subtopic `other` are grouped by entity/label rather than together. If the cap cannot be met (every
+   in subtopic `other`, and `explicit`-sourced interests (the user named them), are grouped by entity/label
+   rather than by subtopic, so an interest the user just asked for is not shrunk because other interests
+   share its subtopic. If the cap cannot be met (every
    remaining group would be capped), the guard is skipped and noted.
 7. **Floor**: drop unpinned interests with `w < floor` whose `last_reinforced_at` is ≥ `floor_after_days`
    old (or unknown).
@@ -45,6 +52,7 @@ implicit reinforcement adds 0.05 (capped at 0.8), new implicit interests start a
 
 from __future__ import annotations
 
+import statistics
 from collections.abc import Iterable
 from datetime import date, datetime
 
@@ -91,6 +99,14 @@ def find_interest(interests: list[Interest], label: str, entity: str | None) -> 
         if i.label.strip().lower() == lab:
             return i
     return None
+
+
+def explicit_add_weight(interests: Iterable[Interest], cfg: MemoryConfig) -> float:
+    """Starting weight of an interest the user adds explicitly: no weaker than the user's median
+    onboarding weight, `explicit_add_min_weight` or one explicit step."""
+    onboarding = [i.weight for i in interests if i.source == "onboarding"]
+    median = statistics.median(onboarding) if onboarding else 0.0
+    return max(cfg.eta_explicit, cfg.explicit_add_min_weight, median)
 
 
 def opportunity(ctx: SessionContext, cfg: MemoryConfig, session_ctx_weighting: bool = True) -> float:
@@ -172,6 +188,8 @@ def concentration_guard(
         return interests, []
 
     def gkey(i: Interest) -> str:
+        if i.source == "explicit":
+            return f"explicit:{(i.entity or i.label).strip().lower()}"
         return i.subtopic if i.subtopic != "other" else f"other:{(i.entity or i.label).strip().lower()}"
 
     groups: dict[str, list[Interest]] = {}
@@ -310,9 +328,12 @@ def apply_memory_update(
     flags: ExperimentFlags | None = None,
     prior_sessions: Iterable[SessionOutcome] = (),
     today: date | None = None,
+    suppressed: Iterable[str] = (),
 ) -> tuple[MemorySnapshot, MemoryUpdateReport]:
-    """Apply one session's proposal to memory. Pure: same inputs → same outputs."""
+    """Apply one session's proposal to memory. Pure: same inputs → same outputs. `suppressed`: labels
+    the user explicitly removed recently (implicit signals may not re-create them)."""
     flags = flags or ExperimentFlags()
+    blocked = {s.strip().lower() for s in suppressed if s and s.strip()}
     today = today or now.date()
     prior = list(prior_sessions)
     weighting = flags.session_ctx_weighting
@@ -360,8 +381,11 @@ def apply_memory_update(
             )
 
     # ops
+    add_w = explicit_add_weight(interests, cfg)
     for op in proposal.ops:
-        interests, ch = _apply_op(interests, op, session, now, o, outcome, prior, cfg, weighting)
+        interests, ch = _apply_op(
+            interests, op, session, now, o, outcome, prior, cfg, weighting, add_w=add_w, suppressed=blocked
+        )
         report.changes += ch
 
     # blend
@@ -404,7 +428,12 @@ def _apply_op(
     prior: list[SessionOutcome],
     cfg: MemoryConfig,
     weighting: bool,
+    *,
+    add_w: float | None = None,
+    suppressed: frozenset[str] | set[str] = frozenset(),
 ) -> tuple[list[Interest], list[MemoryChange]]:
+    add_w = cfg.eta_explicit if add_w is None else add_w
+
     def note(action: str, reason: str, i: Interest | None = None, delta: float = 0.0) -> list[MemoryChange]:
         return [
             MemoryChange(
@@ -414,7 +443,9 @@ def _apply_op(
 
     if op.signal == "not_reached":
         return interests, note("ignored", "not_reached never changes memory")
-    cur = find_interest(interests, op.label, op.entity)
+    # An explicit add matches by label only (see edit._resolve): an entity match would hijack a different
+    # interest about the same company.
+    cur = find_interest(interests, op.label, None if op.op == "add" else op.entity)
     idx = interests.index(cur) if cur else -1
 
     def put(new: Interest) -> list[Interest]:
@@ -441,9 +472,17 @@ def _apply_op(
     if op.strength == "explicit":
         if op.op in ("add", "reinforce", "pin"):
             base = cur or create("explicit", cfg.explicit_confidence)
-            delta = cfg.eta_explicit if (op.op != "pin" or cur is None) else 0.0
+            if cur is None:
+                w = add_w
+            elif op.op == "add":
+                w = max(cur.weight + cfg.eta_explicit, add_w)
+            elif op.op == "reinforce":
+                w = cur.weight + cfg.eta_explicit
+            else:
+                w = cur.weight
+            delta = w - base.weight
             upd = {
-                "weight": base.weight + delta,
+                "weight": w,
                 "confidence": max(base.confidence, cfg.explicit_confidence),
                 "last_reinforced_at": now,
                 "evidence": _evidence(base, op, session.session_id, cfg),
@@ -472,6 +511,10 @@ def _apply_op(
     if op.op in ("add", "reinforce"):
         if op.signal not in POSITIVE_SIGNALS:
             return interests, note("ignored", f"implicit {op.op} with non-positive signal {op.signal}")
+        if cur is None and op.label.strip().lower() in suppressed:
+            return interests, note(
+                "suppressed", "explicitly removed recently; implicit signals can't re-add it"
+            )
         s = cfg.implicit_strength.get(op.signal, cfg.implicit_strength.get("dive", 0.5))
         delta = cfg.eta_implicit * s
         base = cur or create("implicit", cfg.new_implicit_confidence)

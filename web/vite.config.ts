@@ -30,14 +30,14 @@ export default defineConfig(({ mode }) => {
         injectRegister: "auto",
         includeAssets: ["icon.svg", "apple-touch-icon.png"],
         manifest: {
-          name: "Briefing",
-          short_name: "Briefing",
+          name: "The Daily",
+          short_name: "The Daily",
           description: "Your daily spoken news brief you can talk to.",
           display: "standalone",
           orientation: "portrait",
           start_url: "/",
-          background_color: "#0f1115",
-          theme_color: "#0f1115",
+          background_color: "#f6f6f8",
+          theme_color: "#f6f6f8",
           icons: [
             { src: "icon-192.png", sizes: "192x192", type: "image/png" },
             { src: "icon-512.png", sizes: "512x512", type: "image/png" },

@@ -85,6 +85,7 @@ class Scope:
         ratings: r.RatingsRepo
         experiment_assignments: r.ExperimentAssignmentsRepo
         topic_requests: r.TopicRequestsRepo
+        session_feedback: r.SessionFeedbackRepo
         llm_calls: r.LlmCallsRepo
         headline_observations: r.HeadlineObservationsRepo
         documents: r.DocumentsRepo
@@ -94,6 +95,7 @@ class Scope:
         newsroom_runs: r.NewsroomRunsRepo
         digests: r.DigestsRepo
         digest_entries: r.DigestEntriesRepo
+        story_notes: r.StoryNotesRepo
         jobs: r.JobsRepo
         invites: r.InvitesRepo
         admin_audit: r.AdminAuditRepo

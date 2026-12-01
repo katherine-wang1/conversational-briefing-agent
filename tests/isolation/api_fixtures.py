@@ -44,11 +44,14 @@ def settings_for(pgdb: TestDatabase, tmp: Path, **kw: Any) -> Settings:
     return Settings(**base)
 
 
-def make_client(pgdb: TestDatabase, tmp: Path, *, model: Any, **kw: Any) -> TestClient:
+def make_client(
+    pgdb: TestDatabase, tmp: Path, *, model: Any, memory_model: Any = None, **kw: Any
+) -> TestClient:
     s = settings_for(pgdb, tmp, **kw)
     app = create_app(
         s,
         voice_model=model,
+        memory_model=memory_model,
         tts=None,
         stt=None,
         tools=build_tools(s, search_provider="", search_api_key=""),
@@ -112,7 +115,14 @@ def seed_digest(pgdb: TestDatabase) -> None:
             c.execute(
                 "insert into digest_entries (digest_id, story_id, headline, summary, importance, urls)"
                 " values (%s, %s, %s, %s, %s, %s)",
-                [did, f"st-{did}-{i}", h, f"{h} (summary).", 90 - i, json.dumps([f"https://news.example/{i}"])],
+                [
+                    did,
+                    f"st-{did}-{i}",
+                    h,
+                    f"{h} (summary).",
+                    90 - i,
+                    json.dumps([f"https://news.example/{i}"]),
+                ],
             )
 
 

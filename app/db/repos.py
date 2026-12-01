@@ -15,7 +15,10 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 
+from app.contracts.notes import StoryNote
+from app.db.ids import new_id
 from app.db.scope import Scope, ScopeError
+from app.feedback import classify_topic
 
 
 def _jsonable(v: Any) -> Any:
@@ -87,6 +90,29 @@ class Repo:
         row = await self.s.fetch_one(q, list(vals.values()))
         assert row is not None
         return row
+
+    async def insert_many(self, rows: Iterable[Mapping[str, Any]]) -> int:
+        """Insert several rows in one round trip (psycopg pipelined executemany). Returns the row count.
+
+        Rows with differing column sets fall back to one `insert` each.
+        """
+        raw = list(rows)
+        if not raw:
+            return 0
+        prepped = [self._prep(r, for_insert=True) for r in raw]
+        cols = list(prepped[0])
+        if any(list(p) != cols for p in prepped):
+            for r in raw:
+                await self.insert(**r)
+            return len(raw)
+        q = sql.SQL("insert into {} ({}) values ({})").format(
+            sql.Identifier(self.table),
+            sql.SQL(", ").join(map(sql.Identifier, cols)),
+            sql.SQL(", ").join(sql.Placeholder() * len(cols)),
+        )
+        async with self.s.conn.cursor() as cur:
+            await cur.executemany(q, [list(p.values()) for p in prepped])
+        return len(prepped)
 
     async def upsert(self, conflict: Iterable[str] | None = None, **values: Any) -> dict[str, Any]:
         vals = self._prep(values, for_insert=True)
@@ -215,7 +241,7 @@ class MemorySignalsRepo(UserRepo):
 
 class BriefsRepo(UserRepo):
     table = "briefs"
-    json_cols = frozenset({"script", "selection", "audio_manifest"})
+    json_cols = frozenset({"script", "selection", "audio_manifest", "story_set"})
     default_order = "local_date"
 
 
@@ -269,6 +295,35 @@ class TopicRequestsRepo(UserRepo):
     default_order = "created_at"
 
 
+class SessionFeedbackRepo(UserRepo):
+    """Feedback on a brief, a session or the app (docs/feedback/CONTRACT.md)."""
+
+    table = "session_feedback"
+    default_order = "created_at"
+
+    async def add(
+        self,
+        *,
+        text: str,
+        source: str,
+        moment: str,
+        brief_id: str | None = None,
+        session_id: str | None = None,
+        story_ref: str | None = None,
+    ) -> dict[str, Any]:
+        """Store one piece of feedback with a new `fb_` id and its keyword topic."""
+        return await self.insert(
+            id=new_id("fb"),
+            text=text,
+            source=source,
+            moment=moment,
+            topic=classify_topic(text),
+            brief_id=brief_id,
+            session_id=session_id,
+            story_ref=story_ref,
+        )
+
+
 class LlmCallsRepo(Repo):
     """Append from any scope; readable only in a system scope (RLS)."""
 
@@ -309,6 +364,7 @@ USER_TABLES: tuple[str, ...] = (
     "ratings",
     "experiment_assignments",
     "topic_requests",
+    "session_feedback",
 )
 
 
@@ -369,6 +425,45 @@ class DigestEntriesRepo(Repo):
     has_run_id = False
 
 
+class StoryNotesRepo(Repo):
+    """Shared story notes (app/contracts/notes.py), append-only: the latest row by created_at per
+    (run_id, story_id) is the current note."""
+
+    table = "story_notes"
+    json_cols = frozenset({"note_json"})
+    default_order = "created_at"
+
+    async def put(self, note: StoryNote, *, run_id: str | None = None) -> dict[str, Any]:
+        return await self.insert(
+            story_id=note.story_id,
+            digest_id=note.digest_id,
+            beat=note.beat,
+            note_json=note,
+            created_at=note.created_at,
+            run_id=run_id or self.s.run_id,
+        )
+
+    async def latest(self, story_id: str, *, run_id: str | None = None) -> dict[str, Any] | None:
+        return await self.s.fetch_one(
+            "select * from story_notes where run_id = %s and story_id = %s"
+            " order by created_at desc, id desc limit 1",
+            [run_id or self.s.run_id, story_id],
+        )
+
+    async def get_note(self, story_id: str, *, run_id: str | None = None) -> StoryNote | None:
+        row = await self.latest(story_id, run_id=run_id)
+        return StoryNote.model_validate(row["note_json"]) if row else None
+
+    async def for_digest(self, digest_id: str, *, run_id: str | None = None) -> list[StoryNote]:
+        """The latest note of each story written for `digest_id`."""
+        rows = await self.s.fetch_all(
+            "select distinct on (story_id) note_json from story_notes where run_id = %s and digest_id = %s"
+            " order by story_id, created_at desc, id desc",
+            [run_id or self.s.run_id, digest_id],
+        )
+        return [StoryNote.model_validate(r["note_json"]) for r in rows]
+
+
 # ---- system tables --------------------------------------------------------------------------------------
 
 
@@ -426,6 +521,7 @@ REPOS: dict[str, type[Repo]] = {
         RatingsRepo,
         ExperimentAssignmentsRepo,
         TopicRequestsRepo,
+        SessionFeedbackRepo,
         LlmCallsRepo,
         HeadlineObservationsRepo,
         DocumentsRepo,
@@ -435,6 +531,7 @@ REPOS: dict[str, type[Repo]] = {
         NewsroomRunsRepo,
         DigestsRepo,
         DigestEntriesRepo,
+        StoryNotesRepo,
         JobsRepo,
         InvitesRepo,
         AdminAuditRepo,

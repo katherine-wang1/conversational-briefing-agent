@@ -50,6 +50,12 @@ class MemoryConfig(_Cfg):
     new_implicit_confidence: float = 0.2
     implicit_delivery_confidence: float = 0.4
     evidence_max: int = 20
+    # Explicit adds start at least this strong, and no weaker than the user's median onboarding weight
+    # (docs/feedback/INTERESTS_CONTRACT.md).
+    explicit_add_min_weight: float = 0.5
+    # After an explicit removal (stop_covering / interests "remove"), implicit signals may not re-create
+    # an interest with that label for this many days.
+    suppress_after_remove_d: int = 30
     budget_input_tokens: int = 20000
 
 

@@ -1,32 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Me } from "./contracts/api";
+import { FeedbackSheet } from "./components/FeedbackSheet";
+import { ErrorLine } from "./components/Page";
+import { StopControl } from "./components/StopControl";
 import { api } from "./lib/api";
 import { auth } from "./lib/auth";
-import { navigate, useRoute, type Route } from "./lib/router";
+import { navigate, useRoute } from "./lib/router";
 import { applyServerSettings } from "./lib/settings";
 import { useStore } from "./lib/store";
+import { Brief } from "./screens/Brief";
 import { History } from "./screens/History";
 import { Login } from "./screens/Login";
 import { Memory } from "./screens/Memory";
+import { Menu } from "./screens/Menu";
 import { Onboarding } from "./screens/Onboarding";
 import { Questions } from "./screens/Questions";
 import { SettingsScreen } from "./screens/Settings";
 import { Today } from "./screens/Today";
+import { closeFeedback, feedbackSheet } from "./session/feedback";
+import { getConversation } from "./session/instance";
+import { routePausesPlayback } from "./session/stop";
+import { reloadToday } from "./session/today";
 
-const TABS: { route: Route; label: string }[] = [
-  { route: "today", label: "Today" },
-  { route: "history", label: "History" },
-  { route: "memory", label: "Memory" },
-  { route: "questions", label: "Questions" },
-  { route: "settings", label: "Settings" },
-];
-
+/** No tab bar: the drive screen is home, and everything else hangs off the menu. */
 export function App() {
   const a = useStore(auth);
   const route = useRoute();
   const [me, setMe] = useState<Me | null>(null);
   const [meError, setMeError] = useState<string | null>(null);
-  const [openQuestions, setOpenQuestions] = useState(0);
+  const feedback = useStore(feedbackSheet);
 
   const refreshMe = useCallback(async () => {
     try {
@@ -52,38 +54,37 @@ export function App() {
     if (a.status === "signed_in") void refreshMe();
   }, [a.status, refreshMe]);
 
+  // Leaving the drive for the menu or another page pauses the brief and stops answer audio;
+  // coming back offers Resume rather than playing by itself.
   useEffect(() => {
-    if (a.status !== "signed_in") return;
-    api
-      .questions()
-      .then((qs) => setOpenQuestions(qs.filter((q) => q.status === "open" || q.status === "researching").length))
-      .catch(() => {});
-  }, [a.status, route]);
+    if (routePausesPlayback(route)) getConversation().stop(`opened ${route}`);
+  }, [route]);
 
-  if (a.status === "loading") return <div className="center muted">Loading…</div>;
+  if (a.status === "loading") return <div className="center soft">Loading…</div>;
   if (a.status === "signed_out") return <Login />;
 
   return (
-    <div className="app">
-      <main className="screen">
-        {meError && !me && <div className="banner error">Can't reach the server: {meError}</div>}
-        {route === "onboarding" && <Onboarding onDone={() => void refreshMe().then(() => navigate("today"))} />}
-        {route === "today" && <Today openQuestions={openQuestions} />}
-        {route === "history" && <History />}
-        {route === "memory" && <Memory />}
-        {route === "questions" && <Questions />}
-        {route === "settings" && <SettingsScreen me={me} />}
-      </main>
-      {route !== "onboarding" && (
-        <nav className="tabs">
-          {TABS.map((t) => (
-            <a key={t.route} href={`#/${t.route}`} className={route === t.route ? "active" : ""}>
-              {t.label}
-              {t.route === "questions" && openQuestions > 0 && <span className="dot">{openQuestions}</span>}
-            </a>
-          ))}
-        </nav>
+    <div className="app" data-route={route}>
+      {meError && !me && route !== "today" && <ErrorLine>Can't reach the server: {meError}</ErrorLine>}
+      {route === "onboarding" && (
+        <Onboarding
+          onDone={() =>
+            void refreshMe().then(() => {
+              reloadToday();
+              navigate("today");
+            })
+          }
+        />
       )}
+      {route === "today" && <Today />}
+      {route === "menu" && <Menu me={me} />}
+      {route === "brief" && <Brief />}
+      {route === "history" && <History />}
+      {route === "memory" && <Memory />}
+      {route === "questions" && <Questions />}
+      {route === "settings" && <SettingsScreen me={me} />}
+      {feedback && <FeedbackSheet key={JSON.stringify(feedback)} ctx={feedback} onClose={closeFeedback} />}
+      {(route !== "today" || feedback) && <StopControl placement="float" />}
     </div>
   );
 }

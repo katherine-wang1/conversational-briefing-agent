@@ -49,11 +49,16 @@ def test_user_cannot_reach_other_users_records(setup, pgdb):
     assert a.delete(f"/api/memory/interests/{d['interest']}").status_code == 404
     assert a.patch("/api/questions/q-b", json={"status": "dismissed"}).status_code == 404
     assert a.post("/api/ratings", json={"session_id": d["session"], "usefulness": 1}).status_code == 404
+    assert b.post("/api/feedback", json={"text": "secret feedback"}).status_code == 201
+    assert a.post("/api/feedback", json={"text": "x", "session_id": d["session"]}).status_code == 404
+    assert a.post("/api/feedback", json={"text": "x", "brief_id": d["brief"]["id"]}).status_code == 404
+    assert a.get("/api/feedback", params={"brief_id": d["brief"]["id"]}).json()["feedback"] == []
     # B's data is untouched and A's listings / export contain nothing of B's
     assert b.get("/api/memory/interests").json()["interests"][0]["id"] == d["interest"]
     exp = a.get("/api/export").json()
     dump = json.dumps(exp)
     assert str(b.id) not in dump and d["brief"]["id"] not in dump and "secret?" not in dump
+    assert "secret feedback" not in dump and "secret feedback" not in a.get("/api/feedback").text
     assert all(q["id"] != "q-b" for q in a.get("/api/questions").json()["questions"])
     assert all(s["id"] != d["session"] for s in a.get("/api/history").json()["sessions"])
 

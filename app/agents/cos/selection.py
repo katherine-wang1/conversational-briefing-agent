@@ -48,6 +48,7 @@ class ScoredItem:
     features: frozenset[str] = frozenset()  # tokens for redundancy (headline, entities, subtopics)
     update_of: str | None = None
     dive_likelihood: float = 0.0
+    entities: frozenset[str] = frozenset()  # lower-cased names (companies, people, products) for the cap
 
     @property
     def is_update(self) -> bool:
@@ -55,6 +56,16 @@ class ScoredItem:
 
 
 Similarity = Callable[[ScoredItem, ScoredItem], float]
+
+# Places are too broad to count as "the same subject" for the per-entity cap.
+_PLACES = frozenset(
+    "us u.s. usa united states america china eu europe european union uk britain japan india taiwan "
+    "korea south korea germany france canada washington beijing".split()
+)
+
+
+def subjects(c: ScoredItem) -> frozenset[str]:
+    return frozenset(e for e in c.entities if e not in _PLACES)
 
 
 def feature_similarity(a: ScoredItem, b: ScoredItem) -> float:
@@ -95,11 +106,14 @@ def resolve_k(k: int | None, cfg: SelectionConfig) -> int:
     return max(cfg.k_min, min(cfg.k_max, k if k is not None else cfg.k_default))
 
 
-def k_from_length(length_s: float | int | None, cfg: SelectionConfig, seconds_per_story: int = 30) -> int:
-    """K from the delivery preference `length_s` (about 30 s per story), clamped to [k_min, k_max]."""
+def k_from_length(
+    length_s: float | int | None, cfg: SelectionConfig, seconds_per_story: int | None = None
+) -> int:
+    """K from the delivery preference `length_s` (`cfg.seconds_per_story` each), clamped to [k_min, k_max]."""
     if length_s is None:
         return resolve_k(None, cfg)
-    return resolve_k(int(round(float(length_s) / seconds_per_story)), cfg)
+    per = seconds_per_story or cfg.seconds_per_story
+    return resolve_k(int(round(float(length_s) / per)), cfg)
 
 
 def allocate_slots(k: int, slots: SlotCounts) -> dict[Slot, int]:
@@ -200,6 +214,14 @@ def select(
     def chosen() -> list[ScoredItem]:
         return [p[0] for p in picked]
 
+    def over_cap(c: ScoredItem) -> bool:
+        """At most `max_per_entity` brief stories about the same company or person (Kate, 2026-11-28:
+        a brief with four Nvidia stories)."""
+        if cfg.max_per_entity <= 0:
+            return False
+        mine = subjects(c)
+        return any(sum(1 for p in chosen() if e in subjects(p)) >= cfg.max_per_entity for e in mine)
+
     def available(pred: Callable[[ScoredItem], bool]) -> list[ScoredItem]:
         taken = {c.story_ref for c in chosen()}
         n_carry = sum(1 for c in chosen() if c.origin == "carryover")
@@ -209,6 +231,7 @@ def select(
             if c.story_ref not in taken
             and pred(c)
             and not (c.origin == "carryover" and n_carry >= cfg.carryover_max)
+            and not over_cap(c)
         ]
 
     def fill(
@@ -278,6 +301,36 @@ def select_importance_only(
     return SelectionResult(
         selected=_order(picked, group_updates=False), slot_targets={"big_news": k}, notes=notes
     )
+
+
+def rank_beyond(
+    items: list[ScoredItem],
+    taken: Iterable[str],
+    n: int,
+    *,
+    importance_only: bool = False,
+    lam: float = 0.7,
+    similarity: Similarity = feature_similarity,
+) -> list[tuple[ScoredItem, float]]:
+    """The next `n` stories after the brief's picks, by the ranking C5 itself uses to grow past its
+    slots: `allocate_slots` puts every extra story in `for_you`, and unfilled slots are filled by
+    for-you score with MMR against what is already chosen (`importance_only`: big-news score, as in
+    `select_importance_only`). Used for the per-user stored set; carry-over limits don't apply since
+    these stories are not spoken."""
+    base = big_news_score if importance_only else for_you_score
+    items = sorted({c.story_ref: c for c in items}.values(), key=lambda c: c.story_ref)
+    by_ref = {c.story_ref: c for c in items}
+    chosen = [by_ref[r] for r in taken if r in by_ref]
+    done = {c.story_ref for c in chosen} | set(taken)
+    out: list[tuple[ScoredItem, float]] = []
+    for _ in range(max(0, n)):
+        r = _mmr_pick([c for c in items if c.story_ref not in done], base, chosen, lam, similarity)
+        if r is None:
+            break
+        out.append(r)
+        chosen.append(r[0])
+        done.add(r[0].story_ref)
+    return out
 
 
 def _enforce_beat_share(

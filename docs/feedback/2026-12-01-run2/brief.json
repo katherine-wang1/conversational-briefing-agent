@@ -1,0 +1,515 @@
+{
+ "id": "br_01m8shnzmxk84gkqb6bwgxdjwx",
+ "local_date": "2026-12-01",
+ "status": "ready",
+ "script": {
+  "arm": "full",
+  "stories": [
+   {
+    "slot": "big_news",
+    "aliases": [
+     "China",
+     "Unitree",
+     "Bloomberg",
+     "CNBC"
+    ],
+    "why_tag": "big news",
+    "headline": "China imposes export controls on certain humanoid and legged robots, components and software from Dec. 29",
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "slot": "big_news",
+    "aliases": [
+     "Jensen Huang",
+     "Nvidia",
+     "Alice Huang",
+     "House",
+     "Trump"
+    ],
+    "why_tag": "big news",
+    "headline": "Jensen Huang tells House panels he did not believe Alice Huang was a Chinese spy or that he gave her sensitive information",
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Amazon",
+     "AWS",
+     "Ergo",
+     "Peter DeSantis"
+    ],
+    "why_tag": "for you",
+    "headline": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model, plus faster AI chip, at re:Invent",
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "OpenAI",
+     "The Information",
+     "Financial Times"
+    ],
+    "why_tag": "for you",
+    "headline": "OpenAI on track to burn $45B in 2026 while struggling to close $20B round at $1.25T valuation",
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Apple",
+     "OpenAI"
+    ],
+    "why_tag": "for you",
+    "headline": "Apple Says OpenAI Stole 481 Trade Secrets in Its Recruiting War - Business Insider",
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "slot": "outside_usual",
+    "aliases": [
+     "Anthropic",
+     "Claude",
+     "lattice cryptography"
+    ],
+    "why_tag": "outside your usual",
+    "headline": "Anthropic publishes lattice cryptography findings showing theoretical weakness in post-quantum encryption schemes, says no current systems broken",
+    "story_ref": "ai-737290c3f2b1"
+   }
+  ],
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "brief_id": "br_01m8shnzmxk84gkqb6bwgxdjwx",
+  "sentences": [
+   {
+    "sid": "s000",
+    "kind": "intro",
+    "text": "Good morning.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s001",
+    "kind": "intro",
+    "text": "You have six stories today, starting with China restricting exports of advanced robots, Jensen Huang testifying before House committees, and Amazon releasing its open-weight Ergo model.",
+    "cites": [
+     "7177de6f0d13c62b7e5422e21d39a41d:1224-1332",
+     "n:ai-a8c2eec1a36c:f2",
+     "26b6a1d268d925a2be1a2bd388b35329:0-225"
+    ],
+    "story_ref": null
+   },
+   {
+    "sid": "s002",
+    "kind": "story",
+    "text": "China is imposing export controls on certain advanced robots, effective December 29.",
+    "cites": [
+     "7177de6f0d13c62b7e5422e21d39a41d:1224-1332"
+    ],
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "sid": "s003",
+    "kind": "story",
+    "text": "Bloomberg reports exporters will need licenses to ship legged or wheel-legged robots that meet high-performance criteria.",
+    "cites": [
+     "7177de6f0d13c62b7e5422e21d39a41d:247-420"
+    ],
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "sid": "s004",
+    "kind": "story",
+    "text": "Beijing says the measures safeguard national security and target dual-use technology.",
+    "cites": [
+     "7177de6f0d13c62b7e5422e21d39a41d:2223-2349"
+    ],
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "sid": "s005",
+    "kind": "story",
+    "text": "Finished two-legged humanoids that can't be converted into covered robots are generally not affected.",
+    "cites": [
+     "7177de6f0d13c62b7e5422e21d39a41d:2046-2222"
+    ],
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "sid": "s006",
+    "kind": "story",
+    "text": "Restrictions on joint components could raise costs for U.S. companies that use Chinese parts.",
+    "cites": [
+     "171a1851294492208ba56b9b08532187:932-1233"
+    ],
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "sid": "s007",
+    "kind": "story",
+    "text": "Morgan Stanley put humanoid actuator costs at about 22,000 dollars from China versus 58,000 elsewhere.",
+    "cites": [
+     "171a1851294492208ba56b9b08532187:2501-2725"
+    ],
+    "story_ref": "physical_ai-a1902f30417f"
+   },
+   {
+    "sid": "s008",
+    "kind": "transition",
+    "text": "Next, Nvidia's chief executive was on Capitol Hill.",
+    "cites": [],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s009",
+    "kind": "story",
+    "text": "Jensen Huang appeared before closed-door House committee hearings on Tuesday, facing questions about Nvidia chips possibly reaching China.",
+    "cites": [
+     "n:ai-a8c2eec1a36c:f2"
+    ],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s010",
+    "kind": "story",
+    "text": "In preprepared remarks released ahead of the hearing, Jensen Huang said he never gave sensitive or confidential information about Nvidia to Alice Huang, who is not related to him.",
+    "cites": [
+     "13593b82778af4907725b612d67c6538:170-407"
+    ],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s011",
+    "kind": "story",
+    "text": "He said he did not believe she was a Chinese spy and never received a defensive intelligence briefing about her.",
+    "cites": [
+     "13593b82778af4907725b612d67c6538:705-922"
+    ],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s012",
+    "kind": "story",
+    "text": "He also said Nvidia has not sold restricted chips to any customer it believed would divert them to China.",
+    "cites": [
+     "13593b82778af4907725b612d67c6538:1227-1373"
+    ],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s013",
+    "kind": "story",
+    "text": "Huang acknowledged being unfaithful to his wife, saying his affairs brought turmoil to the company.",
+    "cites": [
+     "13593b82778af4907725b612d67c6538:1652-1899"
+    ],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s014",
+    "kind": "story",
+    "text": "President Trump said the statement sounded very truthful.",
+    "cites": [
+     "13593b82778af4907725b612d67c6538:2354-2456"
+    ],
+    "story_ref": "ai-a8c2eec1a36c"
+   },
+   {
+    "sid": "s015",
+    "kind": "transition",
+    "text": "Also today, Amazon made a model release.",
+    "cites": [],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s016",
+    "kind": "story",
+    "text": "Amazon announced Ergo on Tuesday, its first internally developed open-weight AI model, according to TechCrunch.",
+    "cites": [
+     "26b6a1d268d925a2be1a2bd388b35329:0-225"
+    ],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s017",
+    "kind": "story",
+    "text": "It has 1.1 trillion parameters, and a mixture-of-experts design activates only 55 billion at a time.",
+    "cites": [
+     "a0f5bce6d3b1dd43b4f2d701e8415d4a:2613-3019"
+    ],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s018",
+    "kind": "story",
+    "text": "Amazon says it ranks first among U.S. open-weights models on all seven coding benchmarks it reports.",
+    "cites": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:701-862"
+    ],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s019",
+    "kind": "story",
+    "text": "It costs one dollar per million input tokens and three dollars per million output tokens.",
+    "cites": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:2624-2754"
+    ],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s020",
+    "kind": "story",
+    "text": "Amazon pitches it as a U.S.-made model that lets enterprises protect their prompts and data.",
+    "cites": [
+     "26b6a1d268d925a2be1a2bd388b35329:1808-2008"
+    ],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s021",
+    "kind": "story",
+    "text": "The performance figures are Amazon's own.",
+    "cites": [
+     "n:ai-85afdf18eab1:ctx"
+    ],
+    "story_ref": "ai-85afdf18eab1"
+   },
+   {
+    "sid": "s022",
+    "kind": "transition",
+    "text": "Meanwhile, there's money trouble at OpenAI.",
+    "cites": [],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s023",
+    "kind": "story",
+    "text": "OpenAI is struggling to close a 20 billion dollar funding round, the Financial Times reports.",
+    "cites": [
+     "0b8852ae18f366134b6241f2c19226a6:360-562"
+    ],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s024",
+    "kind": "story",
+    "text": "It had hoped to raise 30 billion at a valuation of at least 1.4 trillion dollars in September, but cut that target after lukewarm demand.",
+    "cites": [
+     "0b8852ae18f366134b6241f2c19226a6:563-744"
+    ],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s025",
+    "kind": "story",
+    "text": "It now aims for up to 20 billion at 1.25 trillion, and is giving investors more time.",
+    "cites": [
+     "0b8852ae18f366134b6241f2c19226a6:745-884"
+    ],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s026",
+    "kind": "story",
+    "text": "The worry followed Anthropic's record public offering in November.",
+    "cites": [
+     "0b8852ae18f366134b6241f2c19226a6:129-359"
+    ],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s027",
+    "kind": "story",
+    "text": "Separately, The Information reports OpenAI is on pace to burn 45 billion dollars in 2026.",
+    "cites": [
+     "n:ai-b23b185c29c1:f5"
+    ],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s028",
+    "kind": "story",
+    "text": "OpenAI is now targeting an IPO in the first half of 2027.",
+    "cites": [
+     "0b8852ae18f366134b6241f2c19226a6:1418-1564"
+    ],
+    "story_ref": "ai-b23b185c29c1"
+   },
+   {
+    "sid": "s029",
+    "kind": "transition",
+    "text": "Another one on the OpenAI and Apple dispute.",
+    "cites": [],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s030",
+    "kind": "story",
+    "text": "Apple says it has identified at least 481 trade secrets allegedly misappropriated by OpenAI, its hardware unit io Products, and former Apple employees, according to Business Insider.",
+    "cites": [
+     "72d2bd61353f6f02783c3cadcbb949d6:98-361"
+    ],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s031",
+    "kind": "story",
+    "text": "The amended complaint, filed Monday in San Jose, raises the count from 104.",
+    "cites": [
+     "00bf66b1a112f21c67359ea032864689:83-152"
+    ],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s032",
+    "kind": "story",
+    "text": "Apple accuses OpenAI hardware chief Tang Tan of cloning his work MacBook shortly before leaving in 2024.",
+    "cites": [
+     "72d2bd61353f6f02783c3cadcbb949d6:1261-1543"
+    ],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s033",
+    "kind": "story",
+    "text": "It also says he made false statements to the court under oath.",
+    "cites": [
+     "00bf66b1a112f21c67359ea032864689:1725-1902"
+    ],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s034",
+    "kind": "story",
+    "text": "OpenAI denies the allegations and countersued last week, accusing Apple of practices meant to trap staffers.",
+    "cites": [
+     "72d2bd61353f6f02783c3cadcbb949d6:2354-2617"
+    ],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s035",
+    "kind": "story",
+    "text": "If you're following this fight, the new filing adds a sharper set of claims.",
+    "cites": [
+     "72d2bd61353f6f02783c3cadcbb949d6:98-361",
+     "72d2bd61353f6f02783c3cadcbb949d6:652-871",
+     "72d2bd61353f6f02783c3cadcbb949d6:1261-1543",
+     "72d2bd61353f6f02783c3cadcbb949d6:1687-1854",
+     "72d2bd61353f6f02783c3cadcbb949d6:2354-2617",
+     "00bf66b1a112f21c67359ea032864689:83-152",
+     "00bf66b1a112f21c67359ea032864689:153-261",
+     "00bf66b1a112f21c67359ea032864689:329-463",
+     "00bf66b1a112f21c67359ea032864689:598-796",
+     "00bf66b1a112f21c67359ea032864689:1725-1902",
+     "00bf66b1a112f21c67359ea032864689:1984-2176"
+    ],
+    "story_ref": "u:c9f6ef609c94"
+   },
+   {
+    "sid": "s036",
+    "kind": "transition",
+    "text": "And finally, a research story from Anthropic.",
+    "cites": [],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s037",
+    "kind": "story",
+    "text": "Anthropic shared mathematical results about lattice cryptography with several researchers on November 16th.",
+    "cites": [
+     "35b3e4ba8375d32be3bf5237d5b3b41e:0-267"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s038",
+    "kind": "story",
+    "text": "Its main claim is a quantum algorithm for attacking certain module-lattice problems.",
+    "cites": [
+     "35b3e4ba8375d32be3bf5237d5b3b41e:707-907"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s039",
+    "kind": "story",
+    "text": "Those problems underlie NIST's post-quantum standards, ML-KEM and ML-DSA.",
+    "cites": [
+     "6ee8995c8d9519897faf829e3066bea6:629-846"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s040",
+    "kind": "story",
+    "text": "But the attack needs vastly more computation than earlier attacks, at a scale described as galactic.",
+    "cites": [
+     "35b3e4ba8375d32be3bf5237d5b3b41e:1386-1690"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s041",
+    "kind": "story",
+    "text": "Anthropic says it found no improvement in classical attacks on mainstream lattice systems.",
+    "cites": [
+     "35b3e4ba8375d32be3bf5237d5b3b41e:908-1100"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s042",
+    "kind": "story",
+    "text": "The significance is asymptotic: scaled-up versions would gain quantum security more slowly than believed.",
+    "cites": [
+     "35b3e4ba8375d32be3bf5237d5b3b41e:1840-2036"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s043",
+    "kind": "story",
+    "text": "No current systems are broken.",
+    "cites": [
+     "35b3e4ba8375d32be3bf5237d5b3b41e:0-267",
+     "35b3e4ba8375d32be3bf5237d5b3b41e:707-907",
+     "35b3e4ba8375d32be3bf5237d5b3b41e:908-1100",
+     "35b3e4ba8375d32be3bf5237d5b3b41e:1386-1690",
+     "35b3e4ba8375d32be3bf5237d5b3b41e:1840-2036",
+     "6ee8995c8d9519897faf829e3066bea6:0-199",
+     "6ee8995c8d9519897faf829e3066bea6:629-846",
+     "6ee8995c8d9519897faf829e3066bea6:960-1127",
+     "6ee8995c8d9519897faf829e3066bea6:1369-1552",
+     "6ee8995c8d9519897faf829e3066bea6:1553-1616",
+     "6ee8995c8d9519897faf829e3066bea6:1786-1987",
+     "n:ai-737290c3f2b1:f0",
+     "n:ai-737290c3f2b1:f1",
+     "n:ai-737290c3f2b1:f2",
+     "n:ai-737290c3f2b1:f3",
+     "n:ai-737290c3f2b1:f4",
+     "n:ai-737290c3f2b1:f5",
+     "n:ai-737290c3f2b1:f6",
+     "n:ai-737290c3f2b1:f7",
+     "n:ai-737290c3f2b1:ctx"
+    ],
+    "story_ref": "ai-737290c3f2b1"
+   },
+   {
+    "sid": "s044",
+    "kind": "outro",
+    "text": "That's the brief.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s045",
+    "kind": "outro",
+    "text": "What would you like to dig into?",
+    "cites": [],
+    "story_ref": null
+   }
+  ],
+  "local_date": "2026-12-01",
+  "est_duration_s": 249
+ },
+ "trace_uri": "var/traces/cos/br_01m8shnzmxk84gkqb6bwgxdjwx.json"
+}

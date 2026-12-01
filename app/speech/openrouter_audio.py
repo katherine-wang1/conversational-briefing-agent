@@ -36,7 +36,7 @@ import httpx
 from app.llm.errors import SpendCapExceeded
 from app.llm.ledger import JsonlLedgerSink, Ledger, LedgerRecord
 from app.llm.openrouter import OPENROUTER_BASE_URL
-from app.speech.base import SpeechUnavailable, TtsAudio, estimate_duration_ms
+from app.speech.base import SpeechMismatch, SpeechUnavailable, TtsAudio, estimate_duration_ms
 
 log = logging.getLogger(__name__)
 
@@ -131,7 +131,7 @@ class OpenRouterAudioTTS:
             else:
                 return TtsAudio(data=pcm16_to_wav(pcm), format="wav", duration_ms=duration_ms)
             log.warning("tts output rejected (attempt %d): %s", attempt, problem)
-        raise SpeechUnavailable(
+        raise SpeechMismatch(
             f"TTS output did not match the script after {self.max_attempts} attempts ({problem})"
         )
 

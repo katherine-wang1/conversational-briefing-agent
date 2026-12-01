@@ -32,7 +32,7 @@ export function Sources({ sources, citations }: { sources?: CitationSource[]; ci
         );
       })}
       {unnamed > 0 && (
-        <span className="cite muted">
+        <span className="cite">
           {named.length ? `+${unnamed}` : unnamed} {unnamed === 1 ? "source" : "sources"}
         </span>
       )}

@@ -34,20 +34,34 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
+from app.agents.memory.edit import render_interests
+from app.agents.newsroom.note_store import NoteStore
 from app.agents.voice.citations import CitationIndex
 from app.agents.voice.context import (
     is_meta_sentence,
+    note_cite_id,
     position_line,
     prefix_messages,
+    render_note,
+    render_stored_fallback,
     spoken_form,
+    stored_cite_id,
     turn_messages,
     voice_prompt,
 )
 from app.agents.voice.store import SessionStore
-from app.agents.voice.tools import NAV_ACTIONS, PREFERENCE_KINDS, VOICE_TOOLS
+from app.agents.voice.tools import (
+    INTEREST_OPS,
+    MAX_INTEREST_CHANGES,
+    NAV_ACTIONS,
+    PREFERENCE_KINDS,
+    VOICE_TOOLS,
+)
 from app.contracts.brief import BriefScript, SourcePack
 from app.contracts.common import BudgetExceeded, TokenBudget, TraceCtx
 from app.contracts.llm import ChatRequest, Message, ModelClient, ToolCall
+from app.contracts.memory import Interest, InterestChange
+from app.contracts.notes import StoredStory, UserStorySet
 from app.contracts.session import (
     BookmarkCreated,
     ClientHello,
@@ -67,12 +81,19 @@ from app.contracts.session import (
 )
 from app.contracts.tools import SearchResult, Tool, ToolContext
 from app.db.ids import new_id
+from app.feedback import MAX_TEXT as FEEDBACK_MAX_TEXT
 from app.speech.base import SpeechUnavailable, STTProvider, TTSProvider
 from app.speech.sentence_splitter import SentenceSplitter, strip_citations
 
 log = logging.getLogger(__name__)
 
 Send = Callable[[Any], Awaitable[None]]
+
+
+# Tools that only record something and return nothing the answer needs.
+RECORD_TOOLS = frozenset(
+    {"session_feedback", "note_preference", "save_for_later", "bookmark_question", "update_interests"}
+)
 
 
 @dataclass
@@ -83,7 +104,7 @@ class VoiceConfig:
     quick_search_timeout_s: float = 3.0
     max_quick_searches: int = 2
     max_tool_rounds: int = 3
-    turn_input_tokens: int = 30_000
+    turn_input_tokens: int = 100_000
     filler: str = "Let me check."
     resume_prompt: str = "Back to the brief?"
     voice: str | None = None
@@ -97,7 +118,7 @@ class VoiceConfig:
             "idle_end_s": v.get("idle_end_s", 90),
             "quick_search_timeout_s": b.get("quick_search_timeout_s", 3),
             "max_quick_searches": b.get("quick_searches", 2),
-            "turn_input_tokens": b.get("input_tokens", 30_000),
+            "turn_input_tokens": b.get("input_tokens", 100_000),
         }
         kw.update(overrides)
         return cls(**kw)
@@ -126,6 +147,9 @@ class VoiceSession:
         run_id: str = "live",
         open_questions: str = "",
         citations: CitationIndex | None = None,
+        story_set: UserStorySet | None = None,
+        note_store: NoteStore | None = None,
+        interests: list[Interest] | None = None,
     ):
         self.session_id = session_id
         self.user_id = user_id
@@ -141,6 +165,14 @@ class VoiceSession:
         self.cfg = config or VoiceConfig()
         self.run_id = run_id
         self.open_questions = open_questions
+        # The listener's long-term interests (shown every turn; update_interests replaces the list).
+        self.interests: list[Interest] = list(interests or [])
+        # The user's stored set (brief + the next best stories) and where shared notes are read.
+        # No note store configured: get_story answers from the stored story alone.
+        self.story_set = story_set
+        self.note_store = note_store
+        stored = story_set.stories if story_set else []
+        self._stored: dict[str, StoredStory] = {s.story_ref: s for s in stored}
 
         self.state: SessionState = "READY"
         self.text_mode = False
@@ -153,7 +185,7 @@ class VoiceSession:
         self.tts_seq = 0
         self.asked_about: dict[str, int] = {}
         self.ended = False
-        self._prefix = prefix_messages(brief, packs)
+        self._prefix = prefix_messages(brief, packs, story_set)
         self._turn_task: asyncio.Task | None = None
         self._resume_task: asyncio.Task | None = None
         self._idle_task: asyncio.Task | None = None
@@ -212,8 +244,13 @@ class VoiceSession:
         return pos["segment_id"] if pos else None
 
     def _valid_story(self, story_id: str | None) -> str | None:
-        """Voice tools may only reference stories in this user's brief (never arbitrary ids)."""
-        if not story_id or not self.brief:
+        """Voice tools may only reference stories in this user's brief or stored set (never arbitrary
+        ids)."""
+        if not story_id:
+            return None
+        if story_id in self._stored:
+            return story_id
+        if not self.brief:
             return None
         return story_id if story_id in {s.story_ref for s in self.brief.stories} else None
 
@@ -505,6 +542,7 @@ class VoiceSession:
             position_line(self.brief, self._current_sid(), self.brief_completed),
             text,
             self.open_questions,
+            render_interests(self.interests),
         )
         budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
         searches = 0
@@ -515,13 +553,14 @@ class VoiceSession:
                     role="voice.turn",
                     messages=messages,
                     tools=VOICE_TOOLS,
-                    max_output_tokens=400,
+                    max_output_tokens=700,  # room for a fuller "tell me more" answer (voice.turn v3)
                     budget=budget,
                     trace=TraceCtx(run_id=self.run_id, user_id=self.user_id, role="voice.turn", step=turn_id),
                     cache_namespace=self.run_id,
                 )
                 splitter = SentenceSplitter()
                 round_text: list[str] = []
+                said_before = n_sent
                 calls: list[ToolCall] = []
                 rt0 = time.time()
                 first_ms: int | None = None
@@ -549,8 +588,11 @@ class VoiceSession:
                 if not calls:
                     break
                 messages.append(Message(role="assistant", content="".join(round_text), tool_calls=calls))
+                tool_failed = False
                 for call in calls:
-                    sid_arg = self._valid_story(call.arguments.get("story_id"))
+                    sid_arg = self._valid_story(
+                        call.arguments.get("story_id") or call.arguments.get("story_ref")
+                    )
                     if sid_arg:
                         story_hits.add(sid_arg)
                     await self.debug_event(
@@ -568,8 +610,14 @@ class VoiceSession:
                             result = await self._quick_search(str(call.arguments.get("query", "")), budget)
                     else:
                         result = await self._run_voice_tool(call, turn_id, nav)
+                    tool_failed = tool_failed or result.startswith("<tool_error>")
                     messages.append(Message(role="tool", tool_call_id=call.id, content=result))
                 if nav:
+                    break
+                # Already spoke this round and only recorded something (feedback, a preference, a
+                # bookmark): the turn is done. Another round would say the acknowledgement again
+                # (live 2026-11-30: "Got it, I've noted that." twice).
+                if n_sent > said_before and not tool_failed and all(c.name in RECORD_TOOLS for c in calls):
                     break
         except asyncio.CancelledError:
             aborted = True
@@ -717,12 +765,47 @@ class VoiceSession:
             tokens_cached=u.tokens_cached, cost_usd=cost, cached=resp.cached,
         )
 
+    async def _get_story(self, ref: str) -> str:
+        """L2: the shared note for a stored story, else the stored story's own headline, summary and
+        links (flagged as "no detail stored" so the model falls back to quick_search)."""
+        story = self._stored.get(ref)
+        if story is None and self._valid_story(ref) is None:
+            bad = ref[:40]
+            return f"<tool_error>unknown story_ref {bad!r}: use one from the STORED STORIES list</tool_error>"
+        note = None
+        if self.note_store is not None and (story is None or story.note_status == "shared"):
+            try:
+                note = await self.note_store.get(ref)
+            except Exception:  # noqa: BLE001 - a note read must never break the turn
+                log.warning("note store read failed for %s", ref, exc_info=True)
+        if note is not None:
+            ok = {src.url: src.outlet for src in note.sources if src.status in ("ok", "snippet")}
+            for i, f in enumerate(note.facts):
+                url = next((u for u in f.source_urls if u in ok), f.source_urls[0] if f.source_urls else None)
+                self.citations.add_source(note_cite_id(ref, i), url, ok.get(url or ""), note.headline)
+            await self.debug_event("tool", f"get_story {ref}: note with {len(note.facts)} facts", ref=ref)
+            return render_note(note)
+        if story is None:  # a brief story missing from the stored set (old briefs): no detail here
+            stories = self.brief.stories if self.brief else []
+            head = next((s.headline for s in stories if s.story_ref == ref), ref)
+            story = StoredStory(story_ref=ref, rank=1, headline=head, in_brief=True)
+        self.citations.add_source(
+            stored_cite_id(ref), story.urls[0] if story.urls else None, None, story.headline
+        )
+        await self.debug_event("tool", f"get_story {ref}: no note stored; headline and summary only", ref=ref)
+        return render_stored_fallback(story, in_corpus=any(p.story_ref == ref for p in self.packs))
+
     async def _run_voice_tool(self, call: ToolCall, turn_id: str, nav: list[tuple[str, str | None]]) -> str:
         a = call.arguments
+        if call.name == "get_story":
+            ref = str(a.get("story_ref") or a.get("story_id") or "").strip()
+            if not ref:
+                return "<tool_error>story_ref is required</tool_error>"
+            return await self._get_story(ref)
         story = self._valid_story(a.get("story_id"))
         if a.get("story_id") and story is None:
             bad = str(a.get("story_id"))[:40]
-            return f"<tool_error>unknown story_id {bad!r}: use one from the brief</tool_error>"
+            return f"<tool_error>unknown story_id {bad!r}: use one from the brief or stored list</tool_error>"
         if call.name == "bookmark_question":
             q = str(a.get("question", "")).strip()
             if not q:
@@ -751,6 +834,21 @@ class VoiceSession:
                     await self.store.update_session(time_available_s=secs)
             await self._signal(kind, story_ref=story, explicit=True, turn_id=turn_id, value=value)
             return "noted"
+        if call.name == "update_interests":
+            return await self._update_interests(a.get("changes"), turn_id)
+        if call.name == "session_feedback":
+            text = " ".join(str(a.get("text", "")).split())[:FEEDBACK_MAX_TEXT]
+            if not text:
+                return "<tool_error>text is required: the listener's feedback in their own words</tool_error>"
+            row = await self.store.add_feedback(text, story, self.brief.brief_id if self.brief else None)
+            topic = row.get("topic")
+            await self.debug_event(
+                "tool",
+                f"feedback saved{' (' + topic + ')' if topic else ''}: {text[:200]}",
+                name="session_feedback", feedback_id=row.get("id"), topic=topic, story_ref=story,
+                turn_id=turn_id,
+            )
+            return "feedback saved; acknowledge it in one short sentence, then carry on"
         if call.name == "navigate":
             action = a.get("action")
             if action not in NAV_ACTIONS:
@@ -758,6 +856,46 @@ class VoiceSession:
             nav.append((action, story))
             return "ok"
         return f"<tool_error>unknown tool {call.name}</tool_error>"
+
+    async def _update_interests(self, raw: Any, turn_id: str) -> str:
+        if not isinstance(raw, list) or not raw:
+            return "<tool_error>changes must be a non-empty list of {op, label}</tool_error>"
+        changes: list[InterestChange] = []
+        for c in raw[:MAX_INTEREST_CHANGES]:
+            if not isinstance(c, dict) or c.get("op") not in INTEREST_OPS:
+                return f"<tool_error>each change needs op (one of {INTEREST_OPS}) and label</tool_error>"
+            label = " ".join(str(c.get("label") or "").split())[:200]
+            if not label and not c.get("interest_id"):
+                return "<tool_error>each change needs a label (or an interest_id)</tool_error>"
+            kind = c.get("kind") if c.get("kind") in ("topic", "entity", "keep_posted") else "topic"
+            changes.append(
+                InterestChange(
+                    op=c["op"],
+                    label=label,
+                    interest_id=str(c["interest_id"])[:80] if c.get("interest_id") else None,
+                    kind=kind,
+                    subtopic=str(c["subtopic"])[:80] if c.get("subtopic") else None,
+                )
+            )
+        try:
+            applied, interests = await self.store.update_interests(changes, turn_id)
+        except Exception:  # noqa: BLE001 - a failed write must not break the turn
+            log.warning("update_interests failed", exc_info=True)
+            await self.debug_event("error", "update_interests failed")
+            return "<tool_error>couldn't save that change right now; tell the listener</tool_error>"
+        self.interests = list(interests)
+        done = "; ".join(_change_text(a) for a in applied) or "nothing (no matching interest)"
+        await self.debug_event(
+            "memory",
+            f"interests updated: {done}",
+            name="update_interests",
+            turn_id=turn_id,
+            changes=[a.model_dump(include={"op", "interest_id", "label", "after"}) for a in applied],
+        )
+        return (
+            f"applied: {done}. The listener's interests are now: {render_interests(self.interests)}."
+            " Confirm in one sentence what changed."
+        )
 
     # ---- end ----------------------------------------------------------------------------------------------
 
@@ -783,6 +921,12 @@ class VoiceSession:
             await self.send(StateMsg(state="ENDED"))
         except Exception:  # noqa: BLE001 - the socket may already be gone
             pass
+
+
+def _change_text(c: InterestChange) -> str:
+    verb = {"add": "added", "remove": "removed", "more": "more on", "less": "less on", "pin": "pinned",
+            "unpin": "unpinned"}[c.op]
+    return f"{verb} {c.label}"
 
 
 def _args_summary(args: dict[str, Any]) -> str:

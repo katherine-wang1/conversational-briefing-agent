@@ -173,7 +173,51 @@ async def test_render_brief_audio_writes_wav_segments(tmp_path):
     tts, _ = make(fake)
     manifest = await render_brief_audio(script, tts, LocalDiskStorage(str(tmp_path)))
     assert [s.url.rsplit("/", 1)[-1] for s in manifest.segments] == ["s000.wav", "s001.wav"]
-    assert all(s.duration_ms == 1000 for s in manifest.segments)
+    # s001 starts a story: 700 ms of silence before it (STORY_PAUSE_MS)
+    assert [s.duration_ms for s in manifest.segments] == [1000, 1700]
     assert (tmp_path / manifest.segments[1].url).read_bytes()[:4] == b"RIFF"
     sent = sorted(b["messages"][-1]["content"] for b in fake.bodies)
     assert "<script>It has a 1-million-token context window.</script>" in sent  # citations stripped
+
+
+def _script(n: int) -> BriefScript:
+    return BriefScript(
+        brief_id="br_test", user_id=str(uuid4()), local_date=date(2026, 12, 1), stories=[], est_duration_s=10,
+        sentences=[BriefSentence(sid=f"s{i:03d}", text=f"Sentence number {i} is here.", kind="intro")
+                   for i in range(n)],
+    )
+
+
+class RefusesSome(FakeOpenRouter):
+    """Answers the given sentences with a reply instead of reading them (the 2026-12-01 live case)."""
+
+    def __init__(self, refuse: set[str]):
+        super().__init__()
+        self.refuse = refuse
+
+    def __call__(self, req: httpx.Request) -> httpx.Response:
+        body = json.loads(req.content)
+        self.bodies.append(body)
+        script = body["messages"][-1]["content"].removeprefix("<script>").removesuffix("</script>")
+        t = "I'm here to help you with reliable information and support." if script in self.refuse else script
+        return httpx.Response(200, content=sse(t), headers={"content-type": "text/event-stream"})
+
+
+async def test_render_leaves_out_a_sentence_the_tts_model_will_not_read(tmp_path):
+    fake = RefusesSome({"Sentence number 2 is here."})
+    tts, _ = make(fake)
+    manifest = await render_brief_audio(_script(4), tts, LocalDiskStorage(str(tmp_path)))
+    assert [s.sid for s in manifest.segments] == ["s000", "s001", "s003"]
+
+
+async def test_render_still_fails_when_many_sentences_will_not_read(tmp_path):
+    fake = RefusesSome({f"Sentence number {i} is here." for i in range(3)})
+    tts, _ = make(fake)
+    with pytest.raises(SpeechUnavailable, match="did not match"):
+        await render_brief_audio(_script(4), tts, LocalDiskStorage(str(tmp_path)))
+
+
+async def test_render_provider_failure_is_not_skipped(tmp_path):
+    tts, _ = make(FakeOpenRouter(status=500))
+    with pytest.raises(SpeechUnavailable, match="HTTP 500"):
+        await render_brief_audio(_script(2), tts, LocalDiskStorage(str(tmp_path)))

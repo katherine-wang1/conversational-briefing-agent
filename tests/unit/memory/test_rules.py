@@ -209,7 +209,7 @@ def test_explicit_add_new_interest():
         ],
     )
     new = [i for i in out.interests if i.id != "a"][0]
-    assert new.weight == pytest.approx(0.3)
+    assert new.weight == pytest.approx(0.5)  # explicit_add_min_weight (A's onboarding 0.5 is the median)
     assert new.source == "explicit" and new.kind == "keep_posted" and new.entity == "Figure AI"
     assert new.confidence == pytest.approx(0.8)
     assert new.id.startswith("i_")
@@ -248,7 +248,57 @@ def test_pin_unpin_remove():
 
 def test_pin_new_interest_gets_explicit_weight():
     out, _ = run(mem(), [op("pin", "robot hands", "explicit", "more_like", subtopic="robotics-hardware")])
-    assert out.interests[0].explicit_pin and out.interests[0].weight == pytest.approx(0.3)
+    assert out.interests[0].explicit_pin and out.interests[0].weight == pytest.approx(0.5)
+
+
+def test_explicit_add_starts_at_least_at_the_median_onboarding_weight():
+    m = mem(
+        interest("o1", "o1", "open-models", 0.7),
+        interest("o2", "o2", "humanoids", 0.9),
+        interest("o3", "o3", "solar-wind", 0.8),
+        interest("imp", "imp", "chips-and-compute", 2.0, source="implicit"),  # not onboarding: ignored
+    )
+    out, _ = run(
+        m, [op("add", "Enterprise AI startups", "explicit", "keep_posted", subtopic="business-and-funding")]
+    )
+    new = next(i for i in out.interests if i.label == "Enterprise AI startups")
+    assert new.weight == pytest.approx(0.8) and new.source == "explicit"
+    # an explicit add of something already there never leaves it below that starting weight
+    low = mem(interest("low", "robot hands", "humanoids", 0.1), interest("o", "o", "open-models", 0.4))
+    out, _ = run(low, [op("add", "robot hands", "explicit", "keep_posted")])
+    assert w(out, "low") == pytest.approx(0.5)
+    out, _ = run(low, [op("reinforce", "robot hands", "explicit", "more_like")])
+    assert w(out, "low") == pytest.approx(0.4)  # "more" is the explicit step only
+
+
+def test_explicit_add_is_not_shrunk_by_its_subtopic_cap():
+    """Kate 2026-12-01: an explicit add landed in a busy subtopic and the cap cut it to 0.26 while her
+    onboarding interests sat at 0.45. Explicit interests are capped on their own, not with their subtopic."""
+    m = mem(
+        interest("ob1", "open-weight models", "open-models", 0.45),
+        interest("ob2", "agent memory", "agents-and-tools", 0.29),
+        interest("ob3", "AI agents", "agents-and-tools", 0.22),
+        interest("imp", "OpenAI vs Apple", "business-and-funding", 0.19, source="implicit"),
+    )
+    ops = [
+        op("add", label, "explicit", "keep_posted", subtopic="business-and-funding")
+        for label in ("Enterprise AI startups", "AI transformation")
+    ]
+    out, _ = run(m, ops, cfg=memory_config())
+    for label in ("Enterprise AI startups", "AI transformation"):
+        assert next(i for i in out.interests if i.label == label).weight == pytest.approx(0.5)
+
+
+def test_suppressed_labels_block_implicit_re_add_only():
+    def go(o):
+        return apply_memory_update(
+            mem(A), MemoryProposal(ops=[o]), session(), now=NOW, cfg=NOCAP, suppressed=["Robotics"]
+        )
+
+    out, rep = go(op("add", "robotics", "implicit", "dive", subtopic="humanoids"))
+    assert [i.id for i in out.interests] == ["a"] and rep.changes[-1].action == "suppressed"
+    out, _ = go(op("add", "robotics", "explicit", "keep_posted", subtopic="humanoids"))
+    assert any(i.label == "robotics" for i in out.interests)  # the user can always add it back
 
 
 # ---- implicit ops -------------------------------------------------------------------------------
