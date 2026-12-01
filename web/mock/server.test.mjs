@@ -128,6 +128,47 @@ describe("mock session server", () => {
     );
   });
 
+  it("proposes interest changes without saving, then applies the kept ones", async () => {
+    const headers = { Authorization: "Bearer dev", "Content-Type": "application/json" };
+    const post = (path, body) => fetch(`http://localhost:${port}${path}`, { method: "POST", headers, body: JSON.stringify(body) });
+    const list = async () => (await (await fetch(`http://localhost:${port}/api/memory/interests`, { headers })).json()).interests;
+    const before = await list();
+
+    const res = await post("/api/memory/interests/propose", { text: "Drop batteries, more on agent memory, add Enterprise AI startups" });
+    expect(res.status).toBe(200);
+    const { changes, summary } = await res.json();
+    expect(changes.map((c) => [c.op, c.label])).toEqual([
+      ["remove", "grid-scale batteries"],
+      ["more", "agent memory and long context"],
+      ["add", "Enterprise AI startups"],
+    ]);
+    expect(changes[1]).toMatchObject({ interest_id: "i1", before: 1.2, after: 1.4 });
+    expect(changes[2].after).toBeGreaterThanOrEqual(0.5);
+    expect(summary).toMatch(/^I'll drop grid-scale batteries/);
+    expect(await list()).toEqual(before);
+
+    const unclear = await (await post("/api/memory/interests/propose", { text: "hmm" })).json();
+    expect(unclear.changes).toEqual([]);
+    expect(unclear.summary).toMatch(/not sure/);
+    expect((await post("/api/memory/interests/propose", { text: " " })).status).toBe(422);
+    const failed = await post("/api/memory/interests/propose", { text: "mock-fail drop batteries" });
+    expect(failed.status).toBe(200);
+    expect(await failed.json()).toMatchObject({ changes: [], error: "model_failed" });
+    expect((await post("/api/memory/interests/apply", { changes: [{ op: "explode", label: "x" }] })).status).toBe(422);
+
+    expect(changes[2]).toMatchObject({ before: null, subtopic: "other", entity: null });
+    expect(changes[0].after).toBeNull();
+    const applied = await (await post("/api/memory/interests/apply", { changes: [changes[0], changes[2]] })).json();
+    expect(applied.applied).toHaveLength(2);
+    expect(applied.interests.find((i) => i.label === "Enterprise AI startups").id).toMatch(/^i_/);
+    const labels = applied.interests.map((i) => i.label);
+    expect(labels).not.toContain("grid-scale batteries");
+    expect(labels).toContain("Enterprise AI startups");
+    expect(applied.interests.find((i) => i.id === "i1").weight).toBe(1.2);
+    expect(applied.interests.find((i) => i.label === "Enterprise AI startups")).toMatchObject({ source: "explicit", kind: "topic" });
+    expect(await list()).toEqual(applied.interests);
+  });
+
   it("answers a bad frame with an error", async () => {
     const ws = new WebSocket(`ws://localhost:${port}/ws/session/test-2`);
     await new Promise((r) => ws.on("open", r));

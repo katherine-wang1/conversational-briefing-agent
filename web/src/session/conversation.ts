@@ -29,6 +29,7 @@ import type { ClientSettings } from "../lib/settings";
 import { Store } from "../lib/store";
 import { clearProgress, loadProgress, saveProgress } from "./progress";
 import { SessionSocket } from "./socket";
+import { isStopCommand } from "./stop";
 
 export type Phase =
   | "idle" // nothing loaded / not started
@@ -73,8 +74,9 @@ export interface ConvState {
   lastLatencyMs: number | null;
   /** Interrupt tap -> brief audio paused, ms. */
   lastInterruptMs: number | null;
-  /** Paused by the app itself (the feedback sheet), not by a question: never auto-resumes; the
-   * listener resumes. Cleared as soon as the phase leaves "paused". */
+  /** Paused by the app or the listener (the feedback sheet, the stop control, opening the menu,
+   * headphones pause, saying "stop"), not by a question: never auto-resumes; the listener resumes.
+   * Cleared as soon as the phase leaves "paused". */
   held: boolean;
 }
 
@@ -259,11 +261,8 @@ export class Conversation {
     );
     this.socket.connect();
     this.uninstallMedia = installMediaSession({
-      onPause: () => this.interrupt("media"),
-      onPlay: () => {
-        if (this.s.phase === "listening") this.finishListeningNow();
-        else this.interrupt("media");
-      },
+      onPause: () => this.mediaPause(),
+      onPlay: () => this.mediaPlay(),
       onNext: () => this.skip(),
     });
   }
@@ -453,6 +452,13 @@ export class Conversation {
     if (stt) {
       debugLog.add("stt", text ? `final: ${text}` : `no text${stt.error ? ` (${stt.error})` : ""}`);
       if (!text) return this.nothingHeard(stt.error);
+      if (isStopCommand(text)) {
+        // "Stop" / "pause" is a command, not a question: handled here, never sent as an utterance.
+        this.endOfSpeechAt = null;
+        debugLog.add("stt", `"${text}" taken as stop`);
+        this.hold("voice stop");
+        return;
+      }
       this.sendUserText(text, endTs);
       return;
     }
@@ -677,10 +683,11 @@ export class Conversation {
     this.maybeArmBargeIn();
   }
 
-  /** Hold everything for the feedback sheet: brief or answer audio stops and any listening is
-   * dropped, locally. Nothing is sent to the voice session, and nothing resumes by itself; the
-   * listener resumes from the drive screen ("Resume the brief"). */
-  hold(): void {
+  /** Hold everything (the feedback sheet, the stop control, opening the menu, headphones pause):
+   * the brief pauses at its position, answer audio stops and any listening is dropped, locally.
+   * Nothing is sent to the voice session, and nothing resumes by itself; the listener resumes
+   * ("Resume the brief", or play on the headphones). */
+  hold(why = "feedback"): void {
     const phase = this.s.phase;
     if (phase === "idle" || phase === "ready" || phase === "ended" || phase === "open_floor") return;
     this.clearResumeTimer();
@@ -690,7 +697,7 @@ export class Conversation {
       const seg = pos?.segment_id ?? this.player?.segments[this.s.segmentIndex]?.sid ?? null;
       setPlaybackState("paused");
       this.patch({ phase: "paused", interruptedAt: null, pendingResume: seg, held: true });
-      debugLog.add("info", `held for feedback at ${seg ?? "-"}`);
+      debugLog.add("info", `held (${why}) at ${seg ?? "-"}`);
       return;
     }
     if (phase === "listening") {
@@ -715,7 +722,34 @@ export class Conversation {
       pendingResume: seg,
       held: !atEnd,
     });
-    debugLog.add("info", `held for feedback (was ${phase})`);
+    debugLog.add("info", `held (${why}), was ${phase}`);
+  }
+
+  /** The stop control: pause the brief / stop the answer, like `hold`. */
+  stop(why = "stop control"): void {
+    this.hold(why);
+  }
+
+  /** Resume after a stop or hold: the brief from the start of the paused sentence. */
+  resume(): void {
+    const s = this.s;
+    if (s.phase !== "paused") return;
+    const seg = s.pendingResume ?? s.interruptedAt?.segment_id ?? null;
+    if (seg) this.resumeBrief(seg, true);
+  }
+
+  /** Headphones / lock-screen pause: the same as the stop control. */
+  mediaPause(): void {
+    this.stop("media pause");
+  }
+
+  /** Headphones / lock-screen play: resume after a stop; while listening, "I'm done talking";
+   * otherwise (parked without anything to resume) open the mic to ask a question. */
+  mediaPlay(): void {
+    const s = this.s;
+    if (s.phase === "listening") this.finishListeningNow();
+    else if (s.phase === "paused" && (s.pendingResume !== null || s.interruptedAt)) this.resume();
+    else this.interrupt("media");
   }
 
   // ---- navigation ------------------------------------------------------------------------------

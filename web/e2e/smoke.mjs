@@ -112,6 +112,8 @@ async function main() {
     await scenarioBargeIn(browser, base);
     await scenarioRating(browser, base);
     await scenarioFeedback(browser, base);
+    await scenarioStop(browser, base);
+    await scenarioMemoryEdit(browser, base);
     await scenarioLiveLog(browser, base);
     validateFramesWithPydantic(await (await fetch(`http://localhost:${MOCK_PORT}/__mock/log`)).json());
   } finally {
@@ -253,12 +255,15 @@ async function scenarioBrowserStt(browser, base) {
   check("skip jumps to the next story", before !== after, `${before} -> ${after}`);
   await goto(page, "today");
 
-  // Media Session: AirPods/headphone "pause" maps to interrupt.
-  await page.evaluate(() => window.__conv.interrupt("media"));
-  check("media-session pause handler path interrupts", (await phase(page)) === "listening");
+  // Media Session: AirPods/headphone "pause" is the stop control; "play" then resumes.
+  await page.evaluate(() => window.__conv.mediaPause());
+  const mp = await conv(page, "({phase: c.state.get().phase, held: c.state.get().held, paused: c.out.el.paused})");
+  check("media-session pause stops like the stop control (paused, held)", mp.phase === "paused" && mp.held && mp.paused, JSON.stringify(mp));
+  await page.evaluate(() => window.__conv.mediaPlay());
+  await waitPhase(page, "playing");
+  check("media-session play resumes the brief", true);
   const hasHandlers = await page.evaluate(() => "mediaSession" in navigator);
   check("Media Session API available in Chromium", hasHandlers);
-  await waitPhase(page, "thinking", 8000);
   await page.context().close();
 }
 
@@ -432,6 +437,153 @@ async function scenarioFeedback(browser, base) {
   fb = await mockFeedback();
   check("rating sheet offers feedback with moment session_end", fb.at(-1)?.moment === "session_end", JSON.stringify(fb.at(-1)));
   check("the rating sheet is still there afterwards", await page.getByTestId("rating-sheet").isVisible());
+  await page.context().close();
+}
+
+const sentFrames = async (page) => (await frames(page)).filter((f) => f.dir === "out" && f.msg.type !== "playback");
+const held = (page) => conv(page, "({phase: c.state.get().phase, held: c.state.get().held, paused: c.out.el.paused})");
+
+async function scenarioStop(browser, base) {
+  console.log("\n[5c] stop control: pause the brief, stop an answer, the menu pauses, Resume, saying 'stop'");
+  const page = await newPage(browser, base, "?vad=energy&stt=browser");
+  await startAndPlay(page, 1);
+  const ctl = page.getByTestId("stop-control");
+  check("the stop control shows while the brief plays", (await ctl.getAttribute("data-action")) === "pause" && (await ctl.getAttribute("aria-label")) === "Pause the brief");
+  let before = (await sentFrames(page)).length;
+  await ctl.click();
+  let h = await held(page);
+  check("stop pauses the brief at once (held, audio paused)", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  check("stopping sends nothing to the voice session", (await sentFrames(page)).length === before);
+  check("the control turns into Resume", (await ctl.getAttribute("data-action")) === "resume" && (await ctl.textContent()) === "Resume");
+  await page.waitForTimeout(1200);
+  check("the brief stays paused (no auto-resume)", (await phase(page)) === "paused");
+  await ctl.click();
+  await waitPhase(page, "playing");
+  check("Resume plays the brief again", (await conv(page, "c.out.owner")) === "brief");
+
+  // Stop an answer mid-sentence; the server's resume_brief must not restart the brief.
+  await page.waitForTimeout(500);
+  await page.evaluate(() => (window.__sttText = "who funded that?"));
+  await tapTalk(page);
+  await waitPhase(page, "answering", 12000);
+  await page.waitForTimeout(150);
+  check("while answering the control says Stop", (await ctl.getAttribute("data-action")) === "stop");
+  await ctl.click();
+  h = await held(page);
+  check("stop silences the answer at once", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  await page.waitForTimeout(1500);
+  check("after stopping an answer the brief does not resume by itself", (await phase(page)) === "paused");
+  await page.getByRole("button", { name: "Resume the brief" }).click();
+  await waitPhase(page, "playing");
+
+  // Opening the menu pauses; coming back offers Resume instead of playing.
+  await page.waitForFunction(() => window.__conv.out.el.currentTime > 0.3 && !window.__conv.out.el.paused);
+  before = (await sentFrames(page)).length;
+  await page.getByTestId("menu-btn").click();
+  await page.getByTestId("menu").waitFor();
+  h = await held(page);
+  check("opening the menu pauses the brief", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  check("pausing for the menu sends nothing to the voice session", (await sentFrames(page)).length === before);
+  await page.waitForTimeout(800);
+  await page.getByTestId("menu-start").click();
+  await page.getByTestId("talk").waitFor();
+  await page.waitForTimeout(600);
+  check("back on the drive screen: still paused, Resume offered", (await phase(page)) === "paused" && (await ctl.getAttribute("data-action")) === "resume");
+  await ctl.click();
+  await waitPhase(page, "playing");
+
+  // An answer playing when the menu opens stops too.
+  await page.evaluate(() => (window.__sttText = "which model held up best?"));
+  await tapTalk(page);
+  await waitPhase(page, "answering", 12000);
+  await goto(page, "settings");
+  await page.waitForTimeout(200);
+  h = await held(page);
+  check("opening another page stops the answer", h.phase === "paused" && h.paused, JSON.stringify(h));
+  await goto(page, "today");
+  await page.getByRole("button", { name: "Resume the brief" }).click();
+  await waitPhase(page, "playing");
+
+  // The brief page keeps playing and shows the floating control.
+  await goto(page, "brief");
+  await page.getByTestId("stop-float").waitFor();
+  check("the brief page keeps playing, with a floating Pause", (await phase(page)) === "playing");
+  await page.getByTestId("stop-float").click();
+  h = await held(page);
+  check("the floating control pauses the brief", h.phase === "paused" && h.held && h.paused, JSON.stringify(h));
+  await goto(page, "today");
+  await ctl.click();
+  await waitPhase(page, "playing");
+
+  // Saying "stop": taken locally, never sent as a question.
+  await page.waitForTimeout(400);
+  await page.evaluate(() => (window.__sttText = "Stop."));
+  const utterancesBefore = (await sentFrames(page)).filter((f) => f.msg.type === "utterance").length;
+  await tapTalk(page);
+  await page.waitForFunction(() => window.__conv.state.get().phase === "paused", null, { timeout: 10000 });
+  h = await held(page);
+  check("saying 'stop' while listening stops (held, paused)", h.phase === "paused" && h.held, JSON.stringify(h));
+  check("'stop' is not sent as a question", (await sentFrames(page)).filter((f) => f.msg.type === "utterance").length === utterancesBefore);
+  await page.waitForTimeout(1000);
+  check("after a spoken stop the brief stays paused", (await phase(page)) === "paused");
+  await page.context().close();
+}
+
+async function scenarioMemoryEdit(browser, base) {
+  console.log("\n[5d] memory: tell me what to change -> proposed changes -> remove one -> apply");
+  const mockChanges = async () => (await fetch(`http://localhost:${MOCK_PORT}/__mock/interest-changes`)).json();
+  const page = await newPage(browser, base, "?vad=energy");
+  await goto(page, "memory");
+  await page.getByTestId("interest-edit").waitFor();
+  await page.getByTestId("interest").first().waitFor();
+  const labels = () => page.locator('[data-testid="interest"] .interest-label').allTextContents();
+  check("the interest list shows", (await labels()).some((l) => l.includes("grid-scale batteries")));
+
+  // An error keeps the words.
+  await page.getByTestId("interest-edit-text").fill("mock-fail drop batteries");
+  await page.getByTestId("interest-edit-send").click();
+  await page.locator('[data-testid="interest-edit"] [role="alert"]').waitFor();
+  check(
+    "a model failure (200 + error) shows the apology and keeps the words",
+    (await page.getByTestId("interest-edit-text").inputValue()) === "mock-fail drop batteries" &&
+      (await page.locator('[data-testid="interest-edit"] [role="alert"]').textContent()).startsWith("Sorry"),
+  );
+  await page.getByTestId("interest-edit-text").fill("mock-500 drop batteries");
+  await page.getByTestId("interest-edit-send").click();
+  await page.locator('[data-testid="interest-edit"] [role="alert"]', { hasText: "(500)" }).waitFor();
+  check("a server error keeps the words and shows an error", (await page.getByTestId("interest-edit-text").inputValue()) === "mock-500 drop batteries");
+
+  // Speak it: the live transcript shows in the box.
+  await page.getByTestId("interest-edit-text").fill("");
+  const said = "Drop batteries, more on agent memory, add Enterprise AI startups";
+  await page.evaluate((t) => (window.__sttText = t), said);
+  await page.getByTestId("interest-edit-mic").click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="interest-edit-text"]')?.value === "who funded", null, { timeout: 5000 });
+  check("the live transcript shows in the box", true);
+  await page.getByTestId("interest-edit-mic").click();
+  await page.waitForFunction((t) => document.querySelector('[data-testid="interest-edit-text"]')?.value === t, said, { timeout: 5000 });
+  await page.getByTestId("interest-edit-send").click();
+  await page.getByTestId("interest-changes").waitFor();
+  const ops = await page.getByTestId("interest-change").evaluateAll((els) => els.map((e) => e.dataset.op));
+  check("propose shows the before/after changes", JSON.stringify(ops) === JSON.stringify(["remove", "more", "add"]), JSON.stringify(ops));
+  check("the summary is shown", (await page.getByTestId("interest-edit-summary").textContent()).startsWith("I'll drop grid-scale batteries"));
+  check("weights read as words", (await page.getByTestId("interest-change").nth(1).locator(".change-weights").textContent()).includes("high"));
+  check("nothing is saved before Apply", (await mockChanges()).length === 0);
+  await page.getByTestId("interest-change-remove").nth(1).click();
+  check("a change can be removed", (await page.getByTestId("interest-change").count()) === 2);
+  await page.getByTestId("interest-edit-apply").click();
+  await page.getByTestId("interest-edit-done").waitFor();
+  const applied = await mockChanges();
+  check("apply sends only the kept changes", JSON.stringify(applied.map((c) => c.op)) === JSON.stringify(["remove", "add"]), JSON.stringify(applied.map((c) => c.op)));
+  const after = await labels();
+  check("the list refreshes: batteries gone, new interest added", !after.some((l) => l.includes("batteries")) && after.some((l) => l.includes("Enterprise AI startups")), JSON.stringify(after));
+
+  // Cancel discards.
+  await page.getByTestId("interest-edit-text").fill("unpin agent memory");
+  await page.getByTestId("interest-edit-send").click();
+  await page.getByTestId("interest-changes").waitFor();
+  await page.getByTestId("interest-edit-cancel").click();
+  check("Cancel discards the proposal", (await page.getByTestId("interest-changes").count()) === 0 && (await mockChanges()).length === 2);
   await page.context().close();
 }
 

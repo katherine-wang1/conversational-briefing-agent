@@ -130,3 +130,44 @@ describe("resolveWsUrl", () => {
     expect(resolveWsUrl("/ws/session/se_1", null, "http://localhost:8000")).toBe("ws://localhost:8000/ws/session/se_1");
   });
 });
+
+describe("interests propose / apply client", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const change = { op: "remove" as const, interest_id: "int_1", label: "robotics", kind: "topic" as const, before: 0.9, after: null };
+
+  it("posts the trimmed text to propose and returns changes and summary", async () => {
+    const calls = stubFetch(200, { changes: [change], summary: "I'll drop robotics." });
+    const p = await api.proposeInterestChanges("  drop robotics \n");
+    expect(calls[0].url).toBe("/api/memory/interests/propose");
+    expect(calls[0].init.method).toBe("POST");
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({ text: "drop robotics" });
+    expect(p).toEqual({ changes: [change], summary: "I'll drop robotics." });
+  });
+
+  it("treats a missing changes list as no changes", async () => {
+    stubFetch(200, { summary: "What should I change?" });
+    expect(await api.proposeInterestChanges("hmm")).toEqual({ changes: [], summary: "What should I change?" });
+  });
+
+  it("posts the changes to apply and returns the new interest list", async () => {
+    const interests = [
+      { id: "int_2", label: "enterprise AI", subtopic: "other", kind: "topic", weight: 0.6, confidence: 0.5, explicit_pin: false, source: "explicit" },
+    ];
+    const calls = stubFetch(200, { interests, applied: [change] });
+    expect(await api.applyInterestChanges([change])).toEqual(interests);
+    expect(calls[0].url).toBe("/api/memory/interests/apply");
+    expect(JSON.parse(String(calls[0].init.body))).toEqual({ changes: [change] });
+  });
+
+  it("passes a model failure's error through", async () => {
+    stubFetch(200, { changes: [], summary: "Sorry.", error: "model_unavailable" });
+    expect(await api.proposeInterestChanges("drop robotics")).toEqual({ changes: [], summary: "Sorry.", error: "model_unavailable" });
+  });
+
+  it("raises ApiError on failure", async () => {
+    stubFetch(500, { detail: "model down" });
+    const err = await api.proposeInterestChanges("drop robotics").catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).status).toBe(500);
+  });
+});

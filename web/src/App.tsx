@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Me } from "./contracts/api";
 import { FeedbackSheet } from "./components/FeedbackSheet";
 import { ErrorLine } from "./components/Page";
+import { StopControl } from "./components/StopControl";
 import { api } from "./lib/api";
 import { auth } from "./lib/auth";
 import { navigate, useRoute } from "./lib/router";
@@ -17,6 +18,8 @@ import { Questions } from "./screens/Questions";
 import { SettingsScreen } from "./screens/Settings";
 import { Today } from "./screens/Today";
 import { closeFeedback, feedbackSheet } from "./session/feedback";
+import { getConversation } from "./session/instance";
+import { routePausesPlayback } from "./session/stop";
 import { reloadToday } from "./session/today";
 
 /** No tab bar: the drive screen is home, and everything else hangs off the menu. */
@@ -51,6 +54,12 @@ export function App() {
     if (a.status === "signed_in") void refreshMe();
   }, [a.status, refreshMe]);
 
+  // Leaving the drive for the menu or another page pauses the brief and stops answer audio;
+  // coming back offers Resume rather than playing by itself.
+  useEffect(() => {
+    if (routePausesPlayback(route)) getConversation().stop(`opened ${route}`);
+  }, [route]);
+
   if (a.status === "loading") return <div className="center soft">Loading…</div>;
   if (a.status === "signed_out") return <Login />;
 
@@ -75,6 +84,7 @@ export function App() {
       {route === "questions" && <Questions />}
       {route === "settings" && <SettingsScreen me={me} />}
       {feedback && <FeedbackSheet key={JSON.stringify(feedback)} ctx={feedback} onClose={closeFeedback} />}
+      {(route !== "today" || feedback) && <StopControl placement="float" />}
     </div>
   );
 }

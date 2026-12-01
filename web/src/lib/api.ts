@@ -3,6 +3,8 @@ import type {
   FeedbackItem,
   FeedbackRequest,
   HistoryItem,
+  InterestChange,
+  InterestProposal,
   Me,
   OnboardingRequest,
   OpenQuestion,
@@ -76,6 +78,19 @@ export const api = {
     request<Interest>("PATCH", `/api/memory/interests/${encodeURIComponent(id)}`, patch),
   deleteInterest: (id: string) =>
     request<void>("DELETE", `/api/memory/interests/${encodeURIComponent(id)}`),
+  /** Turn "drop robotics, more on enterprise AI" into proposed changes. Nothing is saved. */
+  proposeInterestChanges: async (text: string): Promise<InterestProposal> => {
+    const raw = await request<Partial<InterestProposal> | null>("POST", "/api/memory/interests/propose", {
+      text: text.trim(),
+    });
+    const out: InterestProposal = { changes: Array.isArray(raw?.changes) ? raw.changes : [], summary: raw?.summary ?? "" };
+    if (raw?.error) out.error = raw.error;
+    return out;
+  },
+  /** Apply (possibly trimmed) proposed changes, sent back exactly as propose returned them;
+   * returns the updated interests (the response is `{interests, applied}`). */
+  applyInterestChanges: async (changes: InterestChange[]): Promise<Interest[]> =>
+    interestsFromApi(await request<unknown>("POST", "/api/memory/interests/apply", { changes })),
   questions: async (): Promise<OpenQuestion[]> => questionsFromApi(await request<unknown>("GET", "/api/questions")),
   dismissQuestion: async (id: string): Promise<OpenQuestion> =>
     questionFromApi(

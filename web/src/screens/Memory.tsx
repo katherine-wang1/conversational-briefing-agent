@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Interest } from "../contracts/brief";
 import { api } from "../lib/api";
+import { InterestEditor } from "../components/InterestEditor";
 import { ErrorLine, Page } from "../components/Page";
+import { weightLevel } from "../lib/interestEdit";
 
 export function Memory() {
   const [items, setItems] = useState<Interest[] | null>(null);
@@ -29,11 +31,13 @@ export function Memory() {
 
   return (
     <Page title="What I remember" intro="What I know you follow. Pinned topics always make the cut; delete anything that's wrong.">
+      <InterestEditor onApplied={setItems} />
       {error && <ErrorLine>{error}</ErrorLine>}
+      {items && items.length > 0 && <h2 className="group">Your interests</h2>}
       {items?.length === 0 && <p className="soft">Nothing yet.</p>}
       <ul className="interests">
         {sorted.map((it) => (
-          <li key={it.id} className="interest">
+          <li key={it.id} className="interest" data-testid="interest">
             {editing === it.id ? (
               <form
                 className="grow row"
@@ -57,7 +61,7 @@ export function Memory() {
                   {it.explicit_pin && <span className="pin">Pinned</span>}
                 </div>
                 <div className="small soft">
-                  {it.subtopic} · weight {it.weight.toFixed(2)} · {it.source}
+                  {it.subtopic} · {weightLevel(it.weight)} ({it.weight.toFixed(2)}) · {it.source}
                 </div>
                 <input
                   type="range"
