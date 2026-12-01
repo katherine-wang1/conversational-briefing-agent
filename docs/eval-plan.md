@@ -75,7 +75,23 @@ day-wise counterfactuals on `full`'s memory trajectory.
 
 ## Phases
 
-### Phase 0 — Claude alone, today (about 2 h, ≤ $2 model spend)
+### What waits for the freeze and what doesn't
+
+No result produced before the freeze counts: every number in the paper comes from runs on a tag.
+Phase 0 builds only what doesn't depend on the agent's code:
+
+- **Doesn't depend on the freeze:** collected days (past days only get harder to rebuild), the
+  adapter and replay tools (they call stable entry points), graders, simulator and panel, manifests,
+  hindsight labels, labelling batches for relevance and importance (no agent output involved), and the
+  report sections other than Results.
+- **One small real run is still worth doing now:** one user, one day, about $0.30. It isn't a result.
+  It is the only way to find where the never-run harness breaks against the real brief, pack and
+  session shapes. Better to find that now than on freeze day.
+- **Waits for the freeze:** every evaluation run (tune slice, test arms, injection run), the measured
+  cost estimate, faithfulness labels on final outputs, the call cache behind the quick-start, and
+  Results.
+
+### Phase 0 — Claude alone, today (about 2 h, ≤ $2 model spend; in practice ≈ $0.30)
 
 Rules: work on `claude/determined-mendel-wh00ev`; stay out of `web/`, `app/agents/voice/` and
 `app/api/` (Kate's PR area); changes in `app/` only if additive; no PR, no merge to main; commit
