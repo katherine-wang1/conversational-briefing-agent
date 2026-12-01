@@ -31,7 +31,7 @@ from app.contracts.memory import DeliveryPref, Interest
 from app.speech.sentence_splitter import split_sentences, strip_citations
 
 WORDS_PER_SECOND = 2.5
-EXPAND_BELOW = 0.85  # rewrite once when the stories come in under this share of their word budget
+EXPAND_BELOW = 0.85  # a story under this share of its word budget is rewritten once (C8, story_check.py)
 DEFAULT_OUTRO = "That's the brief. What would you like to dig into?"
 # A number on its own ("24 percent", "1,000 agents", "3.5"), not digits inside a name ("GPT-5", "BWRX-300").
 _NUMBER = re.compile(r"(?<![\w\-.])\d[\d,.]*(?![\w\-])")
@@ -211,25 +211,36 @@ def _payload(
         "## Stories (in listening order)",
     ]
     for s in selected:
-        pack = packs.get(s.story_ref)
-        lines.append(f'### story_ref={s.story_ref} why_tag="{s.why_tag}"')
-        lines.append(f"working headline: {headlines.get(s.story_ref, '')}")
-        matched = (
-            ", ".join(listener.get(s.story_ref, [])) or "none (don't tie it to the listener's interests)"
-        )
-        lines.append(f"listener interests it matches: {matched}")
-        if heard and s.story_ref in heard:
-            lines.append(f"what this listener has heard: {heard[s.story_ref]}")
-        if pack:
-            for f in pack.facts:
-                lines.append(f"fact: {f.text} [cites: {', '.join(f.passage_ids)}]")
-            for p in pack.passages:
-                lines.append(wrap(p.text, id=p.passage_id, source=outlet_name(p.source), kind=p.kind))
-            if any(p.kind == "publisher_summary" for p in pack.passages):
-                # Only when such passages exist (the system prompt stays as it is, and its size with it).
-                lines.append(PUBLISHER_SUMMARY_RULE)
-            if any(p.kind in ("note_fact", "note_context") for p in pack.passages):
-                lines.append(NOTE_RULE)
+        lines.append(story_block(s.story_ref, s.why_tag, headlines, packs, listener, heard))
+    return "\n".join(lines)
+
+
+def story_block(
+    ref: str,
+    why_tag: str,
+    headlines: dict[str, str],
+    packs: dict[str, SourcePack],
+    listener: dict[str, list[str]] | None = None,
+    heard: dict[str, str] | None = None,
+) -> str:
+    """One story's part of the writer payload (also the payload of `cos.write_story`)."""
+    pack = packs.get(ref)
+    listener = listener or {}
+    lines = [f'### story_ref={ref} why_tag="{why_tag}"', f"working headline: {headlines.get(ref, '')}"]
+    matched = ", ".join(listener.get(ref, [])) or "none (don't tie it to the listener's interests)"
+    lines.append(f"listener interests it matches: {matched}")
+    if heard and ref in heard:
+        lines.append(f"what this listener has heard: {heard[ref]}")
+    if pack:
+        for f in pack.facts:
+            lines.append(f"fact: {f.text} [cites: {', '.join(f.passage_ids)}]")
+        for p in pack.passages:
+            lines.append(wrap(p.text, id=p.passage_id, source=outlet_name(p.source), kind=p.kind))
+        if any(p.kind == "publisher_summary" for p in pack.passages):
+            # Only when such passages exist (the system prompt stays as it is, and its size with it).
+            lines.append(PUBLISHER_SUMMARY_RULE)
+        if any(p.kind in ("note_fact", "note_context") for p in pack.passages):
+            lines.append(NOTE_RULE)
     return "\n".join(lines)
 
 
@@ -389,15 +400,6 @@ def teasers(
     return out
 
 
-def draft_leads(draft: BriefDraft) -> dict[str, str]:
-    """story_ref -> the text of the first `story` sentence the writer wrote for it (its headline sentence)."""
-    out: dict[str, str] = {}
-    for d in draft.sentences:
-        if d.kind == "story" and d.story_ref and d.story_ref not in out and d.text.strip():
-            out[d.story_ref] = d.text.strip()
-    return out
-
-
 async def write_brief(
     cc: CallCtx,
     selected: list[SelectedStory],
@@ -425,26 +427,6 @@ async def write_brief(
     except (BudgetExceeded, StructuredOutputFailure) as e:
         cc.trace.degraded("C7", f"{type(e).__name__}: deterministic fallback brief")
         return fallback_draft(selected, packs)
-    if not draft.stories:  # an older sentence-list draft: no length pass
-        return draft
-    draft = to_sentences(draft, packs)
-    total, _ = word_budget(target_s, len(selected))
-    words = draft_words(draft)
-    if words >= EXPAND_BELOW * (total - RUNDOWN_WORDS):
-        return draft
-    # Too short (Kate, 2026-11-28: the length is a requirement): one rewrite at the full length.
-    cc.trace.add("C7", "code", expand=f"draft {words} words, budget {total}: rewriting at full length")
-    redo = (
-        payload + f"\n\n## Your first draft was {words} words; the budget is about {total}.\n"
-        "Rewrite the whole brief at the full length: tell each story fully from its passages (more of what "
-        "happened, the numbers and quotes, why, what came before, what happens next), keeping every rule. "
-        "Your first draft, for reference:\n" + draft.model_dump_json(include={"stories"})
-    )
-    try:
-        longer = to_sentences(
-            await call_structured(cc, prompt, redo, BriefDraft, step="C7", max_output_tokens=10000), packs
-        )
-    except (BudgetExceeded, StructuredOutputFailure) as e:
-        cc.trace.degraded("C7", f"{type(e).__name__}: kept the short draft")
-        return draft
-    return longer if draft_words(longer) > words else draft
+    # Paragraph drafts are split into cited sentences here. A story well under its word budget is
+    # rewritten per story in C8 (`story_check.py`), with the same call that repairs unsupported claims.
+    return to_sentences(draft, packs) if draft.stories else draft

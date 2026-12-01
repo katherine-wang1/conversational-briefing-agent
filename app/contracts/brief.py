@@ -127,6 +127,7 @@ class ClaimCheck(Strict):
     verdict: Literal["supported", "partial", "unsupported"]
     rewritten: str | None = None
     dropped: bool = False
+    reason: str | None = None  # why not supported (story-level check, ARCH-1)
 
 
 class AudioSegment(Strict):

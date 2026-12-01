@@ -343,8 +343,9 @@ async def main(out: Path, day: str) -> None:
     )
     if c8:
         log.add(
-            f"**C8 claim check:** {c8[0].get('checked')} checked, dropped {c8[0].get('dropped')}, "
-            f"rewritten {c8[0].get('rewritten')}.",
+            f"**C8 claim check (per story):** {c8[0].get('checked')} stories checked; repaired "
+            f"{c8[0].get('repaired')}, lengthened {c8[0].get('lengthened')}, dropped whole "
+            f"{c8[0].get('dropped_stories')}, replaced by reserves {c8[0].get('replaced')}.",
             "",
         )
     log.add(f"### The spoken brief ({len(script.stories)} stories, {len(script.sentences)} sentences)", "")

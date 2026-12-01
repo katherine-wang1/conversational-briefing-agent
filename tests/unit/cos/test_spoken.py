@@ -1,13 +1,7 @@
-"""Spoken brief (write v2): rundown teasers, story leads after the claim check, near-duplicates, payload."""
+"""Spoken brief: rundown teasers, whole-story claim check (ARCH-1), near-duplicate report, payload."""
 
 from app.agents.cos.prompts import load_prompt
-from app.agents.cos.spoken import (
-    drop_near_duplicates,
-    ensure_leads,
-    finish_script,
-    lead_sids,
-    rundown_sentence,
-)
+from app.agents.cos.spoken import finish_script, near_duplicates, rundown_sentence
 from app.agents.cos.write import (
     BriefDraft,
     DraftSentence,
@@ -15,13 +9,18 @@ from app.agents.cos.write import (
     Teaser,
     _payload,
     assemble,
-    draft_leads,
     listener_interests,
     teasers,
 )
 from app.contracts.agent_io import OpenQuestion
 from app.contracts.brief import BriefSentence, BriefStory, CandidateScores, Passage, SelectedStory, SourcePack
-from tests.unit.cos.fakes import FakeModelClient, claim_handler, write_handler
+from tests.unit.cos.fakes import (
+    FakeModelClient,
+    claim_handler,
+    claim_text_handler,
+    story_handler,
+    write_handler,
+)
 from tests.unit.cos.fixtures import NOW, memory
 from tests.unit.cos.test_pipeline import check_grounded, handlers, run
 
@@ -50,7 +49,10 @@ def test_write_prompt_v4_is_a_podcast():
     for must in ("rundown", "bridge", "word budget", "one paragraph", "[p:PASSAGE_ID]", "no screen"):
         assert must in body, must
     assert "Never invent a link" in body and "Never name a system category" in body
-    assert load_prompt("cos.claim_check").version == "3"
+    assert load_prompt("cos.claim_check").version == "3"  # follow-up research still checks per sentence
+    assert load_prompt("cos.check_story").role == "cos.claim_check"
+    assert "rewrite" not in load_prompt("cos.check_story").body.split("Don't rewrite")[0].lower()
+    assert "whole" in load_prompt("cos.write_story").body
 
 
 def test_payload_hides_slots_and_unasked_followups_and_gives_interests():
@@ -141,68 +143,13 @@ def test_unattributed_transitions_go_with_their_story():
     assert refs["Ask me about it."] == "a"
     assert refs["Next, energy."] == "b" and refs["Ask me more."] == "b"
     assert [st.story_ref for st in stories] == ["a"]
-    fin = finish_script(sents, stories, {"a": "s002"}, {})
+    fin = finish_script(sents, stories, {})
     texts = [s.text for s in fin.sentences]
     assert "Ask me about it." in texts
     assert "Next, energy." not in texts and "Ask me more." not in texts  # b's orphans are removed
 
 
-def test_lead_sids_follow_the_writers_first_story_sentence():
-    draft = BriefDraft(
-        sentences=[
-            DraftSentence(text="Acme released X-1.", story_ref="a", cites=["p1"]),
-            DraftSentence(text="Bolt opened a plant.", story_ref="b", cites=["p2"]),
-        ]
-    )
-    sents = [S("s001", "Acme released X-1."), S("s002", "It runs fast."), S("s003", "Later detail.", ref="b")]
-    # b's lead was dropped at assembly: its first remaining sentence is not the lead
-    assert lead_sids(sents, draft_leads(draft)) == {"a": "s001"}
-
-
-# ---- Defect A: every story keeps an introducing sentence -----------------------------------------
-
-
-def test_dropped_lead_is_replaced_by_the_checked_teaser():
-    sents = [
-        S("s000", "Good morning.", "intro", None),
-        S("s001", "Next, to math.", "transition"),
-        S("s003", "The run lasted about thirty hours.", cites=["p2"]),
-    ]
-    t = {"a": Teaser("a", "a thousand agents formalizing a proof", ["p1"])}
-    fin = ensure_leads(sents, [story("a")], {"a": "s002"}, t)
-    lead = fin.sentences[2]
-    assert lead.text == "It's about a thousand agents formalizing a proof."
-    assert lead.kind == "story" and lead.cites == ["p1"] and lead.story_ref == "a"
-    assert fin.sentences[3].sid == "s003"
-
-
-def test_dropped_lead_without_signpost_gets_its_own_lead_in():
-    sents = [S("s000", "Good morning.", "intro", None), S("s003", "The run lasted about thirty hours.")]
-    fin = ensure_leads(sents, [story("a")], {"a": "s002"}, {"a": Teaser("a", "agents and a proof", ["p1"])})
-    assert fin.sentences[1].text == "First up: agents and a proof."
-
-
-def test_dropped_lead_without_teaser_removes_the_story():
-    sents = [
-        S("s000", "Good morning.", "intro", None),
-        S("s001", "Next, to math.", "transition"),
-        S("s003", "The run lasted about thirty hours."),
-        S("s004", "Bolt opened a plant.", ref="b"),
-        S("s005", "That's the brief.", "outro", None),
-    ]
-    fin = finish_script(sents, [story("a"), story("b")], {"a": "s002", "b": "s004"}, {})
-    assert [st.story_ref for st in fin.stories] == ["b"]
-    assert all(s.story_ref != "a" for s in fin.sentences)  # its signpost goes too
-    assert any("removed" in n for n in fin.notes)
-
-
-def test_kept_lead_is_left_alone():
-    sents = [S("s001", "Acme released X-1."), S("s002", "It runs fast.")]
-    fin = ensure_leads(sents, [story("a")], {"a": "s001"}, {"a": Teaser("a", "x", ["p1"])})
-    assert fin.sentences == sents and not fin.notes
-
-
-# ---- Defect B: near-duplicate adjacent sentences --------------------------------------------------
+# ---- near-duplicates are reported, never removed (ARCH-1) -----------------------------------------
 
 LOOPHOLE = (
     "Chinese companies have been tapping Nvidia chips remotely from data centers in these countries, "
@@ -210,38 +157,19 @@ LOOPHOLE = (
 )
 
 
-def test_repeated_fact_in_the_next_sentence_is_dropped():
+def test_near_duplicates_are_reported_and_kept():
     sents = [
         S("s003", "Nvidia is checking whether partners meet U.S. export requirements."),
         S("s004", LOOPHOLE),
         S("s005", "The U.S. Commerce Department closed that loophole earlier this month."),
-        S("s006", "The Institute for Progress estimates these data centers supply a quarter of the compute."),
+        S("s006", "It is new.", ref="b"),
+        S("s007", "It is new, really.", ref="b"),
     ]
-    out, notes = drop_near_duplicates(sents, protected=set())
-    assert [s.sid for s in out] == ["s003", "s004", "s006"]
-    assert "dropped s005" in notes[0]
-
-
-def test_near_duplicate_keeps_the_lead_even_when_shorter():
-    sents = [
-        S("s001", "The U.S. Commerce Department closed that loophole earlier this month."),
-        S("s002", LOOPHOLE),
-    ]
-    out, _ = drop_near_duplicates(sents, protected={"s001"})
-    assert [s.sid for s in out] == ["s001"]
-    out, _ = drop_near_duplicates(sents, protected=set())
-    assert [s.sid for s in out] == ["s002"]  # otherwise the longer one stays
-
-
-def test_near_duplicates_only_within_a_story_and_not_for_short_lines():
-    sents = [
-        S("s001", "The U.S. Commerce Department closed that loophole earlier this month."),
-        S("s002", "The U.S. Commerce Department closed that loophole earlier this month.", ref="b"),
-        S("s003", "It is new.", ref="b"),
-        S("s004", "It is new, really.", ref="b"),
-    ]
-    out, notes = drop_near_duplicates(sents, protected=set())
-    assert out == sents and not notes
+    notes = near_duplicates(sents)
+    assert notes == ["near-duplicate (96) kept: s004 and s005"]
+    fin = finish_script(sents, [story("a"), story("b")], {})
+    assert [s.sid for s in fin.sentences if s.kind == "story"] == ["s003", "s004", "s005", "s006", "s007"]
+    assert fin.notes == notes
 
 
 # ---- rundown ------------------------------------------------------------------------------------
@@ -260,7 +188,7 @@ def test_rundown_counts_and_lists_surviving_stories():
 
 def test_finish_inserts_rundown_after_greeting_and_ends_with_outro():
     sents = [S("s000", "Good morning.", "intro", None), S("s001", "Acme released X-1.")]
-    fin = finish_script(sents, [story("a")], {"a": "s001"}, {"a": Teaser("a", "Acme shipping X-1", ["p1"])})
+    fin = finish_script(sents, [story("a")], {"a": Teaser("a", "Acme shipping X-1", ["p1"])})
     assert [s.kind for s in fin.sentences] == ["intro", "intro", "story", "outro"]
     assert fin.sentences[1].text == "You have one story today: Acme shipping X-1."
 
@@ -285,60 +213,65 @@ async def test_spoken_run_has_rundown_signposts_and_hooks():
     assert kinds == ["transition", "story", "story", "transition"]
 
 
-async def test_claim_check_dropping_a_lead_keeps_the_story_introduced():
-    # s001 = first story's signpost, s002 its headline sentence (lead), s003 its detail.
-    base = await _first_story_ref()
-    ref = base.stories[0].story_ref
-    client = FakeModelClient(
+def _client(**over):
+    return FakeModelClient(
         handlers(
-            **{
-                "cos.write_brief": write_handler(spoken=True),
-                "cos.claim_check": claim_handler(
-                    unsupported={"s002"}, rewrite={"s002": "Still wrong."}, second_pass_supported=False
-                ),
-            }
+            **{"cos.write_brief": write_handler(spoken=True), "cos.write_story": story_handler(), **over}
         )
     )
+
+
+async def test_unsupported_sentence_is_repaired_with_its_story_whole():
+    # s001 = first story's signpost, s002 its headline sentence, s003 its detail.
+    base = await _first_story_ref()
+    ref = base.stories[0].story_ref
+    client = _client(**{"cos.claim_check": claim_text_handler(("The detail behind " + ref,))})
     script, packs, trace, *_ = await run(client=client)
     in_story = [s for s in script.sentences if s.story_ref == ref]
-    assert [s.kind for s in in_story][:2] == ["transition", "story"]
-    assert in_story[1].text == f"It's about the {ref} story."
+    # the handoff and hook stay, the paragraph is the repaired one; nothing dangles
+    assert [s.kind for s in in_story] == ["transition", "story", "transition"]
+    assert in_story[1].text == f"{ref} was fixed from its passages."
+    assert len(script.stories) == 6
     check_grounded(script, packs)
-    checked = {c["sid"] for e in trace.of("C8", "code") for c in e.detail.get("checks", [])}
-    assert f"r:{ref}" in checked  # teasers are claim-checked
-    spoken = next(e.detail["spoken"] for e in trace.of("C8", "code") if "spoken" in e.detail)
-    assert any("lead built from its checked teaser" in n for n in spoken)
+    rec = next(e.detail for e in trace.of("C8", "code") if "stories" in e.detail)
+    assert rec["repaired"] == [ref] and rec["stories"][ref]["flagged"][0]["reason"] == "made up"
+    assert "cos.write_story" in client.roles()
 
 
-async def test_story_with_dropped_lead_and_failed_teaser_is_removed():
+async def test_story_failing_its_repair_is_dropped_whole_and_a_reserve_takes_its_place():
     base = await _first_story_ref()
     ref = base.stories[0].story_ref
-    client = FakeModelClient(
-        handlers(
-            **{
-                "cos.write_brief": write_handler(spoken=True),
-                "cos.claim_check": claim_handler(unsupported={"s002", f"r:{ref}"}),
-            }
-        )
+    client = _client(
+        **{
+            "cos.claim_check": claim_text_handler((f"Story {ref} happened", f"{ref} was fixed")),
+        }
     )
-    script, packs, *_ = await run(client=client)
-    assert ref not in [s.story_ref for s in script.stories]
-    assert all(s.story_ref != ref for s in script.sentences)
-    assert script.sentences[1].text.startswith("You have five stories today, starting with")
-    assert f"the {ref} story" not in script.sentences[1].text
+    script, packs, trace, *_ = await run(client=client)
+    refs = [s.story_ref for s in script.stories]
+    assert ref not in refs and len(refs) == 6  # the story count holds
+    rec = next(e.detail for e in trace.of("C8", "code") if "stories" in e.detail)
+    new = rec["replaced"][ref]
+    assert refs[0] == new  # in the dropped story's place
+    assert ref in rec["dropped_stories"] and ref in rec["dropped_text"]
+    assert all(s.story_ref != ref for s in script.sentences)  # its handoff and hook go too
     check_grounded(script, packs)
 
 
-def test_near_duplicate_found_against_any_earlier_sentence_of_the_story():
-    a = "Bloomberg reports that Nvidia Blackwell chips were installed at a Shanghai data center (Megaspeed)."
-    b = "Nvidia is a US chip company whose processors power much of today's AI computing."
-    c = (
-        "According to the report, serial numbers in Chinese filings show Nvidia's restricted Blackwell chips "
-        "were installed at a Shanghai data center linked to Megaspeed."
-    )
-    sents = [
-        BriefSentence(sid=f"s{i}", text=t, story_ref="x", cites=["p"], kind="story")
-        for i, t in enumerate([a, b, c])
-    ]
-    out, notes = drop_near_duplicates(sents, protected={"s0"})
-    assert [s.sid for s in out] == ["s0", "s1"] and notes
+async def test_failed_teaser_only_leaves_the_rundown():
+    base = await _first_story_ref()
+    ref = base.stories[0].story_ref
+    client = _client(**{"cos.claim_check": claim_handler(unsupported={f"r:{ref}"})})
+    script, packs, *_ = await run(client=client)
+    assert ref in [s.story_ref for s in script.stories]
+    assert f"the {ref} story" not in script.sentences[1].text
+    assert script.sentences[1].text.startswith("You have six stories today")
+    assert "cos.write_story" not in client.roles()
+
+
+async def test_no_single_sentence_is_ever_dropped():
+    base = await _first_story_ref()
+    client = _client(**{"cos.claim_check": claim_handler()})
+    script, *_ = await run(client=client)
+    story_sents = [s for s in script.sentences if s.kind == "story"]
+    base_sents = [s for s in base.sentences if s.kind == "story"]
+    assert [s.text for s in story_sents] == [s.text for s in base_sents]

@@ -62,8 +62,11 @@ async def main(user: str) -> None:
                 d = e.get("detail") or {}
                 if e["step"] == "C7" and e["kind"] == "code":
                     print("C7:", json.dumps({k: d.get(k) for k in ("notes", "notes_added")}, indent=1))
+                if e["step"] == "C8" and e["kind"] == "code" and "stories" in d:
+                    keys = ("repaired", "lengthened", "dropped_stories", "replaced", "unchecked", "notes")
+                    print("C8 stories:", json.dumps({k: d.get(k) for k in keys}, indent=1))
                 if e["step"] == "C8" and e["kind"] == "code" and d.get("dropped_text"):
-                    print("C8 dropped:", json.dumps(d["dropped_text"], indent=1))
+                    print("C8 dropped stories:", json.dumps(d["dropped_text"], indent=1))
                 if e["step"] == "C8" and e["kind"] == "code" and d.get("spoken"):
                     print("C8 spoken:", json.dumps(d["spoken"], indent=1))
     finally:

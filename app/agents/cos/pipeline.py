@@ -15,11 +15,9 @@ Steps C1–C8 (C9 audio render and C10 persistence belong to the job handler). E
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from app.agents.cos.brief_notes import add_notes_to_packs, listener_history, swap_thin_stories
-from app.agents.cos.claim_check import ToCheck, check_claims
 from app.agents.cos.config import CosConfig, cos_config
 from app.agents.cos.llm import CallCtx
 from app.agents.cos.naive import run_naive
@@ -36,24 +34,33 @@ from app.agents.cos.selection import (
     select_importance_only,
     subjects,
 )
-from app.agents.cos.spoken import finish_script, lead_sids
+from app.agents.cos.spoken import finish_script
 from app.agents.cos.stored_set import build_story_set, listening_order
+from app.agents.cos.story_check import StoryContext, rebuild, settle_stories, split_units
 from app.agents.cos.text import short_hash, tokens
 from app.agents.cos.trace import RunTrace
 from app.agents.cos.write import (
     assemble,
-    draft_leads,
     est_duration_s,
     followup_sentences,
     listener_interests,
+    story_block,
     teasers,
+    word_budget,
     write_brief,
 )
 from app.common.concurrency import gather_bounded
 from app.config import loader
 from app.config.loader import ExperimentCfg, ExperimentFlags
 from app.contracts.agent_io import OpenQuestion, ShownStory, UserContext
-from app.contracts.brief import BriefScript, BriefSentence, CandidateScores, SelectedStory, SourcePack
+from app.contracts.brief import (
+    BriefScript,
+    BriefSentence,
+    BriefStory,
+    CandidateScores,
+    SelectedStory,
+    SourcePack,
+)
 from app.contracts.common import TokenBudget
 from app.contracts.digest import Digest
 from app.contracts.llm import ModelClient
@@ -311,7 +318,7 @@ async def run_cos_daily(
     if swaps:
         trace.add("C6", "code", swapped_for_reserves=swaps)
     heard = listener_history(
-        [s.story_ref for s in result.selected],
+        [s.story_ref for s in [*result.selected, *reserves]],
         {ref: it.update_of for ref, it in by_ref.items()},
         {ref: it.origin for ref, it in by_ref.items()},
         history,
@@ -350,7 +357,6 @@ async def run_cos_daily(
         draft, result.selected, headlines, pack_by_ref, followup_sentences(answered), entities
     )
     rundown = teasers(draft, result.selected, pack_by_ref)
-    leads = lead_sids(sentences, draft_leads(draft))
     trace.add(
         "C7",
         "code",
@@ -361,52 +367,70 @@ async def run_cos_daily(
         listener_history=heard,
     )
 
-    if cfg.flags.claim_check:
-        passages = {p.passage_id: p for pk in packs for p in pk.passages}
-        # A story sentence is also judged against its story's note passages: the writer often cites one
-        # note fact while a detail comes from a sibling fact of the same note (all already checked
-        # against their sources), and a cite-only check then drops a correct headline.
-        note_ids = {
-            pk.story_ref: [p.passage_id for p in pk.passages if p.kind in ("note_fact", "note_context")]
-            for pk in packs
-        }
+    # C8 per story (ARCH-1): check each story whole, repair it once (or lengthen it), drop it whole if it
+    # still fails and put a reserve in its place. A single sentence is never removed.
+    passages = {p.passage_id: p for pk in packs for p in pk.passages}
+    note_ids = {
+        pk.story_ref: [p.passage_id for p in pk.passages if p.kind in ("note_fact", "note_context")]
+        for pk in packs
+    }
+    chosen_refs = {s.story_ref for s in result.selected}
+    by_sel = {s.story_ref: s for s in [*result.selected, *reserves]}
+    listener = listener_interests(scores, memory.interests)
+    _, per_story = word_budget(int(length_s) if length_s else None, len(result.selected))
+    ctx = StoryContext(
+        block=lambda ref: story_block(ref, by_sel[ref].why_tag, headlines, pack_by_ref, listener, heard),
+        words_per_story=per_story,
+        packs=pack_by_ref,
+        passages=passages,
+        note_ids=note_ids,
+        check=cfg.flags.claim_check,
+        length_check=bool(draft.stories),
+    )
+    subj = {c.story_ref: subjects(c) for c in scored}
+    cap = cfg.selection.max_per_entity
 
-        def check_cites(s: BriefSentence) -> list[str]:
-            if s.kind != "story" or not s.story_ref:
-                return s.cites
-            return list(dict.fromkeys([*s.cites, *note_ids.get(s.story_ref, [])]))
-
-        to_check = [
-            ToCheck(s.sid, s.text, check_cites(s))
-            for s in sentences
-            if s.kind == "story" or (s.cites and s.kind != "followup_answer")
-        ]
-        # Rundown teasers are claims too: checked like sentences, under the sid "r:<story_ref>".
-        to_check += [ToCheck(f"r:{t.story_ref}", t.text, t.cites) for t in rundown.values()]
-        outcomes = {o.sid: o for o in await check_claims(cc, to_check, passages)}
-        kept = []
-        for s in sentences:
-            o = outcomes.get(s.sid)
-            if o is None:
-                kept.append(s)
-            elif o.text is not None:
-                kept.append(s.model_copy(update={"text": o.text}))
-        trace.add(
-            "C8",
-            "code",
-            checks=[o.record.model_dump() for o in outcomes.values()],
-            dropped_text={c.sid: c.text for c in to_check if outcomes[c.sid].text is None},
+    def reserve_ok(ref: str, chosen: list[str]) -> bool:
+        return cap <= 0 or all(
+            sum(1 for c in chosen if e in subj.get(c, frozenset())) < cap for e in subj.get(ref, frozenset())
         )
-        sentences = kept
-        rundown = {
-            ref: replace(t, text=o.text.strip().rstrip(".!?;,: "))
-            for ref, t in rundown.items()
-            if (o := outcomes.get(f"r:{ref}")) is not None and o.text
-        }
-        live = {s.story_ref for s in sentences if s.kind == "story"}
-        stories = [st for st in stories if st.story_ref in live]
 
-    fin = finish_script(sentences, stories, leads, rundown)
+    order = [s.story_ref for s in result.selected]
+    settled = await settle_stories(
+        cc,
+        order,
+        split_units(sentences, order, rundown),
+        [r.story_ref for r in reserves if r.story_ref not in chosen_refs and r.story_ref in pack_by_ref],
+        ctx,
+        concurrency=cfg.concurrency.cos_packs,
+        reserve_ok=reserve_ok,
+    )
+    sentences = rebuild(sentences, settled.slots)
+    rundown = settled.teasers
+    if settled.replaced:
+        result.selected = [
+            by_sel[settled.replaced[s.story_ref]].model_copy(update={"rank": s.rank})
+            if s.story_ref in settled.replaced
+            else s
+            for s in result.selected
+        ]
+        old = {st.story_ref: st for st in stories}
+        stories = []
+        for s in result.selected:
+            if s.story_ref in old:
+                stories.append(old[s.story_ref])
+            elif s.story_ref in settled.order:
+                stories.append(
+                    BriefStory(
+                        story_ref=s.story_ref,
+                        slot=s.slot,
+                        headline=headlines.get(s.story_ref, ""),
+                        why_tag=s.why_tag,
+                        aliases=entities.get(s.story_ref, [])[:10],
+                    )
+                )
+
+    fin = finish_script(sentences, stories, rundown)
     sentences, stories = fin.sentences, fin.stories
     trace.add("C8", "code", spoken=fin.notes)
 
