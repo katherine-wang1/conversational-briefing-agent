@@ -7,7 +7,7 @@ import os
 from typing import Any
 
 from app.config.settings import Settings
-from app.speech.base import SpeechUnavailable, STTProvider, TtsAudio, TTSProvider
+from app.speech.base import SpeechMismatch, SpeechUnavailable, STTProvider, TtsAudio, TTSProvider
 from app.speech.fake import FakeSTT, FakeTTS
 from app.speech.http import OpenAICompatibleTTS, WhisperSTT
 from app.speech.openrouter_audio import OpenRouterAudioTTS
@@ -21,6 +21,7 @@ __all__ = [
     "OpenAICompatibleTTS",
     "OpenRouterAudioTTS",
     "STTProvider",
+    "SpeechMismatch",
     "SpeechUnavailable",
     "SupabaseStorage",
     "TTSProvider",

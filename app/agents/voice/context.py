@@ -216,12 +216,22 @@ def turn_messages(
 SPOKEN_REMINDER = "\n\n(Reply with only the words you say to the listener, addressed as you.)"
 
 _META = re.compile(
-    r"^(?:the (?:listener|user) (?:is|was|wants|asked|asks|means|might|seems|probably)\b"
+    r"^(?:(?:okay|ok|sure|alright|right|great),?\s+)?"
+    r"(?:the (?:listener|user) (?:is|was|wants|asked|asks|means|might|seems|probably|said|says|just)\b"
     r"|they(?:'re| are) asking\b|their (?:position|question) is\b"
     r"|i should (?:answer|respond|reply|say|note|mention|ask|clarify|call|use|explain)\b"
     r"|i(?:'ll| will) answer (?:from|based)\b"
     r"|the (?:deal|story|company|one|question) they mean\b"
-    r"|(?:this|that)(?:'s| is) (?:feedback|a preference)\b)"
+    r"|(?:this|that)(?:'s| is) (?:feedback|a preference)\b"
+    # live 2026-12-01 (docs/smoke/2026-12-01/live): announcing a search the filler already covers
+    r"|i(?:'ll| will) (?:run|do) (?:a |that |the |one more |another )?(?:quick |new )?search\b"
+    r"|i(?:'ll| will) search (?:for|now)\b|i(?:'ll| will) look (?:that|it) up\b"
+    r"|let me (?:search|run a search|look (?:that|it) up)\b|i(?:'ll| will) check (?:whether|if)\b"
+    r"|i(?:'ll| will) look for\b[^.]*\bnow\b"
+    r"|the [\"“']?(?:that|this|it)[\"”']? (?:here )?(?:is|refers to|means)\b)"
+    r"|\bso you(?:'re| are) asking (?:whether|if|about)\b"
+    r"|\bso i(?:'ll| will) (?:(?:run|do) (?:a |one more |another )?(?:quick )?search"
+    r"|search for|look (?:that|it) up)\b"
     r"|\b(?:most (?:likely|plausibly)|plausibly) refers to\b|\bposition line\b|\bstory_id\b",
     re.IGNORECASE,
 )

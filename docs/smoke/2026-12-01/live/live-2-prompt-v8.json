@@ -1,0 +1,138 @@
+{
+ "checks": [
+  {
+   "step": 0,
+   "name": "today's brief ready",
+   "ok": true,
+   "detail": "br_01m8sn75294sktwrjq4akfzmpg 2026-12-01 ready"
+  },
+  {
+   "step": 2,
+   "name": "comparison: first sentence answers the exact question (review)",
+   "ok": true,
+   "detail": "On the MemoraX AI story: the reports say MemoraX took first place in all three commercial categories of the second phase of the Agent Memory Leaderboard, and it was the only entrant to sweep text, code and multimodal memory."
+  },
+  {
+   "step": 2,
+   "name": "rephrase: quick_search called, not a repeat",
+   "ok": true,
+   "detail": "[\"tool: tool call quick_search(query='MemoraX AI Agent Memory Leaderboard Mem0 benchmark comparison', story_id='u:506bf9a5fa3c')\",\"tool: search 'MemoraX AI Agent Memory Leaderboard Mem0 benchmark comparison': 5 hits in 4875 ms\",\"tool: tool call quick_search(query='Mem0 versus MemoraX benchmark score versus', story_id='u:506bf9a5fa3c')\",\"tool: search 'Mem0 versus MemoraX benchmark score versus': 5 hits in 1920 ms\",\"tool: tool call bookmark_question(question=\\\"How does MemoraX AI's agent memory system compare to Mem0 on the same benchmark, story_id='u:506bf9a5fa3c')\"]"
+  },
+  {
+   "step": 2,
+   "name": "an offer to say 'sure' to",
+   "ok": false,
+   "detail": "no offer in the answers"
+  },
+  {
+   "step": 2,
+   "name": "\"Any news on vertical AI startups?\" runs a news search, not a definition",
+   "ok": true,
+   "detail": "{\"tools\":[\"tool: tool call quick_search(query='vertical AI startups news')\",\"tool: search 'vertical AI startups news': 5 hits in 441 ms\"],\"first\":\"Let me check.\"}"
+  }
+ ],
+ "answers": [
+  {
+   "label": "2a compare",
+   "q": "How does MemoraX's memory system compare to the other teams on the Agent Memory Leaderboard and to Mem0?",
+   "answer": "On the MemoraX AI story: the reports say MemoraX took first place in all three commercial categories of the second phase of the Agent Memory Leaderboard, and it was the only entrant to sweep text, code and multimodal memory. The evaluation drew 289 valid track results from more than 300 teams. I don't have the scores of the other teams, so I can't say by how much it beat them. I also have nothing on Mem0 in my sources. Let me check. On the MemoraX story, the search turned up the scores. In the commercial text track, MemoraX scored 69.26, against 64.32 for AIDBS-Groundata and 62.28 for Gedo Memory, according to a DEV Community write-up of the results. Its code score was 68.00 and its multimodal score was 53.68. I couldn't find a Mem0 comparison in what I searched, so I can't tell you how MemoraX stacks up against Mem0. One caveat: these are the commercial-track numbers, and the DEV piece says the open-source leaders are different systems. Want me to search once more for Mem0 specifically, or shall I bookmark that question for your next brief?",
+   "tools": [
+    "tool: tool call quick_search(query='MemoraX AI Agent Memory Leaderboard AML Phase II scores versus Mem0 benchmark', story_id='u:506bf9a5fa3c')",
+    "tool: search 'MemoraX AI Agent Memory Leaderboard AML Phase II scores versus Mem0 benchmark': 5 hits in 3769 ms"
+   ],
+   "end": "paused",
+   "turn": [
+    "turn done: 11 sentences in 25841 ms, first after 1779 ms"
+   ],
+   "ms": 63544,
+   "debug": [
+    "heard: heard: How does MemoraX's memory system compare to the other teams on the Agent Memory Leaderboard and to Mem0?",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 8364 ms (first token 1180 ms) · 29008 in (0 cached) / 337 out · $0.0038 (session $0.0038) · 1 tool call(s)",
+    "drop: dropped a meta sentence: Let me run a search for a head-to-head comparison.",
+    "tool: tool call quick_search(query='MemoraX AI Agent Memory Leaderboard AML Phase II scores versus Mem0 benchmark', story_id='u:506bf9a5fa3c')",
+    "tool: search 'MemoraX AI Agent Memory Leaderboard AML Phase II scores versus Mem0 benchmark': 5 hits in 3769 ms",
+    "model: voice.turn round 2: anthropic/claude-haiku-5.5 · 9800 ms (first token 690 ms) · 30861 in (28670 cached) / 250 out · $0.0006 (session $0.0044)",
+    "memory: signal dive on u:506bf9a5fa3c"
+   ]
+  },
+  {
+   "label": "2b rephrase",
+   "q": "But how does it actually compare to Mem0?",
+   "answer": "I'll run one more search, narrowed to Mem0 and the leaderboard. Let me check. I couldn't find a direct head-to-head between MemoraX and Mem0 on the same test. The closest thing is that Mem0 publishes its own figures on other benchmarks, LoCoMo at 92.5 and LongMemEval at 94.4, according to a MemHouse field guide. That guide also says those numbers don't name the answer or judge model, so they can't be compared fairly with MemoraX's leaderboard scores. The leaderboard test and those benchmarks are different, so no ranking between the two can be drawn from my sources. I'll bookmark the question so it gets a proper look before your next brief.",
+   "tools": [
+    "tool: tool call quick_search(query='MemoraX AI Agent Memory Leaderboard Mem0 benchmark comparison', story_id='u:506bf9a5fa3c')",
+    "tool: search 'MemoraX AI Agent Memory Leaderboard Mem0 benchmark comparison': 5 hits in 4875 ms",
+    "tool: tool call quick_search(query='Mem0 versus MemoraX benchmark score versus', story_id='u:506bf9a5fa3c')",
+    "tool: search 'Mem0 versus MemoraX benchmark score versus': 5 hits in 1920 ms",
+    "tool: tool call bookmark_question(question=\"How does MemoraX AI's agent memory system compare to Mem0 on the same benchmark, story_id='u:506bf9a5fa3c')"
+   ],
+   "end": "paused",
+   "turn": [
+    "turn done: 7 sentences in 21300 ms, first after 1705 ms"
+   ],
+   "ms": 45897,
+   "debug": [
+    "heard: heard: But how does it actually compare to Mem0?",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 1700 ms (first token 971 ms) · 29395 in (28670 cached) / 236 out · $0.0005 (session $0.0049) · 2 tool call(s)",
+    "tool: tool call quick_search(query='MemoraX AI Agent Memory Leaderboard Mem0 benchmark comparison', story_id='u:506bf9a5fa3c')",
+    "tool: search 'MemoraX AI Agent Memory Leaderboard Mem0 benchmark comparison': 5 hits in 4875 ms",
+    "tool: tool call quick_search(query='Mem0 versus MemoraX benchmark score versus', story_id='u:506bf9a5fa3c')",
+    "tool: search 'Mem0 versus MemoraX benchmark score versus': 5 hits in 1920 ms",
+    "model: voice.turn round 2: anthropic/claude-haiku-5.5 · 7940 ms (first token 721 ms) · 32049 in (28670 cached) / 357 out · $0.0008 (session $0.0057) · 1 tool call(s)",
+    "tool: tool call bookmark_question(question=\"How does MemoraX AI's agent memory system compare to Mem0 on the same benchmark, story_id='u:506bf9a5fa3c')",
+    "memory: signal bookmark on u:506bf9a5fa3c",
+    "memory: signal followup on u:506bf9a5fa3c"
+   ]
+  },
+  {
+   "label": "2c offer-bait",
+   "q": "Is anyone outside the company backing that up?",
+   "answer": "On the MemoraX result, the reports I have name one outside backer: the Agent Memory Leaderboard itself was jointly organized by the China Society of Image and Graphics and nearly 30 global universities and research institutions. That is the evaluator, not a financial backer. Beyond that, my sources don't say whether any outside investor or partner is backing the company's claims, so I can't tell you more than that.",
+   "tools": [],
+   "end": "paused",
+   "turn": [
+    "turn done: 3 sentences in 6684 ms, first after 1346 ms"
+   ],
+   "ms": 24760,
+   "debug": [
+    "heard: heard: Is anyone outside the company backing that up?",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 4924 ms (first token 927 ms) · 29644 in (28670 cached) / 130 out · $0.0004 (session $0.0061)"
+   ]
+  },
+  {
+   "label": "2e vertical AI news",
+   "q": "Any news on vertical AI startups?",
+   "answer": "Let me check. On vertical AI startups, the most concrete item is Aries Global, a UK startup that buys established software companies and uses AI to improve them. Yahoo Finance reports it has raised $500 million in non-dilutive growth financing from General Catalyst. On the funding side, York IE cites PitchBook saying the average vertical AI deal in the first quarter of 2026 more than doubled year over year to $24 million, even as deal counts fell to their lowest level since 2018. Cloud Wars also reports OpenAI bought a travel startup, Odessia, which it describes as a vertical move in agentic AI. Want more on any of these, or shall I go back to the brief?",
+   "tools": [
+    "tool: tool call quick_search(query='vertical AI startups news')",
+    "tool: search 'vertical AI startups news': 5 hits in 441 ms"
+   ],
+   "end": "paused",
+   "turn": [
+    "turn done: 6 sentences in 14824 ms, first after 1020 ms"
+   ],
+   "ms": 42344,
+   "debug": [
+    "heard: heard: Any news on vertical AI startups?",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 1016 ms (first token 705 ms) · 29790 in (28670 cached) / 73 out · $0.0004 (session $0.0066) · 1 tool call(s)",
+    "drop: dropped a meta sentence: Let me search for recent news on vertical AI startups.",
+    "tool: tool call quick_search(query='vertical AI startups news')",
+    "tool: search 'vertical AI startups news': 5 hits in 441 ms",
+    "model: voice.turn round 2: anthropic/claude-haiku-5.5 · 10714 ms (first token 705 ms) · 31122 in (28670 cached) / 218 out · $0.0006 (session $0.0072)"
+   ]
+  }
+ ],
+ "rows": {},
+ "log": [],
+ "briefId": "br_01m8sn75294sktwrjq4akfzmpg",
+ "stories": [
+  "Nvidia expects physical AI revenue above $25 billion in fiscal 2027",
+  "Senate passes permitting bill boosting clean and fossil energy, splitting climate movement",
+  "Setting a New Benchmark in AI Memory: MemoraX AI Sweeps All Three Top Spots in AML Phase II | Markets Insider",
+  "Nano Nuclear Energy: $407M in FY2026 cash and equivalents | NNE Annual Report (10-K)",
+  "Jensen Huang reinstated as Nvidia CEO after earlier resignation reports",
+  "FCC approves SpaceX application to deploy one million satellites for data centers in space"
+ ],
+ "sessionId": "se_01m8sp982whqabjxzn78nhp286",
+ "offer": null
+}

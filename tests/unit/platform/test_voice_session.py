@@ -403,6 +403,15 @@ def test_protocol_rejects_garbage(bad):
         # live 2026-11-30 (docs/smoke/2026-11-30/feedback-live), said before a session_feedback call
         "This is feedback about the brief itself, so I'll record it.",
         "That's a preference, so I'll note it.",
+        # live 2026-12-01 (docs/smoke/2026-12-01/live), said before a quick_search call
+        "I'll search for recent news on vertical AI startups.",
+        "I'll run a search for that now.",
+        "I'll run one more search, narrowed to Mem0 and the leaderboard.",
+        "Mem0 is the comparison you're after, so I'll search for a direct benchmark on the two.",
+        "I'll check whether MemoraX has published a paper on its system.",
+        'The listener said "sure," which answers my offer.',
+        "Okay, I'll look for a direct MemoraX versus Mem0 comparison now.",
+        'The "that" here is the MemoraX sweep, so you\'re asking whether anyone independent is backing it.',
     ],
 )
 def test_meta_sentences_are_detected(text):  # noqa: ANN001
@@ -419,6 +428,14 @@ def test_meta_sentences_are_detected(text):  # noqa: ANN001
         "It likely refers to a 2025 law.",
         "Got it, I've noted that.",
         "This is the feedback loop regulators worried about.",
+        "I'll look into that before your next brief.",
+        "I'll look for that in your next brief.",
+        "So I'll keep an eye on it for you.",
+        "Okay, that's the brief for today.",
+        "Sure, the deal closed in March.",
+        "I can run a search for a Mem0 comparison if you'd like.",
+        "The search turned up general commentary rather than specific news.",
+        "The deal is worth 2 billion dollars.",
     ],
 )
 def test_normal_sentences_are_spoken(text):  # noqa: ANN001

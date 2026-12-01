@@ -1,0 +1,506 @@
+{
+ "checks": [
+  {
+   "step": 0,
+   "name": "today's brief ready",
+   "ok": true,
+   "detail": "br_01m8sn75294sktwrjq4akfzmpg 2026-12-01 ready"
+  },
+  {
+   "step": 2,
+   "name": "\"sure\" acts in the same turn (a tool call), no re-ask",
+   "ok": true,
+   "detail": "{\"tools\":[\"tool: tool call bookmark_question(question='Has MemoraX AI published a paper or technical report describing how its agent m, story_id='u:506bf9a5fa3c')\"],\"first\":\"The listener said \\\"sure,\\\" which answers my offer.\"}"
+  },
+  {
+   "step": 3,
+   "name": "reads the long-term list (labels), never denies knowing them",
+   "ok": true,
+   "detail": "{\"hit\":[\"agent memory research\",\"open-weight models\",\"small modular reactor licensing\",\"vertical ai startups\",\"ai agents\",\"nvidia\"],\"answer\":\"Your strongest interest is agent memory research. Next are open-weight models and small modular reactor licensing, which you asked me to keep you posted on. After those come vertical AI startups, then AI agents and Nvidia, both at low strength.\"}"
+  },
+  {
+   "step": 3,
+   "name": "update_interests called",
+   "ok": true,
+   "detail": "[\"tool: tool call update_interests(changes=[{'op': 'remove', 'label': 'agent memory research', 'interest_id': 'i_8891910bfc)\"]"
+  },
+  {
+   "step": 3,
+   "name": "\"agent memory research\" removed",
+   "ok": true,
+   "detail": "{\"id\":\"i_8891910bfc\",\"label\":\"agent memory research\",\"kind\":\"topic\",\"weight\":0.4858,\"explicit_pin\":false,\"source\":\"onboarding\"}"
+  },
+  {
+   "step": 3,
+   "name": "enterprise AI startups added with weight >= 0.5",
+   "ok": true,
+   "detail": "{\"id\":\"i_c5dbb62b06\",\"label\":\"enterprise AI startups\",\"kind\":\"topic\",\"weight\":0.5,\"explicit_pin\":false,\"source\":\"explicit\"}"
+  },
+  {
+   "step": 3,
+   "name": "\"AI agents\" halved with floor 0.1",
+   "ok": true,
+   "detail": "{\"before\":{\"id\":\"i_e6dc4a7eca\",\"label\":\"AI agents\",\"kind\":\"topic\",\"weight\":0.1066,\"explicit_pin\":false,\"source\":\"onboarding\"},\"after\":{\"id\":\"i_e6dc4a7eca\",\"label\":\"AI agents\",\"kind\":\"topic\",\"weight\":0.1,\"explicit_pin\":false,\"source\":\"onboarding\"},\"want\":0.1}"
+  },
+  {
+   "step": 3,
+   "name": "agent confirms in one sentence",
+   "ok": true,
+   "detail": "I've dropped agent memory research, added enterprise AI startups, and turned down AI agents."
+  },
+  {
+   "step": 4,
+   "name": "propose shows a summary and a before/after list",
+   "ok": true,
+   "detail": "{\"text\":\"Drop Nvidia, more on small modular reactor licensing, and add humanoid robots\",\"summary\":\"I'll drop Nvidia, turn up small modular reactor licensing, and add humanoid robots.\",\"rows\":[{\"op\":\"remove\",\"text\":\"REMOVE Nvidia low → to removed\"},{\"op\":\"more\",\"text\":\"MORE small modular reactor licensing medium → to medium, stronger\"},{\"op\":\"add\",\"text\":\"ADD humanoid robots new → to medium\"}]}"
+  },
+  {
+   "step": 4,
+   "name": "one change removed from the list",
+   "ok": true,
+   "detail": "[{\"op\":\"remove\",\"text\":\"REMOVE Nvidia low → to removed\"},{\"op\":\"add\",\"text\":\"ADD humanoid robots new → to medium\"}]"
+  },
+  {
+   "step": 4,
+   "name": "list updated on the page (Nvidia gone, humanoid robots shown)",
+   "ok": true,
+   "detail": "[\"enterprise AI startups\",\"humanoid robots\",\"open-weight models\",\"small modular reactor licensing\",\"vertical AI startups\",\"AI agents\"]"
+  },
+  {
+   "step": 4,
+   "name": "DB: Nvidia removed, humanoid added (>= 0.5), the removed change not applied",
+   "ok": true,
+   "detail": "{\"smr0\":{\"id\":\"i_5e8f298031\",\"label\":\"small modular reactor licensing\",\"kind\":\"keep_posted\",\"weight\":0.4,\"explicit_pin\":false,\"source\":\"onboarding\"},\"smr1\":{\"id\":\"i_5e8f298031\",\"label\":\"small modular reactor licensing\",\"kind\":\"keep_posted\",\"weight\":0.4,\"explicit_pin\":false,\"source\":\"onboarding\"},\"after\":[{\"id\":\"i_c5dbb62b06\",\"label\":\"enterprise AI startups\",\"kind\":\"topic\",\"weight\":0.5,\"explicit_pin\":false,\"source\":\"explicit\"},{\"id\":\"i_4cfb0537cd\",\"label\":\"humanoid robots\",\"kind\":\"topic\",\"weight\":0.5,\"explicit_pin\":false,\"source\":\"explicit\"},{\"id\":\"i_d33d3ae42c\",\"label\":\"open-weight models\",\"kind\":\"topic\",\"weight\":0.4,\"explicit_pin\":false,\"source\":\"onboarding\"},{\"id\":\"i_5e8f298031\",\"label\":\"small modular reactor licensing\",\"kind\":\"keep_posted\",\"weight\":0.4,\"explicit_pin\":false,\"source\":\"onboarding\"},{\"id\":\"i_5a38f85196\",\"label\":\"vertical AI startups\",\"kind\":\"topic\",\"weight\":0.225,\"explicit_pin\":false,\"source\":\"implicit\"},{\"id\":\"i_e6dc4a7eca\",\"label\":\"AI agents\",\"kind\":\"topic\",\"weight\":0.1,\"explicit_pin\":false,\"source\":\"onboarding\"}]}"
+  },
+  {
+   "step": 4,
+   "name": "memory_signals audit rows for the applied changes (explicit)",
+   "ok": true,
+   "detail": "[{\"type\":\"stop_covering\",\"payload\":{\"op\":\"remove\",\"via\":\"interests_apply\",\"after\":null,\"label\":\"Nvidia\",\"before\":0.075,\"applied\":true,\"interest_id\":\"i_28410d908e\"},\"interest_hint\":\"Nvidia\",\"explicit\":true,\"created_at\":\"2026-12-01T21:03:30.395126+00:00\"},{\"type\":\"more_like\",\"payload\":{\"op\":\"add\",\"via\":\"interests_apply\",\"after\":0.5,\"label\":\"humanoid robots\",\"before\":null,\"applied\":true,\"interest_id\":\"i_4cfb0537cd\"},\"interest_hint\":\"humanoid robots\",\"explicit\":true,\"created_at\":\"2026-12-01T21:03:30.395126+00:00\"}]"
+  },
+  {
+   "step": 4,
+   "name": "unclear request shows the server's question, nothing to apply",
+   "ok": true,
+   "detail": "{\"q\":\"I'm not sure which change you mean by 'the thing from before' — could you tell me which interest you'd like to add, remove, or adjust?\",\"status\":\"editing\"}"
+  },
+  {
+   "step": 5,
+   "name": "feedback button: sent, row stored",
+   "ok": true,
+   "detail": "{\"source\":\"typed\",\"moment\":\"anytime\",\"topic\":\"app\",\"brief_id\":\"br_01m8sn75294sktwrjq4akfzmpg\",\"text\":\"The stop button is much better now\"}"
+  }
+ ],
+ "answers": [
+  {
+   "label": "2s offer-bait",
+   "q": "Has MemoraX published a paper on how its system works?",
+   "answer": "I'll check whether MemoraX has published a paper on its system. Let me check. I couldn't find a published paper from MemoraX. The only detailed description I have comes from its press release on the Agent Memory Leaderboard result, which says the system combines automated hard-example mining, reinforcement learning and sleep-inspired offline consolidation in a closed loop of online execution, hard-example reflux, offline reflection and policy iteration. That's company-written, so it isn't independent verification. Do you want me to bookmark the question so I can check again before your next brief?",
+   "tools": [
+    "tool: tool call quick_search(query='MemoraX AI paper arXiv memory system hard-example mining sleep-inspired consoli, story_id='u:506bf9a5fa3c')",
+    "tool: search 'MemoraX AI paper arXiv memory system hard-example mining sleep-inspired consolidation': 2 hits in 2487 ms"
+   ],
+   "end": "paused",
+   "turn": [
+    "turn done: 6 sentences in 14359 ms, first after 1503 ms"
+   ],
+   "ms": 34874,
+   "debug": [
+    "heard: heard: Has MemoraX published a paper on how its system works?",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 998 ms (first token 1083 ms) · 28986 in (28670 cached) / 135 out · $0.0004 (session $0.0004) · 1 tool call(s)",
+    "tool: tool call quick_search(query='MemoraX AI paper arXiv memory system hard-example mining sleep-inspired consoli, story_id='u:506bf9a5fa3c')",
+    "tool: search 'MemoraX AI paper arXiv memory system hard-example mining sleep-inspired consolidation': 2 hits in 2487 ms",
+    "model: voice.turn round 2: anthropic/claude-haiku-5.5 · 6431 ms (first token 679 ms) · 29638 in (28670 cached) / 187 out · $0.0005 (session $0.0009)",
+    "memory: signal dive on u:506bf9a5fa3c"
+   ]
+  },
+  {
+   "label": "2s sure",
+   "q": "sure",
+   "answer": "The listener said \"sure,\" which answers my offer. I'll bookmark the MemoraX paper question now.",
+   "tools": [
+    "tool: tool call bookmark_question(question='Has MemoraX AI published a paper or technical report describing how its agent m, story_id='u:506bf9a5fa3c')"
+   ],
+   "end": "paused",
+   "turn": [
+    "turn done: 2 sentences in 4095 ms, first after 1181 ms"
+   ],
+   "ms": 8774,
+   "debug": [
+    "heard: heard: sure",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 2644 ms (first token 945 ms) · 29172 in (28670 cached) / 145 out · $0.0004 (session $0.0013) · 1 tool call(s)",
+    "tool: tool call bookmark_question(question='Has MemoraX AI published a paper or technical report describing how its agent m, story_id='u:506bf9a5fa3c')",
+    "memory: signal bookmark on u:506bf9a5fa3c",
+    "memory: signal followup on u:506bf9a5fa3c"
+   ]
+  },
+  {
+   "label": "3a my interests",
+   "q": "What are my interests?",
+   "answer": "Your strongest interest is agent memory research. Next are open-weight models and small modular reactor licensing, which you asked me to keep you posted on. After those come vertical AI startups, then AI agents and Nvidia, both at low strength.",
+   "tools": [],
+   "end": "paused",
+   "turn": [
+    "turn done: 3 sentences in 5543 ms, first after 1169 ms"
+   ],
+   "ms": 17628,
+   "debug": [
+    "heard: heard: What are my interests?",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 3950 ms (first token 980 ms) · 29217 in (28670 cached) / 77 out · $0.0004 (session $0.0017)"
+   ]
+  },
+  {
+   "label": "3b update interests",
+   "q": "Drop agent memory research, add enterprise AI startups, and less of AI agents.",
+   "answer": "I've dropped agent memory research, added enterprise AI startups, and turned down AI agents.",
+   "tools": [
+    "tool: tool call update_interests(changes=[{'op': 'remove', 'label': 'agent memory research', 'interest_id': 'i_8891910bfc)"
+   ],
+   "end": "paused",
+   "turn": [
+    "turn done: 1 sentences in 4050 ms, first after 2223 ms"
+   ],
+   "ms": 9479,
+   "debug": [
+    "heard: heard: Drop agent memory research, add enterprise AI startups, and less of AI agents.",
+    "model: voice.turn round 1: anthropic/claude-haiku-5.5 · 1159 ms (first token 1159 ms) · 29325 in (28670 cached) / 158 out · $0.0004 (session $0.0021) · 1 tool call(s)",
+    "tool: tool call update_interests(changes=[{'op': 'remove', 'label': 'agent memory research', 'interest_id': 'i_8891910bfc)",
+    "memory: interests updated: removed agent memory research; added enterprise AI startups; less on AI agents",
+    "model: voice.turn round 2: anthropic/claude-haiku-5.5 · 1039 ms (first token 910 ms) · 29688 in (28670 cached) / 32 out · $0.0004 (session $0.0025)"
+   ]
+  }
+ ],
+ "rows": {
+  "signals3": [
+   {
+    "type": "stop_covering",
+    "payload": {
+     "op": "remove",
+     "via": "update_interests",
+     "after": null,
+     "label": "agent memory research",
+     "before": 0.48575739529506345,
+     "applied": true,
+     "interest_id": "i_8891910bfc"
+    },
+    "interest_hint": "agent memory research",
+    "explicit": true,
+    "created_at": "2026-12-01T21:03:19.012686+00:00"
+   },
+   {
+    "type": "more_like",
+    "payload": {
+     "op": "add",
+     "via": "update_interests",
+     "after": 0.5,
+     "label": "enterprise AI startups",
+     "before": null,
+     "applied": true,
+     "interest_id": "i_c5dbb62b06"
+    },
+    "interest_hint": "enterprise AI startups",
+    "explicit": true,
+    "created_at": "2026-12-01T21:03:19.012686+00:00"
+   },
+   {
+    "type": "less_like",
+    "payload": {
+     "op": "less",
+     "via": "update_interests",
+     "after": 0.1,
+     "label": "AI agents",
+     "before": 0.10655029701262882,
+     "applied": true,
+     "interest_id": "i_e6dc4a7eca"
+    },
+    "interest_hint": "AI agents",
+    "explicit": true,
+    "created_at": "2026-12-01T21:03:19.012686+00:00"
+   }
+  ],
+  "signals4": [
+   {
+    "type": "stop_covering",
+    "payload": {
+     "op": "remove",
+     "via": "interests_apply",
+     "after": null,
+     "label": "Nvidia",
+     "before": 0.075,
+     "applied": true,
+     "interest_id": "i_28410d908e"
+    },
+    "interest_hint": "Nvidia",
+    "explicit": true,
+    "created_at": "2026-12-01T21:03:30.395126+00:00"
+   },
+   {
+    "type": "more_like",
+    "payload": {
+     "op": "add",
+     "via": "interests_apply",
+     "after": 0.5,
+     "label": "humanoid robots",
+     "before": null,
+     "applied": true,
+     "interest_id": "i_4cfb0537cd"
+    },
+    "interest_hint": "humanoid robots",
+    "explicit": true,
+    "created_at": "2026-12-01T21:03:30.395126+00:00"
+   }
+  ],
+  "feedback": {
+   "source": "typed",
+   "moment": "anytime",
+   "topic": "app",
+   "brief_id": "br_01m8sn75294sktwrjq4akfzmpg",
+   "text": "The stop button is much better now"
+  }
+ },
+ "log": [],
+ "briefId": "br_01m8sn75294sktwrjq4akfzmpg",
+ "stories": [
+  "Nvidia expects physical AI revenue above $25 billion in fiscal 2027",
+  "Senate passes permitting bill boosting clean and fossil energy, splitting climate movement",
+  "Setting a New Benchmark in AI Memory: MemoraX AI Sweeps All Three Top Spots in AML Phase II | Markets Insider",
+  "Nano Nuclear Energy: $407M in FY2026 cash and equivalents | NNE Annual Report (10-K)",
+  "Jensen Huang reinstated as Nvidia CEO after earlier resignation reports",
+  "FCC approves SpaceX application to deploy one million satellites for data centers in space"
+ ],
+ "offer": "I'll check whether MemoraX has published a paper on its system. Let me check. I couldn't find a published paper from MemoraX. The only detailed description I have comes from its press release on the Agent Memory Leaderboard result, which says the system combines automated hard-example mining, reinforcement learning and sleep-inspired offline consolidation in a closed loop of online execution, hard-example reflux, offline reflection and policy iteration. That's company-written, so it isn't independent verification. Do you want me to bookmark the question so I can check again before your next brief?",
+ "interestsBefore3": [
+  {
+   "id": "i_8891910bfc",
+   "label": "agent memory research",
+   "kind": "topic",
+   "weight": 0.4858,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_d33d3ae42c",
+   "label": "open-weight models",
+   "kind": "topic",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5e8f298031",
+   "label": "small modular reactor licensing",
+   "kind": "keep_posted",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5a38f85196",
+   "label": "vertical AI startups",
+   "kind": "topic",
+   "weight": 0.225,
+   "explicit_pin": false,
+   "source": "implicit"
+  },
+  {
+   "id": "i_e6dc4a7eca",
+   "label": "AI agents",
+   "kind": "topic",
+   "weight": 0.1066,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_28410d908e",
+   "label": "Nvidia",
+   "kind": "entity",
+   "weight": 0.075,
+   "explicit_pin": false,
+   "source": "implicit"
+  }
+ ],
+ "interestsAfter3": [
+  {
+   "id": "i_c5dbb62b06",
+   "label": "enterprise AI startups",
+   "kind": "topic",
+   "weight": 0.5,
+   "explicit_pin": false,
+   "source": "explicit"
+  },
+  {
+   "id": "i_d33d3ae42c",
+   "label": "open-weight models",
+   "kind": "topic",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5e8f298031",
+   "label": "small modular reactor licensing",
+   "kind": "keep_posted",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5a38f85196",
+   "label": "vertical AI startups",
+   "kind": "topic",
+   "weight": 0.225,
+   "explicit_pin": false,
+   "source": "implicit"
+  },
+  {
+   "id": "i_e6dc4a7eca",
+   "label": "AI agents",
+   "kind": "topic",
+   "weight": 0.1,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_28410d908e",
+   "label": "Nvidia",
+   "kind": "entity",
+   "weight": 0.075,
+   "explicit_pin": false,
+   "source": "implicit"
+  }
+ ],
+ "interestsBefore4": [
+  {
+   "id": "i_c5dbb62b06",
+   "label": "enterprise AI startups",
+   "kind": "topic",
+   "weight": 0.5,
+   "explicit_pin": false,
+   "source": "explicit"
+  },
+  {
+   "id": "i_d33d3ae42c",
+   "label": "open-weight models",
+   "kind": "topic",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5e8f298031",
+   "label": "small modular reactor licensing",
+   "kind": "keep_posted",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5a38f85196",
+   "label": "vertical AI startups",
+   "kind": "topic",
+   "weight": 0.225,
+   "explicit_pin": false,
+   "source": "implicit"
+  },
+  {
+   "id": "i_e6dc4a7eca",
+   "label": "AI agents",
+   "kind": "topic",
+   "weight": 0.1,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_28410d908e",
+   "label": "Nvidia",
+   "kind": "entity",
+   "weight": 0.075,
+   "explicit_pin": false,
+   "source": "implicit"
+  }
+ ],
+ "proposal": {
+  "text": "Drop Nvidia, more on small modular reactor licensing, and add humanoid robots",
+  "summary": "I'll drop Nvidia, turn up small modular reactor licensing, and add humanoid robots.",
+  "rows": [
+   {
+    "op": "remove",
+    "text": "REMOVE Nvidia low → to removed"
+   },
+   {
+    "op": "more",
+    "text": "MORE small modular reactor licensing medium → to medium, stronger"
+   },
+   {
+    "op": "add",
+    "text": "ADD humanoid robots new → to medium"
+   }
+  ]
+ },
+ "removed": {
+  "op": "more",
+  "text": "MORE small modular reactor licensing medium → to medium, stronger"
+ },
+ "interestsAfter4": [
+  {
+   "id": "i_c5dbb62b06",
+   "label": "enterprise AI startups",
+   "kind": "topic",
+   "weight": 0.5,
+   "explicit_pin": false,
+   "source": "explicit"
+  },
+  {
+   "id": "i_4cfb0537cd",
+   "label": "humanoid robots",
+   "kind": "topic",
+   "weight": 0.5,
+   "explicit_pin": false,
+   "source": "explicit"
+  },
+  {
+   "id": "i_d33d3ae42c",
+   "label": "open-weight models",
+   "kind": "topic",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5e8f298031",
+   "label": "small modular reactor licensing",
+   "kind": "keep_posted",
+   "weight": 0.4,
+   "explicit_pin": false,
+   "source": "onboarding"
+  },
+  {
+   "id": "i_5a38f85196",
+   "label": "vertical AI startups",
+   "kind": "topic",
+   "weight": 0.225,
+   "explicit_pin": false,
+   "source": "implicit"
+  },
+  {
+   "id": "i_e6dc4a7eca",
+   "label": "AI agents",
+   "kind": "topic",
+   "weight": 0.1,
+   "explicit_pin": false,
+   "source": "onboarding"
+  }
+ ],
+ "shownAfter4": [
+  "enterprise AI startups",
+  "humanoid robots",
+  "open-weight models",
+  "small modular reactor licensing",
+  "vertical AI startups",
+  "AI agents"
+ ],
+ "unclear": {
+  "q": "I'm not sure which change you mean by 'the thing from before' — could you tell me which interest you'd like to add, remove, or adjust?",
+  "status": "editing"
+ }
+}

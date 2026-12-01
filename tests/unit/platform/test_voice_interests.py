@@ -38,11 +38,13 @@ async def open_floor(h: Harness) -> None:
 
 def test_prompt_version_and_transcript_review_rules():
     text, version = voice_prompt()
-    assert int(version) >= 8
+    assert int(version) >= 9
     for rule in (
         "Your first sentence answers the exact question asked",  # (a) answer first
         "repeats or rephrases a question",  # (b) rephrase = search now
+        "even if you already searched earlier in this conversation",  # (b) live 2026-12-01
         "Never ask them to confirm again",  # (c) yes means do it
+        "unless you called the tool for it in this turn",  # live 2026-12-01: claimed an unsaved interest
         "is a request\n  for news",  # (d) news, not definitions
         "There are no background searches",  # (e)
         "Add no characterisation that isn't in your sources",  # (f)

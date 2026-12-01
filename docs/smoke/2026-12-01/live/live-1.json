@@ -1,0 +1,113 @@
+{
+ "checks": [
+  {
+   "step": 0,
+   "name": "today's brief ready",
+   "ok": true,
+   "detail": "br_01m8sn75294sktwrjq4akfzmpg 2026-12-01 ready"
+  },
+  {
+   "step": 1,
+   "name": "drive pill offers Pause while playing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 1,
+   "name": "Pause stops the brief at once (phase paused, audio paused, no drift)",
+   "ok": true,
+   "detail": "{\"ms\":45,\"a1\":{\"paused\":true,\"owner\":null,\"t\":3.424588,\"src\":\"b:http://localhost:8000/3fabb4bd-0b2b-4353-8758-8db0e3346917\"},\"a1b\":{\"paused\":true,\"owner\":null,\"t\":3.424588,\"src\":\"b:http://localhost:8000/3fabb4bd-0b2b-4353-8758-8db0e3346917\"}}"
+  },
+  {
+   "step": 1,
+   "name": "paused at the sentence that was playing",
+   "ok": true,
+   "detail": "{\"before\":{\"phase\":\"playing\",\"seg\":1,\"pendingResume\":null,\"held\":false,\"interruptedAt\":null,\"audio\":{\"paused\":false,\"owner\":\"brief\",\"t\":3.331479,\"src\":\"b:http://localhost:8000/3fabb4bd-0b2b-4353-8758-8db0e3346917\"}},\"held\":{\"phase\":\"paused\",\"seg\":1,\"pendingResume\":\"s001\",\"held\":true,\"interruptedAt\":null}}"
+  },
+  {
+   "step": 1,
+   "name": "pill now offers Resume",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 1,
+   "name": "Resume plays again from that sentence",
+   "ok": true,
+   "detail": "{\"phase\":\"playing\",\"seg\":1,\"pendingResume\":null,\"held\":false,\"interruptedAt\":null,\"audio\":{\"paused\":false,\"owner\":\"brief\",\"t\":0.892894,\"src\":\"b:http://localhost:8000/3fabb4bd-0b2b-4353-8758-8db0e3346917\"}}"
+  },
+  {
+   "step": 1,
+   "name": "during an answer the pill is Stop and cuts the answer audio",
+   "ok": true,
+   "detail": "{\"pa\":\"answering\",\"aa\":{\"paused\":false,\"owner\":\"answer\",\"t\":0.311214,\"src\":\"b:http://localhost:8000/c339ad88-0a22-4e4f-bcd4-0aaa669c659b\"},\"stopAct\":\"stop\",\"p3\":\"paused\",\"a3\":{\"paused\":true,\"owner\":null,\"t\":0.421282,\"src\":\"b:http://localhost:8000/c339ad88-0a22-4e4f-bcd4-0aaa669c659b\"},\"a3b\":{\"paused\":true,\"owner\":null,\"t\":0.421282,\"src\":\"b:http://localhost:8000/c339ad88-0a22-4e4f-bcd4-0aaa669c659b\"},\"p3b\":\"paused\"}"
+  },
+  {
+   "step": 1,
+   "name": "opening menu pauses (phase paused, audio paused)",
+   "ok": true,
+   "detail": "{\"pr\":\"paused\",\"ar\":{\"paused\":true,\"owner\":null,\"t\":3.761906,\"src\":\"b:http://localhost:8000/3fabb4bd-0b2b-4353-8758-8db0e3346917\"}}"
+  },
+  {
+   "step": 1,
+   "name": "back from menu: still paused, pill offers Resume (no auto-play)",
+   "ok": true,
+   "detail": "{\"back\":\"paused\",\"act\":\"resume\"}"
+  },
+  {
+   "step": 1,
+   "name": "Resume after menu plays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 1,
+   "name": "opening memory pauses (phase paused, audio paused)",
+   "ok": true,
+   "detail": "{\"pr\":\"paused\",\"ar\":{\"paused\":true,\"owner\":null,\"t\":3.162093,\"src\":\"b:http://localhost:8000/3fabb4bd-0b2b-4353-8758-8db0e3346917\"}}"
+  },
+  {
+   "step": 1,
+   "name": "back from memory: still paused, pill offers Resume (no auto-play)",
+   "ok": true,
+   "detail": "{\"back\":\"paused\",\"act\":\"resume\"}"
+  },
+  {
+   "step": 1,
+   "name": "Resume after memory plays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": 1,
+   "name": "saying \"stop\" pauses locally; no question sent",
+   "ok": true,
+   "detail": "{\"ps\":\"paused\",\"sent\":[\"interrupt\"]}"
+  },
+  {
+   "step": 1,
+   "name": "\"why did they stop the launch?\" is sent as a question",
+   "ok": true,
+   "detail": "{\"pq\":\"answering\",\"sent2\":[{\"type\":\"utterance\",\"text\":\"why did they stop the launch?\",\"stt\":\"browser\",\"end_of_speech_ts\":1796158245.277}]}"
+  }
+ ],
+ "answers": [
+  {
+   "label": "1d stop-the-launch",
+   "q": "why did they stop the launch?",
+   "answer": "The brief hadn't reached any story yet. I'd only just finished the opening line that previews the six stories, so there's no reason in my sources for why it was stopped, and I can't tell whether you meant to interrupt or whether something cut it off. Do you want me to resume the brief from the top, or would you rather go straight to a particular story?"
+  }
+ ],
+ "rows": {},
+ "log": [],
+ "briefId": "br_01m8sn75294sktwrjq4akfzmpg",
+ "stories": [
+  "Nvidia expects physical AI revenue above $25 billion in fiscal 2027",
+  "Senate passes permitting bill boosting clean and fossil energy, splitting climate movement",
+  "Setting a New Benchmark in AI Memory: MemoraX AI Sweeps All Three Top Spots in AML Phase II | Markets Insider",
+  "Nano Nuclear Energy: $407M in FY2026 cash and equivalents | NNE Annual Report (10-K)",
+  "Jensen Huang reinstated as Nvidia CEO after earlier resignation reports",
+  "FCC approves SpaceX application to deploy one million satellites for data centers in space"
+ ],
+ "sessionId": "se_01m8snydhzew61m60kxt888d7k"
+}
