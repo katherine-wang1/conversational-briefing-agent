@@ -13,6 +13,8 @@ export interface ClientSettings {
   silence_ms: number;
   /** ...or this much when the words so far trail off ("um", "and", "curious on"). Browser STT only. */
   hold_silence_ms: number;
+  /** After an answer, this much quiet before the brief resumes by itself (VO-11). */
+  resume_quiet_ms: number;
   /** Hard cap on one utterance. */
   max_utterance_ms: number;
   /** Close the mic if no speech starts within this time. */
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: ClientSettings = {
   vad_engine: "silero",
   silence_ms: 1400,
   hold_silence_ms: 2200,
+  resume_quiet_ms: 6_000,
   max_utterance_ms: 30_000,
   no_speech_timeout_ms: 8_000,
   barge_in_onset_ms: 250,

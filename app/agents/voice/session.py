@@ -38,7 +38,9 @@ from app.agents.memory.edit import render_interests
 from app.agents.newsroom.note_store import NoteStore
 from app.agents.voice.citations import CitationIndex
 from app.agents.voice.context import (
+    is_bare_reply,
     is_meta_sentence,
+    is_resume_command,
     note_cite_id,
     position_line,
     prefix_messages,
@@ -183,6 +185,8 @@ class VoiceSession:
         self.position: dict[str, Any] | None = None  # last playback {segment_id, offset_ms}
         self.interrupted_at: dict[str, Any] | None = None
         self.brief_completed = False
+        # The agent's last answer ended with this question (VO-11): no auto-resume until it's answered.
+        self.awaiting_reply: str | None = None
         self.furthest_idx = -1
         self.history: list[tuple[str, str]] = []
         self.turn_seq = 0
@@ -222,7 +226,7 @@ class VoiceSession:
         prev = self.state
         self.state = state
         await self.debug_event("state", f"{prev} → {state}", prev=prev, state=state)
-        await self.send(StateMsg(state=state))
+        await self.send(StateMsg(state=state, awaiting_reply=self.awaiting_reply is not None))
         if state in ("OPEN_FLOOR", "LISTENING"):
             self._arm_idle()
         elif self._idle_task:
@@ -289,7 +293,10 @@ class VoiceSession:
         await self.debug_event(
             "memory",
             f"signal {type_}{' on ' + story_ref if story_ref else ''}{extra}",
-            type=type_, story_ref=story_ref, explicit=explicit, strength=strength,
+            type=type_,
+            story_ref=story_ref,
+            explicit=explicit,
+            strength=strength,
         )
 
     async def _error(self, code: str, message: str) -> None:
@@ -346,8 +353,10 @@ class VoiceSession:
     async def _on_interrupt(self, msg: Interrupt) -> None:
         was = self.state
         await self.debug_event(
-            "info", f"interrupt in {was} at {msg.segment_id or '-'} +{msg.offset_ms} ms",
-            segment_id=msg.segment_id, offset_ms=msg.offset_ms,
+            "info",
+            f"interrupt in {was} at {msg.segment_id or '-'} +{msg.offset_ms} ms",
+            segment_id=msg.segment_id,
+            offset_ms=msg.offset_ms,
         )
         await self._cancel_tasks()
         if was == "PLAYING_BRIEF":
@@ -417,6 +426,7 @@ class VoiceSession:
                 )
 
     async def _resume(self) -> None:
+        self.awaiting_reply = None
         sid = (self.interrupted_at or self.position or {}).get("segment_id")
         if sid is None or self.brief_completed:
             await self.set_state("OPEN_FLOOR")
@@ -457,6 +467,13 @@ class VoiceSession:
         if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
             self.interrupted_at = dict(self.position)  # implicit interrupt (barge-in)
         await self._cancel_tasks()
+        if is_resume_command(text) and self.interrupted_at and not self.brief_completed:
+            # "Go on" / "back to the brief": resume at the interrupted sentence, no model call (VO-11).
+            self.awaiting_reply = None
+            await self.debug_event("info", f'"{text}" taken as resume', resume=True)
+            self.history.append(("user", text))
+            await self._resume()
+            return
         self._turn_task = asyncio.create_task(self._run_turn(text, end_of_speech_ts))
 
     async def _run_turn(self, text: str, end_of_speech_ts: float | None) -> None:
@@ -477,7 +494,9 @@ class VoiceSession:
         )
         await self.send(TranscriptMsg(role="user", text=text, turn_id=turn_id + "u"))
         await self.debug_event(
-            "heard", f"heard: {text}", turn_id=turn_id,
+            "heard",
+            f"heard: {text}",
+            turn_id=turn_id,
             eos_lag_ms=int((t0 - end_of_speech_ts) * 1000) if end_of_speech_ts else None,
         )
         self.history.append(("user", text))
@@ -516,8 +535,12 @@ class VoiceSession:
             )
             names = ", ".join(sorted({c.source or "?" for c in sources}))
             await self.debug_event(
-                "speak", f"say #{n_sent}: {clean}" + (f"  [{names}]" if names else ""),
-                turn_id=turn_id, n=n_sent, at_ms=int((time.time() - t0) * 1000), cites=len(cites),
+                "speak",
+                f"say #{n_sent}: {clean}" + (f"  [{names}]" if names else ""),
+                turn_id=turn_id,
+                n=n_sent,
+                at_ms=int((time.time() - t0) * 1000),
+                cites=len(cites),
             )
             if self.tts is not None and not self.text_mode:
                 ts0 = time.time()
@@ -538,8 +561,10 @@ class VoiceSession:
                     return True
                 tts_ms = int((time.time() - ts0) * 1000)
                 await self.debug_event(
-                    "tts", f"TTS #{n_sent}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
-                    ms=tts_ms, bytes=len(audio.data),
+                    "tts",
+                    f"TTS #{n_sent}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
+                    ms=tts_ms,
+                    bytes=len(audio.data),
                 )
                 self.tts_seq += 1
                 await self.send(
@@ -578,6 +603,9 @@ class VoiceSession:
                 await self.debug_event("drop", note, turn_id=turn_id)
             held.clear()
 
+        asked, self.awaiting_reply = self.awaiting_reply, None
+        if asked and is_bare_reply(text):
+            await self.debug_event("info", f'"{text}" answers: {asked[:120]}', answers=asked)
         messages = turn_messages(
             self._prefix,
             self.history[:-1],
@@ -585,6 +613,7 @@ class VoiceSession:
             text,
             self.open_questions,
             render_interests(self.interests),
+            asked=asked or "",
         )
         budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
         searches = 0
@@ -645,8 +674,10 @@ class VoiceSession:
                     if sid_arg:
                         story_hits.add(sid_arg)
                     await self.debug_event(
-                        "tool", f"tool call {call.name}({_args_summary(call.arguments)})",
-                        name=call.name, turn_id=turn_id,
+                        "tool",
+                        f"tool call {call.name}({_args_summary(call.arguments)})",
+                        name=call.name,
+                        turn_id=turn_id,
                     )
                     if call.name == "quick_search":
                         if searches >= self.cfg.max_quick_searches:
@@ -684,13 +715,18 @@ class VoiceSession:
             if not aborted:
                 first = timings.get("first_sentence_ms")
                 await self.debug_event(
-                    "info", f"turn done: {n_sent} sentences in {timings['total_ms']} ms"
+                    "info",
+                    f"turn done: {n_sent} sentences in {timings['total_ms']} ms"
                     + (f", first after {first} ms" if first is not None else ""),
-                    turn_id=turn_id, **timings,
+                    turn_id=turn_id,
+                    **timings,
                 )
             answer = " ".join(spoken)
             if answer:
                 self.history.append(("agent", answer))
+            # An answer that ends by asking the listener something keeps the brief paused (VO-11).
+            if not aborted and spoken and spoken[-1].rstrip().endswith("?"):
+                self.awaiting_reply = spoken[-1].strip()
             await asyncio.shield(
                 self._finish_turn(turn_id, answer, citations, timings, aborted, target, story_hits)
             )
@@ -750,7 +786,16 @@ class VoiceSession:
                 await self._play_from(first, announce=True)
                 return
         if self.interrupted_at and not self.brief_completed:
-            if self.cfg.auto_resume:
+            if self.awaiting_reply:
+                # The answer asked the listener something: hold the brief until they answer, say
+                # "go on", or resume it themselves (VO-11; live 2026-12-01 run 2: "Sure" landed as an
+                # interruption of the next story because the brief had already resumed).
+                await self.debug_event(
+                    "info", f"brief held: waiting for a reply to: {self.awaiting_reply[:120]}"
+                )
+                await self.set_state("OPEN_FLOOR")
+            elif self.cfg.auto_resume:
+                await self.set_state("OPEN_FLOOR")
                 self._resume_task = asyncio.create_task(self._auto_resume())
             else:
                 await self.set_state("OPEN_FLOOR")
@@ -789,8 +834,11 @@ class VoiceSession:
         if r.ok and isinstance(r.data, SearchResult):
             self.citations.add_hits(r.data.hits)
             await self.debug_event(
-                "tool", f"search {query!r}: {len(r.data.hits)} hits in {ms} ms", query=query,
-                hits=len(r.data.hits), ms=ms,
+                "tool",
+                f"search {query!r}: {len(r.data.hits)} hits in {ms} ms",
+                query=query,
+                hits=len(r.data.hits),
+                ms=ms,
             )
         else:
             await self.debug_event("tool", f"search {query!r}: failed in {ms} ms ({(r.error or '')[:120]})")
@@ -809,9 +857,16 @@ class VoiceSession:
             + f" · {u.tokens_in} in ({u.tokens_cached} cached) / {u.tokens_out} out"
             + f" · ${cost:.4f} (session ${self._debug_cost:.4f})"
             + (f" · {len(resp.tool_calls)} tool call(s)" if resp.tool_calls else ""),
-            role="voice.turn", model=resp.model, provider=resp.provider, latency_ms=resp.latency_ms,
-            first_ms=first_ms, tokens_in=u.tokens_in, tokens_out=u.tokens_out,
-            tokens_cached=u.tokens_cached, cost_usd=cost, cached=resp.cached,
+            role="voice.turn",
+            model=resp.model,
+            provider=resp.provider,
+            latency_ms=resp.latency_ms,
+            first_ms=first_ms,
+            tokens_in=u.tokens_in,
+            tokens_out=u.tokens_out,
+            tokens_cached=u.tokens_cached,
+            cost_usd=cost,
+            cached=resp.cached,
         )
 
     async def _get_story(self, ref: str) -> str:
@@ -894,7 +949,10 @@ class VoiceSession:
             await self.debug_event(
                 "tool",
                 f"feedback saved{' (' + topic + ')' if topic else ''}: {text[:200]}",
-                name="session_feedback", feedback_id=row.get("id"), topic=topic, story_ref=story,
+                name="session_feedback",
+                feedback_id=row.get("id"),
+                topic=topic,
+                story_ref=story,
                 turn_id=turn_id,
             )
             return "feedback saved; acknowledge it in one short sentence, then carry on"
@@ -973,8 +1031,14 @@ class VoiceSession:
 
 
 def _change_text(c: InterestChange) -> str:
-    verb = {"add": "added", "remove": "removed", "more": "more on", "less": "less on", "pin": "pinned",
-            "unpin": "unpinned"}[c.op]
+    verb = {
+        "add": "added",
+        "remove": "removed",
+        "more": "more on",
+        "less": "less on",
+        "pin": "pinned",
+        "unpin": "unpinned",
+    }[c.op]
     return f"{verb} {c.label}"
 
 

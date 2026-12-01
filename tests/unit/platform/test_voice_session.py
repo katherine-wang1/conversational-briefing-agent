@@ -89,7 +89,8 @@ async def test_scripted_text_session_interrupt_answer_resume_end():
     assert [m.text for m in answer] == ["The round was led by Gridline Ventures.", "It closed this week."]
     assert answer[0].citations == ["p2"]
     assert h.of("resume_brief")[0].segment_id == "s2"  # from the start of the interrupted sentence
-    assert h.states() == ["THINKING", "SPEAKING_ANSWER", "PLAYING_BRIEF"]
+    # the floor is open while the resume delay runs (the listener may go on talking: VO-11)
+    assert h.states() == ["THINKING", "SPEAKING_ANSWER", "OPEN_FLOOR", "PLAYING_BRIEF"]
     resumed = [m.turn_id for m in h.of("transcript") if m.role == "agent" and m.turn_id.startswith("s")]
     assert resumed == ["s2", "s3", "s4"]
     assert not h.of("tts_chunk")  # text mode
@@ -535,3 +536,64 @@ def test_voice_turn_budget_fits_every_tool_round():
 
     cfg = VoiceConfig.from_agent_config(loader.agent())
     assert cfg.turn_input_tokens >= cfg.max_tool_rounds * 30_000
+
+
+# ---- VO-11: conversation-aware resume ---------------------------------------------------------------
+
+
+async def _interrupted(model, **cfg):  # noqa: ANN001,ANN003
+    h = Harness(model, **cfg)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Interrupt(segment_id="s2", offset_ms=400))
+    return h
+
+
+async def test_answer_ending_with_a_question_holds_the_brief():
+    model = ScriptedModel(["Gridline led it [p:p2]. Want me to search for the other investors?"])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    assert h.of("resume_brief") == []  # nothing resumes by itself
+    assert h.s.state == "OPEN_FLOOR" and h.s.interrupted_at["segment_id"] == "s2"
+    assert h.of("state")[-1].awaiting_reply is True
+
+
+async def test_bare_yes_answers_the_question_and_is_not_an_interruption():
+    model = ScriptedModel(
+        ["Gridline led it [p:p2]. Want me to search for the other investors?", "Searching found two more."]
+    )
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Sure."))
+    await h.settle()
+    last = model.requests[1].messages[-1].content
+    asked = '"Want me to search for the other investors?"'
+    assert f"YOUR LAST TURN ENDED WITH A QUESTION TO THE LISTENER: {asked}" in last
+    assert h.of("resume_brief")[-1].segment_id == "s2"  # no question this time: back to the same sentence
+
+
+async def test_go_on_resumes_at_the_interrupted_sentence_without_a_model_call():
+    model = ScriptedModel(["Gridline led it [p:p2]. Want me to search for the other investors?"])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Okay, go on."))
+    await h.settle()
+    assert len(model.requests) == 1
+    assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.state == "PLAYING_BRIEF"
+    assert h.s.awaiting_reply is None
+
+
+def test_resume_and_reply_matchers():
+    from app.agents.voice.context import is_bare_reply, is_resume_command
+
+    for t in ("go on", "Okay, go on.", "continue please", "back to the brief", "let's keep going"):
+        assert is_resume_command(t), t
+    for t in ("go on about Nvidia", "continue with the Ergo comparison", "sure", "tell me more"):
+        assert not is_resume_command(t), t
+    for t in ("sure", "Sure.", "yes please", "no thanks", "Yeah, go ahead.", "not now"):
+        assert is_bare_reply(t), t
+    for t in ("sure, what about Nvidia?", "yes I want more on Ergo", "go on"):
+        assert not is_bare_reply(t), t

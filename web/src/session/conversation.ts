@@ -30,7 +30,7 @@ import type { ClientSettings } from "../lib/settings";
 import { Store } from "../lib/store";
 import { clearProgress, loadProgress, saveProgress } from "./progress";
 import { SessionSocket } from "./socket";
-import { isStopCommand } from "./stop";
+import { isResumeCommand, isStopCommand } from "./stop";
 
 export type Phase =
   | "idle" // nothing loaded / not started
@@ -79,6 +79,9 @@ export interface ConvState {
    * headphones pause, saying "stop"), not by a question: never auto-resumes; the listener resumes.
    * Cleared as soon as the phase leaves "paused". */
   held: boolean;
+  /** The agent's last answer ended with a question (server, VO-11): the brief stays paused until the
+   * listener answers, says "go on", or resumes it. */
+  awaitingReply: boolean;
 }
 
 const INITIAL: ConvState = {
@@ -100,6 +103,7 @@ const INITIAL: ConvState = {
   lastLatencyMs: null,
   lastInterruptMs: null,
   held: false,
+  awaitingReply: false,
 };
 
 export interface ConversationDeps {
@@ -467,6 +471,14 @@ export class Conversation {
         this.hold("voice stop");
         return;
       }
+      const back = this.s.pendingResume ?? this.s.interruptedAt?.segment_id ?? null;
+      if (back && isResumeCommand(text)) {
+        // "Go on" / "back to the brief": resume now, at the interrupted sentence (VO-11).
+        this.endOfSpeechAt = null;
+        debugLog.add("stt", `"${text}" taken as resume`);
+        this.resumeBrief(back, true);
+        return;
+      }
       this.sendUserText(text, endTs);
       return;
     }
@@ -523,7 +535,11 @@ export class Conversation {
   /** Return to whatever was happening before the interrupt. */
   private backToBrief(tellServer: boolean) {
     const at = this.s.interruptedAt;
-    if (at && this.deps.settings().auto_resume) {
+    if (at && this.s.awaitingReply) {
+      // A question from the agent is still open: don't resume on a misheard or empty reply (VO-11).
+      this.patch({ phase: "paused", pendingResume: null });
+      this.maybeArmBargeIn();
+    } else if (at && this.deps.settings().auto_resume) {
       if (tellServer) this.socket?.send({ type: "control", action: "resume" });
       this.resumeBrief(at.segment_id, false);
     } else if (at) {
@@ -567,11 +583,18 @@ export class Conversation {
   }
 
   /** Stage 2 (headphones mode): keep the mic open during playback; voice onset interrupts. */
+  /** Phases where talking interrupts (headphones mode): the brief, an answer, and a paused brief
+   * while the conversation is still going (VO-11), but not after a stop or hold. */
+  private bargeInPhase(): boolean {
+    const s = this.s;
+    if (s.phase === "playing" || s.phase === "answering") return true;
+    return s.phase === "paused" && !s.held && (s.pendingResume !== null || !!s.interruptedAt);
+  }
+
   private maybeArmBargeIn() {
     const st = this.deps.settings();
     if (!st.headphones_mode) return;
-    const phase = this.s.phase;
-    if (phase !== "playing" && phase !== "answering") return;
+    if (!this.bargeInPhase()) return;
     const gen = this.listenGen;
     void this.ensureMic()
       .then(() => {
@@ -583,8 +606,7 @@ export class Conversation {
           onsetMs: st.barge_in_onset_ms,
         });
         this.frameHandler = (isSpeech, ms) => {
-          const p = this.s.phase;
-          if (p !== "playing" && p !== "answering") return;
+          if (!this.bargeInPhase()) return;
           if (ep.feed(isSpeech, ms).some((e) => e.type === "speech_start")) this.interrupt("voice");
         };
       })
@@ -596,7 +618,7 @@ export class Conversation {
   private onServer(m: ServerMessage) {
     switch (m.type) {
       case "state":
-        this.patch({ serverState: m.state });
+        this.patch({ serverState: m.state, awaitingReply: !!m.awaiting_reply });
         if (m.state === "ENDED" && this.s.phase !== "ended") {
           this.stopEverything();
           this.patch({ phase: "ended" });
@@ -660,17 +682,24 @@ export class Conversation {
     setPlaybackState("paused");
     if (this.s.held) return; // the feedback sheet is open (or was): the listener resumes
     const seg = this.s.pendingResume;
-    if (seg && this.deps.settings().auto_resume) {
-      // Short pause, then back to the start of the interrupted sentence (TDD §12.1).
+    if (seg && this.deps.settings().auto_resume && !this.s.awaitingReply) {
+      // The exchange may not be over (VO-11): wait a few quiet seconds, listening, then go back to the
+      // start of the interrupted sentence (TDD §12.1). Talking or tapping in the meantime cancels it.
       this.clearResumeTimer();
       this.patch({ phase: "paused" });
+      this.maybeArmBargeIn();
       this.resumeTimer = setTimeout(() => {
-        if (this.s.phase === "paused" && this.s.pendingResume === seg) this.resumeBrief(seg, false);
-      }, 600);
+        if (this.s.phase === "paused" && this.s.pendingResume === seg && !this.s.awaitingReply) {
+          this.resumeBrief(seg, false);
+        }
+      }, this.deps.settings().resume_quiet_ms);
+      debugLog.add("info", `back to the brief in ${this.deps.settings().resume_quiet_ms} ms unless you talk`);
       return;
     }
     if (this.s.phase === "answering" || this.s.phase === "thinking") {
       this.patch({ phase: this.s.interruptedAt ? "paused" : "open_floor" });
+      if (this.s.awaitingReply) debugLog.add("info", "brief held: the answer asked you something");
+      this.maybeArmBargeIn();
     }
   }
 
@@ -685,7 +714,7 @@ export class Conversation {
     this.clearResumeTimer();
     this.acceptingTts = false;
     this.answers.clear();
-    this.patch({ phase: "playing", pendingResume: null, interruptedAt: null });
+    this.patch({ phase: "playing", pendingResume: null, interruptedAt: null, awaitingReply: false });
     setPlaybackState("playing");
     this.player?.playFrom(at, 0);
     this.maybeArmBargeIn();

@@ -19,7 +19,7 @@ export interface StopControl {
  *  - an answer being prepared, spoken, or the mic open: stop it
  *  - paused with somewhere to go back to: resume */
 export function stopControl(
-  s: Pick<ConvState, "phase" | "pendingResume" | "interruptedAt"> & { held?: boolean },
+  s: Pick<ConvState, "phase" | "pendingResume" | "interruptedAt"> & { held?: boolean; awaitingReply?: boolean },
   autoResume: boolean,
 ): StopControl | null {
   const resumable = s.pendingResume !== null || !!s.interruptedAt;
@@ -32,7 +32,10 @@ export function stopControl(
     case "listening":
       return { action: "stop", label: "Stop", aria: "Stop listening" };
     case "paused":
-      if (autoResume && !s.held && resumable) return { action: "pause", label: "Pause", aria: "Pause the brief" };
+      // About to resume by itself: offer to pause. Not while the agent waits for a reply (VO-11).
+      if (autoResume && !s.held && !s.awaitingReply && resumable) {
+        return { action: "pause", label: "Pause", aria: "Pause the brief" };
+      }
       return resumable ? { action: "resume", label: "Resume", aria: "Resume the brief" } : null;
     default:
       return null;
@@ -69,4 +72,21 @@ export function isStopCommand(text: string): boolean {
     else if (!FILLER.has(w)) return false;
   }
   return command;
+}
+
+// "Go on", "continue", "back to the brief": resume the paused brief now (VO-11). Mirrors
+// `is_resume_command` in app/agents/voice/context.py.
+const RESUME = [
+  "go on", "continue", "keep going", "carry on", "resume", "back to the brief", "back to it",
+  "go back to the brief", "continue the brief", "resume the brief", "play the brief",
+];
+const RESUME_FILLER = new Set(
+  "ok okay so um uh please yeah yes now let's lets just then and well can you we the alright right".split(" "),
+);
+
+export function isResumeCommand(text: string): boolean {
+  const t = text.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean);
+  if (t.length === 0 || t.length > 7) return false;
+  const joined = ` ${t.join(" ")} `;
+  return RESUME.some((p) => joined.includes(` ${p} `) && t.every((w) => RESUME_FILLER.has(w) || p.split(" ").includes(w)));
 }

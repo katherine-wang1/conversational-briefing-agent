@@ -73,6 +73,9 @@ ClientMessage = Annotated[
 class StateMsg(Strict):
     type: Literal["state"] = "state"
     state: SessionState
+    # The agent's last answer ended with a question to the listener: the brief stays paused until they
+    # answer or ask for it (VO-11). Nothing resumes by itself.
+    awaiting_reply: bool = False
 
 
 class CitationSource(Strict):

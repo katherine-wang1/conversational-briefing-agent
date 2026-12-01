@@ -75,6 +75,8 @@ export type ClientMessage = ClientHello | Playback | Interrupt | Utterance | Utt
 export interface StateMsg {
   type: "state";
   state: SessionState;
+  /** The agent's last answer ended with a question: the brief stays paused until the listener answers. */
+  awaiting_reply?: boolean;
 }
 
 /** A citation resolved for display (TODO 1.22). */
@@ -141,7 +143,7 @@ export const CLIENT_FIELDS: Record<ClientMessage["type"], readonly string[]> = {
 };
 
 export const SERVER_FIELDS: Record<ServerMessage["type"], readonly string[]> = {
-  state: ["type", "state"],
+  state: ["type", "state", "awaiting_reply"],
   transcript: ["type", "role", "text", "turn_id", "citations", "sources"],
   tts_chunk: ["type", "seq", "format", "data_b64", "sentence_id"],
   resume_brief: ["type", "segment_id"],

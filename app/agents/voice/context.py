@@ -193,6 +193,51 @@ def position_line(brief: BriefScript | None, segment_id: str | None, completed: 
     )
 
 
+_FILLER = frozenset(
+    "ok okay so um uh please yeah yes now let's lets just then and well can you we the alright right".split()
+)
+_RESUME = (
+    "go on",
+    "continue",
+    "keep going",
+    "carry on",
+    "resume",
+    "back to the brief",
+    "back to it",
+    "go back to the brief",
+    "continue the brief",
+    "resume the brief",
+    "play the brief",
+)
+_REPLY = re.compile(
+    r"^(?:(?:um|uh|oh|well|hmm),?\s+)?(?:yes|yeah|yep|yup|sure|ok|okay|alright|please|no|nope|nah|no thanks|"
+    r"no thank you|go ahead|do it|sounds good|yes please|sure thing|definitely|not now|not really|"
+    r"of course|why not|i guess|maybe later|that's okay|that's ok|that's fine)(?:,?\s+(?:please|thanks|"
+    r"thank you|go ahead|do it|sure))*[.!?]*$",
+    re.IGNORECASE,
+)
+
+
+def _norm(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z' ]+", " ", text.lower()).split())
+
+
+def is_resume_command(text: str) -> bool:
+    """ "Go on", "continue", "back to the brief" (with fillers): resume the paused brief now (VO-11)."""
+    t = _norm(text)
+    if not t or len(t.split()) > 7:
+        return False
+    for phrase in _RESUME:
+        if f" {phrase} " in f" {t} " and all(w in _FILLER or w in phrase.split() for w in t.split()):
+            return True
+    return False
+
+
+def is_bare_reply(text: str) -> bool:
+    """ "Yes", "sure", "no thanks": a reply to the agent's last question, never a new question (VO-11)."""
+    return bool(_REPLY.match(text.strip()))
+
+
 def turn_messages(
     prefix: list[Message],
     history: list[tuple[str, str]],
@@ -200,12 +245,18 @@ def turn_messages(
     utterance: str,
     open_questions: str = "",
     interests: str = "",
+    asked: str = "",
 ) -> list[Message]:
     msgs = list(prefix)
     for role, text in history[-TRANSCRIPT_TURNS:]:
         msgs.append(Message(role="user" if role == "user" else "assistant", content=text))
     extra = f"\nLISTENER'S INTERESTS (long-term list, strongest first): {interests}" if interests else ""
     extra += f"\nOPEN QUESTIONS: {open_questions}" if open_questions else ""
+    if asked:
+        extra += (
+            f'\nYOUR LAST TURN ENDED WITH A QUESTION TO THE LISTENER: "{asked}" The brief is paused. A short '
+            '"yes", "sure", "no" or "go ahead" answers that question; act on it, not on the brief.'
+        )
     msgs.append(Message(role="user", content=f"{position}{extra}\n\nListener: {utterance}{SPOKEN_REMINDER}"))
     return msgs
 
