@@ -1,0 +1,110 @@
+"""The real-agent adapter's plumbing (eval/runner/real.py, replay_tools.py) with fake models; no network."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+from app.agents.voice.fake_model import ScriptedModel
+from app.config import loader
+from app.contracts.common import TokenBudget, TraceCtx
+from app.contracts.memory import Interest, MemorySnapshot
+from app.contracts.sources import SearchHit
+from app.contracts.tools import SearchResult, ToolContext, ToolResult, ToolSpec
+from eval.runner.fakes import scripted_sim_client
+from eval.runner.interfaces import DailyBrief, RunContext, SimClock
+from eval.runner.real import RealAgent, UserState
+from eval.runner.replay_tools import ReplayLog, replay_tools
+from eval.sim.profile import load_profile
+from eval.sim.simulator import Simulator
+from tests.unit.platform.voice_fixtures import BRIEF, PACKS
+
+NOW = datetime(2026, 11, 20, 14, tzinfo=UTC)
+
+
+class FakeSearch:
+    name = "search"
+    spec = ToolSpec(name="search", description="", parameters={})
+
+    def __init__(self) -> None:
+        self.kwargs: list[dict] = []
+
+    async def __call__(self, ctx: ToolContext, **kwargs) -> ToolResult:  # noqa: ANN003
+        self.kwargs.append(kwargs)
+        hits = [
+            SearchHit(
+                doc_id="a", url="https://a.example/1", title="before", published_at=NOW - timedelta(hours=3)
+            ),
+            SearchHit(
+                doc_id="b", url="https://b.example/1", title="after", published_at=NOW + timedelta(days=2)
+            ),
+            SearchHit(doc_id="c", url="https://c.example/1", title="undated"),
+        ]
+        return ToolResult(tool="search", ok=True, data=SearchResult(hits=hits))
+
+
+def _ctx(now: datetime = NOW) -> ToolContext:
+    return ToolContext(mode="live", now=now, budget=TokenBudget(input_tokens=0, searches=5), trace=TraceCtx())
+
+
+async def test_search_capped_at_simulated_time():
+    log = ReplayLog()
+    inner = FakeSearch()
+    tools = replay_tools({"search": inner}, log)
+    res = await tools["search"](_ctx(), query="x", until=NOW + timedelta(days=5))
+    assert inner.kwargs[0]["until"] == NOW
+    assert [h.title for h in res.data.hits] == ["before"]
+    assert log.summary()["hits_dropped_later"] == 1
+    assert log.summary()["hits_dropped_undated"] == 1
+    assert log.calls == ["search"]
+
+
+async def test_search_keeps_an_earlier_until():
+    inner = FakeSearch()
+    tools = replay_tools({"search": inner}, ReplayLog())
+    early = NOW - timedelta(days=1)
+    await tools["search"](_ctx(), query="x", until=early)
+    assert inner.kwargs[0]["until"] == early
+
+
+def _run_ctx(experiment: str) -> RunContext:
+    return RunContext(
+        run_id="t-real",
+        experiment=loader.experiment(experiment),
+        seed=1,
+        clock=SimClock(NOW),
+        cache_namespace="t-real",
+        digests_run_id="t-digests",
+    )
+
+
+async def test_session_and_memory_update_in_process(tmp_path):
+    model = ScriptedModel(["Acme raised forty million dollars [p:p2]."] * 6)
+    agent = RealAgent(model, tools={}, runs_dir=tmp_path, notes=False)
+    ctx = _run_ctx("b2_static")  # static memory: memory_update makes no model call
+    user_id = "t-real:sim_t01"
+    interest = Interest(
+        id="i1", label="batteries", subtopic="other", weight=0.5, confidence=0.5, source="onboarding"
+    )
+    agent.users[user_id] = UserState(
+        user_id=user_id,
+        profile_id="sim_t01",
+        memory=MemorySnapshot(user_id=user_id, as_of=NOW.date(), interests=[interest], delivery=[]),
+    )
+    daily = DailyBrief(brief=BRIEF, packs=PACKS)
+    session_id, transport = await agent.open_session(user_id, daily, ctx)
+
+    profile = load_profile(Path("eval/sim/profiles/panel_v1/sim_t01.yaml"))
+    sim = Simulator(profile, scripted_sim_client(seed=0), day=0, seed=1, run_id="t-real", cache_namespace="t")
+    log = await sim.run_session(BRIEF, transport, session_id)
+    assert log.end_reason in ("natural", "cut_short")
+
+    turns = await agent.session_turns(session_id, ctx)
+    n_user = sum(1 for t in log.turns if t.actor == "user")
+    assert len(turns) == n_user
+    for t in turns:
+        assert set(t) >= {"turn_id", "tools", "ttft_ms", "citations"}
+
+    snap = await agent.memory_update(user_id, session_id, ctx)
+    assert snap.user_id == user_id
+    assert [s.story_ref for s in agent.users[user_id].history] == [s.story_ref for s in BRIEF.stories]

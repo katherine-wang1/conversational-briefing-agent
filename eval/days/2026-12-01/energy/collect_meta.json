@@ -1,0 +1,115 @@
+{
+ "at": "2026-12-01T23:27:10.544425+00:00",
+ "backfill": false,
+ "sources": {
+  "dc_frontier": {
+   "n": 25,
+   "s": 0.33
+  },
+  "utility_dive": {
+   "n": 10,
+   "s": 0.4
+  },
+  "dcd": {
+   "n": 20,
+   "s": 0.4
+  },
+  "latitude_media": {
+   "n": 26,
+   "s": 0.56
+  },
+  "electrek_energy": {
+   "n": 150,
+   "s": 0.62
+  },
+  "heatmap": {
+   "n": 4,
+   "s": 0.65
+  },
+  "canary_media": {
+   "n": 37,
+   "s": 0.66
+  },
+  "eia_today": {
+   "n": 13,
+   "s": 0.49
+  },
+  "carbon_brief": {
+   "n": 12,
+   "s": 0.89
+  },
+  "pv_magazine": {
+   "n": 10,
+   "s": 0.59
+  },
+  "nyt_climate": {
+   "n": 43,
+   "s": 0.33
+  },
+  "ft_energy": {
+   "n": 25,
+   "s": 0.56
+  },
+  "politico_energy": {
+   "n": 30,
+   "s": 0.54
+  },
+  "hn_front": {
+   "n": 0,
+   "s": 0.65
+  },
+  "ans_nuclear": {
+   "n": 50,
+   "s": 0.32
+  },
+  "guardian_energy": {
+   "n": 20,
+   "s": 0.36
+  },
+  "ieee_energy": {
+   "n": 30,
+   "s": 0.65
+  },
+  "inside_climate": {
+   "n": 10,
+   "s": 0.49
+  },
+  "gn_reuters_energy": {
+   "n": 61,
+   "s": 0.8
+  },
+  "gn_bloomberg_energy": {
+   "n": 100,
+   "s": 0.79
+  },
+  "world_nuclear_news": {
+   "n": 51,
+   "s": 1.19
+  },
+  "gn_en_grid": {
+   "n": 47,
+   "s": 0.87
+  },
+  "gn_en_datacenter": {
+   "n": 100,
+   "s": 0.82
+  },
+  "gn_en_nuclear": {
+   "n": 56,
+   "s": 0.8
+  },
+  "gn_en_renewables": {
+   "n": 100,
+   "s": 0.93
+  },
+  "gn_en_policy": {
+   "n": 100,
+   "s": 0.92
+  },
+  "energy_storage_news": {
+   "n": 0,
+   "error": "ReadTimeout: The read operation timed out"
+  }
+ },
+ "observations": 1130
+}
