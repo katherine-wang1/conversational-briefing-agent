@@ -187,6 +187,8 @@ How it works today (checked 2026-11-27, see the end of this file) and what to fi
 
 ### Evaluation
 
+> **Moved (2026-12-01):** evaluation, demo and report work is tracked in [`docs/eval-plan.md`](eval-plan.md), including Kate's after-freeze checklist. The rows below are kept for their history; the status there is current.
+
 | ID | Task | Status | Owner | Why | Was |
 |---|---|---|---|---|---|
 | EV-1* | Collect every day from now: `python -m eval.newsroom_compare collect` (free; eval/data/ is gitignored, so keep copies) | open | Claude | Real days for tuning and testing | F2, task 5 |
@@ -204,6 +206,8 @@ How it works today (checked 2026-11-27, see the end of this file) and what to fi
 | EV-13 | Wayback collection on the laptop (35–70 h), finish the cloud collection (HN comments, article bodies; resume command in `docs/status.md` §2), replay window (OQ-6), HN as a signal (OQ-14), datasheet v0 | likely dropped for Dec 4 (D17) | both | The archive on `data/archive-raw` has only HN, arXiv and HF papers | T2.1–2.4, F3 |
 
 ### Demo, report and deploy
+
+> **Moved (2026-12-01):** evaluation, demo and report work is tracked in [`docs/eval-plan.md`](eval-plan.md), including Kate's after-freeze checklist. The rows below are kept for their history; the status there is current.
 
 | ID | Task | Status | Owner | Why | Was |
 |---|---|---|---|---|---|

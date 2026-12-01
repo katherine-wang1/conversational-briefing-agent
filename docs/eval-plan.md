@@ -1,8 +1,67 @@
 # Evaluation and final-deliverables plan (2026-12-01)
 
-Written for the stretch from Dec 1 to the deliverables. Claude works through Phase 0 without Kate's
-input; later phases list what needs her. Task IDs reuse `docs/plan.md` (EV, DEMO), plus new
-`EP-*` IDs for work that is new here.
+**This file is the single tracker for evaluation, the demo and the report.** Product work (newsroom,
+brief, voice, app) stays in `docs/plan.md`; its EV-* and DEMO-* rows point here. Task IDs: `EP-*`
+(evaluation pipeline), `PR-*` (prep before the freeze), `RUN-*` (after the freeze), `DL-*`
+(deliverables). Old IDs in brackets.
+
+Status: `open`, `doing`, `done`, `blocked`, `cut`. Freeze: **before** = can be done now; **after** =
+needs the frozen tag.
+
+## Kate: what needs you
+
+Before the freeze (any time now):
+
+- [ ] PR-1 Mentor feedback on the midway report: anything about evaluation to build in?
+- [ ] PR-2 Self-study: use the app daily, rate each session (30 s) [EV-10]
+- [ ] PR-3 Friends pilot: recruit 2–4 people for ~3 days each, consent note (needs DEMO deploy)
+- [ ] PR-4 Labelling L1 importance spot check (~30 min) and L2 relevance pairs (~1 h) [EV-8]
+- [ ] PR-5 Grader/mentor access to the repo if it is private
+- [ ] PR-6 Decide D19 (story ledger) and D20 (one requests store) before the freeze: they change the memory being evaluated
+- [ ] PR-7 Approve the evaluation budget (EP-12) and the defaults E1–E7 below
+- [ ] PR-8 Declare the freeze: say when the newsroom + brief pipeline is done (tag `eval-v1`), later the voice path (`eval-v2`)
+
+After the freeze:
+
+- [ ] RUN-K1 Labelling L3: faithfulness claims and QA answers from frozen outputs (~1.5 h) [EV-9]
+- [ ] RUN-K2 Simulator validity: compare `sim_kate`'s choices with yours on ~10 briefs (~15 min)
+- [ ] RUN-K3 Read the failure analysis and pick the worked examples for the paper
+- [ ] DL-K1 Demo dry run (Dec 8), demo (Dec 9), backup video
+- [ ] DL-K2 Edit the report draft; write the Authorship Statement; submit Dec 11
+
+## Tracker
+
+| ID | Task | Owner | Freeze | Status | Output |
+|---|---|---|---|---|---|
+| EP-1 | Rebuild Nov 16–30 + collect live days daily to Dec 6, into `eval/days/` (gzip, committed); per-day count table | Claude | before | doing | `eval/days/`, `scripts/collect_eval_days.sh` |
+| EP-2 | Real runner adapter `eval/runner/real.py` (in process, no Postgres) | Claude | before | open | |
+| EP-3 | Replay tools: date-capped search, fetch date recording | Claude | before | open | |
+| EP-4 | One real smoke: 1 user × 1 day, `full` (≈ $0.30); not a result | Claude | before | open | |
+| EP-5 | Graders run on real run records; fix what breaks | Claude | before | open | |
+| EP-6 | Simulator vs voice v6 check | Claude | before | open | |
+| EP-7 | Panel: beat coverage, `sim_kate` refresh, 9-user eval panel | Claude | before | open | |
+| EP-8 | Manifests for dev smoke, tune, test arms | Claude | before | open | |
+| EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | open | |
+| EP-10 | Hindsight importance labels from coverage [EV-5] | Claude | before | open | |
+| EP-11 | Labelling batches: L1 importance, L2 relevance now; L3 after freeze | Claude | before / after | open | |
+| EP-12 | Measured cost estimate | Claude | after EP-4 | open | |
+| PR-9 | Failure taxonomy from the feedback logs and smoke runs; eval failures get sorted into it | Claude | before | open | |
+| PR-10 | Stats, tables and plots scripts, tested on fake run records | Claude | before | open | |
+| PR-11 | Shared search cache per day across arms (arms see the same search results) [BR-11] | Claude | before | open | |
+| PR-12 | Freeze checklist: frozen paths and configs, tag names, re-run rules | Claude | before | open | |
+| PR-13 | Latency logging in the live app (voice time to first audio) from Kate's sessions | Claude | before | open | needs a small additive change in `app/agents/voice` — after Kate's voice PR |
+| DL-1 | Report draft: Intro, Related Work (refresh 2025–26), Environment & Data, Methods, architecture figure, Safety & Ethics, AI-use disclosure facts; Results outline | Claude | before | open | `report/` |
+| DL-2 | Demo: deploy [DEMO-1], 3-minute script, seeded demo account, fallback (pre-rendered brief, backup video, offline plan) | both | before | open | |
+| DL-3 | README quick-start checked from a clean clone; tag submitted commit [DEMO-4] | both | after | open | |
+| RUN-1 | Tag `eval-v1`; newsroom digests over all days | Claude | after | open | |
+| RUN-2 | Arms `full`, `b1`, `b5`, then `b3`, `b4` (reuse); injection run (T7) | Claude | after | open | |
+| RUN-3 | Grade: code graders, judges (validated on Kate's labels), stats | Claude | after | open | |
+| RUN-4 | Failure analysis: 30 per task, categorised | Claude | after | open | |
+| RUN-5 | Results and Discussion written | both | after | open | |
+
+Progress notes (newest first):
+
+- 2026-12-01: plan written; EP-1 collection started.
 
 ## Deliverables and what they grade (cs329z.stanford.edu/project.html)
 
