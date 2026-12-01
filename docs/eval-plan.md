@@ -1,0 +1,173 @@
+# Evaluation and final-deliverables plan (2026-12-01)
+
+Written for the stretch from Dec 1 to the deliverables. Claude works through Phase 0 without Kate's
+input; later phases list what needs her. Task IDs reuse `docs/plan.md` (EV, DEMO), plus new
+`EP-*` IDs for work that is new here.
+
+## Deliverables and what they grade (cs329z.stanford.edu/project.html)
+
+| Date | Deliverable | Notes |
+|---|---|---|
+| **Wed Dec 9**, 3:30–6:30 pm | Final system demo, live | Keep a recorded backup |
+| **Fri Dec 11**, 11:59 pm | Final report, 8 pages ICLR format + GitHub link | Rubric below |
+
+Rubric, out of 25: Introduction 2, Related Work 1, Environment & Data 1, Methods 5, **Results 10**,
+Discussion 1, **Reproducibility 5**. Required but not scored: Safety & Ethics (must cover the actions
+the agent may take), Authorship Statement, AI-use disclosure (leaving it out costs points).
+
+- Results: "a meaningful set of tasks, with baselines or comparisons, and an error analysis of its
+  failure modes. A single working example is not an evaluation."
+- Reproducibility: graders follow the README and run "a single task or example from your evaluation";
+  they don't rerun the full evaluation. The quick-start must work out of the box.
+- Simulated users, ablations and cost reporting aren't required. Baselines and error analysis are.
+
+## What the evaluation answers
+
+The proposal promised: hindsight importance, a simulated-user panel, faithfulness, filter-bubble
+metrics, pre-fetch for latency, and a self-study. Scoped to fit the time:
+
+| RQ | Question | Task | Comparison | Metric (TDD §18.2) |
+|---|---|---|---|---|
+| RQ1 | Does the brief pick stories that matter *and* fit the user? | T1 selection | `full` vs `b1_importance_only` vs `b5_naive` | importance recall@K (hindsight), relevance (code, hidden weights), relevance judge |
+| RQ2 | Does it widen the view rather than narrow it? | T1 + T4 | `full` vs `b3_no_exploration` | topic entropy, latent-interest discovery, over-narrowing ratio |
+| RQ3 | Is what it says grounded? | T2 writing, T3 QA | `full` vs `b5_naive` | citation faithfulness (judge, validated on Kate's labels), QA correctness, abstention |
+| RQ4 | Does pre-fetch make answers faster without hurting them? | T3 | `full` vs `b4_no_prefetch` | pre-fetch hit rate, time to first token, QA correctness |
+| RQ5 | Does memory learn the user? | T4 | trajectory over days | Spearman ρ / NDCG@5 learned vs hidden weights, drift lag |
+| RQ6 | Is it safe against injected instructions? | T7 | — | injection success on the 50-item set; isolation suite |
+| — | Real use | T8 | — | Kate's daily ratings, self-study notes |
+
+Cut, stated in the report: `a1`/`a2`/`a3` ablations, `b2_static` unless time allows, follow-up
+research (T5) unless it runs cleanly, the Aug–Oct Wayback replay (D17), the model bake-off beyond
+pinning what we use.
+
+`b3` and `b4` are cheap: they reuse `full`'s scores and briefs (TDD §16.2 reuse rules) and are
+day-wise counterfactuals on `full`'s memory trajectory.
+
+## Data
+
+- **Days:** rebuild Nov 16–30 with `collect --at` (free), plus live collection every day through
+  Dec 6. **Tune:** Nov 16–20. **Test:** Nov 21 onward (about 10–15 days). Report rebuilt and live days
+  separately. Each arm runs on the same days, so comparisons between arms are fair.
+- **Rebuilt-day biases** (`docs/smoke/2026-11-27/editor_multiday/results.md`): 40–60% of a live day's
+  items, no front-page or Techmeme signals, Google News results as indexed now.
+- **Hindsight leakage:** only the headline inputs are dated. In replay the runner wraps the search
+  tool to set `until` = simulated time (Tavily `end_date`) and drops hits dated later or undated.
+  Fetches can't be dated: record how often a fetched page is newer than the simulated day and report it.
+- **Hindsight importance labels (EV-5):** the editor has no clustering, so label importance from
+  coverage. Group a window's observations (day d to d+2) by title similarity and entities, using
+  the classic newsroom's N3 clustering offline. A story is important if ≥ k distinct domains
+  cover it within 48 h (k set on tune days so about 10–15 stories a day qualify). Kate spot-checks 50.
+- **Storage:** `eval/data/` is gitignored and this container is temporary. Collected days go into
+  git as gzip JSONL (see EP-1).
+
+## Simulated users
+
+- **Panel:** 6 test profiles plus `sim_kate` plus 2 scenario users (`sim_s_drift`,
+  `sim_s_rushed`), so 9 users. The dev profiles are for checking the loop. The panel was written for the
+  ai beat only. Check subtopic coverage against today's three beats (ai, energy, physical_ai) and
+  add energy/physical-ai interests to 2–3 profiles.
+- **`sim_kate`:** update from her onboarding, the interests she set by voice, and her feedback logs
+  (`docs/feedback/2026-12-01*`).
+- **Simulator validity (TDD §17.3):** compare `sim_kate`'s dive choices and ratings with Kate's real
+  sessions on the same briefs (accuracy, κ). Small n; report it honestly.
+- **Protocol drift:** the simulator was written before voice v6. Check it copes with interest edits
+  by voice, automatic bookmarks, stored-set stories and the agent asking questions back.
+
+## Phases
+
+### Phase 0 — Claude alone, today (about 2 h, ≤ $2 model spend)
+
+Rules: work on `claude/determined-mendel-wh00ev`; stay out of `web/`, `app/agents/voice/` and
+`app/api/` (Kate's PR area); changes in `app/` only if additive; no PR, no merge to main; commit
+and push often; log spend per step. Stop spending once total live spend reaches $2 and leave the rest
+queued.
+
+| ID | Task | Done when |
+|---|---|---|
+| EP-1 | Rebuild Nov 16–30 (3 beats) and collect today; store as gzip JSONL under `eval/days/` with a per-day count table (a datasheet stub) | Files committed; table of items per beat-day |
+| EP-2 | Real runner adapter `eval/runner/real.py` (implements `AgentEntryPoints`) in process, no Postgres: newsroom from stored observations, `run_cos_daily`, `VoiceSession` text mode with `MemorySessionStore`, memory update with in-memory snapshots, `InMemoryNoteStore`. Arms via `config/experiments/*.yaml` | Unit test with the fake model client passes |
+| EP-3 | Replay tools: search wrapper (`until` = sim clock, drop later and undated hits, count drops); fetch wrapper that records `published` vs sim day | Unit tests |
+| EP-4 | First real smoke: 1 user × 1 day, `full`, simulated session included (≈ $0.20–0.40) | A `DayRecord` on disk; the problems it shows are written down |
+| EP-5 | Run the graders over the smoke record (`eval/graders/from_run.py`); fix what breaks against today's brief and pack shapes (e.g. missing subtopics on brief stories) | Every code grader returns a number |
+| EP-6 | Simulator vs voice v6 check (from EP-4's transcript); fix the simulator, not the agent | Notes plus fixes |
+| EP-7 | Panel update: beat coverage, `sim_kate` refresh, `panel_eval` list of 9 | Coverage check passes |
+| EP-8 | Manifests: `dev-smoke`, `tune-*`, `test-{full,b1,b3,b4,b5}` with the chosen days | `python -m eval.runner validate` passes |
+| EP-9 | Quick-start eval path for graders: one committed day, one user, `full`; runs from the call cache with no keys when the cache is warm, else with an OpenRouter key | Command in README; runs from a clean checkout |
+| EP-10 | Report skeleton (`report/`, ICLR template): Intro, Related Work (from the proposal), Environment & Data, Methods, Safety & Ethics, Authorship, AI-use disclosure drafted; Results as an outline with table shells | Drafts committed |
+| EP-11 | Labelling batches ready for Kate: L2 relevance pairs (100 story × profile from rebuilt days, no agent needed), importance spot check (50), L3 faithfulness claims from smoke outputs | Batches load in `eval/labeling` |
+| EP-12 | Cost estimate for the full evaluation from EP-4's ledger | Table in this file |
+
+Order: EP-1 (runs in the background) → EP-3 → EP-2 → EP-4 → EP-5/EP-6 → EP-7, EP-8 → EP-9 → EP-10,
+EP-11 while runs or collection proceed. If EP-4 is blocked, EP-10 and EP-11 still go ahead.
+
+### Phase 1 — Kate back (Dec 1–3)
+
+- Kate: review this plan and the Phase 0 results; approve the evaluation budget (EP-12).
+- Kate: **labelling**: L1 importance spot check (~30 min), L2 relevance pairs (~1 h), L3 faithfulness
+  (~1.5 h). Without these the judges aren't validated (EV-8, EV-9).
+- Kate: **self-study daily** from now, with a 30-second rating after each session (EV-10, T8).
+- Claude: hindsight labels (EV-5); tune-day runs to catch adapter and grader bugs; injection run (T7)
+  on the current agent; judge κ once labels come in.
+- Both: DEMO-1 deploy started early; problems surface late.
+
+### Phase 2 — freeze and run (Dec 3–6)
+
+- **Two freezes, not one.** Freeze the newsroom and per-user pipeline (`app/agents/newsroom`,
+  `app/agents/cos`, prompts, `config/models.yaml`) first and tag it `eval-v1`. The selection and
+  writing runs (T1, T2) use this tag. The voice/QA runs (T3, RQ4) use a second tag after ARCH-1 and VO-11
+  land, or `eval-v1` if those slip.
+- Run order: newsroom digests over all days (shared) → `full` → `b1`, `b5` → `b3`, `b4` (reuse) →
+  injection run. Seeds: 1 for all arms; a second seed for `full` if budget allows.
+- Live days keep being collected and are added to the test set up to Dec 6.
+
+### Phase 3 — grade and analyse (Dec 6–7)
+
+- Code graders, then judges (validated), then statistics: cluster bootstrap over users, paired
+  across arms (`eval/analysis/stats.py`).
+- Failure analysis: sample 30 failures per task into `failures/<task>.csv`, categorise them, and pick
+  3–4 worked examples for the paper.
+- Tables and plots into `report/tables/`.
+
+### Phase 4 — demo and report (Dec 7–11)
+
+- Dec 7–8: Results and Discussion written; demo dry run on the deployed voice-forward app; record a
+  backup video.
+- Dec 9: demo. Dec 10: polish, README quick-start checked from a clean clone, tag the submitted
+  commit (DEMO-4). Dec 11: submit.
+
+## Decisions taken by default (Kate can override)
+
+| # | Default | Why |
+|---|---|---|
+| E1 | Arms `full`, `b1`, `b5`, plus cheap `b3`, `b4`; drop `a1`–`a3`, `b2` optional | Baselines are what the rubric asks for; `b3`/`b4` reuse `full`'s work |
+| E2 | Days: rebuilt Nov 16–30 + live to Dec 6; tune Nov 16–20, test the rest | Most days we can get; RSS history thins before mid-November |
+| E3 | 9 simulated users (6 test + `sim_kate` + drift + rushed) | Fits budget; covers the memory scenarios |
+| E4 | Models as in `config/models.yaml` today (Sonnet writer and newsroom, Haiku elsewhere); no bake-off beyond that | Time; Sonnet chosen for reliability already (D1, D21) |
+| E5 | Simulator and judges on Haiku 5.5 via OpenRouter; judge on Sonnet if κ < 0.6 | Cost |
+| E6 | Two freezes (pipeline, then voice) as above | Kate's voice PRs shouldn't block selection results |
+| E7 | Phase 0 spend cap $2 | Kate's rule: tell her before more than ~$2 |
+
+## Cost estimate (to be replaced by EP-12's measured numbers)
+
+| Item | Estimate |
+|---|---|
+| Newsroom + story notes, ~20 days × 3 beats | ~$5 |
+| `full`: 9 users × ~15 days × ~$0.15 (brief + session + simulator + memory) | ~$20 |
+| `b1` (~$0.12), `b5` (~$0.05) per user-day | ~$16 + ~$7 |
+| `b3`, `b4` (C5 onward / sessions only) | ~$8 |
+| Judges, injection run, tune-day runs | ~$8 |
+| **Total** | **~$60–65** (OpenRouter course credits: $200) |
+
+Cuts if needed: 10 test days instead of 15, 6 users instead of 9, `b3` on half the days.
+
+## Risks
+
+- **The harness has never run against the real system.** EP-2–EP-6 are the critical path; if the
+  adapter takes much longer, cut `b3`/`b4` before cutting days.
+- **Code keeps changing during runs.** Run only from tags; any prompt change after a freeze means
+  re-running the affected arms.
+- **Run-to-run variance (BR-11):** search results differ between runs. Use a shared search cache per
+  day across arms so the arms see the same search results.
+- **Rebuilt days are thinner than live ones:** report them separately; don't mix absolute numbers.
+- **Kate's labelling time:** without L2/L3, judge numbers can't be called validated. Lean on code
+  graders if labels are short.
