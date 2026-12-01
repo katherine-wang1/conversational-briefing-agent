@@ -1,4 +1,4 @@
-{"ts":"2026-12-01 11:32:50,354","level":"INFO","logger":"app.jobs.worker","msg":"worker Katherines-MacBook-Air-2.local:25552 started (concurrency 4, per-type limits {'newsroom_run': 1}, agents=real)"}
+{"ts":"2026-12-01 11:32:50,354","level":"INFO","logger":"app.jobs.worker","msg":"worker <computer>:25552 started (concurrency 4, per-type limits {'newsroom_run': 1}, agents=real)"}
 {"ts":"2026-12-01 11:32:50,418","level":"INFO","logger":"app.jobs.worker","msg":"job 675 spend_guard done in 8 ms"}
 {"ts":"2026-12-01 11:32:50,426","level":"INFO","logger":"app.jobs.handlers","msg":"cos_daily for 00000000-0000-4000-8000-000000000001: waiting for today's first news digests"}
 {"ts":"2026-12-01 11:32:50,476","level":"INFO","logger":"app.jobs.handlers","msg":"cleanup: 0 audio objects, 0 jobs removed"}
@@ -10,13 +10,13 @@
 {"ts":"2026-12-01 11:32:50,842","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.reddit.com/r/MachineLearning/top/.rss?t=day "HTTP/1.1 404 Not Found""}
 {"ts":"2026-12-01 11:32:50,844","level":"ERROR","logger":"app.tools.base","msg":"tool headline_source failed"}
 Traceback (most recent call last):
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/base.py", line 70, in __call__
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/base.py", line 70, in __call__
     return self.ok(await backend.run(ctx, args))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/headlines.py", line 77, in run
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/headlines.py", line 77, in run
     obs = await fn(cfg, beat, _clip(args.at, ctx.now))
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/__init__.py", line 19, in adapter
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/__init__.py", line 19, in adapter
     return await asyncio.to_thread(observe, cfg, beat, at)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.13/asyncio/threads.py", line 25, in to_thread
@@ -24,13 +24,13 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
     result = self.fn(*self.args, **self.kwargs)
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 75, in observe
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 75, in observe
     fetch(cfg.url or ""), observed_at=at, provenance="live", base_url=cfg.url, **common
     ~~~~~^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 24, in http_fetch
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 24, in http_fetch
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/.venv/lib/python3.13/site-packages/httpx/_models.py", line 829, in raise_for_status
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/.venv/lib/python3.13/site-packages/httpx/_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://www.reddit.com/r/MachineLearning/top/.rss?t=day'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
@@ -306,13 +306,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 {"ts":"2026-12-01 11:34:04,343","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.powermag.com/feed/ "HTTP/1.1 403 Forbidden""}
 {"ts":"2026-12-01 11:34:04,344","level":"ERROR","logger":"app.tools.base","msg":"tool headline_source failed"}
 Traceback (most recent call last):
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/base.py", line 70, in __call__
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/base.py", line 70, in __call__
     return self.ok(await backend.run(ctx, args))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/headlines.py", line 77, in run
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/headlines.py", line 77, in run
     obs = await fn(cfg, beat, _clip(args.at, ctx.now))
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/__init__.py", line 19, in adapter
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/__init__.py", line 19, in adapter
     return await asyncio.to_thread(observe, cfg, beat, at)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.13/asyncio/threads.py", line 25, in to_thread
@@ -320,13 +320,13 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
     result = self.fn(*self.args, **self.kwargs)
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 75, in observe
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 75, in observe
     fetch(cfg.url or ""), observed_at=at, provenance="live", base_url=cfg.url, **common
     ~~~~~^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 24, in http_fetch
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 24, in http_fetch
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/.venv/lib/python3.13/site-packages/httpx/_models.py", line 829, in raise_for_status
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/.venv/lib/python3.13/site-packages/httpx/_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://www.powermag.com/feed/'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
@@ -529,13 +529,13 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 {"ts":"2026-12-01 11:35:03,635","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.reddit.com/r/robotics/top/.rss?t=day "HTTP/1.1 404 Not Found""}
 {"ts":"2026-12-01 11:35:03,641","level":"ERROR","logger":"app.tools.base","msg":"tool headline_source failed"}
 Traceback (most recent call last):
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/base.py", line 70, in __call__
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/base.py", line 70, in __call__
     return self.ok(await backend.run(ctx, args))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/headlines.py", line 77, in run
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/tools/headlines.py", line 77, in run
     obs = await fn(cfg, beat, _clip(args.at, ctx.now))
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/__init__.py", line 19, in adapter
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/__init__.py", line 19, in adapter
     return await asyncio.to_thread(observe, cfg, beat, at)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.13/asyncio/threads.py", line 25, in to_thread
@@ -543,13 +543,13 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/anaconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
     result = self.fn(*self.args, **self.kwargs)
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 75, in observe
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 75, in observe
     fetch(cfg.url or ""), observed_at=at, provenance="live", base_url=cfg.url, **common
     ~~~~~^^^^^^^^^^^^^^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 24, in http_fetch
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/app/sources/adapters.py", line 24, in http_fetch
     r.raise_for_status()
     ~~~~~~~~~~~~~~~~~~^^
-  File "/Users/katherinewang/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/.venv/lib/python3.13/site-packages/httpx/_models.py", line 829, in raise_for_status
+  File "/Users/<user>/Documents/MBA2/CS392Z Engineering AI Agents/final project/conversational_briefing_agent/.venv/lib/python3.13/site-packages/httpx/_models.py", line 829, in raise_for_status
     raise HTTPStatusError(message, request=request, response=self)
 httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://www.reddit.com/r/robotics/top/.rss?t=day'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404

@@ -14,6 +14,7 @@ import argparse
 import asyncio
 import json
 import shutil
+import socket
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -23,6 +24,25 @@ from app.config.settings import get_settings
 from app.db.pool import Database
 
 DEV_USER = "00000000-0000-4000-8000-000000000001"
+
+
+def scrub(text: str, repo: str, home: str, host: str) -> str:
+    """Replace this computer's paths, user name and host name (they appear in log tracebacks and the
+    worker's start line) with placeholders, so an export can be shared or committed."""
+    for old, new in ((repo, "<repo>"), (home, "<home>"), (host, "<computer>")):
+        if old and len(old) > 3:
+            text = text.replace(old, new)
+    return text
+
+
+def scrub_local_details(out: Path) -> None:
+    repo, home, host = str(Path.cwd()), str(Path.home()), socket.gethostname()
+    for f in out.iterdir():
+        if f.is_file():
+            t = f.read_text(errors="replace")
+            new = scrub(t, repo, home, host)
+            if new != t:
+                f.write_text(new)
 
 
 def dump(path: Path, obj: Any) -> None:
@@ -113,6 +133,7 @@ async def main(day: str | None, user: str) -> None:
             if p.exists():
                 lines = p.read_text(errors="replace").splitlines()[-4000:]
                 (out / log).write_text("\n".join(lines) + "\n")
+        scrub_local_details(out)
         shutil.make_archive(str(out), "zip", out)
         print(f"wrote {out}/ and {out}.zip")
     finally:
