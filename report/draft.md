@@ -139,20 +139,16 @@ and faithfulness together.
 
 ### 3.1 Task environment
 
-The agent operates on the open web through four tools: headline collection from configured sources
-(RSS feeds, Google News topic searches, outlet front pages, Techmeme, the Hacker News front page,
-arXiv and Hugging Face daily papers), web search (Tavily), page fetch with text extraction, and the
-store of the day's digests and story notes. Each beat has a source list and a subtopic taxonomy (for
-AI: frontier models, open models, research methods, agents and tools, evals and safety, products,
-business and funding, policy, chips and compute); the union of beats' subtopics is the
-evaluation-level representation that memory interests and simulated profiles both map to. A live day
-yields thousands of headlines (e.g. 4,391 for AI, 1,401 for energy and 499 for physical AI in one
-collection) <!-- src: docs/e2e/2026-11-27/run_log.md §1 -->, from which each beat's digest keeps
-25–30 stories.
-
-Every tool has a live backend and a replay backend, and the agent code is identical in both: only
-the tool backends and the clock change (`ToolContext`). This is what lets the evaluation rerun the
-same agent over past days.
+The agent works on the open web through headline collection (RSS feeds, Google News topic searches,
+outlet front pages, Techmeme, the Hacker News front page, arXiv and Hugging Face papers), web search
+(Tavily), page fetch with text extraction, and the store of digests and story notes. Each beat has a
+source list and a subtopic taxonomy (for AI: frontier models, open models, research methods, agents,
+evals and safety, products, funding, policy, chips and compute); memory interests and simulated
+profiles both map to this taxonomy. A live day yields thousands of headlines (in one collection 4,391
+for AI, 1,401 for energy, 499 for physical AI) <!-- src: docs/e2e/2026-11-27/run_log.md §1 -->,
+from which each digest keeps 25–30 stories. Every tool has a live and a replay backend and the agent
+code is identical in both; only tool backends and the clock change, so the evaluation reruns the same
+agent over past days.
 
 ### 3.2 Evaluation days
 
@@ -197,20 +193,18 @@ score; rebuilt days have no HN front-page signal, so coverage is primary [confir
 
 ### 3.4 Simulated users
 
-The panel (`eval/sim/profiles/panel_v1`) holds 12 test, 6 development and 4 scenario profiles plus a
-profile calibrated to the real user. Each profile has a persona and onboarding text; *hidden
-interests* (taxonomy subtopics with weights summing to one, plus entities and keywords) that drive
-behaviour but are never stated verbatim; *latent interests* the user never mentions but engages with
-when shown, the target of exploration; a *drift* schedule that adds, fades or shifts interests on given
-days; delivery preferences; and behaviour parameters (explicitness, follow-up rate, a time budget
-drawn from a rushed/relaxed mixture, openness to exploration, and noise). Each turn, the simulator
-(an LLM) sees only what the user has heard so far, its profile at that day and its remaining time, and
-chooses to let the brief play, interrupt, ask, state a preference, save, skip or end; about 15% of its
-questions are designed to be unanswerable from the prepared material. It never sees scores, memory or
-labels. A separate call rates each story 1–5. For the evaluation we use 9 users: 6 test profiles, the
-real-user profile and two scenario users (sudden drift; rushed) **[TODO: list; beat coverage after
-adding energy/physical-AI interests to 2–3 profiles]**. The real-user profile is still a placeholder
-in the repo and must be written from Kate's onboarding and sessions before the runs [verify].
+Each simulated profile (`eval/sim/profiles/panel_v1`) has a persona and onboarding text; *hidden
+interests* (taxonomy subtopics with weights summing to one, plus entities and keywords) that are never
+stated verbatim; *latent interests* never mentioned but engaged with when shown, the target of
+exploration; a *drift* schedule that adds, fades or shifts interests on given days; delivery
+preferences; and behaviour parameters (explicitness, follow-up rate, a rushed/relaxed time budget,
+openness to exploration, noise). Each turn the simulator (an LLM) sees only what it has heard, its
+profile for that day and its remaining time, and lets the brief play, interrupts, asks, states a
+preference, saves, skips or ends; about 15% of its questions are unanswerable from the prepared
+material by design. It never sees scores, memory or labels; a separate call rates each story 1–5. We
+use 9 users: 6 test profiles, a profile calibrated to the real user, and two scenario users (sudden
+drift; rushed) **[TODO: list and beat coverage]**. [verify: the calibrated profile is still a
+placeholder in the repo and must be written from Kate's onboarding and sessions before the runs.]
 
 ### 3.5 Real use
 
@@ -222,181 +216,158 @@ comparing the calibrated simulator's dive choices and ratings with Kate's on the
 
 ### 4.1 System overview
 
-*Figure 1 (to draw).* Four horizontal bands, left to right, with a vertical dashed line separating
-the user-blind newsroom from per-user components:
+Figure 1 shows the system. A shared newsroom, which cannot see user data, turns each day's headlines
+into per-beat digests and cited story notes. A per-user chief of staff turns the digests, the user's
+memory and its own searches into a spoken brief, source packs and a stored set of 20 stories. A voice
+session plays the brief and holds the conversation, and a memory update closes the loop into the next
+day's brief.
 
-- **Band 1, Newsroom (shared, per beat; runs with an empty user id, so row-level security returns no
-  user rows).** Boxes: *Sources* (RSS, Google News, front pages, Techmeme, HN, arXiv, HF papers) →
-  *Collect & filter* (24 h window, freshness filter, title dedupe) → *Editor* (one LLM call: group into
-  stories, rank, write headline, summary, subtopics, entities, importance with evidence) → *Digest*
-  (25–30 stories per beat: AI, energy, physical AI) → *Story notes* (fetch ≤3 sources, LLM writes facts
-  each with a verbatim quote, code drops facts whose quote is not in the source) → cylinder *Shared
-  store* (digests, notes, document cache).
-- **Band 2, Chief of staff (per user, before the brief).** Cylinder *Memory* (interests, delivery
-  preferences, history, open questions) feeds *C1 Plan* → *C2 Search loop* (≤12 searches) → *C3 Pool*
-  (≤80; arrow in from the shared digest) → *C4 Score* (LLM) → *C5 Select* (code; slots: big news ×2,
-  for you ×3, exploration ×1, plus 2 reserves) → *C6 Source packs* (verbatim passages; arrow in from
-  story notes) → *C7 Write* (LLM; each news sentence cites passages) → *C8 Claim check* (LLM + code)
-  → *TTS* → outputs *Brief audio + script* and *Stored set (20 stories)*.
-- **Band 3, Voice session.** *Phone/browser client* (audio, microphone, speech-to-text, interrupt
-  button) ⇄ WebSocket ⇄ *Voice session* (state machine: playing, listening, answering, resuming) ⇄
-  *voice.turn* (LLM) with a tool belt: `get_story` (→ story notes), `quick_search` (→ search),
-  `bookmark_question`, `save_for_later`, `note_preference`, `update_interests`, `session_feedback`,
-  `navigate`. Context arrows from the brief, packs and stored set.
-- **Band 4, Learning loop.** *Session end* → *signals + transcript* → *memory update* (LLM proposes,
-  code applies rules) → back to *Memory* (arrow to the next day's C1); *bookmarks* → *follow-up
-  research* → next brief.
-- **Side rail.** *Model router* (all calls via OpenRouter; per-role models, token budgets, cost
-  ledger, spend cap) and a dashed *evaluation harness* box: replay tool backends with date-capped
-  search, simulated clock, simulated user in place of the client, graders and judges.
+<!--
+FIGURE 1 (to draw). Caption: "System overview. Left of the dashed line: shared and user-blind; right:
+per user. Solid arrows: daily data flow; dotted: evaluation harness substitutions."
 
-### 4.2 Shared newsroom
+Four horizontal bands, with a vertical dashed line separating the user-blind newsroom from
+per-user components:
+- Band 1, Newsroom (shared, per beat; runs with an empty user id, so row-level security returns no
+  user rows). Boxes: Sources (RSS, Google News, front pages, Techmeme, HN, arXiv, HF papers) ->
+  Collect & filter (24 h window, freshness filter, title dedupe) -> Editor (one LLM call: group into
+  stories, rank, headline, summary, subtopics, entities, importance with evidence) -> Digest (25-30
+  stories per beat: AI, energy, physical AI) -> Story notes (fetch <=3 sources; LLM writes facts each
+  with a verbatim quote; code drops facts whose quote is not in the source) -> cylinder Shared store
+  (digests, notes, document cache).
+- Band 2, Chief of staff (per user, before the brief). Cylinder Memory (interests, delivery prefs,
+  history, open questions) -> C1 Plan -> C2 Search loop (<=12 searches) -> C3 Pool (<=80; arrow in
+  from the shared digest) -> C4 Score (LLM) -> C5 Select (code; slots big news x2, for you x3,
+  exploration x1, plus 2 reserves) -> C6 Source packs (verbatim passages; arrow in from story notes)
+  -> C7 Write (LLM; each news sentence cites passages) -> C8 Claim check (LLM + code) -> TTS ->
+  outputs Brief audio + script, Stored set (20 stories).
+- Band 3, Voice session. Phone/browser client (audio, mic, speech-to-text, talk/stop control) <->
+  WebSocket <-> Voice session (state machine: playing, listening, answering, resuming) <-> voice.turn
+  (LLM) with a tool belt: get_story (-> story notes), quick_search (-> search), bookmark_question,
+  save_for_later, note_preference, update_interests, session_feedback, navigate. Context arrows from
+  brief, packs and stored set.
+- Band 4, Learning loop. Session end -> signals + transcript -> memory update (LLM proposes, code
+  applies rules) -> back to Memory (arrow to next day's C1); bookmarks -> follow-up research -> next
+  brief.
+- Side rail: Model router (all calls via OpenRouter; per-role models, token budgets, cost ledger,
+  spend cap) and a dotted Evaluation harness box: replay tool backends with date-capped search,
+  simulated clock, simulated user in place of the client, graders and judges.
+-->
 
-For each beat the newsroom collects headlines, keeps items from the last 24 hours, drops stale items,
-merges near-identical titles, and orders up to 400 candidates by source signals (tier, front-page
-rank, coverage). One call to an editor model (Claude Sonnet 5.5 via OpenRouter, moderate reasoning)
-groups candidates into stories (one real-world event per story, no round-ups) and returns for each a
-specific headline, a short summary, subtopics, entities and an importance score with evidence drawn
-from the candidates; general criteria (consequence, novelty, breadth of coverage) replace
-type-specific examples so the prompt does not favour any kind of news. The prompt states that
-individual interests are applied later, never here. Stories are matched to the previous days' by URL
-and title similarity, and a match with new items twelve or more hours later is marked as an update.
-<!-- src: config/agent.yaml newsroom_editor; app/agents/prompts/newsroom.editor_v4.md; plan D1 -->
+### 4.2 Shared newsroom and story notes
 
-*Design decision: one editor call instead of cluster-then-score.* The original design embedded and
-clustered headlines and scored clusters in batches. In development it merged few duplicates (8 of 98
-stories), was slow, and used too much memory in deployment; an editor call that groups and ranks in
-one pass was faster and produced lists we preferred in blind comparisons only inconsistently, so the
-prompt and model remain an evaluated choice (we keep the classic pipeline selectable).
-<!-- src: docs/architecture-revisit.md §1; plan D1 (round 1/2 ratings) — Kate: phrase the
-comparison outcome as you see it -->
+Per beat, the newsroom keeps the last 24 hours of headlines, drops stale items, merges near-identical
+titles, and orders up to 400 candidates by source signals. One call to an editor model (Claude
+Sonnet 5.5 via OpenRouter) groups them into stories (one real-world event each) and returns a
+specific headline, summary, subtopics, entities and an importance score with evidence; the prompt
+uses general criteria (consequence, novelty, breadth of coverage) and states that individual
+interests are applied later, never here. Stories are linked across days by URL and title similarity,
+and a match with new items twelve or more hours later is marked as an update. The original design
+clustered embeddings and scored clusters in batches; in development it merged few duplicates, was
+slow and used too much memory when deployed, so one editor call replaced it (the classic pipeline
+stays selectable). <!-- src: docs/architecture-revisit.md §1; config/agent.yaml newsroom_editor -->
 
-*Design decision: shared story notes.* After each newsroom run, one note per digest story is written
-once and shared by every user: cited facts, entities, background context, why it matters and open
-questions. The note model (Claude Haiku 5.5) may only state facts it can attach to a short quote, and
-code drops any fact whose quote is not found verbatim in the cited fetched text. Writing notes once
-amortises fetching and extraction across users and gives the voice agent depth on stories the brief
-never read aloud.
+For each digest story the newsroom then writes one shared *story note*: facts, entities, background,
+why it matters and open questions. The note model (Claude Haiku 5.5) must attach a short quote to each
+fact, and code drops facts whose quote is not found verbatim in the cited fetched text. Paywalls are
+never circumvented: a paywalled link is tried once and recorded; if all listed sources fail, one
+search looks for free coverage of the same event (accepted only above title-similarity and
+entity-overlap thresholds within a time window), and otherwise the publisher's own headline and feed
+summary become attributed, lower-grade sources. In development this cut stories with no citable text
+from 21 to 3 of 80. <!-- src: docs/smoke/2026-11-27/paywalls/results.md -->
 
-*Design decision: paywalls are never circumvented.* A paywalled link is tried once with an ordinary,
-identifying client and recorded. When all of a story's listed sources fail, the system runs one
-search for free coverage of the same event, accepted only above title-similarity and entity-overlap
-thresholds and within a time window, and otherwise falls back to the publisher's own headline and
-feed summary as attributed, lower-grade sources. In development this cut stories without any citable
-text from 21 to 3 of 80 <!-- src: docs/smoke/2026-11-27/paywalls/results.md -->.
+*Why separate newsroom and personal pipelines.* Importance is a property of the world, not of the
+user, so it is judged once per beat without user context, which also makes it auditable and lets the
+database enforce that the shared stage never sees user data. Notes written once amortise fetching
+across users and give the conversation depth on stories the brief never read aloud.
 
 ### 4.3 Per-user chief of staff (C1–C8)
 
-The per-user pipeline runs as a background job before the user's brief (and on demand). Except for
-the writer, its model roles run on Claude Haiku 5.5 with reasoning off [verify: roles left TBD in
-`config/models.yaml` fall back to `dev_default`].
+The per-user job runs before the user's brief. Model roles other than the writer use Claude Haiku 5.5
+[verify: roles left TBD in `config/models.yaml` fall back to `dev_default`].
 
-- **C1 Plan.** From the memory snapshot (interests with weights, keep-me-posted items, open
-  questions, recent history), the model writes up to six *personal* queries and up to four *adjacent*
-  queries: topics, companies or methods related to the user's interests that they may not know to ask
-  for. Each query has a rationale tied to memory items.
-- **C2 Bounded search loop.** The plan's queries run concurrently; the model sees compact results
-  (title, outlet, date, snippet, wrapped as untrusted) and may issue refinements, up to 12 searches.
-- **C3 Pool.** The union of digest stories (top 30 per followed beat, top 10 for other beats), personal
-  and adjacent finds (with social posts, quote pages, listings and near-duplicate titles filtered
-  out), one carried-over saved item and updates to stories the user engaged with, deduplicated and
-  capped at 80. Stories already heard are dropped unless they carry new facts.
-- **C4 Score.** The model scores each candidate in batches: relevance 0–1 with the memory items that
-  justify it, adjacency (core, adjacent, unrelated), novelty against the user's history, importance
-  (the digest's, or an estimate for personal finds), likelihood that the user will want to dive in,
-  subtopics and entities.
-- **C5 Select (code).** The number of stories is set from the preferred length (40 s per story, so a
-  four-minute brief has six). Slots: two *big news* (highest importance), three *for you*
-  (relevance × (0.5 + 0.5 · importance/100)), one *exploration* slot (adjacent candidates preferred,
-  otherwise unrelated ones with importance ≥ 50, ranked by importance × novelty). Each slot uses MMR
-  (λ = 0.7) against stories already chosen, at most two stories may share a company or person, and
-  two reserves are kept to replace stories whose sources turn out thin.
-- **C6 Source packs.** For each selected story and reserve, fetch the primary and one or two secondary
-  sources (more for stories the user is likely to dive into) and extract verbatim passages with
-  character offsets plus a short facts list; the story's shared note is added as citable passages.
-- **C7 Write.** The writer (Claude Sonnet 5.5, low reasoning) produces a podcast-style script: a short
-  spoken rundown, then one connected paragraph per story (what happened, why, background only where
-  an informed listener might need it, why it matters to this listener only when the scorer matched an
-  interest), with plain handoffs between stories and a passage marker after each news sentence. Code
-  splits the paragraphs into sentences that keep their citations, and asks for one rewrite if the
-  stories come in under 85% of their word budget.
-- **C8 Claim check.** Each story sentence is judged supported, partially supported or unsupported
-  against its cited passages and its story's note; unsupported sentences get one rewrite from the
-  passages or are dropped. Code accepts sentences that restate a passage with numbers and negations
-  intact, keeps each story's opening, drops near-duplicate sentences, and builds the spoken rundown
-  only from stories that survived.
-- **Render and store.** Each sentence is synthesised separately, with a short pause before each new
-  story, so that playback position maps to a sentence and story. The run also saves a *stored set* of
-  20 stories (the brief's, those cut by C8, then the next best by the C5 ranking, at least half of them
-  shared digest stories with notes) for the conversation.
+- **C1 Plan.** From the memory snapshot, write up to six *personal* and four *adjacent* queries
+  (related topics, companies or methods the user may not know to ask about), each tied to memory items.
+- **C2 Search loop.** Run the plan concurrently; the model sees compact, untrusted-wrapped results and
+  may refine, up to 12 searches in total.
+- **C3 Pool.** Digest stories (top 30 per followed beat, 10 for others), filtered search finds, one
+  carried-over saved item and updates to stories the user engaged with; deduplicated, already-heard
+  stories dropped unless they carry new facts, capped at 80.
+- **C4 Score.** Per candidate: relevance with the memory items behind it, adjacency (core, adjacent,
+  unrelated), novelty against history, importance, likelihood of a deep dive, subtopics, entities.
+- **C5 Select (code).** *K* = preferred length / 40 s (six for four minutes). Two *big-news* slots by
+  importance; three *for-you* slots by relevance × (0.5 + 0.5·importance/100); one *exploration* slot
+  (adjacent candidates first, else unrelated ones with importance ≥ 50, by importance × novelty). Every
+  slot applies MMR (λ = 0.7), at most two stories may share a company or person, and two reserves
+  replace stories whose sources turn out thin.
+- **C6 Source packs.** Fetch one to three sources per story (more when a dive is likely) and extract
+  verbatim passages with character offsets; the shared note is added as citable passages.
+- **C7 Write.** The writer (Claude Sonnet 5.5) produces a short spoken rundown and one connected
+  paragraph per story, with a passage marker after each news sentence and plain handoffs between
+  stories; code splits paragraphs into cited sentences and requests one rewrite if the brief is under
+  85% of its word budget.
+- **C8 Claim check.** Each sentence is judged against its cited passages and its story's note;
+  unsupported sentences get one rewrite from the passages or are dropped. Code keeps each story's
+  opening, removes near-duplicates and builds the rundown only from stories that survived.
 
-*Design decision: selection in code, judgement in the model.* The model supplies per-story judgements
-(relevance with reasons, adjacency, novelty); the trade-off between importance, relevance and
-exploration is made by a deterministic, configurable policy. This makes the trade-off inspectable,
-lets baselines change one knob (e.g. drop the exploration slot), and keeps selection reproducible
-given the scores.
+The brief is then synthesised sentence by sentence (so playback position maps to a story), and the run
+stores 20 stories for the conversation: the brief's, those cut by C8, then the next best by the C5
+ranking, at least half of them shared stories with notes.
 
-*Design decision: an unlabelled exploration slot.* One story per brief is reserved for something
-adjacent to, or outside, the listener's interests but important. An early version announced it
-("one from outside your usual beat"); the real user disliked the label, so the slot is now spoken like
-any other story [D12]. Exploration also enters through C1's adjacent queries.
+*Why selection in code.* The model supplies per-story judgements; the trade-off between importance,
+relevance and exploration is a deterministic, configurable policy. It is inspectable, a baseline can
+change one knob, and selection is reproducible given the scores.
 
-*Design decision: verbatim-passage citations and a claim check before audio.* Grounding is enforced
-at the sentence level because a spoken sentence cannot be footnoted after the fact: the brief is
-checked once, offline, before audio is rendered, while live answers are not checked (latency) and are
-evaluated instead (RQ3). We kept sentence-level rather than paragraph-level citation: paragraph
-citations would weaken the check and lose which passage supports which sentence.
+*Why an unlabelled exploration slot.* One story per brief is reserved for something adjacent to or
+outside the listener's interests but important; exploration also enters through C1's adjacent
+queries. An early version announced the slot ("one from outside your usual beat"); the real user
+disliked the label, so it is now spoken like any other story.
 
-*Design decision: pre-fetch for latency.* Source packs, story notes and the stored-set list are placed
-in the voice agent's cached prompt prefix before the session starts, so most questions need no tool
-call; live search is a bounded fallback (at most two quick searches per turn, 5 s timeout).
+*Why verbatim passages and a claim check before audio.* A spoken sentence cannot be footnoted
+afterwards, so grounding is enforced per sentence, offline, before rendering. We kept sentence-level
+rather than paragraph-level citations, which would weaken the check and lose which passage supports
+which sentence. Live answers are not checked (latency); we evaluate them instead (RQ3).
+
+*Why pre-fetch.* Packs, notes and the stored-set list sit in the voice agent's cached prompt prefix,
+so most questions need no tool call; live search is a bounded fallback (two per turn, 5 s timeout).
 
 ### 4.4 Voice conversation
 
-The client is a mobile web app with a single audio element, a talk button and an always-available
-stop control. A WebSocket session follows a state machine (playing, listening, thinking, answering,
-open floor, ended). The listener can interrupt during the brief or during an answer with the talk or stop control
-(or headphone controls [verify on iPhone]) and then speak or type; speech is transcribed by the browser or, optionally, a server
-speech-to-text service. Each turn is one streaming call to the voice model (Claude Haiku 5.5) with
-the brief, source packs and stored-set list in a cached prefix, the session transcript, the current
-playback position and the latest utterance. Text is split into sentences and each is synthesised as
-it completes. Tools: `get_story` (a stored story's note), `quick_search`, `bookmark_question` (queues
-follow-up research for the next brief), `save_for_later`, `note_preference` (more/less like this,
-stop covering, keep me posted, delivery feedback, time available), `update_interests` (add, remove,
-more, less, pin, unpin; applied at once and read back), `session_feedback`, and `navigate` (resume,
-skip, repeat, end). A code filter removes narration such as "I'll search for that" from what is
-spoken. All of the evaluation's conversations run in text mode, with the simulator in place of the
-client.
+The mobile web client has one audio element, a talk control and an always-available stop control.
+The listener can interrupt the brief or an answer and then speak (browser or server speech-to-text)
+or type. A WebSocket session runs a state machine (playing, listening, answering, open floor, ended).
+Each turn is one streaming call to the voice model (Claude Haiku 5.5) with the brief, packs and
+stored-set list in a cached prefix, plus the transcript, playback position and utterance; sentences
+are synthesised as they complete. Tools: `get_story` (a stored story's note), `quick_search`,
+`bookmark_question` (research before the next brief), `save_for_later`, `note_preference` (more or
+less like this, stop covering, keep me posted, delivery feedback), `update_interests` (add, remove,
+more, less, pin; applied at once and read back), `session_feedback` and `navigate`. A code filter
+removes spoken narration of tool use. In the evaluation, conversations run in text with the simulator
+as the client.
 
 ### 4.5 Memory
 
-Memory holds interests (label, subtopic, optional entity, kind: topic, entity or keep-posted;
-weight, confidence, pin, exposure and engagement counts, source and evidence) and delivery
-preferences. At the end of a session, a reflection call proposes operations (reinforce, weaken, add,
-pin, remove) with evidence turns, and code applies them by fixed rules: explicit statements move a
-weight by 0.30 and implicit signals by 0.15 scaled by signal type (dive, follow-up, save, skip); a
-skip counts only if the listener had time to hear the story and skipped it in at least two of the
-last four such sessions; stories not reached teach nothing; implicit interests blend in an
-exposure-normalised engagement estimate with a Beta prior; weights decay with half-lives of 21 days
-(implicit) and 60 days (explicit), pinned interests do not decay; no single subtopic may exceed 35%
-of total weight; and an explicitly removed interest is blocked from implicit re-adds for 30 days.
-Explicit edits made by voice or on the memory page apply immediately through the same rules.
-
-*Design decision: the model proposes, code applies.* Letting the model decide what is worth
-remembering captures signals that keyword rules miss, while deterministic rules keep updates bounded,
-inspectable and ablatable, and guard against over-narrowing.
+Memory holds weighted interests (topic, entity or keep-posted; with confidence, pin, exposure and
+engagement counts, source and evidence) and delivery preferences. After each session a reflection
+call proposes operations (reinforce, weaken, add, pin, remove) citing evidence turns, and code applies
+them: explicit statements move a weight by 0.30, implicit signals by 0.15 scaled by type (dive,
+follow-up, save, skip); a skip counts only when the listener had time to hear the story and skipped
+similar ones in two of the last four such sessions; unreached stories teach nothing; implicit weights
+blend in an exposure-normalised engagement estimate; weights decay with half-lives of 21 (implicit)
+and 60 (explicit) days unless pinned; no subtopic may exceed 35% of the total; and an explicit removal
+blocks implicit re-adds for 30 days. Letting the model decide what is worth remembering catches
+signals keyword rules miss, while code keeps updates bounded, inspectable and ablatable.
 
 ### 4.6 Platform, isolation and cost
 
-The system is a FastAPI web process and a worker over Postgres, with a job queue and scheduler. Every
-per-user table has row-level security keyed on a per-transaction user id; the application role cannot
-bypass it, and newsroom jobs run with an empty user id, so they cannot read or write user rows. An
-isolation test suite checks this through SQL, the API and the WebSocket [verify count: 98 at the
-midpoint]. All model calls go through one router (OpenRouter) with per-role models, token budgets, a
-call cache and a cost ledger; text-to-speech also runs through OpenRouter (an audio-output chat model
-guarded by a transcript check). In development a full first day cost about $0.40–0.45 (mostly the
-shared newsroom) and each further per-user brief about $0.10 including audio **[TODO: replace with
-measured evaluation costs]** <!-- src: README.md; docs/e2e/run2_before_paywalls/run_log.md -->.
+A FastAPI process and a worker share Postgres, with a job queue and scheduler. Every per-user table has
+row-level security on a per-transaction user id that the application role cannot bypass; newsroom
+jobs run with an empty user id, so they cannot read or write user rows. An isolation suite tests this
+through SQL, the API and the WebSocket [verify count: 98 at the midpoint]. All model calls, and
+text-to-speech, go through one router (OpenRouter) with per-role models, token budgets, a call cache
+and a cost ledger. In development a first day cost about $0.40–0.45 (mostly the shared newsroom) and
+each further brief about $0.10 with audio **[TODO: measured evaluation costs]**.
+<!-- src: README.md; docs/e2e/run2_before_paywalls/run_log.md -->
 
 ### 4.7 Baselines and evaluation protocol
 
