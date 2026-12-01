@@ -20,8 +20,8 @@ headline_sources:
   # crowd rankings
   - {id: hn_front, type: hn_front, tier: 1, weight: 0.8, url: "https://news.ycombinator.com/", verified: true}
   - {id: hf_papers, type: hf_papers, tier: 2, weight: 0.6, url: "https://huggingface.co/papers", verified: true}
-  # not verified: reddit.com robots.txt disallows generic crawlers (incl. this UA); Wayback copies only
-  - {id: reddit_ml, type: reddit_top, tier: 3, weight: 0.3, url: "https://www.reddit.com/r/MachineLearning/top/.rss?t=day", verified: false}
+  # Dropped (2026-12-01): reddit_ml (r/MachineLearning top RSS) failed with 404/429 on every run, and
+  # the plain /.rss feed also returns 404/429 (reddit.com robots.txt disallows generic crawlers).
   # papers
   - {id: arxiv_cs_cl, type: arxiv, tier: 2, weight: 0.3, params: {cat: cs.CL}, verified: true}
   - {id: arxiv_cs_lg, type: arxiv, tier: 2, weight: 0.3, params: {cat: cs.LG}, verified: true}

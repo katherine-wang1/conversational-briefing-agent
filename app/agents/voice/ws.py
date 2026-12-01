@@ -29,6 +29,7 @@ from app.contracts.common import TokenBudget, TraceCtx
 from app.contracts.notes import UserStorySet
 from app.contracts.session import ClientMessage, ErrorMsg
 from app.contracts.tools import ToolContext
+from app.db.memory_io import row_to_interest
 from app.jobs.deps import _now
 
 log = logging.getLogger(__name__)
@@ -47,6 +48,7 @@ async def load_session_context(db: Any, user_id: Any, session_id: str) -> dict[s
         titles = await load_titles(s, pack_doc_ids(packs))
         prof = await s.profiles.me()
         questions = await s.open_questions.list(status=["open", "researching"], run_id=sess["run_id"])
+        interests = await s.interests.list(run_id=sess["run_id"], order_by="weight", desc=True)
     return {
         "session": sess,
         "brief": BriefScript.model_validate(brief["script"]) if brief and brief.get("script") else None,
@@ -55,6 +57,7 @@ async def load_session_context(db: Any, user_id: Any, session_id: str) -> dict[s
         "citations": CitationIndex(packs, titles),
         "settings": (prof or {}).get("settings") or {},
         "open_questions": "; ".join(q["question"] for q in questions[:5]),
+        "interests": [row_to_interest(r) for r in interests],
     }
 
 
@@ -131,6 +134,7 @@ async def ws_session(websocket: WebSocket, session_id: str, token: str | None = 
         open_questions=ctx["open_questions"],
         citations=ctx["citations"],
         story_set=ctx["story_set"],
+        interests=ctx["interests"],
         # app.state.note_store overrides (tests, replay); otherwise read `story_notes`, which reads
         # as "no note" until that table exists.
         note_store=getattr(st, "note_store", None) or DbNoteStore(st.db, user.user_id, run_id=run_id),

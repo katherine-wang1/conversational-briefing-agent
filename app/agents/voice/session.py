@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
+from app.agents.memory.edit import render_interests
 from app.agents.newsroom.note_store import NoteStore
 from app.agents.voice.citations import CitationIndex
 from app.agents.voice.context import (
@@ -49,10 +50,17 @@ from app.agents.voice.context import (
     voice_prompt,
 )
 from app.agents.voice.store import SessionStore
-from app.agents.voice.tools import NAV_ACTIONS, PREFERENCE_KINDS, VOICE_TOOLS
+from app.agents.voice.tools import (
+    INTEREST_OPS,
+    MAX_INTEREST_CHANGES,
+    NAV_ACTIONS,
+    PREFERENCE_KINDS,
+    VOICE_TOOLS,
+)
 from app.contracts.brief import BriefScript, SourcePack
 from app.contracts.common import BudgetExceeded, TokenBudget, TraceCtx
 from app.contracts.llm import ChatRequest, Message, ModelClient, ToolCall
+from app.contracts.memory import Interest, InterestChange
 from app.contracts.notes import StoredStory, UserStorySet
 from app.contracts.session import (
     BookmarkCreated,
@@ -83,7 +91,9 @@ Send = Callable[[Any], Awaitable[None]]
 
 
 # Tools that only record something and return nothing the answer needs.
-RECORD_TOOLS = frozenset({"session_feedback", "note_preference", "save_for_later", "bookmark_question"})
+RECORD_TOOLS = frozenset(
+    {"session_feedback", "note_preference", "save_for_later", "bookmark_question", "update_interests"}
+)
 
 
 @dataclass
@@ -139,6 +149,7 @@ class VoiceSession:
         citations: CitationIndex | None = None,
         story_set: UserStorySet | None = None,
         note_store: NoteStore | None = None,
+        interests: list[Interest] | None = None,
     ):
         self.session_id = session_id
         self.user_id = user_id
@@ -154,6 +165,8 @@ class VoiceSession:
         self.cfg = config or VoiceConfig()
         self.run_id = run_id
         self.open_questions = open_questions
+        # The listener's long-term interests (shown every turn; update_interests replaces the list).
+        self.interests: list[Interest] = list(interests or [])
         # The user's stored set (brief + the next best stories) and where shared notes are read.
         # No note store configured: get_story answers from the stored story alone.
         self.story_set = story_set
@@ -529,6 +542,7 @@ class VoiceSession:
             position_line(self.brief, self._current_sid(), self.brief_completed),
             text,
             self.open_questions,
+            render_interests(self.interests),
         )
         budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
         searches = 0
@@ -820,6 +834,8 @@ class VoiceSession:
                     await self.store.update_session(time_available_s=secs)
             await self._signal(kind, story_ref=story, explicit=True, turn_id=turn_id, value=value)
             return "noted"
+        if call.name == "update_interests":
+            return await self._update_interests(a.get("changes"), turn_id)
         if call.name == "session_feedback":
             text = " ".join(str(a.get("text", "")).split())[:FEEDBACK_MAX_TEXT]
             if not text:
@@ -840,6 +856,46 @@ class VoiceSession:
             nav.append((action, story))
             return "ok"
         return f"<tool_error>unknown tool {call.name}</tool_error>"
+
+    async def _update_interests(self, raw: Any, turn_id: str) -> str:
+        if not isinstance(raw, list) or not raw:
+            return "<tool_error>changes must be a non-empty list of {op, label}</tool_error>"
+        changes: list[InterestChange] = []
+        for c in raw[:MAX_INTEREST_CHANGES]:
+            if not isinstance(c, dict) or c.get("op") not in INTEREST_OPS:
+                return f"<tool_error>each change needs op (one of {INTEREST_OPS}) and label</tool_error>"
+            label = " ".join(str(c.get("label") or "").split())[:200]
+            if not label and not c.get("interest_id"):
+                return "<tool_error>each change needs a label (or an interest_id)</tool_error>"
+            kind = c.get("kind") if c.get("kind") in ("topic", "entity", "keep_posted") else "topic"
+            changes.append(
+                InterestChange(
+                    op=c["op"],
+                    label=label,
+                    interest_id=str(c["interest_id"])[:80] if c.get("interest_id") else None,
+                    kind=kind,
+                    subtopic=str(c["subtopic"])[:80] if c.get("subtopic") else None,
+                )
+            )
+        try:
+            applied, interests = await self.store.update_interests(changes, turn_id)
+        except Exception:  # noqa: BLE001 - a failed write must not break the turn
+            log.warning("update_interests failed", exc_info=True)
+            await self.debug_event("error", "update_interests failed")
+            return "<tool_error>couldn't save that change right now; tell the listener</tool_error>"
+        self.interests = list(interests)
+        done = "; ".join(_change_text(a) for a in applied) or "nothing (no matching interest)"
+        await self.debug_event(
+            "memory",
+            f"interests updated: {done}",
+            name="update_interests",
+            turn_id=turn_id,
+            changes=[a.model_dump(include={"op", "interest_id", "label", "after"}) for a in applied],
+        )
+        return (
+            f"applied: {done}. The listener's interests are now: {render_interests(self.interests)}."
+            " Confirm in one sentence what changed."
+        )
 
     # ---- end ----------------------------------------------------------------------------------------------
 
@@ -865,6 +921,12 @@ class VoiceSession:
             await self.send(StateMsg(state="ENDED"))
         except Exception:  # noqa: BLE001 - the socket may already be gone
             pass
+
+
+def _change_text(c: InterestChange) -> str:
+    verb = {"add": "added", "remove": "removed", "more": "more on", "less": "less on", "pin": "pinned",
+            "unpin": "unpinned"}[c.op]
+    return f"{verb} {c.label}"
 
 
 def _args_summary(args: dict[str, Any]) -> str:

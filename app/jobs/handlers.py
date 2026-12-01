@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
+from app.agents.memory.edit import recently_removed_labels
 from app.common.concurrency import gather_bounded, limit_for
 from app.config import loader
 from app.contracts.brief import BriefScript
@@ -440,6 +441,7 @@ async def memory_update(deps: Deps, job: Job) -> None:
         record, brief = got
         memory = await load_memory(s, deps.clock().date())
         prior = await prior_outcomes(s, sid)
+        suppressed = await recently_removed_labels(s, deps.clock())
     new_memory, report = await deps.ports.memory_update(
         memory,
         record,
@@ -448,6 +450,7 @@ async def memory_update(deps: Deps, job: Job) -> None:
         prior_sessions=prior,
         now=deps.clock(),
         job_id=str(job.id),
+        suppressed=suppressed,
     )
     async with deps.db.user_scope(uid) as s:
         await save_memory(s, new_memory)

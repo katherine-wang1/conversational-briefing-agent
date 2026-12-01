@@ -32,7 +32,8 @@ headline_sources:
   - {id: nyt_climate, type: rss, tier: 1, weight: 0.5, url: "https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml", verified: true}
   - {id: politico_energy, type: rss, tier: 1, weight: 0.6, url: "https://rss.politico.com/energy.xml", verified: true}
   - {id: ieee_energy, type: rss, tier: 2, weight: 0.4, url: "https://spectrum.ieee.org/feeds/topic/energy.rss", verified: true}
-  - {id: power_mag, type: rss, tier: 2, weight: 0.5, url: "https://www.powermag.com/feed/", verified: true}
+  # Dropped (2026-12-01): power_mag (https://www.powermag.com/feed/) returned 403 on every run on the
+  # dev machine (it answers 200 from some networks, so the block is by network, not by User-Agent).
   - {id: world_nuclear_news, type: rss, tier: 2, weight: 0.5, url: "https://www.world-nuclear-news.org/rss", verified: true}
   - {id: ans_nuclear, type: rss, tier: 3, weight: 0.3, url: "https://www.ans.org/news/feed/", verified: true}
   - {id: guardian_energy, type: rss, tier: 2, weight: 0.4, url: "https://www.theguardian.com/environment/energy/rss", verified: true}

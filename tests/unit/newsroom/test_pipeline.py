@@ -14,6 +14,34 @@ from .fakes import FakeFetchTool, FakeModelClient, ForbiddenTool
 from .helpers import load_fixture, make_embedder, make_settings
 
 OBS, RUNS = load_fixture()
+
+
+@pytest.fixture(autouse=True)
+def _reddit_ml_source(monkeypatch):
+    """The SYNTHETIC fixture has observations from `reddit_ml`, a source dropped from config/beats/ai.yaml
+    on 2026-12-01 (404/429 on every run). Keep it configured here so the fixture's numbers still hold."""
+    from app.config import loader
+    from app.config.loader import HeadlineSourceCfg
+
+    real = loader.beats
+
+    def beats():
+        out = real()
+        ai = out["ai"]
+        if not any(s.id == "reddit_ml" for s in ai.headline_sources):
+            src = HeadlineSourceCfg(
+                id="reddit_ml",
+                type="reddit_top",
+                tier=3,
+                weight=0.3,
+                url="https://www.reddit.example/r/ml/.rss",
+            )
+            out["ai"] = ai.model_copy(update={"headline_sources": [*ai.headline_sources, src]})
+        return out
+
+    monkeypatch.setattr(loader, "beats", beats)
+
+
 KESTREL_HF = "https://huggingface.example/blog/northwind-kestrel-2"
 ATLAS_D1 = "https://theverge.example/ai/orbital-ai-atlas-5-launch"
 ATLAS_D2 = "https://techcrunch.example/2026/10/05/orbital-ai-pauses-atlas-5-rollout"

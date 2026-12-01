@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.contracts.common import Strict
 
@@ -92,6 +92,27 @@ class MemoryProposal(Strict):
 
     ops: list[ProposalOp]
     delivery: list[DeliveryChange] = []
+
+
+InterestEditOp = Literal["add", "remove", "more", "less", "pin", "unpin"]
+
+
+class InterestChange(BaseModel):
+    """One change to the listener's interests list, said or typed by the user
+    (docs/feedback/INTERESTS_CONTRACT.md). Lenient on input (unknown fields ignored) because the app
+    sends back what `propose` returned. `before` / `after` are weights filled by the server for display;
+    `subtopic` and `entity` are additive: used when an `add` creates an interest."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    op: InterestEditOp
+    interest_id: str | None = None
+    label: str = Field(default="", max_length=200)
+    kind: InterestKind = "topic"
+    subtopic: str | None = None
+    entity: str | None = Field(default=None, max_length=200)
+    before: float | None = None
+    after: float | None = None
 
 
 class MemorySnapshot(Strict):

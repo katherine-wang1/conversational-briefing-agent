@@ -54,6 +54,7 @@ def create_app(
     stt: Any = _UNSET,
     storage: Any = None,
     voice_overrides: dict[str, Any] | None = None,
+    memory_model: Any = None,
 ) -> FastAPI:
     s = settings or get_settings()
     owns_db = db is None
@@ -93,6 +94,8 @@ def create_app(
     st.admin_db = None if admin_db is _UNSET else admin_db
     st.tools = tools
     st.voice_model = voice_model or pick_voice_model(s)
+    # Model client for web-side memory calls (memory.interest_edit); the same router as voice by default.
+    st.memory_model = memory_model or st.voice_model
     st.tts = build_tts(s, ledger=getattr(st.voice_model, "ledger", None)) if tts is _UNSET else tts
     st.stt = build_stt(s) if stt is _UNSET else stt
     st.storage = storage or build_storage(s)

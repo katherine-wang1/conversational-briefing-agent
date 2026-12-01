@@ -19,6 +19,7 @@ roles:
   voice.turn: {provider: openrouter, model: TBD}
   memory.reflect: {provider: openrouter, model: TBD}
   memory.onboarding_extract: {provider: openrouter, model: TBD}
+  memory.interest_edit: {provider: openrouter, model: TBD}   # interests by talking (POST /api/memory/interests/propose)
   followup.research: {provider: openrouter, model: TBD}
   sim.user: {provider: tinker, model: inkling-small}
   sim.rate: {provider: tinker, model: inkling-small}

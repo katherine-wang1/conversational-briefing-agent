@@ -2,6 +2,10 @@
 
 `update_memory_after_session` = reflect + the rules engine (`rules.apply_memory_update`). If the model call
 fails, a deterministic proposal is derived from the session's signals so explicit statements are never lost.
+
+Interest changes the voice agent already applied during the session (`update_interests`, signals with
+`payload.applied`) are not applied a second time: their signals are skipped by the fallback, flagged to the
+model, and explicit ops on those labels are dropped from the proposal.
 """
 
 from __future__ import annotations
@@ -50,6 +54,26 @@ def sanitize_proposal(p: MemoryProposal) -> MemoryProposal:
     return p.model_copy(update={"ops": ops})
 
 
+def applied_labels(session: SessionRecord) -> set[str]:
+    """Lower-cased labels of interest changes already applied during the session."""
+    out = set()
+    for s in session.signals:
+        if s.payload.get("applied"):
+            label = s.interest_hint or s.payload.get("label")
+            if label:
+                out.add(str(label).strip().lower())
+    return out
+
+
+def drop_applied(p: MemoryProposal, session: SessionRecord) -> MemoryProposal:
+    """Remove explicit ops on interests the listener already changed with `update_interests`."""
+    done = applied_labels(session)
+    if not done:
+        return p
+    ops = [op for op in p.ops if not (op.strength == "explicit" and op.label.strip().lower() in done)]
+    return p.model_copy(update={"ops": ops})
+
+
 def fallback_proposal(memory: MemorySnapshot, session: SessionRecord) -> MemoryProposal:
     """Deterministic proposal from signals: each signal targets the interests of its story, or its hint."""
     by_ref = {s.story_ref: s for s in session.shown}
@@ -57,7 +81,7 @@ def fallback_proposal(memory: MemorySnapshot, session: SessionRecord) -> MemoryP
     ops: list[ProposalOp] = []
     seen: set[tuple[str, str, str]] = set()
     for sig in session.signals:
-        if sig.type not in SIGNAL_OP:
+        if sig.type not in SIGNAL_OP or sig.payload.get("applied"):
             continue
         op, strength = SIGNAL_OP[sig.type]
         targets: list[tuple[str, str, str | None, str]] = []
@@ -129,6 +153,7 @@ def _payload(memory: MemorySnapshot, session: SessionRecord, o: float) -> str:
             "interest_hint": s.interest_hint,
             "explicit": s.explicit,
             "turn_id": s.turn_id,
+            **({"already_applied": True} if s.payload.get("applied") else {}),
         }
         for s in session.signals
     ]
@@ -168,6 +193,7 @@ async def update_memory_after_session(
     cfg: MemoryConfig | None = None,
     run_id: str = "live",
     job_id: str | None = None,
+    suppressed: list[str] = (),  # type: ignore[assignment]
 ) -> tuple[MemorySnapshot, MemoryUpdateReport, MemoryProposal, RunTrace]:
     """Job `memory_update(session_id)`: reflect → rules. B2 static and B5 naive skip the model call."""
     _, fl, _ = resolve_experiment(flags)
@@ -185,9 +211,16 @@ async def update_memory_after_session(
             job_id=job_id,
             cache_namespace=run_id,
         )
-        proposal = await reflect(cc, memory, session, cfg, fl)
+        proposal = drop_applied(await reflect(cc, memory, session, cfg, fl), session)
     new, report = apply_memory_update(
-        memory, proposal, session, now=now, cfg=cfg, flags=fl, prior_sessions=list(prior_sessions)
+        memory,
+        proposal,
+        session,
+        now=now,
+        cfg=cfg,
+        flags=fl,
+        prior_sessions=list(prior_sessions),
+        suppressed=suppressed,
     )
     trace.add(
         "memory.rules",

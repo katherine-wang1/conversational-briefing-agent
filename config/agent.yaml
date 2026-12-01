@@ -52,6 +52,8 @@ memory:
   floor: 0.05
   floor_after_days: 14
   onboarding: {weight: 0.4, confidence: 0.3}
+  explicit_add_min_weight: 0.5   # explicit adds start >= max(this, median onboarding weight)
+  suppress_after_remove_d: 30    # an explicit removal blocks implicit re-adds of that label this long
 voice:
   vad_silence_ms: 700
   max_utterance_s: 30

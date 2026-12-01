@@ -1,9 +1,11 @@
 """Voice tool specs (TDD §12.4). The voice agent can only search, read a stored story's note,
-bookmark, save, note preferences, record session feedback and navigate: it can't send messages,
-edit memory directly, or browse."""
+bookmark, save, note preferences, change the listener's interests list when asked (explicit edits
+through the memory rules), record session feedback and navigate: it can't send messages, set
+weights, or browse."""
 
 from __future__ import annotations
 
+from app.config import loader
 from app.contracts.tools import ToolSpec
 
 PREFERENCE_KINDS = [
@@ -15,6 +17,8 @@ PREFERENCE_KINDS = [
     "time_available",
 ]
 NAV_ACTIONS = ["resume_brief", "skip_story", "next_story", "repeat", "end_session"]
+INTEREST_OPS = ["add", "remove", "more", "less", "pin", "unpin"]
+MAX_INTEREST_CHANGES = 10
 
 _story = {"type": "string", "description": "story_id from the brief or the stored stories list"}
 
@@ -70,6 +74,44 @@ VOICE_TOOLS: list[ToolSpec] = [
                 "story_id": _story,
             },
             "required": ["kind", "value"],
+        },
+    ),
+    ToolSpec(
+        name="update_interests",
+        description=(
+            "Change the listener's long-term interests list when they ask: add a topic, remove one,"
+            " more or less of one, pin or unpin. Applies at once and returns the new list."
+        ),
+        parameters={
+            "type": "object",
+            "properties": {
+                "changes": {
+                    "type": "array",
+                    "maxItems": MAX_INTEREST_CHANGES,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "op": {"type": "string", "enum": INTEREST_OPS},
+                            "label": {
+                                "type": "string",
+                                "description": "the interest in the listener's words, or its listed label",
+                            },
+                            "interest_id": {
+                                "type": "string",
+                                "description": "id from LISTENER'S INTERESTS, for an existing interest",
+                            },
+                            "kind": {"type": "string", "enum": ["topic", "entity", "keep_posted"]},
+                            "subtopic": {
+                                "type": "string",
+                                "enum": [*sorted(loader.taxonomy().ids), "other"],
+                                "description": "closest subtopic, for a new interest",
+                            },
+                        },
+                        "required": ["op", "label"],
+                    },
+                }
+            },
+            "required": ["changes"],
         },
     ),
     ToolSpec(

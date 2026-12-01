@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -9,16 +10,25 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
+from app.agents.memory.edit import (
+    FAILED_SUMMARY,
+    InterestEditFailed,
+    apply_interest_edits,
+    propose_interest_changes,
+)
 from app.agents.voice.citations import CitationIndex, load_titles, pack_doc_ids
 from app.api.auth import CurrentUser
 from app.api.deps import current_user
 from app.contracts.brief import SourcePack
+from app.contracts.memory import InterestChange
 from app.db.ids import new_id
+from app.db.memory_io import load_memory
 from app.db.repos import USER_TABLES
 from app.feedback import MAX_TEXT
 from app.jobs.handlers import local_today, news_pending
 from app.jobs.queue import ON_DEMAND_PRIORITY, JobQueue
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
 User = Depends(current_user)
 
@@ -85,6 +95,22 @@ class InterestPatch(BaseModel):
     label: str | None = Field(default=None, max_length=200)
     weight: float | None = Field(default=None, ge=0, le=10)
     explicit_pin: bool | None = None
+
+
+class InterestsProposeIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+    @field_validator("text")
+    @classmethod
+    def _text(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("text must not be blank")
+        return v
+
+
+class InterestsApplyIn(BaseModel):
+    changes: list[InterestChange] = Field(max_length=50)
 
 
 class QuestionPatch(BaseModel):
@@ -399,6 +425,36 @@ async def transcript(session_id: str, request: Request, user: CurrentUser = User
 async def list_interests(request: Request, user: CurrentUser = User) -> dict[str, Any]:
     async with _db(request).user_scope(user.user_id) as s:
         return {"interests": await s.interests.list(run_id="live", order_by="weight", desc=True)}
+
+
+@router.post("/memory/interests/propose")
+async def propose_interests(
+    body: InterestsProposeIn, request: Request, user: CurrentUser = User
+) -> dict[str, Any]:
+    """docs/feedback/INTERESTS_CONTRACT.md: the user's words → proposed changes. Nothing is saved."""
+    now = datetime.now(UTC)
+    async with _db(request).user_scope(user.user_id) as s:
+        memory = await load_memory(s, now.date())
+    try:
+        changes, summary = await propose_interest_changes(
+            body.text, memory, model_client=request.app.state.memory_model, now=now, run_id=memory.run_id
+        )
+    except InterestEditFailed:
+        return {"changes": [], "summary": FAILED_SUMMARY, "error": "model_failed"}
+    except Exception:  # noqa: BLE001 - provider down / not configured: same shape, nothing saved
+        log.warning("interests propose: model call failed", exc_info=True)
+        return {"changes": [], "summary": FAILED_SUMMARY, "error": "model_unavailable"}
+    return {"changes": [c.model_dump() for c in changes], "summary": summary}
+
+
+@router.post("/memory/interests/apply")
+async def apply_interests(
+    body: InterestsApplyIn, request: Request, user: CurrentUser = User
+) -> dict[str, Any]:
+    """Apply changes as explicit edits through the memory rules (audit rows in memory_signals)."""
+    async with _db(request).user_scope(user.user_id) as s:
+        applied, rows = await apply_interest_edits(s, body.changes, now=datetime.now(UTC))
+    return {"interests": rows, "applied": [c.model_dump() for c in applied]}
 
 
 @router.patch("/memory/interests/{interest_id}")

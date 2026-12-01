@@ -19,8 +19,8 @@ headline_sources:
   - {id: arxiv_cs_ro, type: arxiv, tier: 2, weight: 0.4, params: {cat: cs.RO}, verified: true}
   - {id: nvidia_blog, type: rss, tier: 2, weight: 0.4, url: "https://blogs.nvidia.com/feed/", verified: true}
   - {id: hn_front, type: hn_front, tier: 2, weight: 0.4, url: "https://news.ycombinator.com/", params: {keyword_filter: robotics}, verified: true}
-  # not verified: reddit.com robots.txt disallows generic crawlers (incl. this UA); Wayback copies only
-  - {id: reddit_robotics, type: reddit_top, tier: 3, weight: 0.3, url: "https://www.reddit.com/r/robotics/top/.rss?t=day", verified: false}
+  # Dropped (2026-12-01): reddit_robotics (r/robotics top RSS) failed with 404/429 on every run, and
+  # the plain /.rss feed also returns 429 (reddit.com robots.txt disallows generic crawlers).
   # ---- wider headline net (2026-11-26, editor newsroom). `verified: true` = fetched and parsed live
   # on 2026-11-26. Dropped (2026-11-26): Wired robotics tag feed (404), Electrek AV guide feed (404).
   - {id: ieee_transport, type: rss, tier: 2, weight: 0.4, url: "https://spectrum.ieee.org/feeds/topic/transportation.rss", verified: true}

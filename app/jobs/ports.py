@@ -80,6 +80,7 @@ class AgentPorts(Protocol):
         prior_sessions: list[SessionOutcome] = (),  # type: ignore[assignment]
         now: datetime | None = None,
         job_id: str | None = None,
+        suppressed: list[str] = (),  # type: ignore[assignment]  # labels explicitly removed recently
     ) -> tuple[MemorySnapshot, MemoryUpdateReport | None]: ...
 
     async def extract_onboarding(
@@ -285,7 +286,7 @@ class RealAgents:
         return script, packs, trace
 
     async def memory_update(
-        self, memory, session, flags, model_client, *, prior_sessions=(), now=None, job_id=None
+        self, memory, session, flags, model_client, *, prior_sessions=(), now=None, job_id=None, suppressed=()
     ):  # noqa: ANN001
         new, report, _proposal, _trace = await self.memory.update_memory_after_session(
             memory,
@@ -296,6 +297,7 @@ class RealAgents:
             now=now or datetime.now(UTC),
             run_id=memory.run_id,
             job_id=job_id,
+            suppressed=list(suppressed),
         )
         return new, report
 

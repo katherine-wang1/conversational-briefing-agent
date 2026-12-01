@@ -5,7 +5,8 @@
           STORED STORIES (today's wider set, one line each) │
           CORPUS (source packs, compact)                    ┘
 [user/assistant]  transcript so far (compact)
-[user]    POSITION + open questions + the latest utterance
+[user]    POSITION + the listener's interests + open questions + the latest utterance
+          (per turn, not cached: update_interests can change the interests mid-session)
 """
 
 from __future__ import annotations
@@ -198,11 +199,13 @@ def turn_messages(
     position: str,
     utterance: str,
     open_questions: str = "",
+    interests: str = "",
 ) -> list[Message]:
     msgs = list(prefix)
     for role, text in history[-TRANSCRIPT_TURNS:]:
         msgs.append(Message(role="user" if role == "user" else "assistant", content=text))
-    extra = f"\nOPEN QUESTIONS: {open_questions}" if open_questions else ""
+    extra = f"\nLISTENER'S INTERESTS (long-term list, strongest first): {interests}" if interests else ""
+    extra += f"\nOPEN QUESTIONS: {open_questions}" if open_questions else ""
     msgs.append(Message(role="user", content=f"{position}{extra}\n\nListener: {utterance}{SPOKEN_REMINDER}"))
     return msgs
 
