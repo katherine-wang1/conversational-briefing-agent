@@ -1,0 +1,3106 @@
+{
+ "run_id": "live",
+ "user_id": "00000000-0000-4000-8000-000000000001",
+ "job": "cos_daily",
+ "arm": "full",
+ "events": [
+  {
+   "step": "C1",
+   "kind": "llm",
+   "role": "cos.plan",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 1933,
+    "tokens_out": 910,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:35:43.140482Z"
+  },
+  {
+   "step": "C1",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "queries": [
+     {
+      "query": "NRC Part 53 advanced reactor rule",
+      "kind": "personal",
+      "rationale": "Keep-posted SMR licensing item; the federal licensing framework is the next milestone to track.",
+      "memory_refs": [
+       "i_5e8f298031"
+      ]
+     },
+     {
+      "query": "NuScale SMR design approval update",
+      "kind": "personal",
+      "rationale": "Specific SMR licensing milestones for a leading developer, serving the keep-posted SMR item.",
+      "memory_refs": [
+       "i_5e8f298031"
+      ]
+     },
+     {
+      "query": "open-weight model release benchmarks",
+      "kind": "personal",
+      "rationale": "Recent open-weight releases and how they compare on evaluations, for the open-models interest.",
+      "memory_refs": [
+       "i_d33d3ae42c"
+      ]
+     },
+     {
+      "query": "Llama open-weight license changes",
+      "kind": "personal",
+      "rationale": "Licensing shifts for major open-weight families affect what counts as open and is worth tracking.",
+      "memory_refs": [
+       "i_d33d3ae42c"
+      ]
+     },
+     {
+      "query": "long-horizon agent memory benchmark",
+      "kind": "personal",
+      "rationale": "Direct follow-up on agent memory research: new evaluations for persistent memory in agents.",
+      "memory_refs": [
+       "i_8891910bfc",
+       "i_e6dc4a7eca"
+      ]
+     },
+     {
+      "query": "OpenAI Apple lawsuit trade secrets court",
+      "kind": "personal",
+      "rationale": "Follow the court filings and next procedural steps in the OpenAI vs Apple dispute.",
+      "memory_refs": [
+       "i_3113c38b02"
+      ]
+     },
+     {
+      "query": "episodic memory reinforcement learning agents",
+      "kind": "adjacent",
+      "rationale": "Non-obvious adjacent area: episodic memory methods from RL that map onto agent memory design.",
+      "memory_refs": [
+       "i_8891910bfc"
+      ]
+     },
+     {
+      "query": "HALEU fuel supply reactor developers",
+      "kind": "adjacent",
+      "rationale": "Fuel supply is the bottleneck one step away from SMR licensing and deployment timelines.",
+      "memory_refs": [
+       "i_5e8f298031"
+      ]
+     },
+     {
+      "query": "Anthropic agent tool use evaluation",
+      "kind": "adjacent",
+      "rationale": "Adjacent to Claude and agent interests: how labs evaluate reliability of tool-using agents.",
+      "memory_refs": [
+       "i_f6f9eb58fc",
+       "i_e6dc4a7eca"
+      ]
+     },
+     {
+      "query": "small open-weight models on-device inference",
+      "kind": "adjacent",
+      "rationale": "Adjacent to open models: running small open-weight models locally, a non-obvious deployment angle.",
+      "memory_refs": [
+       "i_d33d3ae42c"
+      ]
+     }
+    ]
+   },
+   "at": "2026-12-01T19:35:43.146992Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "NRC Part 53 advanced reactor rule",
+    "query_kind": "personal",
+    "n_hits": 7
+   },
+   "at": "2026-12-01T19:35:46.052846Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "NuScale SMR design approval update",
+    "query_kind": "personal",
+    "n_hits": 1
+   },
+   "at": "2026-12-01T19:35:51.469533Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "open-weight model release benchmarks",
+    "query_kind": "personal",
+    "n_hits": 1
+   },
+   "at": "2026-12-01T19:35:51.469546Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "Llama open-weight license changes",
+    "query_kind": "personal",
+    "n_hits": 3
+   },
+   "at": "2026-12-01T19:35:51.469555Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "long-horizon agent memory benchmark",
+    "query_kind": "personal",
+    "n_hits": 2
+   },
+   "at": "2026-12-01T19:35:51.469568Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "OpenAI Apple lawsuit trade secrets court",
+    "query_kind": "personal",
+    "n_hits": 5
+   },
+   "at": "2026-12-01T19:35:51.469578Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "episodic memory reinforcement learning agents",
+    "query_kind": "adjacent",
+    "n_hits": 0
+   },
+   "at": "2026-12-01T19:35:51.469597Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "HALEU fuel supply reactor developers",
+    "query_kind": "adjacent",
+    "n_hits": 4
+   },
+   "at": "2026-12-01T19:35:51.469599Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "Anthropic agent tool use evaluation",
+    "query_kind": "adjacent",
+    "n_hits": 7
+   },
+   "at": "2026-12-01T19:35:51.469615Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "small open-weight models on-device inference",
+    "query_kind": "adjacent",
+    "n_hits": 1
+   },
+   "at": "2026-12-01T19:35:51.469638Z"
+  },
+  {
+   "step": "C2",
+   "kind": "llm",
+   "role": "cos.search_loop",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.search_loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 10158,
+    "tokens_out": 199,
+    "tool_calls": [
+     "search"
+    ],
+    "cached": false
+   },
+   "at": "2026-12-01T19:35:53.055396Z"
+  },
+  {
+   "step": "C2",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "search",
+    "query": "NuScale 77 MWe design certification NRC approval",
+    "query_kind": "personal",
+    "n_hits": 6
+   },
+   "at": "2026-12-01T19:35:56.245483Z"
+  },
+  {
+   "step": "C2",
+   "kind": "llm",
+   "role": "cos.search_loop",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.search_loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 11771,
+    "tokens_out": 512,
+    "tool_calls": [
+     "finish"
+    ],
+    "cached": false
+   },
+   "at": "2026-12-01T19:35:59.069759Z"
+  },
+  {
+   "step": "C2",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "finish": true,
+    "dropped": []
+   },
+   "at": "2026-12-01T19:35:59.069820Z"
+  },
+  {
+   "step": "C2",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "searches_used": 11,
+    "finds": 34
+   },
+   "at": "2026-12-01T19:35:59.070914Z"
+  },
+  {
+   "step": "C4",
+   "kind": "llm",
+   "role": "cos.score",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.score",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 6728,
+    "tokens_out": 2996,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:09.926827Z"
+  },
+  {
+   "step": "C4",
+   "kind": "llm",
+   "role": "cos.score",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.score",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 7312,
+    "tokens_out": 3320,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:20.166260Z"
+  },
+  {
+   "step": "C4",
+   "kind": "llm",
+   "role": "cos.score",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.score",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 6669,
+    "tokens_out": 3034,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:31.941378Z"
+  },
+  {
+   "step": "C4",
+   "kind": "llm",
+   "role": "cos.score",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.score",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 6272,
+    "tokens_out": 2853,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:40.635754Z"
+  },
+  {
+   "step": "C3",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "pool_size": 80,
+    "notes": [
+     "low-value find dropped (quote/listing page): https://finance.yahoo.com/quote/NNE/earnings/NNE-Q4-2026-earnings_call-726341.html",
+     "low-value find dropped (social post): https://www.facebook.com/nrcgov/posts/first-of-its-kind-nrc-licensed-the-worlds-first-commercial-laser-uranium-enrichm/1613167460851933",
+     "low-value find dropped (no real headline): https://tavily.com/knowledge/company/vMM5KPPAXddd",
+     "low-value find dropped (no real headline): https://tavily.com/knowledge/company/mCajoIGlh96I",
+     "low-value find dropped (no real headline): https://tavily.com/knowledge/company/SJqbupgQcPSw",
+     "low-value find dropped (no real headline): https://tavily.com/knowledge/company/p4PyTakV77G9",
+     "low-value find dropped (no real headline): https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+     "low-value find dropped (social post): https://www.facebook.com/groups/216057069422569/posts/1647864789575116",
+     "low-value find dropped (social post): https://www.facebook.com/cnnnews18/posts/what-happens-when-an-ai-agent-gets-the-chance-to-break-its-own-rulesanthropic-is/1811969360972699",
+     "low-value find dropped (no real headline): https://tavily.com/knowledge/company/49NlR6zHvu8c",
+     "pool truncated to 80"
+    ],
+    "origins": {
+     "adjacent": 10,
+     "digest": 57,
+     "personal": 13
+    }
+   },
+   "at": "2026-12-01T19:36:40.655765Z"
+  },
+  {
+   "step": "C5",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "k": 6,
+    "slot_targets": {
+     "big_news": 2,
+     "for_you": 3,
+     "outside_usual": 1
+    },
+    "notes": [],
+    "selected": [
+     {
+      "story_ref": "physical_ai-a1902f30417f",
+      "slot": "big_news",
+      "rank": 1,
+      "why_tag": "big news",
+      "mmr_score": 0.665
+     },
+     {
+      "story_ref": "ai-a8c2eec1a36c",
+      "slot": "big_news",
+      "rank": 2,
+      "why_tag": "big news",
+      "mmr_score": 0.651
+     },
+     {
+      "story_ref": "ai-85afdf18eab1",
+      "slot": "for_you",
+      "rank": 3,
+      "why_tag": "for you",
+      "mmr_score": 0.518505
+     },
+     {
+      "story_ref": "ai-b23b185c29c1",
+      "slot": "for_you",
+      "rank": 4,
+      "why_tag": "for you",
+      "mmr_score": 0.45815
+     },
+     {
+      "story_ref": "u:c9f6ef609c94",
+      "slot": "for_you",
+      "rank": 5,
+      "why_tag": "for you",
+      "mmr_score": 0.3915
+     },
+     {
+      "story_ref": "ai-737290c3f2b1",
+      "slot": "outside_usual",
+      "rank": 6,
+      "why_tag": "outside your usual",
+      "mmr_score": 0.567
+     }
+    ],
+    "scores": {
+     "u:f5070a6c8db1": {
+      "story_ref": "u:f5070a6c8db1",
+      "relevance": 0.55,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "core",
+      "novelty": 0.7,
+      "importance": 45,
+      "importance_evidence": [
+       "company annual report (10-K) from a listed nuclear developer"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "Nano Nuclear Energy"
+      ]
+     },
+     "u:7f4ede992d0f": {
+      "story_ref": "u:7f4ede992d0f",
+      "relevance": 0.5,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "core",
+      "novelty": 0.7,
+      "importance": 35,
+      "importance_evidence": [
+       "NRC advanced reactor project page citing licensing pathways"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "NRC",
+       "TerraPower",
+       "X-energy",
+       "General Electric",
+       "Vogtle"
+      ]
+     },
+     "u:0e5f53c4df88": {
+      "story_ref": "u:0e5f53c4df88",
+      "relevance": 0.55,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "core",
+      "novelty": 0.7,
+      "importance": 40,
+      "importance_evidence": [
+       "legal analysis of a final NRC rule, primary-source citations"
+      ],
+      "dive_likelihood": 0.35,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "US Nuclear Regulatory Commission"
+      ]
+     },
+     "u:aed740aaa673": {
+      "story_ref": "u:aed740aaa673",
+      "relevance": 0.4,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "core",
+      "novelty": 0.7,
+      "importance": 30,
+      "importance_evidence": [
+       "Federal Register notice, primary government source but routine licensing action"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "NRC"
+      ]
+     },
+     "u:e289fb304e8c": {
+      "story_ref": "u:e289fb304e8c",
+      "relevance": 0.6,
+      "because": [
+       "i_d33d3ae42c"
+      ],
+      "adjacency": "core",
+      "novelty": 0.8,
+      "importance": 50,
+      "importance_evidence": [
+       "trade press report of a named open-weight developer's release"
+      ],
+      "dive_likelihood": 0.45,
+      "subtopics": [
+       "open-models"
+      ],
+      "entities": [
+       "Reflection AI",
+       "NIST"
+      ]
+     },
+     "u:2d065ef4c859": {
+      "story_ref": "u:2d065ef4c859",
+      "relevance": 0.6,
+      "because": [
+       "i_d33d3ae42c"
+      ],
+      "adjacency": "core",
+      "novelty": 0.7,
+      "importance": 35,
+      "importance_evidence": [
+       "practitioner comparison guide, secondary source"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "open-models"
+      ],
+      "entities": [
+       "Z.ai",
+       "Meta"
+      ]
+     },
+     "u:3ee43bdfa3da": {
+      "story_ref": "u:3ee43bdfa3da",
+      "relevance": 0.4,
+      "because": [
+       "i_d33d3ae42c"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.3,
+      "importance": 30,
+      "importance_evidence": [
+       "company directory profile page, not a news development"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "open-models"
+      ],
+      "entities": [
+       "Meta"
+      ]
+     },
+     "u:e4ed653ae297": {
+      "story_ref": "u:e4ed653ae297",
+      "relevance": 0.5,
+      "because": [
+       "i_8891910bfc",
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "core",
+      "novelty": 0.8,
+      "importance": 35,
+      "importance_evidence": [
+       "benchmark write-up on a third-party blog"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": [
+       "LongWM-Bench"
+      ]
+     },
+     "u:506bf9a5fa3c": {
+      "story_ref": "u:506bf9a5fa3c",
+      "relevance": 0.7,
+      "because": [
+       "i_8891910bfc"
+      ],
+      "adjacency": "core",
+      "novelty": 0.8,
+      "importance": 40,
+      "importance_evidence": [
+       "press release via financial news site, company-sourced claims"
+      ],
+      "dive_likelihood": 0.5,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": [
+       "MemoraX AI",
+       "AML"
+      ]
+     },
+     "u:c9f6ef609c94": {
+      "story_ref": "u:c9f6ef609c94",
+      "relevance": 0.7,
+      "because": [
+       "i_3113c38b02"
+      ],
+      "adjacency": "core",
+      "novelty": 0.5,
+      "importance": 70,
+      "importance_evidence": [
+       "Business Insider report on an amended court filing"
+      ],
+      "dive_likelihood": 0.6,
+      "subtopics": [
+       "business-and-funding"
+      ],
+      "entities": [
+       "Apple",
+       "OpenAI"
+      ]
+     },
+     "u:57212872fea5": {
+      "story_ref": "u:57212872fea5",
+      "relevance": 0.7,
+      "because": [
+       "i_3113c38b02"
+      ],
+      "adjacency": "core",
+      "novelty": 0.5,
+      "importance": 65,
+      "importance_evidence": [
+       "trade press summary of the same amended court filing"
+      ],
+      "dive_likelihood": 0.55,
+      "subtopics": [
+       "business-and-funding"
+      ],
+      "entities": [
+       "Apple",
+       "OpenAI",
+       "io"
+      ]
+     },
+     "u:94e26854822a": {
+      "story_ref": "u:94e26854822a",
+      "relevance": 0.5,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "core",
+      "novelty": 0.6,
+      "importance": 40,
+      "importance_evidence": [
+       "short nuclear news item citing World Nuclear News"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "ENTRA1 Energy",
+       "NuScale",
+       "Sargent & Lundy"
+      ]
+     },
+     "u:0c9ec370ed21": {
+      "story_ref": "u:0c9ec370ed21",
+      "relevance": 0.6,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "core",
+      "novelty": 0.6,
+      "importance": 45,
+      "importance_evidence": [
+       "feature article on SMR momentum citing World Nuclear News"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "ENTRA1 Energy",
+       "NuScale",
+       "Sargent & Lundy"
+      ]
+     },
+     "u:48a1a03cba51": {
+      "story_ref": "u:48a1a03cba51",
+      "relevance": 0.35,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.8,
+      "importance": 30,
+      "importance_evidence": [
+       "trade press feature on a startup's robotics project"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "Everstar"
+      ]
+     },
+     "u:51e78580102c": {
+      "story_ref": "u:51e78580102c",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.8,
+      "importance": 15,
+      "importance_evidence": [
+       "company press release on a graphene refinery"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [],
+      "entities": [
+       "Argo Graphene"
+      ]
+     },
+     "u:33adb65171fd": {
+      "story_ref": "u:33adb65171fd",
+      "relevance": 0.4,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.8,
+      "importance": 30,
+      "importance_evidence": [
+       "Forbes profile of a startup founder"
+      ],
+      "dive_likelihood": 0.35,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "Apollo Generators",
+       "Robin Lebeau",
+       "MIT"
+      ]
+     },
+     "u:b06941605051": {
+      "story_ref": "u:b06941605051",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.8,
+      "importance": 15,
+      "importance_evidence": [
+       "company operational update press release"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [],
+      "entities": [
+       "Resouro",
+       "Tiros"
+      ]
+     },
+     "u:f71da531df98": {
+      "story_ref": "u:f71da531df98",
+      "relevance": 0.6,
+      "because": [
+       "i_e6dc4a7eca",
+       "i_8891910bfc"
+      ],
+      "adjacency": "core",
+      "novelty": 0.8,
+      "importance": 30,
+      "importance_evidence": [
+       "explainer article on a third-party site"
+      ],
+      "dive_likelihood": 0.35,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": []
+     },
+     "u:a9eafd8ecd7a": {
+      "story_ref": "u:a9eafd8ecd7a",
+      "relevance": 0.6,
+      "because": [
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "core",
+      "novelty": 0.9,
+      "importance": 45,
+      "importance_evidence": [
+       "research paper appendix, primary source"
+      ],
+      "dive_likelihood": 0.55,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": [
+       "OpenAI",
+       "Anthropic",
+       "Google",
+       "Moonshot AI"
+      ]
+     },
+     "u:117fdcc39560": {
+      "story_ref": "u:117fdcc39560",
+      "relevance": 0.6,
+      "because": [
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "core",
+      "novelty": 0.7,
+      "importance": 25,
+      "importance_evidence": [
+       "developer blog post on evaluation practice"
+      ],
+      "dive_likelihood": 0.35,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": []
+     },
+     "u:ab8411ffa8e5": {
+      "story_ref": "u:ab8411ffa8e5",
+      "relevance": 0.35,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 35,
+      "importance_evidence": [
+       "vendor blog post, not independent reporting"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": [
+       "Cisco",
+       "Anthropic"
+      ]
+     },
+     "u:25afc1aabeb4": {
+      "story_ref": "u:25afc1aabeb4",
+      "relevance": 0.3,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 25,
+      "importance_evidence": [
+       "marketing resource hub from a vendor event"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "agents-and-tools"
+      ],
+      "entities": [
+       "AWS",
+       "Anthropic"
+      ]
+     },
+     "u:7b6c33ecfdac": {
+      "story_ref": "u:7b6c33ecfdac",
+      "relevance": 0.6,
+      "because": [],
+      "adjacency": "core",
+      "novelty": 0.8,
+      "importance": 30,
+      "importance_evidence": [
+       "explainer article, no news event"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "open-models"
+      ],
+      "entities": [
+       "Gemma",
+       "Mistral",
+       "Qwen",
+       "gpt-oss"
+      ]
+     },
+     "physical_ai-a1902f30417f": {
+      "story_ref": "physical_ai-a1902f30417f",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 95,
+      "importance_evidence": [
+       "covered by CNBC, Bloomberg, Ars Technica, Reuters-tier outlets",
+       "dozens of outlets"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "humanoids",
+       "robotics-business"
+      ],
+      "entities": [
+       "China",
+       "Unitree",
+       "Bloomberg",
+       "CNBC"
+      ]
+     },
+     "ai-a8c2eec1a36c": {
+      "story_ref": "ai-a8c2eec1a36c",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 93,
+      "importance_evidence": [
+       "techmeme #1",
+       "covered by Reuters, AP, WSJ, NYT, BBC, FT",
+       "prepared remarks published"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "policy-and-regulation",
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Jensen Huang",
+       "Nvidia",
+       "Alice Huang",
+       "House",
+       "Trump"
+      ]
+     },
+     "energy-f0020453efbf": {
+      "story_ref": "energy-f0020453efbf",
+      "relevance": 0.55,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.5,
+      "importance": 92,
+      "importance_evidence": [
+       "Reuters, Bloomberg, FT, Canary Media",
+       "House procedural vote today"
+      ],
+      "dive_likelihood": 0.45,
+      "subtopics": [
+       "energy-policy"
+      ],
+      "entities": [
+       "US House",
+       "Senate",
+       "BAAJA"
+      ]
+     },
+     "ai-737290c3f2b1": {
+      "story_ref": "ai-737290c3f2b1",
+      "relevance": 0.35,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 90,
+      "importance_evidence": [
+       "covered by AP, BBC, WSJ, FT, NYT",
+       "hn_front 784 points"
+      ],
+      "dive_likelihood": 0.5,
+      "subtopics": [
+       "evals-and-safety",
+       "research-methods"
+      ],
+      "entities": [
+       "Anthropic",
+       "Claude",
+       "lattice cryptography"
+      ]
+     },
+     "ai-85afdf18eab1": {
+      "story_ref": "ai-85afdf18eab1",
+      "relevance": 0.8,
+      "because": [],
+      "adjacency": "core",
+      "novelty": 0.9,
+      "importance": 88,
+      "importance_evidence": [
+       "techmeme #5",
+       "Reuters, Wired, TechCrunch, WSJ",
+       "hn_front"
+      ],
+      "dive_likelihood": 0.6,
+      "subtopics": [
+       "open-models",
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Amazon",
+       "AWS",
+       "Ergo",
+       "Peter DeSantis"
+      ]
+     },
+     "energy-028eb1614447": {
+      "story_ref": "energy-028eb1614447",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 88,
+      "importance_evidence": [
+       "Reuters, Bloomberg, IBD",
+       "multiple outlets"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "data-center-buildout"
+      ],
+      "entities": [
+       "SpaceX",
+       "Bloom Energy",
+       "Bloomberg"
+      ]
+     },
+     "physical_ai-25fc61fddf30": {
+      "story_ref": "physical_ai-25fc61fddf30",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 88,
+      "importance_evidence": [
+       "primary source (Waymo)",
+       "covered by WSJ, Bloomberg, Quartz"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "autonomous-vehicles",
+       "robotics-business"
+      ],
+      "entities": [
+       "Waymo",
+       "AMD"
+      ]
+     },
+     "ai-b23b185c29c1": {
+      "story_ref": "ai-b23b185c29c1",
+      "relevance": 0.7,
+      "because": [],
+      "adjacency": "core",
+      "novelty": 0.9,
+      "importance": 87,
+      "importance_evidence": [
+       "techmeme #15, #9",
+       "Bloomberg, Reuters, FT"
+      ],
+      "dive_likelihood": 0.6,
+      "subtopics": [
+       "business-and-funding"
+      ],
+      "entities": [
+       "OpenAI",
+       "The Information",
+       "Financial Times"
+      ]
+     },
+     "ai-76b699cba065": {
+      "story_ref": "ai-76b699cba065",
+      "relevance": 0.6,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 86,
+      "importance_evidence": [
+       "covered by AP, Axios, Al Jazeera, Computerworld"
+      ],
+      "dive_likelihood": 0.5,
+      "subtopics": [
+       "frontier-models",
+       "policy-and-regulation"
+      ],
+      "entities": [
+       "Anthropic",
+       "Dario Amodei"
+      ]
+     },
+     "ai-2f1d45eae4c9": {
+      "story_ref": "ai-2f1d45eae4c9",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 84,
+      "importance_evidence": [
+       "techmeme #4",
+       "NYT, Reuters exclusive"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "chips-and-compute",
+       "policy-and-regulation"
+      ],
+      "entities": [
+       "Nvidia",
+       "Megaspeed",
+       "Alibaba",
+       "Inspur",
+       "New York Times"
+      ]
+     },
+     "ai-3fc770d6022d": {
+      "story_ref": "ai-3fc770d6022d",
+      "relevance": 0.3,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 82,
+      "importance_evidence": [
+       "techmeme #8",
+       "Guardian, FT"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "evals-and-safety",
+       "frontier-models"
+      ],
+      "entities": [
+       "UK AISI",
+       "OpenAI",
+       "GPT-6 Astra"
+      ]
+     },
+     "energy-3070a8776263": {
+      "story_ref": "energy-3070a8776263",
+      "relevance": 0.4,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 80,
+      "importance_evidence": [
+       "Reuters, S&P Global",
+       "Virginia Business"
+      ],
+      "dive_likelihood": 0.25,
+      "subtopics": [
+       "power-markets",
+       "grid-transmission"
+      ],
+      "entities": [
+       "PJM",
+       "FERC"
+      ]
+     },
+     "ai-d532bd9cae6d": {
+      "story_ref": "ai-d532bd9cae6d",
+      "relevance": 0.25,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 78,
+      "importance_evidence": [
+       "techmeme #2",
+       "Bloomberg, Reuters, Verge"
+      ],
+      "dive_likelihood": 0.25,
+      "subtopics": [
+       "chips-and-compute",
+       "products-and-apps"
+      ],
+      "entities": [
+       "Nvidia",
+       "SpaceX",
+       "Foxconn",
+       "Vera Rubin"
+      ]
+     },
+     "energy-666fd7e175a5": {
+      "story_ref": "energy-666fd7e175a5",
+      "relevance": 0.6,
+      "because": [],
+      "adjacency": "core",
+      "novelty": 0.9,
+      "importance": 78,
+      "importance_evidence": [
+       "Reuters, World Nuclear News"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "NRC",
+       "Global Laser Enrichment",
+       "Silex Systems"
+      ]
+     },
+     "energy-ed39663b9a3c": {
+      "story_ref": "energy-ed39663b9a3c",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 74,
+      "importance_evidence": [
+       "Bloomberg"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "data-center-buildout"
+      ],
+      "entities": [
+       "Bloomberg"
+      ]
+     },
+     "ai-7ee1d0b7c94a": {
+      "story_ref": "ai-7ee1d0b7c94a",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 72,
+      "importance_evidence": [
+       "AP, Reuters, Bloomberg, BBC"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "evals-and-safety",
+       "policy-and-regulation"
+      ],
+      "entities": [
+       "Canada",
+       "Mark Carney"
+      ]
+     },
+     "physical_ai-a1d78d9637ea": {
+      "story_ref": "physical_ai-a1d78d9637ea",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 72,
+      "importance_evidence": [
+       "Global Times, single source"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "robotics-business",
+       "humanoids"
+      ],
+      "entities": [
+       "AgiBot"
+      ]
+     },
+     "ai-8d97e22843a6": {
+      "story_ref": "ai-8d97e22843a6",
+      "relevance": 0.55,
+      "because": [
+       "i_3113c38b02"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.7,
+      "importance": 70,
+      "importance_evidence": [
+       "TechCrunch, Bloomberg",
+       "Guardian editorial"
+      ],
+      "dive_likelihood": 0.45,
+      "subtopics": [
+       "policy-and-regulation",
+       "evals-and-safety"
+      ],
+      "entities": [
+       "OpenAI",
+       "Anthropic",
+       "David Sacks",
+       "Sam Altman",
+       "Dario Amodei"
+      ]
+     },
+     "energy-b4ef8bebf828": {
+      "story_ref": "energy-b4ef8bebf828",
+      "relevance": 0.3,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 70,
+      "importance_evidence": [
+       "Bloomberg, DCD"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "data-center-buildout",
+       "climatetech-funding"
+      ],
+      "entities": [
+       "Moody's"
+      ]
+     },
+     "physical_ai-160a2d3bf11f": {
+      "story_ref": "physical_ai-160a2d3bf11f",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 70,
+      "importance_evidence": [
+       "multiple outlets"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "autonomous-vehicles"
+      ],
+      "entities": [
+       "Waymo",
+       "NHTSA"
+      ]
+     },
+     "energy-119164757fb6": {
+      "story_ref": "energy-119164757fb6",
+      "relevance": 0.35,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.8,
+      "importance": 68,
+      "importance_evidence": [
+       "Utility Dive, Canary Media"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "storage-batteries"
+      ],
+      "entities": [
+       "SEIA"
+      ]
+     },
+     "physical_ai-ce5c719cc034": {
+      "story_ref": "physical_ai-ce5c719cc034",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 68,
+      "importance_evidence": [
+       "many Korean and tech outlets"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "humanoids"
+      ],
+      "entities": [
+       "LG Electronics",
+       "CLOiD",
+       "CES 2027"
+      ]
+     },
+     "ai-8c5b4f613aa3": {
+      "story_ref": "ai-8c5b4f613aa3",
+      "relevance": 0.3,
+      "because": [
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 66,
+      "importance_evidence": [
+       "primary source (nvidia.com)"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Nvidia",
+       "AWS",
+       "Vera Rubin"
+      ]
+     },
+     "ai-c9d5b4c048a0": {
+      "story_ref": "ai-c9d5b4c048a0",
+      "relevance": 0.3,
+      "because": [
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 66,
+      "importance_evidence": [
+       "Reuters, The Information"
+      ],
+      "dive_likelihood": 0.25,
+      "subtopics": [
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Nvidia",
+       "Cerebras"
+      ]
+     },
+     "energy-4c1d0436a59b": {
+      "story_ref": "energy-4c1d0436a59b",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 66,
+      "importance_evidence": [
+       "Latitude Media, W.Media"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "data-center-buildout",
+       "energy-policy"
+      ],
+      "entities": [
+       "EIA"
+      ]
+     },
+     "physical_ai-24d7bf2bd6e2": {
+      "story_ref": "physical_ai-24d7bf2bd6e2",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 66,
+      "importance_evidence": [
+       "many outlets, reported plans"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "humanoids"
+      ],
+      "entities": [
+       "Samsung Electronics"
+      ]
+     },
+     "physical_ai-de9176bde0c2": {
+      "story_ref": "physical_ai-de9176bde0c2",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 66,
+      "importance_evidence": [
+       "WSJ, CNBC"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "autonomous-vehicles",
+       "robotics-business"
+      ],
+      "entities": [
+       "XPeng",
+       "WSJ",
+       "CNBC"
+      ]
+     },
+     "ai-00424f80ab21": {
+      "story_ref": "ai-00424f80ab21",
+      "relevance": 0.55,
+      "because": [
+       "i_d33d3ae42c"
+      ],
+      "adjacency": "core",
+      "novelty": 0.95,
+      "importance": 65,
+      "importance_evidence": [
+       "hn_front #5",
+       "techmeme #11"
+      ],
+      "dive_likelihood": 0.45,
+      "subtopics": [
+       "open-models",
+       "research-methods"
+      ],
+      "entities": [
+       "Google DeepMind",
+       "CellGemma",
+       "Gemma 4"
+      ]
+     },
+     "ai-48ab9427fff4": {
+      "story_ref": "ai-48ab9427fff4",
+      "relevance": 0.35,
+      "because": [
+       "i_3113c38b02"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 64,
+      "importance_evidence": [
+       "Reuters, Guardian, FT"
+      ],
+      "dive_likelihood": 0.3,
+      "subtopics": [
+       "policy-and-regulation"
+      ],
+      "entities": [
+       "Andy Burnham",
+       "DWP",
+       "G20"
+      ]
+     },
+     "physical_ai-6899230a7322": {
+      "story_ref": "physical_ai-6899230a7322",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 64,
+      "importance_evidence": [
+       "Seeking Alpha, IBD, GuruFocus"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "autonomous-vehicles"
+      ],
+      "entities": [
+       "Tesla",
+       "Waymo",
+       "Kimbal Musk",
+       "BofA"
+      ]
+     },
+     "ai-3a008ad624ab": {
+      "story_ref": "ai-3a008ad624ab",
+      "relevance": 0.6,
+      "because": [
+       "i_d33d3ae42c"
+      ],
+      "adjacency": "core",
+      "novelty": 0.9,
+      "importance": 62,
+      "importance_evidence": [
+       "CNBC"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "open-models"
+      ],
+      "entities": [
+       "Nvidia",
+       "Nemotron 4"
+      ]
+     },
+     "energy-59231e4c6a55": {
+      "story_ref": "energy-59231e4c6a55",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 62,
+      "importance_evidence": [
+       "DCD"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "data-center-buildout"
+      ],
+      "entities": [
+       "Hut 8",
+       "American Bitcoin"
+      ]
+     },
+     "physical_ai-7ced72e4b469": {
+      "story_ref": "physical_ai-7ced72e4b469",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 62,
+      "importance_evidence": [
+       "Bloomberg, Straits Times"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "humanoids",
+       "robotics-business"
+      ],
+      "entities": [
+       "XPeng",
+       "He Xiaopeng",
+       "IRON"
+      ]
+     },
+     "ai-1ac4d2ab04db": {
+      "story_ref": "ai-1ac4d2ab04db",
+      "relevance": 0.4,
+      "because": [
+       "i_3113c38b02"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.8,
+      "importance": 60,
+      "importance_evidence": [
+       "Reuters, CNBC"
+      ],
+      "dive_likelihood": 0.25,
+      "subtopics": [
+       "business-and-funding"
+      ],
+      "entities": [
+       "Anthropic",
+       "J.P. Morgan"
+      ]
+     },
+     "ai-f9da12b1f3f0": {
+      "story_ref": "ai-f9da12b1f3f0",
+      "relevance": 0.5,
+      "because": [
+       "i_3113c38b02",
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.85,
+      "importance": 60,
+      "importance_evidence": [
+       "openai.com, Bloomberg, Reuters"
+      ],
+      "dive_likelihood": 0.35,
+      "subtopics": [
+       "products-and-apps",
+       "agents-and-tools"
+      ],
+      "entities": [
+       "AWS",
+       "OpenAI"
+      ]
+     },
+     "energy-83c0f4050e42": {
+      "story_ref": "energy-83c0f4050e42",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 60,
+      "importance_evidence": [
+       "DCD, Bloomberg"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "data-center-buildout"
+      ],
+      "entities": [
+       "AWS",
+       "Nvidia",
+       "Matt Garman"
+      ]
+     },
+     "ai-25fe503785de": {
+      "story_ref": "ai-25fe503785de",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 58,
+      "importance_evidence": [
+       "techmeme #16"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "business-and-funding",
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Hut 8"
+      ]
+     },
+     "ai-e9cad7dd963d": {
+      "story_ref": "ai-e9cad7dd963d",
+      "relevance": 0.25,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 58,
+      "importance_evidence": [
+       "WSJ"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "chips-and-compute",
+       "policy-and-regulation"
+      ],
+      "entities": [
+       "Nvidia",
+       "Israel"
+      ]
+     },
+     "energy-6fd696d21e2f": {
+      "story_ref": "energy-6fd696d21e2f",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 58,
+      "importance_evidence": [
+       "Utility Dive, Indiana Capital Chronicle"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "power-markets"
+      ],
+      "entities": [
+       "Duke Energy"
+      ]
+     },
+     "energy-ad46d39bdfdf": {
+      "story_ref": "energy-ad46d39bdfdf",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 58,
+      "importance_evidence": [
+       "Reuters"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "solar-wind"
+      ],
+      "entities": [
+       "TotalEnergies",
+       "RWE"
+      ]
+     },
+     "energy-8abbc25b30fc": {
+      "story_ref": "energy-8abbc25b30fc",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 57,
+      "importance_evidence": [
+       "Reuters, Utility Week"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "grid-transmission"
+      ],
+      "entities": [
+       "Scottish Power",
+       "Iberdrola"
+      ]
+     },
+     "energy-592f8e573716": {
+      "story_ref": "energy-592f8e573716",
+      "relevance": 0.45,
+      "because": [
+       "i_5e8f298031"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 56,
+      "importance_evidence": [
+       "Interesting Engineering"
+      ],
+      "dive_likelihood": 0.4,
+      "subtopics": [
+       "nuclear-fusion"
+      ],
+      "entities": [
+       "Palisades"
+      ]
+     },
+     "ai-01c98e924746": {
+      "story_ref": "ai-01c98e924746",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 55,
+      "importance_evidence": [
+       "Bloomberg"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Amazon",
+       "Cerebras"
+      ]
+     },
+     "ai-578c4895e79b": {
+      "story_ref": "ai-578c4895e79b",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 55,
+      "importance_evidence": [
+       "Reuters"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "chips-and-compute"
+      ],
+      "entities": [
+       "Google",
+       "TPU"
+      ]
+     },
+     "ai-9015761c795e": {
+      "story_ref": "ai-9015761c795e",
+      "relevance": 0.6,
+      "because": [
+       "i_d33d3ae42c",
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "core",
+      "novelty": 0.9,
+      "importance": 55,
+      "importance_evidence": [
+       "TechCrunch"
+      ],
+      "dive_likelihood": 0.55,
+      "subtopics": [
+       "evals-and-safety",
+       "agents-and-tools"
+      ],
+      "entities": [
+       "OpenAI",
+       "Anthropic"
+      ]
+     },
+     "energy-05a567ac6147": {
+      "story_ref": "energy-05a567ac6147",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 55,
+      "importance_evidence": [
+       "Reuters, Bloomberg, DCD"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "data-center-buildout"
+      ],
+      "entities": [
+       "Nvidia",
+       "SpaceX"
+      ]
+     },
+     "energy-a1b37226a867": {
+      "story_ref": "energy-a1b37226a867",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 55,
+      "importance_evidence": [
+       "Bloomberg, Energy-Storage.News"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "grid-transmission",
+       "storage-batteries"
+      ],
+      "entities": [
+       "AEMO",
+       "Snowy 2.0"
+      ]
+     },
+     "energy-08c67276360b": {
+      "story_ref": "energy-08c67276360b",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 54,
+      "importance_evidence": [
+       "Reuters"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "energy-policy"
+      ],
+      "entities": [
+       "EU",
+       "China"
+      ]
+     },
+     "ai-2f2a1c2c35a0": {
+      "story_ref": "ai-2f2a1c2c35a0",
+      "relevance": 0.2,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "FT, Ars Technica, The Information"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "policy-and-regulation"
+      ],
+      "entities": [
+       "China Ministry of Commerce"
+      ]
+     },
+     "energy-1481bb56eeb7": {
+      "story_ref": "energy-1481bb56eeb7",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "DCD"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "data-center-buildout"
+      ],
+      "entities": [
+       "Siemens",
+       "Nvidia",
+       "Stulz"
+      ]
+     },
+     "energy-4b54f734fe92": {
+      "story_ref": "energy-4b54f734fe92",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "pv magazine"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "solar-wind",
+       "energy-policy"
+      ],
+      "entities": [
+       "Germany"
+      ]
+     },
+     "energy-a3e3f1a7378b": {
+      "story_ref": "energy-a3e3f1a7378b",
+      "relevance": 0.1,
+      "because": [],
+      "adjacency": "unrelated",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "Electrek, Semafor"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "solar-wind",
+       "climatetech-funding"
+      ],
+      "entities": [
+       "EIA"
+      ]
+     },
+     "physical_ai-2bdec135ca9f": {
+      "story_ref": "physical_ai-2bdec135ca9f",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "NVIDIA Blog, several outlets"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "other"
+      ],
+      "entities": [
+       "Nokia",
+       "Nvidia",
+       "T-Mobile"
+      ]
+     },
+     "physical_ai-a3df99f782f6": {
+      "story_ref": "physical_ai-a3df99f782f6",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "Robotics 24/7"
+      ],
+      "dive_likelihood": 0.1,
+      "subtopics": [
+       "humanoids",
+       "industrial-logistics"
+      ],
+      "entities": [
+       "Boston Dynamics",
+       "GlobalFoundries"
+      ]
+     },
+     "physical_ai-e264ddd6a070": {
+      "story_ref": "physical_ai-e264ddd6a070",
+      "relevance": 0.15,
+      "because": [],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "Digitimes"
+      ],
+      "dive_likelihood": 0.15,
+      "subtopics": [
+       "humanoids",
+       "robotics-business"
+      ],
+      "entities": [
+       "Tesla",
+       "EMAG"
+      ]
+     },
+     "physical_ai-e7f6aa22e3cd": {
+      "story_ref": "physical_ai-e7f6aa22e3cd",
+      "relevance": 0.25,
+      "because": [
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 52,
+      "importance_evidence": [
+       "BigGo, single source"
+      ],
+      "dive_likelihood": 0.2,
+      "subtopics": [
+       "robot-foundation-models"
+      ],
+      "entities": [
+       "DeepSeek",
+       "Liang Wenfeng"
+      ]
+     },
+     "ai-5b3c3eae996f": {
+      "story_ref": "ai-5b3c3eae996f",
+      "relevance": 0.4,
+      "because": [
+       "i_e6dc4a7eca"
+      ],
+      "adjacency": "adjacent",
+      "novelty": 0.9,
+      "importance": 50,
+      "importance_evidence": [
+       "The Information"
+      ],
+      "dive_likelihood": 0.35,
+      "subtopics": [
+       "agents-and-tools",
+       "business-and-funding"
+      ],
+      "entities": [
+       "SpaceX",
+       "Cursor",
+       "Grok Build"
+      ]
+     }
+    }
+   },
+   "at": "2026-12-01T19:36:40.656088Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://therobotreport.com/china-imposes-export-controls-on-robotics",
+    "error": "unavailable: HTTP 403"
+   },
+   "at": "2026-12-01T19:36:40.788111Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNQTJ5bFRJZ3FmUWk5WE5PWWFVZC1rZzhoVkNIQlpXcU8zZmZpYU93MzdIRlNCcy14dnNfTEpJY2lPU0xpN2JKZ3owNW5wTDVaS0ZCQWx1Y0Q1bG9QczI0akVGT2dzMG9mcTUwYW45aVNhdkpxTU9FWVo4NjlBQmRGckY0TEVOUl9uLVBuVEhoaXdOcHBIZDBqb2dvTk5rVVRWUkhCdnlmTnByUFF2MnpyXzZ4SzhENWtwV2pNZHlEcENHS3Z0NUtqUHBjcUcxUVQ0aEh0OHplUmtRNlpXU2pPNzB2ZmQ?oc=5"
+   },
+   "at": "2026-12-01T19:36:40.723718Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2445,
+    "tokens_out": 590,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:43.399093Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNYkFOYzNyRm5JQ0d3N200TktYb3RTMWlWX3RqdEV5eFhnRkpsLUtoODMydmZBbU1uTHR3QkNEREVFNjBPR2EtSXpTZDRWbzc5bmZDZlhPNDdOVUN2bjd4Z1NSM2JNMXJXdlZPenlmWlFxNW1rZXhQSHhHZkxEWDlVTFFxc0ZwXzh2TW5YYm1zbkV2WktjNGpIWEhZR3p5UksySmV2cUtNZUl3MFlTT1gwTW16YW5kbS12QzctQVE2MWpneTdpb1NzaVg2S0VPYVdfMl83OXp4YnN3UW9wd29MMTBNM20?oc=5"
+   },
+   "at": "2026-12-01T19:36:43.402115Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2520,
+    "tokens_out": 614,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:46.037568Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+   },
+   "at": "2026-12-01T19:36:40.726371Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2197,
+    "tokens_out": 695,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:43.664274Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations"
+   },
+   "at": "2026-12-01T19:36:40.719945Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2097,
+    "tokens_out": 626,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:43.499354Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://aboutamazon.com/amazon-ergo"
+   },
+   "at": "2026-12-01T19:36:40.724864Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2342,
+    "tokens_out": 801,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:56.684044Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust"
+   },
+   "at": "2026-12-01T19:36:40.728100Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2385,
+    "tokens_out": 723,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:43.712554Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date"
+   },
+   "at": "2026-12-01T19:36:41.142968Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2383,
+    "tokens_out": 777,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:44.357704Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYVNZeUlPcUdHTXBsdWFIRHdiTldtWmN0TWNuNnFRandmd2tjN255cXI4VnJXMXMxNmFjZ2o5b2YyY1NJZl83czhObUhTSDZyUTFDdVgxZ0V3X3NadVhjcVhVRUwtVWpURFRRb2ZVZW1sVC1IN3ZMa192WG9MYW0tZHR0cEFaTEFpZXJpYThxdjRVbWxaaDRBN1llRmtDMnM2cGNOSHd6S3Q5Zw?oc=5"
+   },
+   "at": "2026-12-01T19:36:40.729987Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2331,
+    "tokens_out": 665,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:43.617462Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNREhoNWZtUWFuN0d2bTBZUmFPNUNvWjFLWUJ4cjdTYVAzRUVDWjFlUHJHdVZIb2tIc3UzeGFRT1FtekM5cFRjeF9fejFJRkJvblF6aTRXQUluaExpTWtEd0xGNHRGdTZYTXdHazBkcVRxdlVzc2dTelpYanpTaWtUVlN4SENpdw?oc=5",
+    "error": "unavailable: HTTP 401"
+   },
+   "at": "2026-12-01T19:36:40.796985Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQa0JPTG1nelJnd2k0SllSRjZPTEtoQXQtTFpBcUtLNjNHWDJfUUZrQlFkSzFFakJTSFZuRzA5RVFDU25PZ1JpUC1CRnRNNzNFbjRUSFBoemZwZXFkM243dWkyaG9HRkVER0hqdkVNREJsSGVrYVlINFdrMWFBeTJHMlpfWWNnbGVZNFJPTGJYb0JTMHQ5ZmRJZnBWMkFYSnNjeFJUNTE4YllUaGFreHdtaGRub0hVaUN0bE41Y0M5QXpEc2JUajQyY3M4cw?oc=5",
+    "error": "unavailable: HTTP 401"
+   },
+   "at": "2026-12-01T19:36:40.795547Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTDdreWVmMzFVaDNpV1JlVmZPVlN6MmxieFV0cmNMeTZrcUxsTE5KemdRS1owUVktWmNUQXZTRVc5QjBBNS0tcFpIRDFXbEdiOWFmdHViOXZ1MVNFU2I3N05IQ0ZRMlgyVmZOUXNvSlBBQW5BYTNtZlZLX1U1LVVPM1pTOEJTQnVxeVZEUFB1VHp4emRuMkozbTM4V2FGWmo3MXd5bmxrZmYxaFFocFI0Z2d3?oc=5",
+    "error": "unavailable: HTTP 403"
+   },
+   "at": "2026-12-01T19:36:44.109451Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://bloomberg.com/news/articles/2026-12-01/openai-s-cash-burn-to-hit-45-billion-in-2026-information-says",
+    "error": "unavailable: HTTP 403"
+   },
+   "at": "2026-12-01T19:36:43.872178Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+    "error": "unavailable: HTTP 403"
+   },
+   "at": "2026-12-01T19:36:44.256997Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://www.businessinsider.com/apple-says-openai-stole-481-trade-secrets-in-recruiting-war-2026-12"
+   },
+   "at": "2026-12-01T19:36:43.809100Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2154,
+    "tokens_out": 742,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:46.699291Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://www.trendingtopics.eu/apple-openai-481-trade-secrets"
+   },
+   "at": "2026-12-01T19:36:45.393246Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2361,
+    "tokens_out": 625,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:47.925374Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://cirg.org/statements/1"
+   },
+   "at": "2026-12-01T19:36:44.260348Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2154,
+    "tokens_out": 791,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:47.129562Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means"
+   },
+   "at": "2026-12-01T19:36:44.266437Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2001,
+    "tokens_out": 645,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:46.851514Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://world-nuclear-news.org/articles/nrc-issues-licence-for-worlds-first-commercial-laser-enrichment-plant"
+   },
+   "at": "2026-12-01T19:36:46.041491Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2188,
+    "tokens_out": 691,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:48.823286Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1hYnlmZ3RnMk5NSnBFODBxN3c0OEpiN3lUTVlhS3Nra2tBeS1CdlYtdHFQX2trZWh6bFo0R2Z2U09VRE11XzFZR21hdVUwQU1SSURreVVnN0ZoOHBNSjRoQ0RCM1c?oc=5",
+    "error": "unavailable: HTTP 401"
+   },
+   "at": "2026-12-01T19:36:46.108594Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRG54bzduMzkwX0p0NG9JSllVWXJkZTVDSk1SMGhGNG5xRWJNS04yU29wMkd1ODFDaThvTTNWaTdlcDl3UjJrMi0zbW9uQ3kwUGI2TFBPcUZmWVlxdWpPdmVCUlRGVTc0aW9uV2lvSTRGSkMwenR6NlI4OGI2UDd3Sk9jLThMdG8yOUpOdjVGU1czQXFGcVF0aXF4RXM1QjJzLWJCSjZMSVl6Y2Nsal96cEltWWREZw?oc=5",
+    "error": "unavailable: HTTP 401"
+   },
+   "at": "2026-12-01T19:36:48.868593Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVWszUVRSZWo0cFpKQ3J2a2JsQ2VydmRhSmoxd2J0WnRjcHpyRHR4TWJoYktWd01uNHNlOE4weGYxaEdwQjEzVlBndHNnd0ZyM2NhTnR3RjRkOWJpQ0JlelgwVGlZVmxxWWYyLVQtdXdUbDhIa1VZZ3haSGRYQlRoQmNZN1VkYWphVjNGdUR5VTZZUQ?oc=5",
+    "error": "unavailable: HTTP 403"
+   },
+   "at": "2026-12-01T19:36:47.197977Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVBXR1lVNWwxLVBxYWd1RzJVdVotanlncHA3SXVtZlh6akdGWmhCZkxTaTVFS0ZSR1NES0YtekN6ZlJyU3VVMWFmVXhlT2g3aGpzQ1VBQkM2TlZCdmZHVzVsaVh2SV8xenBWdGdjRUlPLWhKMFVBUFNRWV9GcGpTUWo3U0ZyaUVOeXpfRE85Nk9wUUp2YkFqSXBQWE1DeUZSR0hMemdHbXZpRHPSAbABQVVfeXFMTXNlRE9oanJPX0lTRU8wbzJxTkQ1cjhYb3VvZGtMUGdudGhySmhKUURPbmI0X2o4X3g4dS15RlpweWtDYU1mbDMxWUpKV1VXVU9FWW00YllySEZrMTltQk1RZFFWM2NZaTBENl9QSGozSHlQUkttWjdDMkJ6YU03SFByeUNtdkdrM2ZyYmZLYXRzREtYX3FWMThXT25CUXJiVGhOLUdNeTNQYlljdkhwMFg?oc=5"
+   },
+   "at": "2026-12-01T19:36:47.131845Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2497,
+    "tokens_out": 555,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:49.529874Z"
+  },
+  {
+   "step": "C6",
+   "kind": "tool",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "tool": "fetch",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNFhWbDVBSzFhRGJBWnYtZWFJMWpRdFlfTVVHQ3hSVWUtLXJMQjVlTmxvdENyZV9taHRUT255U3BQZzRURVljQTR1LUFXU1RaS3ljTHhPbE12RnhKdUlLUTJnaURzdndKZmpOX2NRYW95eTY4YU50dm95LTBGVzl2U0E0c081MzVKcExnenJhVzhQcmw4Q05mN0g4SWVWMHRaQTNkTkd5RXNWdm96bHZiMA?oc=5"
+   },
+   "at": "2026-12-01T19:36:49.534051Z"
+  },
+  {
+   "step": "C6",
+   "kind": "llm",
+   "role": "cos.extract_passages",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.extract_passages",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2320,
+    "tokens_out": 699,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:36:52.449665Z"
+  },
+  {
+   "step": "C6",
+   "kind": "code",
+   "role": null,
+   "ok": false,
+   "detail": {
+    "dropped_passage": "not verbatim",
+    "doc_id": "5114e56fea2de3afab669750a10641c4"
+   },
+   "at": "2026-12-01T19:36:52.449749Z"
+  },
+  {
+   "step": "C7",
+   "kind": "llm",
+   "role": "cos.write_brief",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_brief",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 21307,
+    "tokens_out": 2942,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:37:15.895373Z"
+  },
+  {
+   "step": "C7",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "notes": [],
+    "n_sentences": 45,
+    "teasers": [
+     "ai-737290c3f2b1",
+     "ai-85afdf18eab1",
+     "ai-a8c2eec1a36c",
+     "ai-b23b185c29c1",
+     "physical_ai-a1902f30417f",
+     "u:c9f6ef609c94"
+    ],
+    "notes_added": 7,
+    "listener_history": {
+     "physical_ai-a1902f30417f": "new to this listener: give the background they need",
+     "ai-a8c2eec1a36c": "new to this listener: give the background they need",
+     "ai-85afdf18eab1": "new to this listener: give the background they need",
+     "ai-b23b185c29c1": "new to this listener: give the background they need",
+     "u:c9f6ef609c94": "new to this listener: give the background they need",
+     "ai-737290c3f2b1": "new to this listener: give the background they need"
+    }
+   },
+   "at": "2026-12-01T19:37:15.899095Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 15848,
+    "tokens_out": 386,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:37:18.176771Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2508,
+    "tokens_out": 27,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:37:19.773870Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 11431,
+    "tokens_out": 304,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:37:21.676353Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2678,
+    "tokens_out": 40,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:37:22.479110Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 11630,
+    "tokens_out": 313,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-01T19:37:25.129715Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 43,
+    "restated": [
+     "s015",
+     "s017",
+     "s019",
+     "s027"
+    ],
+    "dropped": [],
+    "rewritten": [
+     "s005",
+     "s009",
+     "s012",
+     "s034"
+    ]
+   },
+   "at": "2026-12-01T19:37:25.142368Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checks": [
+     {
+      "sid": "s001",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s002",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s003",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s004",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s005",
+      "verdict": "partial",
+      "rewritten": "Restrictions on joint components could raise costs for U.S. companies that use Chinese parts.",
+      "dropped": false
+     },
+     {
+      "sid": "s006",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s008",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s009",
+      "verdict": "partial",
+      "rewritten": "In preprepared remarks released ahead of the hearing, Jensen Huang said he never gave sensitive or confidential information about Nvidia to Alice Huang, who is not related to him.",
+      "dropped": false
+     },
+     {
+      "sid": "s010",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s011",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s012",
+      "verdict": "partial",
+      "rewritten": "Huang acknowledged being unfaithful to his wife, saying his affairs brought turmoil to the company.",
+      "dropped": false
+     },
+     {
+      "sid": "s013",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s015",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s016",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s017",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s018",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s019",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s020",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s022",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s023",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s024",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s025",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s026",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s027",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s029",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s030",
+      "verdict": "partial",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s031",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s032",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s033",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s034",
+      "verdict": "partial",
+      "rewritten": "If you're following this fight, the new filing adds a sharper set of claims.",
+      "dropped": false
+     },
+     {
+      "sid": "s036",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s037",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s038",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s039",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s040",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s041",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "s042",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "r:physical_ai-a1902f30417f",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "r:ai-a8c2eec1a36c",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "r:ai-85afdf18eab1",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "r:ai-b23b185c29c1",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "r:u:c9f6ef609c94",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     },
+     {
+      "sid": "r:ai-737290c3f2b1",
+      "verdict": "supported",
+      "rewritten": null,
+      "dropped": false
+     }
+    ],
+    "dropped_text": {}
+   },
+   "at": "2026-12-01T19:37:25.142666Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "spoken": []
+   },
+   "at": "2026-12-01T19:37:25.143809Z"
+  },
+  {
+   "step": "stored_set",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "size": 20,
+    "in_brief": [
+     "physical_ai-a1902f30417f",
+     "ai-a8c2eec1a36c",
+     "ai-85afdf18eab1",
+     "ai-b23b185c29c1",
+     "u:c9f6ef609c94",
+     "ai-737290c3f2b1"
+    ],
+    "rest": [
+     "energy-666fd7e175a5",
+     "ai-76b699cba065",
+     "energy-f0020453efbf",
+     "u:506bf9a5fa3c",
+     "ai-3a008ad624ab",
+     "ai-9015761c795e",
+     "u:57212872fea5",
+     "u:0c9ec370ed21",
+     "ai-00424f80ab21",
+     "ai-8d97e22843a6",
+     "u:e289fb304e8c",
+     "u:f5070a6c8db1",
+     "u:0e5f53c4df88",
+     "u:a9eafd8ecd7a"
+    ],
+    "per_user": [
+     "u:c9f6ef609c94",
+     "u:506bf9a5fa3c",
+     "u:57212872fea5",
+     "u:0c9ec370ed21",
+     "u:e289fb304e8c",
+     "u:f5070a6c8db1",
+     "u:0e5f53c4df88",
+     "u:a9eafd8ecd7a"
+    ],
+    "extra_packs": []
+   },
+   "at": "2026-12-01T19:37:25.145281Z"
+  },
+  {
+   "step": "end",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "used_input_tokens": 150620,
+    "used_output_tokens": 28075,
+    "used_searches": 11,
+    "budget_input_tokens": 300000
+   },
+   "at": "2026-12-01T19:37:25.145301Z"
+  }
+ ],
+ "prompts": {
+  "cos.plan": "80945a9226d5",
+  "cos.search_loop": "bc3dadd3bea0",
+  "cos.score": "eaef063ecec0",
+  "cos.extract_passages": "fd0f2356094c",
+  "cos.write_brief": "6d1feaae4e3f",
+  "cos.claim_check": "4b0605c577a2"
+ }
+}
