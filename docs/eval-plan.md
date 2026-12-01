@@ -27,6 +27,7 @@ Before the freeze (any time now):
 - [ ] PR-5 Grader/mentor access to the repo if it is private
 - [ ] PR-6 Decide D19 (story ledger) and D20 (one requests store) before the freeze: they change the memory being evaluated
 - [ ] PR-7 Approve the evaluation budget (EP-12) and the defaults E1–E7 below
+- [ ] PR-1b Live days Dec 2–6: run `scripts/collect_eval_days.sh live` once a day around 14:00 UTC (6 am Pacific; free, ~1 min), or tell Claude to. Missed days can still be rebuilt afterwards with `scripts/collect_eval_days.sh <day> <day>`, without the front-page signals
 - [ ] PR-8 Declare the freeze: say when the newsroom + brief pipeline is done (tag `eval-v1`), later the voice path (`eval-v2`)
 
 After the freeze:
@@ -49,7 +50,7 @@ After the freeze:
 | EP-6 | Simulator vs voice v6 check | Claude | before | done | tool capture, stale-message drain, preference statements capped at 2 per session |
 | EP-7 | Panel: beat coverage, `sim_kate` refresh, 9-user eval panel | Claude | before | done | `sim_kate` calibrated from the Dec 1 memory export; eval panel of 9 in the manifests; panel stays AI-only (E8) |
 | EP-8 | Manifests for dev smoke, tune, test arms | Claude | before | done | `eval/runner/manifests/eval-*.yaml` (tune + `full`, `b1`, `b3`, `b4`, `b5`), `smoke-full.yaml` |
-| EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | doing | `scripts/eval_quickstart.sh grade` (no key, done) and `run` (one user-day, ~$0.20); README § Reproducing the evaluation. After the freeze: point `grade` at a frozen run |
+| EP-9 | Quick-start eval path for graders (plumbing now; cache recorded after freeze) | Claude | before → after | done (before) | `scripts/eval_quickstart.sh grade` (no key) and `run` (tested: 199 s, ~$0.18, exit 0); README § Reproducing the evaluation. After the freeze: point `grade` at a frozen run |
 | EP-10 | Hindsight importance labels from coverage [EV-5] | Claude | before | done | `eval/tasks/coverage_labels.py`; `eval/labels/coverage_ai_2026-11-16_2026-11-29.*` (k=2, 142 important stories in 14 days) |
 | EP-11 | Labelling batches: L1 importance, L2 relevance now; L3 after freeze | Claude | before / after | doing | L1 (50 importance) and L2 (99 relevance pairs) in `eval/labels/items_L*.jsonl`; L3 after the freeze |
 | EP-12 | Measured cost estimate | Claude | after EP-4 | done | § Cost estimate (measured) |
@@ -68,6 +69,9 @@ After the freeze:
 | RUN-5 | Results and Discussion written | both | after | open | |
 
 Progress notes (newest first):
+
+- 2026-12-01, end of the session: quick start tested on the real agent; search cache shared across
+  arms; simulator preference cap; demo plan drafted. Session spend $0.54 of the $2 cap.
 
 - 2026-12-01, later: first real run passed (EP-4; $0.365). Report draft and failure taxonomy merged
   (DL-1, PR-9). Arm comparison script works on real records (PR-10). Measured cost: ~$47 for the
