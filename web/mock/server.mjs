@@ -77,6 +77,122 @@ export function feedbackTopic(text) {
   return FEEDBACK_TOPICS.find(([, re]) => re.test(text))?.[0] ?? null;
 }
 
+// ---- updating interests by talking (docs/feedback/INTERESTS_CONTRACT.md) ---------------------
+// The real backend asks a model; the mock parses simple phrases ("drop X", "more on X", "less X",
+// "add X", "pin X", "unpin X", "keep me posted on X"), clause by clause.
+const INTEREST_OPS = ["add", "remove", "more", "less", "pin", "unpin"];
+const INTEREST_KINDS = ["topic", "entity", "keep_posted"];
+const WEIGHT_STEP = 0.2;
+const CLAUSE_RULES = [
+  ["unpin", /^(?:unpin|stop pinning)\s+(.+)$/i],
+  ["pin", /^(?:pin|always (?:include|cover))\s+(.+)$/i],
+  ["remove", /^(?:drop|remove|delete|forget|stop covering|no more)\s+(.+)$/i],
+  ["more", /^(?:more weight on|more|boost)(?:\s+(?:on|about|of))?\s+(.+)$/i],
+  ["less", /^(?:less|fewer|tone down)(?:\s+(?:on|about|of))?\s+(.+)$/i],
+  ["keep_posted", /^keep me posted (?:on|about)\s+(.+)$/i],
+  ["add", /^(?:add|follow|cover|track|start covering|i'?m into|i care about)\s+(.+)$/i],
+];
+const round2 = (x) => Math.round(x * 100) / 100;
+
+function findInterest(interests, words) {
+  const w = words.toLowerCase();
+  const exact = interests.find((i) => i.label.toLowerCase() === w);
+  if (exact) return exact;
+  const sub = interests.find((i) => i.label.toLowerCase().includes(w) || w.includes(i.label.toLowerCase()));
+  if (sub) return sub;
+  const tokens = w.split(/\W+/).filter((t) => t.length > 3);
+  return interests.find((i) => tokens.some((t) => i.label.toLowerCase().split(/\W+/).includes(t))) ?? null;
+}
+
+function medianOnboardingWeight(interests) {
+  const ws = interests.filter((i) => i.source === "onboarding").map((i) => i.weight).sort((a, b) => a - b);
+  if (!ws.length) return 0.5;
+  const mid = Math.floor(ws.length / 2);
+  return ws.length % 2 ? ws[mid] : (ws[mid - 1] + ws[mid]) / 2;
+}
+
+/** POST /api/memory/interests/propose: text + current interests -> {changes, summary}. Saves nothing. */
+export function proposeInterestChanges(text, interests) {
+  const clauses = String(text ?? "")
+    .split(/[,;.\n]|\band\b|\bbut\b|\balso\b/i)
+    .map((c) => c.trim().replace(/^(?:please|and|also|then)\s+/i, "").replace(/\s+please$/i, "").trim())
+    .filter(Boolean);
+  const changes = [];
+  const addWeight = round2(Math.max(0.5, medianOnboardingWeight(interests)));
+  for (const clause of clauses) {
+    const rule = CLAUSE_RULES.map(([op, re]) => [op, clause.match(re)]).find(([, m]) => m);
+    if (!rule) continue;
+    let [op, m] = rule;
+    const words = m[1].replace(/^(?:the|a|an)\s+/i, "").trim();
+    if (!words) continue;
+    const kind = op === "keep_posted" ? "keep_posted" : "topic";
+    if (op === "keep_posted") op = "add";
+    const it = findInterest(interests, words);
+    if (op === "add" || (op === "more" && !it)) {
+      if (it && op === "add") {
+        changes.push({ op: "more", interest_id: it.id, label: it.label, kind: it.kind, subtopic: it.subtopic ?? null, entity: it.entity ?? null, before: it.weight, after: round2(it.weight + WEIGHT_STEP) });
+      } else changes.push({ op: "add", interest_id: null, label: m[1].trim(), kind, subtopic: "other", entity: null, before: null, after: addWeight });
+      continue;
+    }
+    if (!it) continue;
+    const base = { interest_id: it.id, label: it.label, kind: it.kind, subtopic: it.subtopic ?? null, entity: it.entity ?? null, before: it.weight };
+    if (op === "remove") changes.push({ op, ...base, after: null });
+    else if (op === "more") changes.push({ op, ...base, after: round2(it.weight + WEIGHT_STEP) });
+    else if (op === "less") changes.push({ op, ...base, after: round2(Math.max(0, it.weight - WEIGHT_STEP)) });
+    else changes.push({ op, ...base, after: it.weight });
+  }
+  if (!changes.length)
+    return { changes, summary: "I'm not sure what to change. Try something like “drop batteries, more on agent memory”." };
+  const say = { add: "add", remove: "drop", more: "give more weight to", less: "give less weight to", pin: "pin", unpin: "unpin" };
+  const parts = changes.map((c) => `${say[c.op]} ${c.label}`);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
+  return { changes, summary: `I'll ${list}.` };
+}
+
+/** Validate a POST /api/memory/interests/apply body; returns an error string or null. */
+export function validateInterestChanges(body) {
+  if (!body || !Array.isArray(body.changes)) return "changes must be a list";
+  for (const c of body.changes) {
+    if (!c || typeof c !== "object") return "each change must be an object";
+    if (!INTEREST_OPS.includes(c.op)) return `bad op ${c.op}`;
+    if (typeof c.label !== "string" || !c.label.trim()) return "label is required";
+    if (c.kind !== undefined && c.kind !== null && !INTEREST_KINDS.includes(c.kind)) return `bad kind ${c.kind}`;
+    if (c.op !== "add" && !c.interest_id && !c.label) return `${c.op} needs interest_id`;
+  }
+  return null;
+}
+
+/** Apply changes as explicit changes; returns the new interest list. */
+export function applyInterestChanges(interests, changes) {
+  let out = interests.map((i) => ({ ...i }));
+  const addWeight = Math.max(0.5, medianOnboardingWeight(interests));
+  for (const c of changes) {
+    if (c.op === "add") {
+      out.push({
+        id: `i_${Math.random().toString(36).slice(2, 10)}`,
+        label: c.label.trim(),
+        subtopic: c.subtopic ?? "other",
+        entity: c.entity ?? null,
+        kind: c.kind ?? "topic",
+        weight: round2(Math.max(addWeight, c.after ?? 0)),
+        confidence: 0.6,
+        explicit_pin: false,
+        source: "explicit",
+        last_reinforced_at: new Date().toISOString(),
+      });
+      continue;
+    }
+    const it = out.find((i) => i.id === c.interest_id) ?? findInterest(out, c.label);
+    if (!it) continue;
+    if (c.op === "remove") out = out.filter((i) => i !== it);
+    else if (c.op === "more") it.weight = round2(Math.min(2, it.weight + WEIGHT_STEP));
+    else if (c.op === "less") it.weight = round2(Math.max(0, it.weight - WEIGHT_STEP));
+    else it.explicit_pin = c.op === "pin";
+    if (c.op !== "remove") it.source = it.source === "onboarding" ? it.source : "explicit";
+  }
+  return out;
+}
+
 export function validateClientMessage(m) {
   if (!m || typeof m !== "object") return "not an object";
   const fields = CLIENT_FIELDS[m.type];
@@ -129,6 +245,7 @@ export function startMockServer({
       },
     },
     interests: initialInterests(),
+    interestChanges: [], // applied changes, oldest first (GET /__mock/interest-changes)
     questions: initialQuestions(),
     ratings: [],
     feedback: [], // oldest first
@@ -184,6 +301,7 @@ export function startMockServer({
     }
     if (p === "/__mock/ratings") return json(res, 200, db.ratings);
     if (p === "/__mock/feedback") return json(res, 200, db.feedback);
+    if (p === "/__mock/interest-changes") return json(res, 200, db.interestChanges);
 
     if (!p.startsWith("/api/")) return json(res, 404, { detail: "not found" });
     if (!req.headers.authorization?.startsWith("Bearer ")) return json(res, 401, { detail: "missing bearer token" });
@@ -236,6 +354,28 @@ export function startMockServer({
       return t ? json(res, 200, t) : json(res, 404, { detail: "not_found" });
     }
     if (p === "/api/memory/interests" && m === "GET") return json(res, 200, { interests: db.interests });
+    if (p === "/api/memory/interests/propose" && m === "POST") {
+      const body = await readBody(req);
+      const text = typeof body.text === "string" ? body.text.trim() : "";
+      if (!text) return json(res, 422, { detail: "text is required" });
+      // e2e / screenshots: "mock-fail" is the backend's model-failure answer (HTTP 200), "mock-500" a server error.
+      if (/\bmock-fail\b/i.test(text))
+        return json(res, 200, {
+          changes: [],
+          summary: "Sorry, I couldn't work out those changes just now. Try again in a moment.",
+          error: "model_failed",
+        });
+      if (/\bmock-500\b/i.test(text)) return json(res, 500, { detail: "mock failure" });
+      return json(res, 200, proposeInterestChanges(text, db.interests));
+    }
+    if (p === "/api/memory/interests/apply" && m === "POST") {
+      const body = await readBody(req);
+      const err = validateInterestChanges(body);
+      if (err) return json(res, 422, { detail: err });
+      db.interests = applyInterestChanges(db.interests, body.changes);
+      db.interestChanges.push(...body.changes);
+      return json(res, 200, { interests: db.interests, applied: body.changes });
+    }
     const interest = p.match(/^\/api\/memory\/interests\/(.+)$/);
     if (interest) {
       const id = decodeURIComponent(interest[1]);

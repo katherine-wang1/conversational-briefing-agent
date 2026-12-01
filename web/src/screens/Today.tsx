@@ -4,6 +4,7 @@ import { FeedbackIcon } from "../components/FeedbackSheet";
 import { LiveLog } from "../components/LiveLog";
 import { Orb } from "../components/Orb";
 import { RatingSheet } from "../components/RatingSheet";
+import { StopControl } from "../components/StopControl";
 import { briefSeconds } from "../lib/duration";
 import { cueShown, markCueShown } from "../lib/feedback";
 import { navigate } from "../lib/router";
@@ -141,22 +142,15 @@ export function Today() {
         <Orb ref={orb} hearing={view.hearing} />
         <Companion state={view.state} stage={stage} anchor={orb} />
 
-        <footer className="drive-bottom" data-chrome={view.canResume ? "" : undefined}>
+        <div className="drive-stop">
+          <StopControl placement="drive" />
+        </div>
+
+        <footer className="drive-bottom">
           {status && (
             <p className="drive-status" data-testid="preparing">
               {status}
             </p>
-          )}
-          {view.canResume && (
-            <button
-              className="text-btn"
-              onClick={() => {
-                const seg = s.pendingResume ?? s.interruptedAt?.segment_id;
-                if (seg) conv.resumeBrief(seg, true);
-              }}
-            >
-              Resume the brief
-            </button>
           )}
           {view.hint && <p className="drive-hint">{view.hint}</p>}
           {cue && cue === briefId && s.phase === "open_floor" && (

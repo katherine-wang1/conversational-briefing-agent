@@ -1,7 +1,7 @@
 // REST shapes for TDD §11. These are NOT in app/contracts/ yet; they follow the table columns in
 // TDD §10.2. The mock server (web/mock) implements exactly these. If W-E's API differs, adapt here.
 
-import type { AudioManifest, BriefScript, Interest } from "./brief";
+import type { AudioManifest, BriefScript, Interest, InterestKind } from "./brief";
 import type { CitationSource } from "./session";
 
 export interface Settings {
@@ -141,5 +141,40 @@ export interface FeedbackItem {
 }
 
 export const FEEDBACK_MAX_CHARS = 4000;
+
+// ---- updating interests by talking (docs/feedback/INTERESTS_CONTRACT.md) -----------------------
+
+export type InterestChangeOp = "add" | "remove" | "more" | "less" | "pin" | "unpin";
+
+/** One proposed or applied change. `before`/`after` are weights, filled by the server for display. */
+export interface InterestChange {
+  op: InterestChangeOp;
+  /** The existing interest (every op except add). */
+  interest_id: string | null;
+  /** The user's words for it. */
+  label: string;
+  kind: InterestKind;
+  subtopic?: string | null;
+  entity?: string | null;
+  /** null for a new add. */
+  before: number | null;
+  /** null for remove. */
+  after: number | null;
+}
+
+/** POST /api/memory/interests/propose response. Nothing is saved; `changes` is empty when the
+ * request was unclear (`summary` then asks what to change) or the model failed (HTTP 200 with
+ * `error` set and an apologetic `summary`). Changes go back to apply exactly as returned. */
+export interface InterestProposal {
+  changes: InterestChange[];
+  summary: string;
+  error?: "model_failed" | "model_unavailable" | (string & {}) | null;
+}
+
+/** POST /api/memory/interests/apply response. */
+export interface InterestApplied {
+  interests: Interest[];
+  applied: InterestChange[];
+}
 
 export type { Interest };

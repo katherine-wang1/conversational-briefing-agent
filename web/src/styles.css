@@ -296,7 +296,7 @@ button.secondary {
   position: absolute;
   z-index: 11;
   left: 50%;
-  bottom: calc(var(--bottom) + 96px);
+  bottom: calc(var(--bottom) + 150px);
   transform: translateX(-50%);
   margin: 0;
   max-width: min(86vw, 420px);
@@ -1433,4 +1433,147 @@ details[open] {
   .livelog-close {
     display: none;
   }
+}
+
+/* ---- stop control: pause the brief / stop the answer, then resume --------------------------- */
+.drive-stop {
+  position: absolute;
+  z-index: 13;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom) + 86px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.stop-ctl {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--raised) 82%, transparent);
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 28px -14px rgba(10, 12, 30, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: cue-in 0.4s var(--spring) both;
+  touch-action: manipulation;
+}
+.stop-ctl svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke: none;
+}
+.stop-ctl.resume {
+  background: var(--fg);
+  color: var(--bg);
+}
+/* Top right, level with the back arrow: clear of the brief page's question box and sheet buttons. */
+.stop-ctl.stop-float {
+  position: fixed;
+  z-index: 70; /* above sheets and the live log */
+  top: calc(var(--top) + 10px);
+  right: max(var(--gutter), calc((100vw - 640px) / 2 + var(--gutter)));
+  min-height: 40px;
+  padding: 0 16px 0 13px;
+  font-size: 14px;
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop-ctl {
+    animation: none;
+  }
+}
+
+/* ---- memory: "Tell me what to change" -------------------------------------------------------- */
+.interest-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.interest-edit h2.group {
+  margin: 0;
+}
+.interest-edit-input textarea {
+  min-height: 96px;
+  padding-right: 66px;
+}
+.interest-edit-note {
+  margin: -8px 0 0;
+}
+.interest-edit-summary {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.change {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.change-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.change-op {
+  flex: none;
+  min-width: 58px;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.change.op-remove .change-op,
+.change.op-less .change-op {
+  color: var(--danger);
+}
+.change.op-add .change-op,
+.change.op-more .change-op {
+  color: #2f9a68;
+}
+@media (prefers-color-scheme: dark) {
+  .change.op-add .change-op,
+  .change.op-more .change-op {
+    color: #6fdcb8;
+  }
+}
+.change-label {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.change-weights {
+  padding-left: 68px;
+}
+.change-after {
+  color: var(--fg);
+}
+.change-x {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.change-x svg {
+  width: 18px;
+  height: 18px;
 }
