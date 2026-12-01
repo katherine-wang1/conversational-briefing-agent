@@ -132,6 +132,10 @@ Decisions: D10 licensed full text, D5 note model, D16 free-coverage search provi
 | BR-15 | Story choice: a big launch in the listener's own area (Claude Ship, agents) lost to off-interest stories | open, needs Kate's export | Claude | Kate 2026-11-28 | Kate 2026-11-28 |
 | VO-8 | Thin note when asked for more: search right away instead of offering a bookmark (voice v6); quick-search timeout 3 → 5 s | done 2026-11-28, unverified live | Claude | Claude Ship had no detail ready | Kate 2026-11-28 |
 | APP-8 | Speech-to-text quality: server transcription with today's story names as hints (browser recognition can't take hints) | open | Claude | "Claude Ship" heard as "clawed ship" | Kate 2026-11-28 |
+| ARCH-1 | Stop losing sentences after they're written: claim-check and repair whole stories (never drop a lone sentence), decide voice narration by the next streamed event instead of patterns, retry refused TTS sentences with context instead of skipping. Full design: `docs/design/dropped-sentences.md` | planned; after Kate's test and the merge to main | Claude | Kate hears gaps (a dangling "she", cut answers) | Kate 2026-12-01 |
+| VO-9 | Code check that the agent never claims an action (saved, added, bookmarked) without the tool call; bookmarks stay automatic (no confirmation) but are always announced | deferred | Claude | Live run: "I've saved MemoraX…" with no tool call | live 2026-12-01 |
+| VO-10 | Background search mid-conversation: start follow-up research from the voice session, deliver at the next pause (spoken one-liner + "answer ready" chip), else into the next brief | deferred, after this round | Claude | Kate asked to search "in the background" | Kate 2026-12-01 |
+| EV-14 | Live voice regression suite: scripted conversations against the real model with automatic checks (~$0.10/run), run after prompt changes | deferred | Claude | Bugs found only in manual live runs | live 2026-12-01 |
 | BR-9 | Run follow-up research live once (unit tests only so far) | open | Claude | Bookmarked asks (MEM) depend on it | T1.7 |
 
 Decisions: D11 background knowledge, D12 "outside your usual" slot, D13 brief length and story count.
@@ -300,6 +304,15 @@ How it works today (checked 2026-11-27, see the end of this file) and what to fi
 - Speech-to-text mis-transcribed ("Claude Ship" as "clog shit", "clawed ship"), though the agent understood.
 - The Claude Ship story should have been front and centre over other brief stories (a choice problem),
   and when asked for more, the voice had no detail ready (a detail problem).
+
+
+**2026-12-01, on her local run and the live tests**
+- Overall good; the Ergo comparison took too long to get to; searches were fast but didn't find what she
+  meant; she liked the story count and that it kept finding interesting things.
+- Wants to stop the brief/talking anywhere (built), update interests by talking (built), feedback by
+  voice/button (built).
+- Keep OpenRouter only (no OpenAI key, no dedicated TTS). Bookmarks without asking.
+- Dropped sentences: log the architecture change (ARCH-1) and do it after testing and merging this branch.
 
 ---
 
