@@ -443,7 +443,9 @@ def _apply_op(
 
     if op.signal == "not_reached":
         return interests, note("ignored", "not_reached never changes memory")
-    cur = find_interest(interests, op.label, op.entity)
+    # An explicit add matches by label only (see edit._resolve): an entity match would hijack a different
+    # interest about the same company.
+    cur = find_interest(interests, op.label, None if op.op == "add" else op.entity)
     idx = interests.index(cur) if cur else -1
 
     def put(new: Interest) -> list[Interest]:

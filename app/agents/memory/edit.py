@@ -80,7 +80,9 @@ def _resolve(interests: list[Interest], ch: InterestChange) -> Interest | None:
         if hit is not None:
             return hit
     if ch.label.strip() or ch.entity:
-        return find_interest(interests, ch.label, ch.entity)
+        # An add names something new: match only an interest with the same label. Matching by entity
+        # turned "add Anthropic" into the existing "Claude Ship" (entity Anthropic) (2026-12-01).
+        return find_interest(interests, ch.label, None if ch.op == "add" else ch.entity)
     return None
 
 
@@ -270,7 +272,7 @@ def normalise_proposal(
         if p.interest_id in ids:
             cur = next(i for i in memory.interests if i.id == p.interest_id)
         elif label:
-            cur = find_interest(memory.interests, label, p.entity)
+            cur = find_interest(memory.interests, label, None if p.op == "add" else p.entity)
         op = "add" if (cur is None and p.op == "more") else p.op
         if cur is None and (op not in CREATING_OPS or not label):
             continue

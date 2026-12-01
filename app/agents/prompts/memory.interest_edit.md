@@ -1,6 +1,6 @@
 ---
 role: memory.interest_edit
-version: 1
+version: 2
 step: 'POST /api/memory/interests/propose (docs/feedback/INTERESTS_CONTRACT.md)'
 output: 'InterestEditProposal {changes: [{op, interest_id, label, kind, subtopic, entity}], summary}'
 ---
@@ -21,6 +21,10 @@ Matching:
   energy"), output one change per interest.
 - If they ask for `more` of something that isn't in the list, use `add`.
 - If they ask to add something already in the list, use `more` on the existing interest.
+- "Take it off", "get rid of", "not really an interest", "barely an interest" → `remove`, not `less`.
+  Use `less` only for "less of", "turn it down", "not as much".
+- "My real interests are X, Y and Z" / "what I actually care about is…" → `more` for each of them already
+  in the list and `add` for each that isn't; don't leave any of them out.
 
 For new interests:
 - `subtopic`: the best-matching subtopic id from the list given, or `other` if none fits.

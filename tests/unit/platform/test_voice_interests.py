@@ -153,3 +153,17 @@ async def test_update_interests_rejects_bad_arguments():
     tool_msg = next(m for m in model.requests[1].messages if m.role == "tool")
     assert tool_msg.content.startswith("<tool_error>")
     assert h.store.interests == INTERESTS
+
+
+def test_prompt_reads_interest_requests_by_intent():
+    """Kate's 2026-12-01 session: "take it off altogether" was applied as less, a named real interest was
+    left unchanged, and a 0.5 add was called "high priority" (voice.turn v10)."""
+    text, version = voice_prompt()
+    assert int(version) >= 10
+    for rule in (
+        '"barely an interest,\n    take it off altogether" → remove (not less)',
+        '"My real interests are X, Y and Z"',
+        "Don't leave one of them out or unchanged",
+        'never as a priority level the list doesn\'t state ("at high priority")',
+    ):
+        assert rule in text, rule

@@ -256,3 +256,47 @@ async def test_update_after_session_keeps_the_voice_edit_and_passes_suppressions
     assert by_label(new, "Enterprise AI startups").weight == pytest.approx(0.5)  # not 0.8
     assert by_label(new, "Robotics") is None
     assert any(c.action == "suppressed" for c in report.changes)
+
+
+def test_add_with_an_entity_does_not_hijack_an_interest_about_that_company():
+    """2026-12-01: "add Anthropic and OpenAI" became add Claude Ship (entity Anthropic) and re-added the
+    OpenAI vs Apple dispute (entity OpenAI)."""
+    from datetime import UTC, date, datetime
+
+    from app.agents.memory.config import memory_config
+    from app.agents.memory.edit import InterestEditProposal, normalise_proposal
+    from app.contracts.memory import Interest, MemorySnapshot
+
+    def it(i, label, entity, w):
+        return Interest(
+            id=i,
+            label=label,
+            subtopic="other",
+            entity=entity,
+            kind="entity",
+            weight=w,
+            confidence=0.5,
+            source="implicit",
+        )
+
+    mem = MemorySnapshot(
+        user_id="u",
+        as_of=date(2026, 12, 1),
+        interests=[
+            it("i_ship", "Claude Ship", "Anthropic", 0.07),
+            it("i_dispute", "OpenAI vs Apple dispute", "OpenAI", 0.19),
+        ],
+        delivery=[],
+    )
+    prop = InterestEditProposal.model_validate(
+        {
+            "changes": [
+                {"op": "add", "label": "Anthropic", "kind": "entity", "entity": "Anthropic"},
+                {"op": "less", "label": "the Apple thing", "kind": "entity", "entity": "OpenAI"},
+            ],
+            "summary": "s",
+        }
+    )
+    out = normalise_proposal(prop, mem, now=datetime.now(UTC), cfg=memory_config())
+    assert out[0].op == "add" and out[0].interest_id is None and out[0].label == "Anthropic"
+    assert out[1].op == "less" and out[1].interest_id == "i_dispute"  # changes still match by entity

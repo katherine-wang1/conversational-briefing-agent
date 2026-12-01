@@ -136,6 +136,8 @@ Decisions: D10 licensed full text, D5 note model, D16 free-coverage search provi
 | VO-9 | Code check that the agent never claims an action (saved, added, bookmarked) without the tool call; bookmarks stay automatic (no confirmation) but are always announced | deferred | Claude | Live run: "I've saved MemoraX…" with no tool call | live 2026-12-01 |
 | VO-10 | Background search mid-conversation: start follow-up research from the voice session, deliver at the next pause (spoken one-liner + "answer ready" chip), else into the next brief | deferred, after this round | Claude | Kate asked to search "in the background" | Kate 2026-12-01 |
 | EV-14 | Live voice regression suite: scripted conversations against the real model with automatic checks (~$0.10/run), run after prompt changes | deferred | Claude | Bugs found only in manual live runs | live 2026-12-01 |
+| VO-11 | Conversation-aware resume: track exactly where the brief is (sentence and position) on every pause, stop or interrupt, and resume from that spot; after an interruption, hold the brief while the conversation goes on and resume only when the exchange is clearly over (no open question from the agent, the listener says "go on" / stays quiet for a while). A bare "yes/sure/no" always answers the agent's last question, wherever the brief is | backlog, next PR | Claude | Kate 2026-12-01: an answer ended with "want me to search…?", the brief auto-resumed at once, her "Sure" landed as an interruption of the China robot story ("you cut in just as the brief reached the point about parts"; `docs/feedback/2026-12-01-run2/conversation.txt`) | Kate 2026-12-01 |
+| APP-9 | Longer end-of-speech gap for speech-to-text: Kate pauses while thinking and gets cut off ("Um I'm curious on" was sent mid-thought). Lengthen the silence the endpointer/browser STT waits for (`web/src/audio/endpointer.ts`, `browserStt.ts`), possibly adaptive (longer after filler words like "um"); test live | backlog, next PR | Claude | Kate 2026-12-01 run 2 | Kate 2026-12-01 |
 | BR-9 | Run follow-up research live once (unit tests only so far) | open | Claude | Bookmarked asks (MEM) depend on it | T1.7 |
 
 Decisions: D11 background knowledge, D12 "outside your usual" slot, D13 brief length and story count.
@@ -313,6 +315,14 @@ How it works today (checked 2026-11-27, see the end of this file) and what to fi
   voice/button (built).
 - Keep OpenRouter only (no OpenAI key, no dedicated TTS). Bookmarks without asking.
 - Dropped sentences: log the architecture change (ARCH-1) and do it after testing and merging this branch.
+
+
+**2026-12-01, on run 2 (after the voice and interest fixes)**
+- The Ergo comparison and "what are my interests?" now work; interest edits by voice mostly right.
+- Backlog for the next PR: conversation-aware resume (VO-11), a longer speech-to-text pause (APP-9), and
+  the dropped-sentences redesign (ARCH-1).
+- The 64 rejected WebSocket reconnects in the log came from closing the laptop with the app running:
+  ignore.
 
 ---
 
