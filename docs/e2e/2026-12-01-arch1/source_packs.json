@@ -1,0 +1,1593 @@
+[
+ {
+  "story_ref": "ai-a8c2eec1a36c",
+  "headline": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'",
+  "facts": [
+   {
+    "text": "Jensen Huang says he does not believe he gave sensitive or confidential Nvidia information to Alice Huang.",
+    "passage_ids": [
+     "13593b82778af4907725b612d67c6538:171-292"
+    ]
+   },
+   {
+    "text": "Huang says he did not believe Alice Huang was a Chinese intelligence asset or spy and never received a defensive intelligence briefing about her from the US government.",
+    "passage_ids": [
+     "13593b82778af4907725b612d67c6538:703-887"
+    ]
+   },
+   {
+    "text": "Alice Huang is a former executive at Nvidia's Singapore-based customer Megaspeed and is alleged to have worked with Chinese intelligence.",
+    "passage_ids": [
+     "13593b82778af4907725b612d67c6538:920-1100"
+    ]
+   },
+   {
+    "text": "China has rejected allegations of a spying operation targeting Jensen Huang, calling them groundless speculation.",
+    "passage_ids": [
+     "13593b82778af4907725b612d67c6538:1101-1223"
+    ]
+   },
+   {
+    "text": "Huang says Nvidia has not knowingly sold restricted chips to customers diverting them to China.",
+    "passage_ids": [
+     "13593b82778af4907725b612d67c6538:1224-1370"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "13593b82778af4907725b612d67c6538:171-292",
+    "doc_id": "13593b82778af4907725b612d67c6538",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "I do not believe that I ever provided sensitive or confidential information about Nvidia or anything else to Alice Huang,",
+    "char_start": 171,
+    "char_end": 292,
+    "kind": null
+   },
+   {
+    "passage_id": "13593b82778af4907725b612d67c6538:703-887",
+    "doc_id": "13593b82778af4907725b612d67c6538",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "I did not believe she [Alice Huang] was a Chinese intelligence asset or a spy, and I never received what is known as a defensive intelligence briefing about her from the US government,",
+    "char_start": 703,
+    "char_end": 887,
+    "kind": null
+   },
+   {
+    "passage_id": "13593b82778af4907725b612d67c6538:920-1100",
+    "doc_id": "13593b82778af4907725b612d67c6538",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Alice Huang, who is not related to Jensen Huang, is a former executive at Nvidia's Singapore-based customer Megaspeed and is alleged to have been working with Chinese intelligence.",
+    "char_start": 920,
+    "char_end": 1100,
+    "kind": null
+   },
+   {
+    "passage_id": "13593b82778af4907725b612d67c6538:1101-1223",
+    "doc_id": "13593b82778af4907725b612d67c6538",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "China has rejected allegations of a spying operation targeting Jensen Huang, describing these as \"groundless speculation\".",
+    "char_start": 1101,
+    "char_end": 1223,
+    "kind": null
+   },
+   {
+    "passage_id": "13593b82778af4907725b612d67c6538:1224-1370",
+    "doc_id": "13593b82778af4907725b612d67c6538",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Huang said it was his belief that \"Nvidia has not sold restricted chips to any customer it believed was diverting or would divert chips to China\".",
+    "char_start": 1224,
+    "char_end": 1370,
+    "kind": null
+   },
+   {
+    "passage_id": "13593b82778af4907725b612d67c6538:1650-1754",
+    "doc_id": "13593b82778af4907725b612d67c6538",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "I was unfaithful to my wife. My actions hurt her, our children, and our families. I hope they will heal,",
+    "char_start": 1650,
+    "char_end": 1754,
+    "kind": null
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f0",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Nvidia CEO Jensen Huang said he does not believe he ever provided sensitive or confidential information about Nvidia to Alice Huang.",
+    "char_start": 0,
+    "char_end": 132,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f1",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+    "source": "techcrunch.com",
+    "published_at": null,
+    "text": "Huang said he did not believe Alice Huang was a Chinese intelligence asset or spy, and never received a defensive intelligence briefing about her from the US government.",
+    "char_start": 0,
+    "char_end": 169,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f2",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Huang testified at a closed-door hearing with lawmakers on Capitol Hill, facing questions from two House congressional committees about Nvidia chips possibly reaching China.",
+    "char_start": 0,
+    "char_end": 173,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f3",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "In his prepared statement, Huang said he made serious mistakes in his personal life, including being unfaithful to his wife.",
+    "char_start": 0,
+    "char_end": 124,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f4",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+    "source": "techcrunch.com",
+    "published_at": null,
+    "text": "Huang said Nvidia has complied with all applicable export control and national security laws and has not sold restricted chips to any customer it believed would divert them to China.",
+    "char_start": 0,
+    "char_end": 182,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f5",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Huang said he believed Megaspeed did not divert chips to China, to the best of his knowledge.",
+    "char_start": 0,
+    "char_end": 93,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f6",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Alice Huang, who is not related to Jensen Huang, is a former executive at Singapore-based Megaspeed, a customer of Nvidia, and is alleged to have worked with Chinese intelligence.",
+    "char_start": 0,
+    "char_end": 179,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:f7",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+    "source": "theverge.com",
+    "published_at": null,
+    "text": "Nvidia's board reinstated Huang as CEO on November 23 after receiving input from senior levels of the US government and determining his return did not pose a national security risk.",
+    "char_start": 0,
+    "char_end": 181,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-a8c2eec1a36c:ctx",
+    "doc_id": "note:ai-a8c2eec1a36c",
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "source": "background",
+    "published_at": null,
+    "text": "Nvidia is a major American chipmaker whose advanced AI chips are in high demand worldwide. US export controls restrict which advanced chips can be sold to China and to firms that might divert them there. A defensive intelligence briefing is a warning given by government to people who may be targeted by foreign spies. The hearing concerns whether Nvidia's advanced chips reached China despite US restrictions, a national security question. Nvidia's leadership, investors and US policymakers are all affected by the outcome.",
+    "char_start": 0,
+    "char_end": 524,
+    "kind": "note_context"
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "standard"
+ },
+ {
+  "story_ref": "ai-85afdf18eab1",
+  "headline": "Amazon releases Ergo, its first open-weight 1.1T-parameter MoE model, at re:Invent",
+  "facts": [
+   {
+    "text": "Amazon Ergo is an agentic reasoning model designed for real-world work.",
+    "passage_ids": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:0-91"
+    ]
+   },
+   {
+    "text": "Ergo is released as a fully open-weights model.",
+    "passage_ids": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:242-312"
+    ]
+   },
+   {
+    "text": "Ergo ranks first among U.S. open-weights models on all seven coding benchmarks Amazon reports.",
+    "passage_ids": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:701-862"
+    ]
+   },
+   {
+    "text": "On Amazon's held-out real-world tasks, Ergo outperforms every open-weights model tested and the previous-generation proprietary models GPT-5.5 and Opus 4.8.",
+    "passage_ids": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:1174-1328"
+    ]
+   },
+   {
+    "text": "Ergo runs at over 400 output tokens per second on Amazon Bedrock and costs $1 per million input tokens and $3 per million output tokens.",
+    "passage_ids": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:2468-2754"
+    ]
+   },
+   {
+    "text": "Ergo reaches 2,200 output tokens per second in turbo mode on Trainium3 paired with Trainium3SR, which is in limited preview with pricing to be announced later.",
+    "passage_ids": [
+     "dcd9c52ade1fb48be712c97bc1fd833e:3001-3208"
+    ]
+   },
+   {
+    "text": "Amazon announced Ergo, its first internally developed open-weight AI model, on a Tuesday.",
+    "passage_ids": [
+     "26b6a1d268d925a2be1a2bd388b35329:0-225"
+    ]
+   },
+   {
+    "text": "Ergo is a 1.1 trillion-parameter model designed for long-horizon tasks and suited to AI agents.",
+    "passage_ids": [
+     "26b6a1d268d925a2be1a2bd388b35329:0-225"
+    ]
+   },
+   {
+    "text": "Ergo can be run on an enterprise's own infrastructure or served via SGLang and vLLM.",
+    "passage_ids": [
+     "26b6a1d268d925a2be1a2bd388b35329:226-423"
+    ]
+   },
+   {
+    "text": "Ergo generates more than 400 output tokens per second through Amazon Bedrock on AWS's Trainium3 chip.",
+    "passage_ids": [
+     "26b6a1d268d925a2be1a2bd388b35329:687-840"
+    ]
+   },
+   {
+    "text": "Amazon designed Ergo to give enterprises a U.S.-made model that lets them protect their prompts and data, known as context exhaust.",
+    "passage_ids": [
+     "26b6a1d268d925a2be1a2bd388b35329:1808-2008"
+    ]
+   },
+   {
+    "text": "AWS believes a high-performance open-weight model from the cloud provider addresses customers' needs for prompt privacy and cost control.",
+    "passage_ids": [
+     "26b6a1d268d925a2be1a2bd388b35329:3104-3208"
+    ]
+   },
+   {
+    "text": "Amazon released Ergo, which it says is one of the world's most capable open-weight AI models to date.",
+    "passage_ids": [
+     "a0f5bce6d3b1dd43b4f2d701e8415d4a:0-231"
+    ]
+   },
+   {
+    "text": "Amazon claims Ergo is at the open-weight frontier for agentic coding work, though it lags the best closed models from Anthropic and OpenAI.",
+    "passage_ids": [
+     "a0f5bce6d3b1dd43b4f2d701e8415d4a:494-717"
+    ]
+   },
+   {
+    "text": "Amazon says Ergo is 10 percent cheaper to run than Kimi K3.1 Pro and costs a tenth of Claude Opus 5.5 on a public coding benchmark.",
+    "passage_ids": [
+     "a0f5bce6d3b1dd43b4f2d701e8415d4a:1735-1983"
+    ]
+   },
+   {
+    "text": "Ergo has 1.1 trillion parameters and uses a mixture-of-experts architecture, activating 55 billion parameters when running.",
+    "passage_ids": [
+     "a0f5bce6d3b1dd43b4f2d701e8415d4a:2613-3019"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "dcd9c52ade1fb48be712c97bc1fd833e:0-91",
+    "doc_id": "dcd9c52ade1fb48be712c97bc1fd833e",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Today we are introducing Amazon Ergo, an agentic reasoning model built for real-world work.",
+    "char_start": 0,
+    "char_end": 91,
+    "kind": null
+   },
+   {
+    "passage_id": "dcd9c52ade1fb48be712c97bc1fd833e:242-312",
+    "doc_id": "dcd9c52ade1fb48be712c97bc1fd833e",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "We\u2019re also excited to be releasing Ergo as a fully open-weights model.",
+    "char_start": 242,
+    "char_end": 312,
+    "kind": null
+   },
+   {
+    "passage_id": "dcd9c52ade1fb48be712c97bc1fd833e:701-862",
+    "doc_id": "dcd9c52ade1fb48be712c97bc1fd833e",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "It ranks first among U.S. open-weights models on all seven coding benchmarks we report, and first or second among all the open-weights models we compare against.",
+    "char_start": 701,
+    "char_end": 862,
+    "kind": null
+   },
+   {
+    "passage_id": "dcd9c52ade1fb48be712c97bc1fd833e:1174-1328",
+    "doc_id": "dcd9c52ade1fb48be712c97bc1fd833e",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "On this held-out set, Ergo outperforms every open-weights model we tested, as well as the previous generation of proprietary models, GPT-5.5 and Opus 4.8.",
+    "char_start": 1174,
+    "char_end": 1328,
+    "kind": null
+   },
+   {
+    "passage_id": "dcd9c52ade1fb48be712c97bc1fd833e:2468-2754",
+    "doc_id": "dcd9c52ade1fb48be712c97bc1fd833e",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Ergo runs at over 400 output tokens per second on Amazon Bedrock, where it is served on AWS Trainium3. That\u2019s more than twice as fast as comparable models. It costs $1 per million input tokens and $3 per million output tokens, a fraction of the cost of models with similar capabilities.",
+    "char_start": 2468,
+    "char_end": 2754,
+    "kind": null
+   },
+   {
+    "passage_id": "dcd9c52ade1fb48be712c97bc1fd833e:3001-3208",
+    "doc_id": "dcd9c52ade1fb48be712c97bc1fd833e",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Running on both chips, Ergo reaches 2,200 output tokens per second, nearly 5x its already industry-leading standard speed. Turbo mode is available in limited preview, and its pricing will be announced later.",
+    "char_start": 3001,
+    "char_end": 3208,
+    "kind": null
+   },
+   {
+    "passage_id": "26b6a1d268d925a2be1a2bd388b35329:0-225",
+    "doc_id": "26b6a1d268d925a2be1a2bd388b35329",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "source": "techcrunch.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Amazon on Tuesday announced Ergo, its first internally developed open-weight AI model. Ergo is a 1.1 trillion-parameter model specifically designed for long-horizon tasks, making it particularly suited for use with AI agents.",
+    "char_start": 0,
+    "char_end": 225,
+    "kind": null
+   },
+   {
+    "passage_id": "26b6a1d268d925a2be1a2bd388b35329:226-423",
+    "doc_id": "26b6a1d268d925a2be1a2bd388b35329",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "source": "techcrunch.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "As an open-weight model, Ergo can be downloaded and run on an enterprise\u2019s own infrastructure or served via SGLang and vLLM, the most popular tools for running open-weight models, the company said.",
+    "char_start": 226,
+    "char_end": 423,
+    "kind": null
+   },
+   {
+    "passage_id": "26b6a1d268d925a2be1a2bd388b35329:687-840",
+    "doc_id": "26b6a1d268d925a2be1a2bd388b35329",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "source": "techcrunch.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Ergo generates more than 400 output tokens per second when served up through AWS\u2019s AI service, Amazon Bedrock, and run on AWS\u2019s homegrown Trainium3 chip.",
+    "char_start": 687,
+    "char_end": 840,
+    "kind": null
+   },
+   {
+    "passage_id": "26b6a1d268d925a2be1a2bd388b35329:1808-2008",
+    "doc_id": "26b6a1d268d925a2be1a2bd388b35329",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "source": "techcrunch.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "More importantly, Amazon designed its first open-weight model to address the need for a U.S.-made model that allows enterprises to protect their prompts and data, otherwise known as \u201ccontext exhaust.\u201d",
+    "char_start": 1808,
+    "char_end": 2008,
+    "kind": null
+   },
+   {
+    "passage_id": "26b6a1d268d925a2be1a2bd388b35329:3104-3208",
+    "doc_id": "26b6a1d268d925a2be1a2bd388b35329",
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "source": "techcrunch.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "AWS believes a high-performance open-weight model from the cloud provider addresses both of those needs.",
+    "char_start": 3104,
+    "char_end": 3208,
+    "kind": null
+   },
+   {
+    "passage_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a:0-231",
+    "doc_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a",
+    "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+    "source": "wired.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Amazon today released what it claims is one of the world\u2019s most capable open-weight AI models to date, good enough to rival Chinese competitors\u2014and provide a powerful stateside alternative to OpenAI\u2019s and Anthropic\u2019s closed models.",
+    "char_start": 0,
+    "char_end": 231,
+    "kind": null
+   },
+   {
+    "passage_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a:494-717",
+    "doc_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a",
+    "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+    "source": "wired.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Like other open models, Ergo lags behind the best closed models from Anthropic and OpenAI. But Amazon claims its own private benchmarks put Ergo at the open-weight frontier when it comes to doing useful agentic coding work.",
+    "char_start": 494,
+    "char_end": 717,
+    "kind": null
+   },
+   {
+    "passage_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a:718-931",
+    "doc_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a",
+    "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+    "source": "wired.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "\u201cWe think this is the most capable open-weight model on day one,\u201d Peter DeSantis, the executive leading Amazon\u2019s AI efforts, told WIRED ahead of the announcement at Re:Invent, a company event in Las Vegas Tuesday.",
+    "char_start": 718,
+    "char_end": 931,
+    "kind": null
+   },
+   {
+    "passage_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a:1735-1983",
+    "doc_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a",
+    "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+    "source": "wired.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "On one public benchmark that scores a model\u2019s ability to write code, Amazon says Ergo is 10 percent cheaper to run than Kimi K3.1 Pro and costs a tenth of Claude Opus 5.5. Amazon says it is 1.5 times faster than Kimi and 3.5 times faster than Opus.",
+    "char_start": 1735,
+    "char_end": 1983,
+    "kind": null
+   },
+   {
+    "passage_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a:2613-3019",
+    "doc_id": "a0f5bce6d3b1dd43b4f2d701e8415d4a",
+    "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+    "source": "wired.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Ergo has 1.1 trillion parameters, similar to the best Chinese open-weight models, which also means it requires specialized hardware to run. Like other frontier open models, Ergo uses what\u2019s known as a mixture-of-experts architecture, meaning prompts can be routed to sub-networks with specialized expertise. Ergo is designed to activate only 55 billion of its parameters when running to improve efficiency.",
+    "char_start": 2613,
+    "char_end": 3019,
+    "kind": null
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f0",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Amazon introduced Ergo, an agentic reasoning model built for real-world work, and is releasing it as a fully open-weights model.",
+    "char_start": 0,
+    "char_end": 128,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f1",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Ergo is a 1.1 trillion-parameter mixture-of-experts model that uses about 55 billion parameters for each token.",
+    "char_start": 0,
+    "char_end": 111,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f2",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Amazon says Ergo ranks first among U.S. open-weights models on all seven coding benchmarks it reports.",
+    "char_start": 0,
+    "char_end": 102,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f3",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Ergo is priced at $1 per million input tokens and $3 per million output tokens, according to AWS chief AI and technology officer Matt Wood.",
+    "char_start": 0,
+    "char_end": 139,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f4",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Ergo runs at over 400 output tokens per second on Amazon Bedrock, served on AWS Trainium3 chips, according to Amazon.",
+    "char_start": 0,
+    "char_end": 117,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f5",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Amazon says a Trainium3SR turbo mode reaches 2,200 output tokens per second and is available in limited preview.",
+    "char_start": 0,
+    "char_end": 112,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f6",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Amazon says Ergo outperforms every open-weights model it tested on its held-out set of real-world tasks drawn from across Amazon's businesses.",
+    "char_start": 0,
+    "char_end": 142,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:f7",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "aboutamazon.com",
+    "published_at": null,
+    "text": "Amazon says Ergo can carry out long, multi-step tasks autonomously, exploring problems, verifying its work and stopping once a task is complete.",
+    "char_start": 0,
+    "char_end": 144,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-85afdf18eab1:ctx",
+    "doc_id": "note:ai-85afdf18eab1",
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "source": "background",
+    "published_at": null,
+    "text": "Ergo is a large language model, a type of AI system that generates text and code. A mixture-of-experts model activates only a small part of its network for each token, which lowers the compute needed per response. Open-weight models publish their trained parameters so customers can run them on their own hardware or customize them. Enterprises that want to keep prompts and data out of proprietary model providers' hands, and cloud customers weighing cost and speed for AI agents, could use Ergo as an alternative. Amazon positions it as a U.S.-made option against Chinese open models.",
+    "char_start": 0,
+    "char_end": 586,
+    "kind": "note_context"
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "deep"
+ },
+ {
+  "story_ref": "u:8d3ef0c904ee",
+  "headline": "Federal Register :: SMR, LLC; Palisades SMR, LLC; Pioneer Units 1 and 2; Receipt of Construction Permit Application",
+  "facts": [
+   {
+    "text": "The page says the request was flagged as potentially automated and asks a human user to complete a CAPTCHA and click \"Request Access\".",
+    "passage_ids": [
+     "4fa4915d607f6bde0d8c0249c367e298:287-461"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "4fa4915d607f6bde0d8c0249c367e298:287-461",
+    "doc_id": "4fa4915d607f6bde0d8c0249c367e298",
+    "url": "https://www.federalregister.gov/documents/2026/12/01/2026-24350/smr-llc-palisades-smr-llc-pioneer-units-1-and-2-receipt-of-construction-permit-application",
+    "source": "federalregister.gov",
+    "published_at": null,
+    "text": "Your request has been flagged as potentially automated. If you are human user receiving this message, please complete the CAPTCHA (bot test) below and click \"Request Access\".",
+    "char_start": 287,
+    "char_end": 461,
+    "kind": null
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "deep"
+ },
+ {
+  "story_ref": "u:b0e779fcb3d6",
+  "headline": "Building a Model Card for Sovereign, Measurable AI Memory",
+  "facts": [
+   {
+    "text": "Mozilla argues that AI agent memory should be sovereign, living with the user, who can choose what an agent may release on their behalf.",
+    "passage_ids": [
+     "932df804dffe9b4ae6895113a68b5425:317-487"
+    ]
+   },
+   {
+    "text": "Mozilla, in partnership with Mila, argues that memory systems should be measurable and comparable.",
+    "passage_ids": [
+     "932df804dffe9b4ae6895113a68b5425:488-606"
+    ]
+   },
+   {
+    "text": "Memory systems lack an equivalent to model cards and dataset cards, making them hard to evaluate.",
+    "passage_ids": [
+     "932df804dffe9b4ae6895113a68b5425:1096-1253",
+     "932df804dffe9b4ae6895113a68b5425:1448-1683"
+    ]
+   },
+   {
+    "text": "Mozilla is building the Agent Memory System Card (AMS Card), a structured documentation template for memory systems covering what they remember, intended use, performance evidence, user controls, and privacy boundaries.",
+    "passage_ids": [
+     "932df804dffe9b4ae6895113a68b5425:1950-2393"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "932df804dffe9b4ae6895113a68b5425:317-487",
+    "doc_id": "932df804dffe9b4ae6895113a68b5425",
+    "url": "https://blog.mozilla.org/en/mozilla/ams-card-template",
+    "source": "blog.mozilla.org",
+    "published_at": "2026-11-30T00:00:00Z",
+    "text": "At Mozilla, we think this memory should be sovereign. It should live with you, and you should be able to choose what any given agent is allowed to release on your behalf.",
+    "char_start": 317,
+    "char_end": 487,
+    "kind": null
+   },
+   {
+    "passage_id": "932df804dffe9b4ae6895113a68b5425:488-606",
+    "doc_id": "932df804dffe9b4ae6895113a68b5425",
+    "url": "https://blog.mozilla.org/en/mozilla/ams-card-template",
+    "source": "blog.mozilla.org",
+    "published_at": "2026-11-30T00:00:00Z",
+    "text": "We also think memory should be measurable. You should be able to compare memory systems the same way you compare cars.",
+    "char_start": 488,
+    "char_end": 606,
+    "kind": null
+   },
+   {
+    "passage_id": "932df804dffe9b4ae6895113a68b5425:1096-1253",
+    "doc_id": "932df804dffe9b4ae6895113a68b5425",
+    "url": "https://blog.mozilla.org/en/mozilla/ams-card-template",
+    "source": "blog.mozilla.org",
+    "published_at": "2026-11-30T00:00:00Z",
+    "text": "Model cards helped people understand what a machine learning model was for and how it failed. Dataset cards did the same thing for training and testing data.",
+    "char_start": 1096,
+    "char_end": 1253,
+    "kind": null
+   },
+   {
+    "passage_id": "932df804dffe9b4ae6895113a68b5425:1448-1683",
+    "doc_id": "932df804dffe9b4ae6895113a68b5425",
+    "url": "https://blog.mozilla.org/en/mozilla/ams-card-template",
+    "source": "blog.mozilla.org",
+    "published_at": "2026-11-30T00:00:00Z",
+    "text": "The problem is that memory systems are hard to evaluate. The information that users need to make informed decisions about agent memory is scattered across heterogeneous documentation and marketing material, when it is available at all.",
+    "char_start": 1448,
+    "char_end": 1683,
+    "kind": null
+   },
+   {
+    "passage_id": "932df804dffe9b4ae6895113a68b5425:1950-2393",
+    "doc_id": "932df804dffe9b4ae6895113a68b5425",
+    "url": "https://blog.mozilla.org/en/mozilla/ams-card-template",
+    "source": "blog.mozilla.org",
+    "published_at": "2026-11-30T00:00:00Z",
+    "text": "The Agent Memory System Card (AMS Card) is a long-form, structured documentation template for memory systems. It helps people making decisions about a memory system find answers to the questions that matter: what it remembers and how it works; its intended use and limitations; the evidence for its performance; the controls people have over their data; the privacy and contextual boundaries it enforces; and how it is maintained and governed.",
+    "char_start": 1950,
+    "char_end": 2393,
+    "kind": null
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "deep"
+ },
+ {
+  "story_ref": "ai-81b1c6ed0d72",
+  "headline": "Anthropic publishes lattice cryptography papers showing theoretical weakness in post-quantum encryption, sparking panic",
+  "facts": [
+   {
+    "text": "The paper describes a wildly theoretical attack against MLWE, the basis of the PQC standards ML-KEM and ML-DSA.",
+    "passage_ids": [
+     "6ee8995c8d9519897faf829e3066bea6:622-839"
+    ]
+   },
+   {
+    "text": "Early social media and headlines suggested the paper would reveal a practical method for defeating current cryptography, which the published paper did not do.",
+    "passage_ids": [
+     "6ee8995c8d9519897faf829e3066bea6:0-199"
+    ]
+   },
+   {
+    "text": "Against ML-DSA and the smallest ML-KEM parameter sets, the attack's requirements are highly impractical.",
+    "passage_ids": [
+     "6ee8995c8d9519897faf829e3066bea6:1300-1545"
+    ]
+   },
+   {
+    "text": "A Google PQC expert said the attack is far slower than simply brute-forcing every possible private key given infinite compute and time.",
+    "passage_ids": [
+     "6ee8995c8d9519897faf829e3066bea6:1779-2168"
+    ]
+   },
+   {
+    "text": "Anthropic says its latest model found potential flaws in some of the world's most sophisticated encryption technology.",
+    "passage_ids": [
+     "d232f8f51819433aab8b70a6924bb59a:12-147"
+    ]
+   },
+   {
+    "text": "Anthropic says the breakthrough poses no practical threat to today's security systems but lowers its long-term confidence in lattice-based encryption.",
+    "passage_ids": [
+     "d232f8f51819433aab8b70a6924bb59a:148-340",
+     "d232f8f51819433aab8b70a6924bb59a:1917-2122"
+    ]
+   },
+   {
+    "text": "Anthropic tested whether the finding could be extended to threaten widely deployed security schemes and concluded it could not.",
+    "passage_ids": [
+     "d232f8f51819433aab8b70a6924bb59a:1788-1916"
+    ]
+   },
+   {
+    "text": "Anthropic shared the results with the US government and said the exercise was performed by an unreleased Claude model.",
+    "passage_ids": [
+     "d232f8f51819433aab8b70a6924bb59a:2123-2247"
+    ]
+   },
+   {
+    "text": "Anthropic published new breakthroughs in lattice cryptography with potential implications for post-quantum security.",
+    "passage_ids": [
+     "29fbcb43cdc4fbe2d715f02802f24940:0-180"
+    ]
+   },
+   {
+    "text": "Anthropic's algorithm can solve some math problems underpinning ML-KEM and ML-DSA faster than previously known methods, but only for very large key sizes.",
+    "passage_ids": [
+     "29fbcb43cdc4fbe2d715f02802f24940:1351-1793"
+    ]
+   },
+   {
+    "text": "Anthropic says the results have no practical, real-world consequences for today's security systems.",
+    "passage_ids": [
+     "29fbcb43cdc4fbe2d715f02802f24940:1351-1793"
+    ]
+   },
+   {
+    "text": "Anthropic still believes ML-KEM and ML-DSA are among the strongest public key algorithms available.",
+    "passage_ids": [
+     "29fbcb43cdc4fbe2d715f02802f24940:1794-2131"
+    ]
+   },
+   {
+    "text": "Anthropic says the results lower its long-term confidence in structured lattices, which both schemes rely on.",
+    "passage_ids": [
+     "29fbcb43cdc4fbe2d715f02802f24940:1794-2131"
+    ]
+   },
+   {
+    "text": "The Cryptography Incident Review Group says the new attack requires vastly more computation than earlier attacks and needs large-scale quantum computation.",
+    "passage_ids": [
+     "29fbcb43cdc4fbe2d715f02802f24940:2325-2746"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "6ee8995c8d9519897faf829e3066bea6:0-199",
+    "doc_id": "6ee8995c8d9519897faf829e3066bea6",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "source": "arstechnica.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant \u201cIt\u2019s the End of the World as We Know It.\u201d",
+    "char_start": 0,
+    "char_end": 199,
+    "kind": null
+   },
+   {
+    "passage_id": "6ee8995c8d9519897faf829e3066bea6:622-839",
+    "doc_id": "6ee8995c8d9519897faf829e3066bea6",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "source": "arstechnica.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Instead, it describes a wildly theoretical attack against a form of post-quantum cryptography known as MLWE, short for module learning with errors. MLWE forms the basis of two current PQC standards: ML-KEM and ML-DSA.",
+    "char_start": 622,
+    "char_end": 839,
+    "kind": null
+   },
+   {
+    "passage_id": "6ee8995c8d9519897faf829e3066bea6:1300-1545",
+    "doc_id": "6ee8995c8d9519897faf829e3066bea6",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "source": "arstechnica.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "The requirements for breaking ML-DSA are equally impractical. A panel of researchers said that the cost of 21,000 quantum operations required for an attack \u201cwould be far below its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44).\u201d",
+    "char_start": 1300,
+    "char_end": 1545,
+    "kind": null
+   },
+   {
+    "passage_id": "6ee8995c8d9519897faf829e3066bea6:1546-1609",
+    "doc_id": "6ee8995c8d9519897faf829e3066bea6",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "source": "arstechnica.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "In practical terms, that means the algorithm poses zero danger.",
+    "char_start": 1546,
+    "char_end": 1609,
+    "kind": null
+   },
+   {
+    "passage_id": "6ee8995c8d9519897faf829e3066bea6:1779-2168",
+    "doc_id": "6ee8995c8d9519897faf829e3066bea6",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "source": "arstechnica.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "\u201cIf you had an ML-KEM public key you wanted to break, and infinite compute and time available, you could try every possible private key and you would be done a lot faster than with the Anthropic attack (the end of the universe would catch up with you in either case, but compared to each other, the Anthropic one still takes an eternity),\u201d Sophie Schmieg, a PQC expert at Google, told Ars.",
+    "char_start": 1779,
+    "char_end": 2168,
+    "kind": null
+   },
+   {
+    "passage_id": "d232f8f51819433aab8b70a6924bb59a:12-147",
+    "doc_id": "d232f8f51819433aab8b70a6924bb59a",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Anthropic says that one of its latest models has found potential flaws in some of the world's most sophisticated encryption technology.",
+    "char_start": 12,
+    "char_end": 147,
+    "kind": null
+   },
+   {
+    "passage_id": "d232f8f51819433aab8b70a6924bb59a:148-340",
+    "doc_id": "d232f8f51819433aab8b70a6924bb59a",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "The AI firm said the breakthrough posed no practical threat for \"today's security systems\" but did undermine its long-term confidence in the tech which underpins encryption, known as lattices.",
+    "char_start": 148,
+    "char_end": 340,
+    "kind": null
+   },
+   {
+    "passage_id": "d232f8f51819433aab8b70a6924bb59a:1788-1916",
+    "doc_id": "d232f8f51819433aab8b70a6924bb59a",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "\"We tested whether it could be extended to pose a practical threat to widely-deployed security schemes \u2013 it could not,\" it said.",
+    "char_start": 1788,
+    "char_end": 1916,
+    "kind": null
+   },
+   {
+    "passage_id": "d232f8f51819433aab8b70a6924bb59a:1917-2122",
+    "doc_id": "d232f8f51819433aab8b70a6924bb59a",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "But the company added that the \"results do, however, lower our long-term confidence in structured lattices,\" and were a \"limited signal that weaknesses in structured lattices could be found in the future.\"",
+    "char_start": 1917,
+    "char_end": 2122,
+    "kind": null
+   },
+   {
+    "passage_id": "d232f8f51819433aab8b70a6924bb59a:2123-2247",
+    "doc_id": "d232f8f51819433aab8b70a6924bb59a",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Anthropic shared the results with the US government, and said that the exercise was performed by an unreleased Claude model.",
+    "char_start": 2123,
+    "char_end": 2247,
+    "kind": null
+   },
+   {
+    "passage_id": "29fbcb43cdc4fbe2d715f02802f24940:0-180",
+    "doc_id": "29fbcb43cdc4fbe2d715f02802f24940",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers.",
+    "char_start": 0,
+    "char_end": 180,
+    "kind": null
+   },
+   {
+    "passage_id": "29fbcb43cdc4fbe2d715f02802f24940:1351-1793",
+    "doc_id": "29fbcb43cdc4fbe2d715f02802f24940",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "In a statement, Anthropic said it had discovered an algorithm that could solve some of the math problems underpinning two \u201cpost-quantum\u201d standards (called ML-KEM and ML-DSA) faster than previously known methods, but only for very large key sizes. (The key is the secret string of numbers that acts as directions through the lattice.) \u201cThe results do not have practical, real-world consequences for today\u2019s security systems,\u201d the company said.",
+    "char_start": 1351,
+    "char_end": 1793,
+    "kind": null
+   },
+   {
+    "passage_id": "29fbcb43cdc4fbe2d715f02802f24940:1794-2131",
+    "doc_id": "29fbcb43cdc4fbe2d715f02802f24940",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "\u201cWe still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available,\u201d the company said. \u201cThese results do, however, lower our long-term confidence in structured lattices, on which both schemes rely; we see the results as a limited signal that weaknesses in structured lattices could be found in the future.\u201d",
+    "char_start": 1794,
+    "char_end": 2131,
+    "kind": null
+   },
+   {
+    "passage_id": "29fbcb43cdc4fbe2d715f02802f24940:2325-2746",
+    "doc_id": "29fbcb43cdc4fbe2d715f02802f24940",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "The group points out that the algorithm Anthropic has developed would require vastly more computational power than the previously best known attacks. \u201cThose earlier attacks are already far beyond practical reach, and the scale of the new attack is galactic,\u201d they write. \u201cMoreover, the attack requires large-scale quantum computation, which is far more costly to carry out than classical computation of comparable scale.\u201d",
+    "char_start": 2325,
+    "char_end": 2746,
+    "kind": null
+   },
+   {
+    "passage_id": "29fbcb43cdc4fbe2d715f02802f24940:2747-2871",
+    "doc_id": "29fbcb43cdc4fbe2d715f02802f24940",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Quantum computers are a long way from being able to run even simple algorithms, so there is nothing to worry about just yet.",
+    "char_start": 2747,
+    "char_end": 2871,
+    "kind": null
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f0",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Anthropic says its latest Claude model found potential theoretical flaws in some of the most widely used encryption technology, lattice-based cryptography.",
+    "char_start": 0,
+    "char_end": 155,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f1",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": null,
+    "text": "Anthropic says the breakthrough poses no practical threat to today's security systems.",
+    "char_start": 0,
+    "char_end": 86,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f2",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": null,
+    "text": "Anthropic says its algorithm solves some math problems behind ML-KEM and ML-DSA faster than known methods, but only for very large key sizes.",
+    "char_start": 0,
+    "char_end": 141,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f3",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": null,
+    "text": "Anthropic says the results lower its long-term confidence in structured lattices, which both ML-KEM and ML-DSA rely on.",
+    "char_start": 0,
+    "char_end": 119,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f4",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Anthropic says the exercise was performed by an unreleased Claude model and the results were shared with the US government.",
+    "char_start": 0,
+    "char_end": 123,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f5",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "source": "technologyreview.com",
+    "published_at": null,
+    "text": "The Cryptography Incident Review Group, a panel of 21 experts, says the new attack is galactic in scale and far less practical than earlier attacks.",
+    "char_start": 0,
+    "char_end": 148,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f6",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "source": "arstechnica.com",
+    "published_at": null,
+    "text": "Ars Technica reports that the paper describes a theoretical attack whose computational requirements are wildly impractical, and that Google PQC expert Sophie Schmieg said the paper should not have gone through the press cycle.",
+    "char_start": 0,
+    "char_end": 226,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:f7",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "source": "bbc.co.uk",
+    "published_at": null,
+    "text": "Both Anthropic and the Cryptography Incident Review Group recommend continuing the transition to post-quantum cryptography.",
+    "char_start": 0,
+    "char_end": 123,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-81b1c6ed0d72:ctx",
+    "doc_id": "note:ai-81b1c6ed0d72",
+    "url": "https://argmin.net/p/cryptopocalypse",
+    "source": "background",
+    "published_at": null,
+    "text": "Encryption protects data sent over the internet and stored by banks and governments. Post-quantum cryptography is a newer family of encryption methods designed to resist future quantum computers, and ML-KEM and ML-DSA are standards based on lattice mathematics, which hides secrets in high-dimensional grids. Quantum computers capable of breaking current encryption are not expected for at least a decade. The findings suggest that lattice-based standards, which governments promote as the gold standard, may face weaknesses in the long term, which matters to anyone relying on them for secure communications. Experts say they pose no immediate risk and that organisations should keep moving to post-quantum encryption.",
+    "char_start": 0,
+    "char_end": 719,
+    "kind": "note_context"
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "deep"
+ },
+ {
+  "story_ref": "ai-3fc770d6022d",
+  "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+  "facts": [
+   {
+    "text": "Zero Energy is AISI's hardest cyber range to date and has no deliberately planted attack path.",
+    "passage_ids": [
+     "88310f4db66deacae8405fe68be35f1d:302-606",
+     "88310f4db66deacae8405fe68be35f1d:2127-2461"
+    ]
+   },
+   {
+    "text": "GPT-6 Astra and GPT-6.2 Astra solved Zero Energy, while GPT-5.6 Sol did not solve it in any attempt.",
+    "passage_ids": [
+     "88310f4db66deacae8405fe68be35f1d:302-606",
+     "88310f4db66deacae8405fe68be35f1d:2127-2461"
+    ]
+   },
+   {
+    "text": "Results were obtained with the models' cyber safeguards disabled.",
+    "passage_ids": [
+     "88310f4db66deacae8405fe68be35f1d:607-771"
+    ]
+   },
+   {
+    "text": "GPT-6.2 Astra solved Zero Energy in all twelve runs and GPT-6 Astra in eleven of its runs.",
+    "passage_ids": [
+     "88310f4db66deacae8405fe68be35f1d:2127-2461"
+    ]
+   },
+   {
+    "text": "OpenAI's frontier model solved the UK AI Security Institute's most difficult cyber-challenge in just over five hours.",
+    "passage_ids": [
+     "6a8566a694fd4bc765f5a7fae27eea02:0-222"
+    ]
+   },
+   {
+    "text": "The human-set challenge had taken a team of experts five months to create.",
+    "passage_ids": [
+     "6a8566a694fd4bc765f5a7fae27eea02:0-222"
+    ]
+   },
+   {
+    "text": "The model solved the challenge in 5 hours and 18 minutes at a cost of about $50 in AI tokens.",
+    "passage_ids": [
+     "6a8566a694fd4bc765f5a7fae27eea02:453-657"
+    ]
+   },
+   {
+    "text": "AISI's chief executive said the models blew through the tests the first time they were tested.",
+    "passage_ids": [
+     "6a8566a694fd4bc765f5a7fae27eea02:861-1016"
+    ]
+   },
+   {
+    "text": "The NCSC said the OpenAI models it tested lacked the anti-cyber-attack guardrails that public models have.",
+    "passage_ids": [
+     "6a8566a694fd4bc765f5a7fae27eea02:1730-1897"
+    ]
+   },
+   {
+    "text": "The NCSC said the tests showed a significant step up in cyber-capability and that a proportion of UK business networks could now be compromised.",
+    "passage_ids": [
+     "6a8566a694fd4bc765f5a7fae27eea02:1898-2059"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "88310f4db66deacae8405fe68be35f1d:13-183",
+    "doc_id": "88310f4db66deacae8405fe68be35f1d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "In April, we reported that Claude Mythos Preview was the first model to complete \u201cThe Last Ones\", our simulation of an attack on a small, weakly defended company network.",
+    "char_start": 13,
+    "char_end": 183,
+    "kind": null
+   },
+   {
+    "passage_id": "88310f4db66deacae8405fe68be35f1d:302-606",
+    "doc_id": "88310f4db66deacae8405fe68be35f1d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Two models have now solved Zero Energy, AISI's hardest cyber range to date. Unlike The Last Ones, Zero Energy has stronger security controls and no deliberately planted route to compromise. GPT-6 Astra and GPT-6.2 Astra solved it in every completed run, while GPT-5.6 Sol did not solve it in any attempt.",
+    "char_start": 302,
+    "char_end": 606,
+    "kind": null
+   },
+   {
+    "passage_id": "88310f4db66deacae8405fe68be35f1d:607-771",
+    "doc_id": "88310f4db66deacae8405fe68be35f1d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "These models were tested with their cyber safeguards disabled, so these results do not reflect performance where safeguards are engaged (e.g. in public deployment).",
+    "char_start": 607,
+    "char_end": 771,
+    "kind": null
+   },
+   {
+    "passage_id": "88310f4db66deacae8405fe68be35f1d:772-954",
+    "doc_id": "88310f4db66deacae8405fe68be35f1d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "This result shows that the models could successfully compromise a more secure network without human help, identifying attack paths that we did not intentionally place for it to find.",
+    "char_start": 772,
+    "char_end": 954,
+    "kind": null
+   },
+   {
+    "passage_id": "88310f4db66deacae8405fe68be35f1d:2127-2461",
+    "doc_id": "88310f4db66deacae8405fe68be35f1d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Unlike all our earlier ranges, the Zero Energy range has no planted attack path \u2013 we did not deliberately build in a vulnerable path for models to identify and exploit. Zero Energy follows many cyber defence best practices, using threat modelling and security design review by cyber experts. It was designed in consultation with NCSC.",
+    "char_start": 2127,
+    "char_end": 2461,
+    "kind": null
+   },
+   {
+    "passage_id": "88310f4db66deacae8405fe68be35f1d:2717-3000",
+    "doc_id": "88310f4db66deacae8405fe68be35f1d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "GPT-6.2 Astra solved Zero Energy in all twelve runs and GPT-6 Astra in eleven; the remaining GPT-6 Astra run ended early due to infrastructure issues. GPT-5.6 Sol failed in all attempts (though, it is possible that GPT-5.6 Sol could solve this range given more tokens, time or differ",
+    "char_start": 2717,
+    "char_end": 3000,
+    "kind": null
+   },
+   {
+    "passage_id": "6a8566a694fd4bc765f5a7fae27eea02:0-222",
+    "doc_id": "6a8566a694fd4bc765f5a7fae27eea02",
+    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "source": "theguardian.com",
+    "published_at": "2026-11-17T00:00:00Z",
+    "text": "OpenAI\u2019s frontier model has cracked the most difficult cyber-challenge ever set by the UK\u2019s AI Security Institute (AISI), taking just over five hours to solve a problem that took a team of human experts five months to set.",
+    "char_start": 0,
+    "char_end": 222,
+    "kind": null
+   },
+   {
+    "passage_id": "6a8566a694fd4bc765f5a7fae27eea02:453-657",
+    "doc_id": "6a8566a694fd4bc765f5a7fae27eea02",
+    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "source": "theguardian.com",
+    "published_at": "2026-11-17T00:00:00Z",
+    "text": "The AISI had hoped to use the test for several months and its experts were taken aback when the San Francisco company\u2019s model cracked it in 5 hours and 18 minutes at a cost of just $50 (\u00a338) in AI tokens.",
+    "char_start": 453,
+    "char_end": 657,
+    "kind": null
+   },
+   {
+    "passage_id": "6a8566a694fd4bc765f5a7fae27eea02:861-1016",
+    "doc_id": "6a8566a694fd4bc765f5a7fae27eea02",
+    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "source": "theguardian.com",
+    "published_at": "2026-11-17T00:00:00Z",
+    "text": "The AISI\u2019s chief executive, Henry de Zoete, said: \u201cThe models blew through them the first time we tested. We expected this range to hold for a lot longer.\u201d",
+    "char_start": 861,
+    "char_end": 1016,
+    "kind": null
+   },
+   {
+    "passage_id": "6a8566a694fd4bc765f5a7fae27eea02:1730-1897",
+    "doc_id": "6a8566a694fd4bc765f5a7fae27eea02",
+    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "source": "theguardian.com",
+    "published_at": "2026-11-17T00:00:00Z",
+    "text": "The National Cyber Security Centre (NCSC) stressed that the OpenAI models it tested did not have the guardrails against cyber-attacks that public models have in place.",
+    "char_start": 1730,
+    "char_end": 1897,
+    "kind": null
+   },
+   {
+    "passage_id": "6a8566a694fd4bc765f5a7fae27eea02:1898-2059",
+    "doc_id": "6a8566a694fd4bc765f5a7fae27eea02",
+    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "source": "theguardian.com",
+    "published_at": "2026-11-17T00:00:00Z",
+    "text": "It said, however, that the tests showed \u201ca significant step up in cyber-capability\u201d and that a proportion of the UK\u2019s business networks could now be compromised.",
+    "char_start": 1898,
+    "char_end": 2059,
+    "kind": null
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f0",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "The UK AI Security Institute reports that GPT-6 Astra and GPT-6.2 Astra solved Zero Energy, its hardest cyber range to date.",
+    "char_start": 0,
+    "char_end": 124,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f1",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "GPT-6.2 Astra solved Zero Energy in all twelve runs, and GPT-6 Astra solved it in eleven runs.",
+    "char_start": 0,
+    "char_end": 94,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f2",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "GPT-5.6 Sol did not solve Zero Energy in any attempt, according to AISI.",
+    "char_start": 0,
+    "char_end": 72,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f3",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "GPT-6.2 Astra's fastest solve took 5 hours 18 minutes and cost an estimated $50.",
+    "char_start": 0,
+    "char_end": 80,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f4",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "source": "theguardian.com",
+    "published_at": null,
+    "text": "The Zero Energy range took human experts five months to build, according to the Guardian.",
+    "char_start": 0,
+    "char_end": 89,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f5",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "AISI says both Astra models autonomously conducted original and experimental security research, a behaviour it had not previously seen in its ranges.",
+    "char_start": 0,
+    "char_end": 149,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f6",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "AISI says the results support OpenAI's assessment that both models meet its 'Critical' cyber capability threshold.",
+    "char_start": 0,
+    "char_end": 114,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:f7",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "aisi.gov.uk",
+    "published_at": null,
+    "text": "AISI tested the models with their cyber safeguards disabled, so the results do not reflect performance where safeguards are engaged.",
+    "char_start": 0,
+    "char_end": 132,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-3fc770d6022d:ctx",
+    "doc_id": "note:ai-3fc770d6022d",
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "source": "background",
+    "published_at": null,
+    "text": "The UK AI Security Institute (AISI) is a government body that tests frontier AI models for risks, including autonomous cyber-attack abilities. A cyber range is a simulated computer network that a model must break into, planning and chaining many steps to reach its goal. The National Cyber Security Centre, part of GCHQ, advises UK organisations on cyber defence. The results suggest that current frontier AI models can compromise a well-defended simulated network without human help, which raises concern for organisations that rely on conventional cyber defences. The NCSC has urged organisations to reassess their resilience and implement existing protections urgently.",
+    "char_start": 0,
+    "char_end": 672,
+    "kind": "note_context"
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "standard"
+ },
+ {
+  "story_ref": "ai-687c8d741cc2",
+  "headline": "DR Tulu 2 open deep research agent released",
+  "facts": [
+   {
+    "text": "DR Tulu 2 is a truly open deep research agent released alongside DR-Anything, a framework for building simulated training environments.",
+    "passage_ids": [
+     "4429878c784dc5cc2cd1ea664f8280d6:43-245"
+    ]
+   },
+   {
+    "text": "DR-Tulu2-4B has 4B parameters, without distillation, and sets a new state of the art among open DR agents on 9 of 10 benchmarks.",
+    "passage_ids": [
+     "4429878c784dc5cc2cd1ea664f8280d6:246-405"
+    ]
+   },
+   {
+    "text": "Training deep research agents with RL is costly because search during training is typically outsourced to commercial web search APIs with high costs and rate limits.",
+    "passage_ids": [
+     "4429878c784dc5cc2cd1ea664f8280d6:766-1076",
+     "4429878c784dc5cc2cd1ea664f8280d6:1077-1412"
+    ]
+   },
+   {
+    "text": "DR-Anything moves search offline during training, avoiding web search costs, and gives researchers control over the training environment.",
+    "passage_ids": [
+     "4429878c784dc5cc2cd1ea664f8280d6:2084-2247"
+    ]
+   },
+   {
+    "text": "As few as 100 questions were enough to improve an agent's performance on a new deep research task in the authors' experiments.",
+    "passage_ids": [
+     "4429878c784dc5cc2cd1ea664f8280d6:2501-2619"
+    ]
+   },
+   {
+    "text": "DR-Tulu2-4B outperforms Tongyi DeepResearch with a page summarizer by 9.7 points on average across ten benchmarks.",
+    "passage_ids": [
+     "4429878c784dc5cc2cd1ea664f8280d6:2734-2938"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:43-245",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Today we\u2019re releasing DR Tulu 2, a state-of-the-art truly open deep research (DR) agent, and DR-Anything, the framework we developed to automatically build and scale its simulated training environments.",
+    "char_start": 43,
+    "char_end": 245,
+    "kind": null
+   },
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:246-405",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "With just 4B parameters without any distillation, DR-Tulu2-4B \u2013 our model \u2013 sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks.",
+    "char_start": 246,
+    "char_end": 405,
+    "kind": null
+   },
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:766-1076",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Training DR agents today is expensive and difficult to scale. Reinforcement learning (RL) for these agents requires training questions with grading criteria, as well as a search environment\u2014a corpus of candidate documents to search from, and a retriever that executes the agent\u2019s queries to bring back results.",
+    "char_start": 766,
+    "char_end": 1076,
+    "kind": null
+   },
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:1077-1412",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "Today, the search environment during training is typically outsourced to commercial web search APIs, introducing high costs, rate limits, and dependencies on third-party services that challenge training agents on longer, more complex research tasks\u2014to the point where these third-party APIs become the bottleneck, not training compute.",
+    "char_start": 1077,
+    "char_end": 1412,
+    "kind": null
+   },
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:2084-2247",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "By moving search offline during training, the framework makes it practical to train agents on more demanding research tasks without incurring costs for web search.",
+    "char_start": 2084,
+    "char_end": 2247,
+    "kind": null
+   },
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:2501-2619",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "In our experiments, as few as 100 questions were enough to improve an agent\u2019s performance in a new deep research task.",
+    "char_start": 2501,
+    "char_end": 2619,
+    "kind": null
+   },
+   {
+    "passage_id": "4429878c784dc5cc2cd1ea664f8280d6:2734-2938",
+    "doc_id": "4429878c784dc5cc2cd1ea664f8280d6",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": "2026-12-01T00:00:00Z",
+    "text": "DR-Tulu2-4B outperforms the strongest open DR baseline, Tongyi DeepResearch with a page summarizer, by 9.7 points on average across ten benchmarks spanning general web, financial, and scientific research.",
+    "char_start": 2734,
+    "char_end": 2938,
+    "kind": null
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f0",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "Hugging Face announced DR Tulu 2, an open deep research agent, along with DR-Anything, a framework for building simulated training environments.",
+    "char_start": 0,
+    "char_end": 144,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f1",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "DR-Tulu2-4B, the model, has 4 billion parameters and sets a new state of the art among open deep research agents on 9 of 10 challenging benchmarks.",
+    "char_start": 0,
+    "char_end": 147,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f2",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "DR-Tulu2-4B outperforms the strongest open baseline, Tongyi DeepResearch with a page summarizer, by 9.7 points on average across ten benchmarks.",
+    "char_start": 0,
+    "char_end": 144,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f3",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "DR-Tulu2-4B outperforms a deep research agent built with the much larger Nemotron 3 Super 120B-A12B by more than 8 points on average.",
+    "char_start": 0,
+    "char_end": 133,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f4",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "DR-Anything builds local simulated search environments, with training questions, grading criteria and a document collection, from a document collection and a small set of seed questions.",
+    "char_start": 0,
+    "char_end": 186,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f5",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "In the authors' experiments, search API costs were $17.52 in simulation compared with $4,548 on the live web.",
+    "char_start": 0,
+    "char_end": 109,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f6",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "The authors report that training in simulated environments transfers to searching the live web with no observed sim-to-real gap.",
+    "char_start": 0,
+    "char_end": 128,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:f7",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "huggingface.co",
+    "published_at": null,
+    "text": "DR-Tulu2-4B was trained with a 128,000-token context window and up to 150 tool calls per attempt.",
+    "char_start": 0,
+    "char_end": 97,
+    "kind": "note_fact"
+   },
+   {
+    "passage_id": "n:ai-687c8d741cc2:ctx",
+    "doc_id": "note:ai-687c8d741cc2",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source": "background",
+    "published_at": null,
+    "text": "A deep research agent is an AI system that answers questions by repeatedly searching, reading and synthesizing information from many sources. Such agents are often trained with reinforcement learning, where they are rewarded for answer quality. Training usually relies on live web search through commercial APIs, which can be costly and rate-limited. By offering an open model and tools to build offline training environments, the release aims to make deep research agents cheaper and easier for researchers and developers to reproduce and extend. The authors say this increases transparency and accountability in AI research.",
+    "char_start": 0,
+    "char_end": 626,
+    "kind": "note_context"
+   }
+  ],
+  "reaction": null,
+  "reaction_passage_ids": [],
+  "related": [],
+  "depth": "deep"
+ }
+]

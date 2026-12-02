@@ -67,7 +67,7 @@ def test_rundown_names_at_most_three():
     stories = [BriefStory(story_ref=f"s{i}", slot="for_you", headline="h", why_tag="w") for i in range(6)]
     teasers = {f"s{i}": Teaser(f"s{i}", f"story {i}", [f"p{i}"]) for i in range(6)}
     s = rundown_sentence(stories, teasers)
-    assert s.text == "You have six stories today, starting with story 0, story 1, and story 2."
+    assert s.text == "Six stories this morning, starting with story 0, then story 1 and story 2."
     assert s.cites == ["p0", "p1", "p2"]
 
 
@@ -155,7 +155,7 @@ def test_rundown_says_among_them_when_first_story_is_not_named():
     stories = [BriefStory(story_ref=f"s{i}", slot="for_you", headline="h", why_tag="w") for i in range(5)]
     teasers = {f"s{i}": Teaser(f"s{i}", f"story {i}", [f"p{i}"]) for i in range(1, 5)}
     s = rundown_sentence(stories, teasers)
-    assert s.text == "You have five stories today, among them story 1, story 2, and story 3."
+    assert s.text == "Five stories this morning, among them story 1, story 2, and story 3."
 
 
 def test_v4_paragraphs_become_cited_sentences():

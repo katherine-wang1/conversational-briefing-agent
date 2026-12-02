@@ -13,7 +13,9 @@ class FakeTTS:
     def __init__(self) -> None:
         self.calls: list[str] = []
 
-    async def synthesize(self, text: str, *, voice: str | None = None) -> TtsAudio:
+    async def synthesize(
+        self, text: str, *, voice: str | None = None, context: str | None = None
+    ) -> TtsAudio:
         self.calls.append(text)
         return TtsAudio(
             data=b"FAKE-MP3:" + text.encode(), format="mp3", duration_ms=estimate_duration_ms(text)

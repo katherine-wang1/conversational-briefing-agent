@@ -1,0 +1,340 @@
+{
+ "run_id": "rewrite-editor_to_brief",
+ "user_id": null,
+ "job": "rewrite",
+ "arm": "full",
+ "events": [
+  {
+   "step": "C7",
+   "kind": "llm",
+   "role": "cos.write_brief",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_brief_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 7917,
+    "tokens_out": 1556,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:37.767819Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2943,
+    "tokens_out": 507,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:40.234009Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2316,
+    "tokens_out": 414,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:43.887209Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3404,
+    "tokens_out": 793,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:49.343915Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2500,
+    "tokens_out": 394,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:52.145109Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3364,
+    "tokens_out": 819,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:55.604847Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3843,
+    "tokens_out": 520,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:40.645907Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2717,
+    "tokens_out": 408,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:43.547048Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 4429,
+    "tokens_out": 762,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:46.752717Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 5176,
+    "tokens_out": 568,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:40.703028Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 3507,
+    "tokens_out": 389,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:44.689227Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 6059,
+    "tokens_out": 720,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:48.007560Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3099,
+    "tokens_out": 421,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:40.283929Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2512,
+    "tokens_out": 410,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:43.122011Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3565,
+    "tokens_out": 739,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:46.359542Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 4,
+    "stories": {
+     "ai-5166002f4d42": {
+      "status": "repaired",
+      "flagged": [
+       {
+        "sid": "ai-5166002f4d42~r07",
+        "text": "So a shipping pause in four countries could reach well beyond the region, and what to watch is how long it lasts and which partners pass Nvidia's review.",
+        "verdict": "partial",
+        "reason": "Forward-looking framing about reach and what to watch; the passages do not say the pause could reach beyond the region, which is an added speculative claim, though it is hedged as 'could'.",
+        "after_repair": 1
+       }
+      ],
+      "teaser_ok": true
+     },
+     "u:ea4591aaee04": {
+      "status": "lengthened",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "u:f81b8ae246e0": {
+      "status": "repaired",
+      "flagged": [
+       {
+        "sid": "s015",
+        "text": "Small modular reactors may finally be getting real traction in the US.",
+        "verdict": "partial",
+        "reason": "The passages say SMR traction is not established; they describe years of hype followed by fizzling and delay, but do not say the reactors are getting real traction in the US. The 'may finally be getting real traction' framing is an inference, though it is hedged with 'may'."
+       }
+      ],
+      "teaser_ok": true
+     },
+     "u:9ad8c83ad888": {
+      "status": "lengthened",
+      "flagged": [],
+      "teaser_ok": true
+     }
+    },
+    "repaired": [
+     "ai-5166002f4d42",
+     "u:f81b8ae246e0"
+    ],
+    "lengthened": [
+     "u:ea4591aaee04",
+     "u:9ad8c83ad888"
+    ],
+    "dropped_stories": [],
+    "unchecked": [],
+    "replaced": {},
+    "notes": [],
+    "dropped_text": {}
+   },
+   "at": "2026-12-02T02:21:55.604972Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2007,
+    "tokens_out": 541,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:21:58.524571Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 1,
+    "restated": [],
+    "dropped": [
+     "rundown"
+    ],
+    "rewritten": []
+   },
+   "at": "2026-12-02T02:21:58.524611Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "writer_rundown": "Four stories this morning, starting with Nvidia pausing server shipments to Southeast Asia, then a thousand Claude agents tackling a famous theorem, small modular reactors in the US, and a memory system for long AI video.",
+    "used": false
+   },
+   "at": "2026-12-02T02:21:58.524617Z"
+  }
+ ],
+ "prompts": {
+  "cos.write_brief_narrative": "6a247c2f81b6",
+  "cos.check_story": "ef055aa790e4",
+  "cos.write_story_narrative": "245ceb9061f8",
+  "cos.claim_check": "4b0605c577a2"
+ }
+}

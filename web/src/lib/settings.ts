@@ -11,6 +11,10 @@ export interface ClientSettings {
   vad_engine: "silero" | "energy";
   /** End of speech after this much silence. */
   silence_ms: number;
+  /** ...or this much when the words so far trail off ("um", "and", "curious on"). Browser STT only. */
+  hold_silence_ms: number;
+  /** After an answer, this much quiet before the brief resumes by itself (VO-11). */
+  resume_quiet_ms: number;
   /** Hard cap on one utterance. */
   max_utterance_ms: number;
   /** Close the mic if no speech starts within this time. */
@@ -32,7 +36,9 @@ export const DEFAULT_SETTINGS: ClientSettings = {
   voice: "default",
   brief_time: "07:30",
   vad_engine: "silero",
-  silence_ms: 700,
+  silence_ms: 1400,
+  hold_silence_ms: 2200,
+  resume_quiet_ms: 6_000,
   max_utterance_ms: 30_000,
   no_speech_timeout_ms: 8_000,
   barge_in_onset_ms: 250,
@@ -45,7 +51,10 @@ const KEY = "briefing.settings";
 
 function readStored(): Partial<ClientSettings> {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    const s = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<ClientSettings>;
+    // Every setting is stored, so the old 700 ms default would pin itself: treat it as unset (APP-9).
+    if (s.silence_ms === 700) delete s.silence_ms;
+    return s;
   } catch {
     return {};
   }

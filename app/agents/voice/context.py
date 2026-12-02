@@ -193,6 +193,51 @@ def position_line(brief: BriefScript | None, segment_id: str | None, completed: 
     )
 
 
+_FILLER = frozenset(
+    "ok okay so um uh please yeah yes now let's lets just then and well can you we the alright right".split()
+)
+_RESUME = (
+    "go on",
+    "continue",
+    "keep going",
+    "carry on",
+    "resume",
+    "back to the brief",
+    "back to it",
+    "go back to the brief",
+    "continue the brief",
+    "resume the brief",
+    "play the brief",
+)
+_REPLY = re.compile(
+    r"^(?:(?:um|uh|oh|well|hmm),?\s+)?(?:yes|yeah|yep|yup|sure|ok|okay|alright|please|no|nope|nah|no thanks|"
+    r"no thank you|go ahead|do it|sounds good|yes please|sure thing|definitely|not now|not really|"
+    r"of course|why not|i guess|maybe later|that's okay|that's ok|that's fine)(?:,?\s+(?:please|thanks|"
+    r"thank you|go ahead|do it|sure))*[.!?]*$",
+    re.IGNORECASE,
+)
+
+
+def _norm(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z' ]+", " ", text.lower()).split())
+
+
+def is_resume_command(text: str) -> bool:
+    """ "Go on", "continue", "back to the brief" (with fillers): resume the paused brief now (VO-11)."""
+    t = _norm(text)
+    if not t or len(t.split()) > 7:
+        return False
+    for phrase in _RESUME:
+        if f" {phrase} " in f" {t} " and all(w in _FILLER or w in phrase.split() for w in t.split()):
+            return True
+    return False
+
+
+def is_bare_reply(text: str) -> bool:
+    """ "Yes", "sure", "no thanks": a reply to the agent's last question, never a new question (VO-11)."""
+    return bool(_REPLY.match(text.strip()))
+
+
 def turn_messages(
     prefix: list[Message],
     history: list[tuple[str, str]],
@@ -200,12 +245,18 @@ def turn_messages(
     utterance: str,
     open_questions: str = "",
     interests: str = "",
+    asked: str = "",
 ) -> list[Message]:
     msgs = list(prefix)
     for role, text in history[-TRANSCRIPT_TURNS:]:
         msgs.append(Message(role="user" if role == "user" else "assistant", content=text))
     extra = f"\nLISTENER'S INTERESTS (long-term list, strongest first): {interests}" if interests else ""
     extra += f"\nOPEN QUESTIONS: {open_questions}" if open_questions else ""
+    if asked:
+        extra += (
+            f'\nYOUR LAST TURN ENDED WITH A QUESTION TO THE LISTENER: "{asked}" The brief is paused. A short '
+            '"yes", "sure", "no" or "go ahead" answers that question; act on it, not on the brief.'
+        )
     msgs.append(Message(role="user", content=f"{position}{extra}\n\nListener: {utterance}{SPOKEN_REMINDER}"))
     return msgs
 
@@ -215,6 +266,10 @@ def turn_messages(
 # sentences that are clearly narration about the listener or the prompt (is_meta_sentence).
 SPOKEN_REMINDER = "\n\n(Reply with only the words you say to the listener, addressed as you.)"
 
+# Since ARCH-1 the plan said right before a lookup ("I'll search for that.") is dropped by structure in the
+# session (held until the next streamed event), so this list keeps only narration anchored at the start of
+# a sentence, plus two internal tokens. Unanchored patterns could cut a sentence that also carried the
+# answer ("…, so you're asking whether…").
 _META = re.compile(
     r"^(?:(?:okay|ok|sure|alright|right|great),?\s+)?"
     r"(?:the (?:listener|user) (?:is|was|wants|asked|asks|means|might|seems|probably|said|says|just)\b"
@@ -223,16 +278,9 @@ _META = re.compile(
     r"|i(?:'ll| will) answer (?:from|based)\b"
     r"|the (?:deal|story|company|one|question) they mean\b"
     r"|(?:this|that)(?:'s| is) (?:feedback|a preference)\b"
-    # live 2026-12-01 (docs/smoke/2026-12-01/live): announcing a search the filler already covers
-    r"|i(?:'ll| will) (?:run|do) (?:a |that |the |one more |another )?(?:quick |new )?search\b"
-    r"|i(?:'ll| will) search (?:for|now)\b|i(?:'ll| will) look (?:that|it) up\b"
-    r"|let me (?:search|run a search|look (?:that|it) up)\b|i(?:'ll| will) check (?:whether|if)\b"
-    r"|i(?:'ll| will) look for\b[^.]*\bnow\b"
-    r"|the [\"“']?(?:that|this|it)[\"”']? (?:here )?(?:is|refers to|means)\b)"
-    r"|\bso you(?:'re| are) asking (?:whether|if|about)\b"
-    r"|\bso i(?:'ll| will) (?:(?:run|do) (?:a |one more |another )?(?:quick )?search"
-    r"|search for|look (?:that|it) up)\b"
-    r"|\b(?:most (?:likely|plausibly)|plausibly) refers to\b|\bposition line\b|\bstory_id\b",
+    r"|the [\"“'](?:that|this|it)\b[^\"”']{0,30}[\"”'] (?:here )?"
+    r"(?:is|means|refers to|(?:most )?(?:likely|plausibly) refers to)\b)"
+    r"|\bposition line\b|\bstory_id\b",
     re.IGNORECASE,
 )
 _CORPUS = re.compile(r"\bthe corpus\b", re.IGNORECASE)

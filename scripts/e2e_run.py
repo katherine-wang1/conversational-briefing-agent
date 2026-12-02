@@ -115,7 +115,7 @@ async def main(out: Path, day: str) -> None:
             ["Per-user run (C1–C8) and voice", f"model {model_of('cos.write_brief')}"],
             ["Search provider", os.environ.get("SEARCH_PROVIDER") or "none"],
             ["Anthropic key", "not used (unset for this run)"],
-            ["User", "synthetic test user (`tests/unit/cos/fixtures.py`), following all three beats"],
+            ["User", f"synthetic test user (`tests/unit/cos/fixtures.py`), following {', '.join(BEATS)}"],
         ],
     )
 
@@ -343,8 +343,9 @@ async def main(out: Path, day: str) -> None:
     )
     if c8:
         log.add(
-            f"**C8 claim check:** {c8[0].get('checked')} checked, dropped {c8[0].get('dropped')}, "
-            f"rewritten {c8[0].get('rewritten')}.",
+            f"**C8 claim check (per story):** {c8[0].get('checked')} stories checked; repaired "
+            f"{c8[0].get('repaired')}, lengthened {c8[0].get('lengthened')}, dropped whole "
+            f"{c8[0].get('dropped_stories')}, replaced by reserves {c8[0].get('replaced')}.",
             "",
         )
     log.add(f"### The spoken brief ({len(script.stories)} stories, {len(script.sentences)} sentences)", "")
@@ -433,5 +434,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--day", default=f"e2e-{datetime.now(UTC):%Y-%m-%d}")
+    ap.add_argument("--beats", default=",".join(BEATS), help="comma-separated beats (fewer = cheaper)")
     a = ap.parse_args()
+    BEATS = tuple(b.strip() for b in a.beats.split(",") if b.strip())  # noqa: N816 (module setting)
     asyncio.run(main(a.out, a.day))

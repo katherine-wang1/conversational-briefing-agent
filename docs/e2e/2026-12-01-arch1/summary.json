@@ -1,0 +1,28 @@
+{
+ "timings": {
+  "1 collect": 3.3,
+  "2 newsroom": 35.1,
+  "3 story notes": 37.9,
+  "4 per-user run": 98.4,
+  "5 voice": 7.4
+ },
+ "costs": {
+  "2 newsroom": 0.1336,
+  "3 story notes": 0.0222,
+  "4 per-user run": 0.1561,
+  "5 voice": 0.0052
+ },
+ "total": 0.317,
+ "by_role": {
+  "newsroom.editor": 0.1336,
+  "newsroom.story_note": 0.0222,
+  "cos.plan": 0.0005,
+  "cos.search_loop": 0.0022,
+  "cos.score": 0.0054,
+  "cos.extract_passages": 0.007,
+  "cos.write_brief": 0.0705,
+  "cos.claim_check": 0.0046,
+  "cos.write_story": 0.0659,
+  "voice.turn": 0.0052
+ }
+}

@@ -1,8 +1,7 @@
-# TODO: stop losing sentences after they're written (design, not built)
+# Stop losing sentences after they're written (ARCH-1)
 
-Status: **planned, not started** (decided 2026-12-01). Kate tests the current branch first; this branch
-merges into `main`; then this change is made as its own piece of work. Plan entry: `docs/plan.md`
-ARCH-1. Owner: Claude, with Kate's sign-off.
+Status: **built 2026-12-01** on `claude/practical-cannon-tedurt` (see "Built" at the end for what
+differs from the design). Plan entry: `docs/plan.md` ARCH-1. Owner: Claude, with Kate's sign-off.
 
 ## Why
 
@@ -129,3 +128,51 @@ recorded in the brief trace and shown in the live log with the reason.
   bookmarked) without the tool call; bookmarks stay automatic without asking (Kate: "it should just do
   it"), but the agent always says what it saved; background search mid-conversation; a live voice
   regression suite; a dedicated TTS fallback (declined: OpenRouter only).
+
+## Built (2026-12-01)
+
+**Brief (part 1).** `app/agents/cos/story_check.py`; prompts `cos.check_story` v1 (verdict and reason
+per sentence, no rewrites) and `cos.write_story` v1 (repair one story, or write a reserve); model role
+`cos.write_story` (same model as the writer). The whole-brief "too short" pass is gone from
+`write_brief`: a story under 85 % of its word budget goes through the same repair call. A rewrite that
+fails its re-check drops the story only if the original had unsupported claims; a story that was only
+short keeps its checked original. Up to two reserves are tried per dropped story, under the same
+per-company cap as C6. `spoken.py` keeps the rundown and outro; near-duplicates are reported in the trace
+(`C8 spoken`), never removed. Trace: one `C8` code event with `stories` (status, flagged claims with
+reasons, teaser verdict), `repaired`, `lengthened`, `dropped_stories`, `replaced`, `unchecked`, `notes`,
+`dropped_text`. **Not changed:** follow-up research still uses the per-sentence `check_claims`
+(`cos.claim_check` v3).
+
+**Voice (part 2).** `app/agents/voice/session.py`: each finished sentence is held until the next
+streamed event; it is dropped only when that event is a **lookup** call (`quick_search`, `get_story`).
+A sentence before a record call (`update_interests`, `bookmark_question`, …) is said: it is usually the
+acknowledgement. The model's history for the next round holds only what was said. `_META` keeps only
+start-anchored patterns and two internal tokens.
+
+**Audio (part 3).** `synthesize(text, voice=None, context=None)` on every provider. OpenRouter audio:
+the first try reads the sentence alone, the retry adds the previous sentence as `<context>` ("never read
+the context aloud"). `render.py`: a sentence refused even then is read together with the previous one
+(next one if it is first) as one segment (`AudioSegment.covers`); only if that fails is it left out,
+listed in `AudioManifest.skipped` and shown in the live log. A failed `tts_render` keeps its segments on
+the brief (not served while `rendering`) and the retry reuses them. Voice answers pass the previous
+spoken sentence as context.
+
+**Live checks (2026-12-01).** TTS, `openai/gpt-audio-mini`: "Newer reports suggest she is an asset of
+China's Ministry of State Security." refused 3 of 3 times read alone, read correctly 3 of 3 times with the
+previous sentence as context ($0.008). Brief and voice runs: `docs/e2e/2026-12-01-arch1/` (ai beat only).
+
+- **First run** (`run_log.md`, `brief_script.txt`): 3 of 6 stories. Three stories failed their re-check
+  after one repair and were dropped whole; the one reserve tried failed too. Causes: the checker gave
+  "partial" verdicts whose own reasons ended "marking as supported on reread" (verdict written before the
+  reasoning), and a rewrite that fixed the flagged claims sometimes added a new loose one.
+- **Fixes:** `cos.check_story` v2 writes `reason` before `verdict` and says faithful paraphrase and rounded
+  figures are supported; up to two repairs per story (`MAX_REPAIRS`) before it is dropped.
+- **Re-run** of the per-user brief on the same digest and notes (`rerun/`, $0.14): 6 of 6 stories, none
+  dropped. One story repaired in two rounds: a real error (a quote attributed to the NCSC instead of the
+  AI Security Institute) was fixed.
+- **Voice** (`rerun/voice_check.txt`, $0.007): the plan before a search ("let me check what other outlets
+  have reported…") was not said; the session's "Let me check." filler was. An answer ending with a
+  question held the brief; "Okay, go on." resumed at the interrupted sentence with no model call. Found and
+  fixed: a question followed by one more sentence ("Which one would you like? You offered both, and…")
+  did not hold the brief; now a question in either of the last two sentences does.
+- Total live spend for these checks: about $0.48.

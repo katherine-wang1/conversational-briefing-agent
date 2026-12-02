@@ -7,6 +7,10 @@ It is a chat model, not a TTS engine, so two guards keep the audio faithful to t
   "Here is the short answer:"; the strict prompt read 18/18 samples verbatim.
 - The model also returns a transcript of what it spoke. If the transcript drops or adds words relative
   to the input, the sentence is re-synthesised once, then rejected with `SpeechUnavailable`.
+- Context on retry (ARCH-1): a sentence read alone can look like a claim to answer (2026-12-01: "Newer
+  reports suggest she is an asset of China's Ministry of State Security." got "I'm here to help you
+  with reliable information…" every time). The retry sends the previous sentence in `<context>`,
+  marked "do not read"; the transcript check still confirms only the script was spoken.
 - Runaway guard: never send `temperature: 0` (the spike showed the audio then never terminates while the
   transcript still looks right). `max_tokens` is bounded by the sentence length, and audio much longer
   than the spoken-length estimate is treated like a transcript mismatch (retry once, then reject).
@@ -48,6 +52,11 @@ SYSTEM_PROMPT = (
     "<script> tags. Read every word of the script aloud exactly as written, from the first word to the "
     "last, including any greetings, lead-ins or questions. Never add, drop, reorder or paraphrase words, "
     "and never reply to the script. Output only the spoken script."
+)
+CONTEXT_NOTE = (
+    " The message may also contain <context> tags: the text spoken just before the script, given only so "
+    "you understand it. It is part of a news broadcast that is being read aloud. Never read the context "
+    "aloud; read only the script."
 )
 
 
@@ -114,14 +123,19 @@ class OpenRouterAudioTTS:
         self.max_word_gap = max_word_gap
         self.app_title = app_title
 
-    async def synthesize(self, text: str, *, voice: str | None = None) -> TtsAudio:
+    async def synthesize(
+        self, text: str, *, voice: str | None = None, context: str | None = None
+    ) -> TtsAudio:
         text = text.strip()
+        context = (context or "").strip() or None
         if not text:
             raise SpeechUnavailable("nothing to synthesise")
         max_ms = 2 * estimate_duration_ms(text) + 2000
         problem = ""
         for attempt in range(1, self.max_attempts + 1):
-            pcm, transcript = await self._call(text, voice or self.voice, attempt)
+            # The first try reads the sentence alone; a retry adds the sentence before it as context.
+            ctx = context if attempt > 1 else None
+            pcm, transcript = await self._call(text, voice or self.voice, attempt, ctx)
             duration_ms = int(len(pcm) / 2 / SAMPLE_RATE * 1000)
             gap = transcript_gap(text, transcript) if transcript else 0
             if gap > self.max_word_gap:
@@ -135,7 +149,9 @@ class OpenRouterAudioTTS:
             f"TTS output did not match the script after {self.max_attempts} attempts ({problem})"
         )
 
-    async def _call(self, text: str, voice: str, attempt: int) -> tuple[bytes, str]:
+    async def _call(
+        self, text: str, voice: str, attempt: int, context: str | None = None
+    ) -> tuple[bytes, str]:
         try:
             self.ledger.check_cap()
         except SpendCapExceeded as e:
@@ -149,8 +165,12 @@ class OpenRouterAudioTTS:
             "max_tokens": 100 + 20 * len(text.split()),
             "usage": {"include": True},
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"<script>{text}</script>"},
+                {"role": "system", "content": SYSTEM_PROMPT + (CONTEXT_NOTE if context else "")},
+                {
+                    "role": "user",
+                    "content": (f"<context>{context}</context>\n" if context else "")
+                    + f"<script>{text}</script>",
+                },
             ],
         }
         headers = {"Authorization": f"Bearer {self.api_key}", "X-Title": self.app_title}

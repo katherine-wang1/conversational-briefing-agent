@@ -89,7 +89,8 @@ async def test_scripted_text_session_interrupt_answer_resume_end():
     assert [m.text for m in answer] == ["The round was led by Gridline Ventures.", "It closed this week."]
     assert answer[0].citations == ["p2"]
     assert h.of("resume_brief")[0].segment_id == "s2"  # from the start of the interrupted sentence
-    assert h.states() == ["THINKING", "SPEAKING_ANSWER", "PLAYING_BRIEF"]
+    # the floor is open while the resume delay runs (the listener may go on talking: VO-11)
+    assert h.states() == ["THINKING", "SPEAKING_ANSWER", "OPEN_FLOOR", "PLAYING_BRIEF"]
     resumed = [m.turn_id for m in h.of("transcript") if m.role == "agent" and m.turn_id.startswith("s")]
     assert resumed == ["s2", "s3", "s4"]
     assert not h.of("tts_chunk")  # text mode
@@ -403,14 +404,7 @@ def test_protocol_rejects_garbage(bad):
         # live 2026-11-30 (docs/smoke/2026-11-30/feedback-live), said before a session_feedback call
         "This is feedback about the brief itself, so I'll record it.",
         "That's a preference, so I'll note it.",
-        # live 2026-12-01 (docs/smoke/2026-12-01/live), said before a quick_search call
-        "I'll search for recent news on vertical AI startups.",
-        "I'll run a search for that now.",
-        "I'll run one more search, narrowed to Mem0 and the leaderboard.",
-        "Mem0 is the comparison you're after, so I'll search for a direct benchmark on the two.",
-        "I'll check whether MemoraX has published a paper on its system.",
         'The listener said "sure," which answers my offer.',
-        "Okay, I'll look for a direct MemoraX versus Mem0 comparison now.",
         'The "that" here is the MemoraX sweep, so you\'re asking whether anyone independent is backing it.',
     ],
 )
@@ -436,10 +430,79 @@ def test_meta_sentences_are_detected(text):  # noqa: ANN001
         "I can run a search for a Mem0 comparison if you'd like.",
         "The search turned up general commentary rather than specific news.",
         "The deal is worth 2 billion dollars.",
+        # unanchored patterns used to cut these (ARCH-1): they carry the answer
+        "MemoraX leads the benchmark, so you're asking whether anyone independent backs it, and no one has.",
+        "The term most plausibly refers to the 2025 export rule, which bans the sale.",
     ],
 )
 def test_normal_sentences_are_spoken(text):  # noqa: ANN001
     assert not is_meta_sentence(text)
+
+
+# live 2026-12-01 (docs/smoke/2026-12-01/live): plans said before a quick_search call. Since ARCH-1 they
+# are dropped because a lookup call follows them, not by their wording.
+PLANS = [
+    "I'll search for recent news on vertical AI startups.",
+    "I'll run one more search, narrowed to Mem0 and the leaderboard.",
+    "Mem0 is the comparison you're after, so I'll search for a direct benchmark on the two.",
+    "I'll check whether MemoraX has published a paper on its system.",
+    "Okay, I'll look for a direct MemoraX versus Mem0 comparison now.",
+]
+
+
+@pytest.mark.parametrize("plan", PLANS)
+async def test_the_sentence_before_a_lookup_is_not_said(plan):  # noqa: ANN001
+    tts = FakeTTS()
+    model = ScriptedModel(
+        [["Good question. " + plan, tool_call("get_story", story_id="st1")], "It was Gridline [p:p2]."]
+    )
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    assert tts.calls == ["Good question.", "It was Gridline."]
+    said = [m for m in model.requests[1].messages if m.role == "assistant"][-1].content
+    assert said == "Good question."  # the history holds what was said, not the dropped plan
+
+
+async def test_the_same_sentence_without_a_lookup_is_said():
+    tts = FakeTTS()
+    model = ScriptedModel([PLANS[0] + " Then I'll tell you what I find."])
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="anything on vertical AI?"))
+    await h.settle()
+    assert tts.calls[0] == PLANS[0]
+
+
+async def test_an_acknowledgement_before_a_record_tool_is_said():
+    tts = FakeTTS()
+    ack = "Got it, I'll keep you posted on Ergo."
+    model = ScriptedModel([[ack, tool_call("update_interests", edits=[])]])
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="keep me posted on Ergo"))
+    await h.settle()
+    assert tts.calls[0] == ack
+
+
+async def test_tts_gets_the_previous_sentence_as_context():
+    class CtxTTS(FakeTTS):
+        def __init__(self):
+            super().__init__()
+            self.contexts: list[str | None] = []
+
+        async def synthesize(self, text, *, voice=None, context=None):  # noqa: ANN001
+            self.contexts.append(context)
+            return await super().synthesize(text, voice=voice)
+
+    tts = CtxTTS()
+    model = ScriptedModel(["Ergo raised money. She is an adviser to the board."])
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="tell me more"))
+    await h.settle()
+    assert tts.contexts == [None, "Ergo raised money."]
 
 
 def test_spoken_form_hides_the_word_corpus():
@@ -473,3 +536,227 @@ def test_voice_turn_budget_fits_every_tool_round():
 
     cfg = VoiceConfig.from_agent_config(loader.agent())
     assert cfg.turn_input_tokens >= cfg.max_tool_rounds * 30_000
+
+
+# ---- VO-11: conversation-aware resume ---------------------------------------------------------------
+
+
+async def _interrupted(model, **cfg):  # noqa: ANN001,ANN003
+    h = Harness(model, **cfg)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Interrupt(segment_id="s2", offset_ms=400))
+    return h
+
+
+async def test_answer_ending_with_a_question_holds_the_brief():
+    model = ScriptedModel(["Gridline led it [p:p2]. Want me to search for the other investors?"])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    assert h.of("resume_brief") == []  # nothing resumes by itself
+    assert h.s.state == "OPEN_FLOOR" and h.s.interrupted_at["segment_id"] == "s2"
+    assert h.of("state")[-1].awaiting_reply is True
+
+
+async def test_bare_yes_answers_the_question_and_is_not_an_interruption():
+    model = ScriptedModel(
+        ["Gridline led it [p:p2]. Want me to search for the other investors?", "Searching found two more."]
+    )
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Sure."))
+    await h.settle()
+    last = model.requests[1].messages[-1].content
+    asked = '"Want me to search for the other investors?"'
+    assert f"YOUR LAST TURN ENDED WITH A QUESTION TO THE LISTENER: {asked}" in last
+    assert h.of("resume_brief")[-1].segment_id == "s2"  # no question this time: back to the same sentence
+
+
+async def test_go_on_resumes_at_the_interrupted_sentence_without_a_model_call():
+    model = ScriptedModel(["Gridline led it [p:p2]. Want me to search for the other investors?"])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Okay, go on."))
+    await h.settle()
+    assert len(model.requests) == 1
+    assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.state == "PLAYING_BRIEF"
+    assert h.s.awaiting_reply is None
+
+
+def test_resume_and_reply_matchers():
+    from app.agents.voice.context import is_bare_reply, is_resume_command
+
+    for t in ("go on", "Okay, go on.", "continue please", "back to the brief", "let's keep going"):
+        assert is_resume_command(t), t
+    for t in ("go on about Nvidia", "continue with the Ergo comparison", "sure", "tell me more"):
+        assert not is_resume_command(t), t
+    for t in ("sure", "Sure.", "yes please", "no thanks", "Yeah, go ahead.", "not now"):
+        assert is_bare_reply(t), t
+    for t in ("sure, what about Nvidia?", "yes I want more on Ergo", "go on"):
+        assert not is_bare_reply(t), t
+
+
+async def test_a_question_followed_by_one_more_sentence_still_holds_the_brief():
+    model = ScriptedModel(["Which one would you like? You offered both, so I want to pick the right one."])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="sure"))
+    await h.settle()
+    assert h.of("resume_brief") == [] and h.s.awaiting_reply == "Which one would you like?"
+    assert h.of("state")[-1].awaiting_reply is True
+
+
+# ---- answer audio: the first sentence alone, then a few sentences per TTS call (narrative voice) ----------
+
+FIVE = [
+    "Gridline led the round [p:p2].",
+    "It closed this week.",
+    "The money goes to the battery line.",
+    "That line is already sold out.",
+    "Want the numbers?",
+]
+
+
+async def _voice_turn(model, tts, text="tell me more", **cfg):  # noqa: ANN001,ANN003
+    h = Harness(model, text_mode=False, tts=tts, **cfg)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(DebugSubscribe(enabled=True))
+    await h.s.handle(Utterance(text=text, end_of_speech_ts=1.0))
+    await h.settle()
+    return h
+
+
+async def test_first_sentence_is_voiced_alone_then_groups_of_three():
+    tts = FakeTTS()
+    h = await _voice_turn(ScriptedModel([" ".join(FIVE)]), tts)
+    plain = [strip_citations(s)[0] for s in FIVE]
+    assert tts.calls == [plain[0], " ".join(plain[1:4]), plain[4]]
+    chunks = h.of("tts_chunk")
+    assert [c.seq for c in chunks] == [1, 2, 3]
+    assert [c.sentence_id.rsplit("-", 1)[1] for c in chunks] == ["1", "2", "5"]
+    assert len({c.sentence_id for c in chunks}) == 3
+    # the screen still gets one line per sentence
+    assert [m.text for m in h.of("transcript") if m.role == "agent"] == plain
+    timings = [t for t in h.store.turns if t["role"] == "agent"][0]["timings"]
+    assert "first_sentence_ms" in timings and "first_audio_ms" in timings
+    assert h.s.awaiting_reply == "Want the numbers?"  # VO-11 unchanged
+
+
+async def test_a_group_also_ends_at_about_45_words():
+    long = (
+        "This sentence is deliberately long, about twenty five words, so that two of them together pass"
+        " the forty five word limit for one group of audio."
+    )
+    assert len(long.split()) * 2 >= 45
+    tts = FakeTTS()
+    await _voice_turn(ScriptedModel(["Short opener. " + " ".join([long] * 3)]), tts)
+    assert tts.calls == ["Short opener.", f"{long} {long}", long]
+
+
+async def test_filler_is_voiced_alone_and_audio_is_flushed_before_the_tool():
+    tts = FakeTTS()
+    model = ScriptedModel(
+        [
+            [
+                "Gridline led it [p:p2]. It closed this week. The money goes to batteries. "
+                "I'll search for the other investors.",
+                tool_call("quick_search", query="other investors"),
+            ],
+            "Two more firms joined. Both are based in Boston. Neither has invested before.",
+        ]
+    )
+    await _voice_turn(model, tts, text="who else invested?")
+    assert tts.calls == [
+        "Gridline led it.",
+        "It closed this week. The money goes to batteries.",  # flushed at the end of the round
+        "Let me check.",  # alone, at once
+        "Two more firms joined.",  # after a tool call the next sentence is voiced alone again
+        "Both are based in Boston. Neither has invested before.",
+    ]
+
+
+async def test_a_refused_group_falls_back_to_one_sentence_per_call():
+    from app.speech.base import SpeechMismatch
+
+    class PickyTTS(FakeTTS):
+        def __init__(self):
+            super().__init__()
+            self.contexts: list[str | None] = []
+
+        async def synthesize(self, text, *, voice=None, context=None):  # noqa: ANN001
+            self.contexts.append(context)
+            if text.count(".") > 1 or text == "That line is already sold out.":
+                self.calls.append("REFUSED " + text)
+                raise SpeechMismatch("not read")
+            return await super().synthesize(text, voice=voice)
+
+    tts = PickyTTS()
+    h = await _voice_turn(ScriptedModel([" ".join(FIVE[:4]) + " That is all."]), tts)
+    assert tts.calls == [
+        "Gridline led the round.",
+        "REFUSED It closed this week. The money goes to the battery line. That line is already sold out.",
+        "It closed this week.",
+        "The money goes to the battery line.",
+        "REFUSED That line is already sold out.",
+        "That is all.",
+    ]
+    assert tts.contexts == [
+        None,
+        "Gridline led the round.",
+        "Gridline led the round.",
+        "It closed this week.",
+        "The money goes to the battery line.",
+        "The money goes to the battery line.",
+    ]
+    assert [c.sentence_id.rsplit("-", 1)[1] for c in h.of("tts_chunk")] == ["1", "2", "3", "5"]
+    errors = h.of("error")
+    assert len(errors) == 1 and errors[0].code == "tts_failed"  # only the sentence still refused
+    assert len([m for m in h.of("transcript") if m.role == "agent"]) == 5  # all shown
+
+
+async def test_text_mode_synthesizes_nothing():
+    tts = FakeTTS()
+    h = Harness(ScriptedModel([" ".join(FIVE)]), text_mode=True, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="more"))
+    await h.settle()
+    assert tts.calls == [] and not h.of("tts_chunk")
+    assert len([m for m in h.of("transcript") if m.role == "agent"]) == 5
+
+
+async def test_an_interrupt_drops_the_unvoiced_group():
+    tts = FakeTTS()
+    model = ScriptedModel([" ".join(FIVE[:4]) + " " + "More words here. " * 30], chunk=4, delay_s=0.002)
+    h = Harness(model, text_mode=False, tts=tts)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="more"))
+    for _ in range(200):
+        if len([m for m in h.of("transcript") if m.role == "agent"]) >= 3:
+            break
+        await asyncio.sleep(0.002)
+    await h.s.handle(Interrupt(segment_id=None, offset_ms=0))
+    said = [m.text for m in h.of("transcript") if m.role == "agent"]
+    voiced = " ".join(tts.calls)
+    assert said[0] == tts.calls[0]
+    assert len(voiced.split(". ")) < len(said)  # the pending group was never synthesized
+    assert h.s.state == "LISTENING"
+
+
+def test_prompt_asks_for_narrative_answers():
+    """Kate, 2026-12-02: answers should sound like the narrative brief (voice.turn v11)."""
+    from app.agents.voice.context import voice_prompt
+
+    text, version = voice_prompt()
+    assert int(version) >= 11
+    for rule in (
+        "Name people and companies once, then refer to them naturally",
+        "Connect your sentences",
+        "Attribute sparingly",
+        "One or two numbers",
+        "Never a stock closing line",
+        "the markers never mean one fact per sentence",
+    ):
+        assert rule in text, rule
+    assert "Keep one idea per sentence" not in text

@@ -209,6 +209,43 @@ def claim_handler(
     return h
 
 
+def claim_text_handler(bad: tuple[str, ...]) -> Handler:
+    """Story check by text: a sentence (or teaser) containing any of `bad` is unsupported."""
+    item = re.compile(r"### sentence (\S+)[^\n]*\n([^\n]*)")
+
+    def h(req: ChatRequest) -> dict:
+        checks = []
+        for sid, text in item.findall(last_user(req)):
+            ok = not any(b in text for b in bad)
+            checks.append(
+                ClaimCheck(
+                    sid=sid, verdict="supported" if ok else "unsupported", reason=None if ok else "made up"
+                )
+            )
+        return {"checks": [c.model_dump() for c in checks]}
+
+    return h
+
+
+def story_handler(text: str = "{ref} was fixed from its passages.", *, fail: bool = False) -> Handler:
+    """`cos.write_story`: one cited sentence for the story in the payload (and a teaser)."""
+
+    def h(req: ChatRequest) -> dict:
+        if fail:
+            return {"nonsense": True}
+        body = last_user(req)
+        ref = _STORY.search(body).group(1)
+        pid = _PID.findall(body)[0]
+        return {
+            "bridge": "Next, another one.",
+            "text": text.format(ref=ref) + f" [p:{pid}]",
+            "teaser": f"the new {ref} story",
+            "teaser_cites": [pid],
+        }
+
+    return h
+
+
 # ---- fake tools -------------------------------------------------------------------------------------
 
 

@@ -1,0 +1,498 @@
+{
+ "brief_id": "b_e7766900b0157a53",
+ "user_id": "00000000-0000-0000-0000-000000000001",
+ "local_date": "2026-12-01",
+ "arm": "full",
+ "stories": [
+  {
+   "story_ref": "ai-a8c2eec1a36c",
+   "slot": "big_news",
+   "headline": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'",
+   "why_tag": "big news",
+   "aliases": [
+    "Jensen Huang",
+    "Nvidia",
+    "Alice Huang",
+    "House",
+    "Trump"
+   ]
+  },
+  {
+   "story_ref": "ai-85afdf18eab1",
+   "slot": "big_news",
+   "headline": "Amazon releases Ergo, its first open-weight 1.1T-parameter MoE model, at re:Invent",
+   "why_tag": "big news",
+   "aliases": [
+    "Amazon",
+    "AWS",
+    "Ergo",
+    "Peter DeSantis",
+    "Matt Garman"
+   ]
+  },
+  {
+   "story_ref": "ai-00424f80ab21",
+   "slot": "for_you",
+   "headline": "Google DeepMind releases CellGemma open model for predicting cell responses to drugs",
+   "why_tag": "for you",
+   "aliases": [
+    "Google DeepMind",
+    "CellGemma",
+    "Gemma 4"
+   ]
+  },
+  {
+   "story_ref": "ai-81b1c6ed0d72",
+   "slot": "for_you",
+   "headline": "Anthropic publishes lattice cryptography papers showing theoretical weakness in post-quantum encryption, sparking panic",
+   "why_tag": "for you",
+   "aliases": [
+    "Anthropic",
+    "Claude",
+    "MIT"
+   ]
+  },
+  {
+   "story_ref": "ai-687c8d741cc2",
+   "slot": "for_you",
+   "headline": "DR Tulu 2 open deep research agent released",
+   "why_tag": "for you",
+   "aliases": [
+    "DR Tulu 2",
+    "Hugging Face"
+   ]
+  },
+  {
+   "story_ref": "ai-3fc770d6022d",
+   "slot": "outside_usual",
+   "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+   "why_tag": "outside your usual",
+   "aliases": [
+    "OpenAI",
+    "GPT-6 Astra",
+    "GPT-6.2 Astra",
+    "UK AISI"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "sid": "s000",
+   "text": "Good morning.",
+   "story_ref": null,
+   "cites": [],
+   "kind": "intro"
+  },
+  {
+   "sid": "s001",
+   "text": "You have six stories today, starting with Jensen Huang answering Congress on chips, Amazon releasing its open model Ergo, and DeepMind's CellGemma for predicting drug responses.",
+   "story_ref": null,
+   "cites": [
+    "13593b82778af4907725b612d67c6538:405-546",
+    "26b6a1d268d925a2be1a2bd388b35329:0-225",
+    "a65a484546ff728e74a1be1e4e6abb4b:72-223"
+   ],
+   "kind": "intro"
+  },
+  {
+   "sid": "s002",
+   "text": "Nvidia chief executive Jensen Huang told Congress he does not believe he gave sensitive information to Alice Huang, who is not related to him.",
+   "story_ref": "ai-a8c2eec1a36c",
+   "cites": [
+    "13593b82778af4907725b612d67c6538:170-404",
+    "n:ai-a8c2eec1a36c:f6"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s003",
+   "text": "The BBC reports he appeared at a closed-door hearing before two House committees asking whether Nvidia's advanced chips reached China.",
+   "story_ref": "ai-a8c2eec1a36c",
+   "cites": [
+    "13593b82778af4907725b612d67c6538:405-546"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s004",
+   "text": "Alice Huang is a former executive at Megaspeed, a Singapore-based Nvidia customer, and is alleged to have worked with Chinese intelligence.",
+   "story_ref": "ai-a8c2eec1a36c",
+   "cites": [
+    "n:ai-a8c2eec1a36c:f6"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s005",
+   "text": "Huang said he did not believe she was a spy, and that Nvidia has not knowingly sold restricted chips to customers it believed would divert them.",
+   "story_ref": "ai-a8c2eec1a36c",
+   "cites": [
+    "13593b82778af4907725b612d67c6538:702-919",
+    "13593b82778af4907725b612d67c6538:1224-1370"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s006",
+   "text": "He also admitted being unfaithful to his wife, saying it brought turmoil to the company.",
+   "story_ref": "ai-a8c2eec1a36c",
+   "cites": [
+    "13593b82778af4907725b612d67c6538:1649-1896"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s007",
+   "text": "Next, an open model release from Amazon.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s008",
+   "text": "Amazon announced Ergo, its first internally developed open-weight model, at its re:Invent event on Tuesday.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [
+    "26b6a1d268d925a2be1a2bd388b35329:0-225"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s009",
+   "text": "Wired reports it has 1.1 trillion parameters and activates only 55 billion at a time, using a mixture-of-experts design.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [
+    "a0f5bce6d3b1dd43b4f2d701e8415d4a:2613-3019"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s010",
+   "text": "Amazon says it ranks first among American open-weights models on all seven coding benchmarks it reports.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [
+    "dcd9c52ade1fb48be712c97bc1fd833e:701-862"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s011",
+   "text": "Wired notes it still lags the best closed models from Anthropic and OpenAI.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [
+    "a0f5bce6d3b1dd43b4f2d701e8415d4a:494-717"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s012",
+   "text": "It costs one dollar per million input tokens and three dollars per million output tokens.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [
+    "dcd9c52ade1fb48be712c97bc1fd833e:2624-2754"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s013",
+   "text": "If you're following open models, this is a notable American option for enterprises wanting to protect their data.",
+   "story_ref": "ai-85afdf18eab1",
+   "cites": [
+    "26b6a1d268d925a2be1a2bd388b35329:1808-2008"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s014",
+   "text": "Also today, another open model, this one from Google DeepMind.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s015",
+   "text": "Google DeepMind introduced CellGemma, an open foundation model that predicts how cells respond to candidate treatments.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [
+    "a65a484546ff728e74a1be1e4e6abb4b:72-223"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s016",
+   "text": "It was trained on more than 564 million cell states.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [
+    "a65a484546ff728e74a1be1e4e6abb4b:1706-1839"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s017",
+   "text": "Google says it captures nearly 50 percent more true biological signal than a simple statistical average, at one-sixth the size of last year's 27B model.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [
+    "a65a484546ff728e74a1be1e4e6abb4b:2669-2863"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s018",
+   "text": "In lab tests with academic partners, its predictions identified drugs that sensitize resistant tumor cells to CAR T immunotherapy.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [
+    "a65a484546ff728e74a1be1e4e6abb4b:409-634"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s019",
+   "text": "That matters because choosing which drugs to test is unreliable, and lab trial and error is slow and expensive.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [
+    "aefb1c9234289f7ff7c5148a74bae923:885-1009",
+    "aefb1c9234289f7ff7c5148a74bae923:1143-1283"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s020",
+   "text": "For open models, it's a specialized release worth a look.",
+   "story_ref": "ai-00424f80ab21",
+   "cites": [
+    "a65a484546ff728e74a1be1e4e6abb4b:72-223",
+    "a65a484546ff728e74a1be1e4e6abb4b:409-634",
+    "a65a484546ff728e74a1be1e4e6abb4b:885-1009",
+    "a65a484546ff728e74a1be1e4e6abb4b:1706-1839",
+    "a65a484546ff728e74a1be1e4e6abb4b:2669-2863",
+    "aefb1c9234289f7ff7c5148a74bae923:72-223",
+    "aefb1c9234289f7ff7c5148a74bae923:224-408",
+    "aefb1c9234289f7ff7c5148a74bae923:409-634",
+    "aefb1c9234289f7ff7c5148a74bae923:885-1009",
+    "aefb1c9234289f7ff7c5148a74bae923:1143-1283",
+    "aefb1c9234289f7ff7c5148a74bae923:1706-1839",
+    "aefb1c9234289f7ff7c5148a74bae923:2669-2863",
+    "0202c73fdbc1fe990727441cebd8aa60:164-323",
+    "0202c73fdbc1fe990727441cebd8aa60:324-547",
+    "0202c73fdbc1fe990727441cebd8aa60:548-632",
+    "0202c73fdbc1fe990727441cebd8aa60:1017-1225",
+    "0202c73fdbc1fe990727441cebd8aa60:1430-1602",
+    "0202c73fdbc1fe990727441cebd8aa60:1848-2162",
+    "n:ai-00424f80ab21:f0",
+    "n:ai-00424f80ab21:f1",
+    "n:ai-00424f80ab21:f2",
+    "n:ai-00424f80ab21:f3",
+    "n:ai-00424f80ab21:f4",
+    "n:ai-00424f80ab21:f5",
+    "n:ai-00424f80ab21:f6",
+    "n:ai-00424f80ab21:f7",
+    "n:ai-00424f80ab21:ctx"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s021",
+   "text": "Another story is about Anthropic and encryption.",
+   "story_ref": "ai-81b1c6ed0d72",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s022",
+   "text": "Anthropic says one of its latest models found potential flaws in lattice-based encryption, including the standards ML-KEM and ML-DSA.",
+   "story_ref": "ai-81b1c6ed0d72",
+   "cites": [
+    "d232f8f51819433aab8b70a6924bb59a:12-147",
+    "d232f8f51819433aab8b70a6924bb59a:1276-1377"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s023",
+   "text": "The company says there's no practical threat to today's systems, but the result lowers its long-term confidence in lattices.",
+   "story_ref": "ai-81b1c6ed0d72",
+   "cites": [
+    "d232f8f51819433aab8b70a6924bb59a:148-340"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s024",
+   "text": "Ars Technica reports the attack is wildly theoretical and poses zero practical danger.",
+   "story_ref": "ai-81b1c6ed0d72",
+   "cites": [
+    "6ee8995c8d9519897faf829e3066bea6:1546-1609"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s025",
+   "text": "Google's Sophie Schmieg said brute-forcing a key would be faster, and the paper should not have gone through the press cycle.",
+   "story_ref": "ai-81b1c6ed0d72",
+   "cites": [
+    "6ee8995c8d9519897faf829e3066bea6:1779-2248"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s026",
+   "text": "MIT Technology Review adds that quantum computers can't yet run even simple algorithms, so there's nothing to worry about just yet.",
+   "story_ref": "ai-81b1c6ed0d72",
+   "cites": [
+    "29fbcb43cdc4fbe2d715f02802f24940:2747-2871"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s027",
+   "text": "Meanwhile, a release on research agents.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s028",
+   "text": "Hugging Face announced DR Tulu 2, an open deep research agent, along with a framework called DR-Anything.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [
+    "n:ai-687c8d741cc2:f0"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s029",
+   "text": "The four-billion-parameter model sets a new state of the art among open research agents on nine of ten hard benchmarks, with no distillation.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [
+    "4429878c784dc5cc2cd1ea664f8280d6:246-405"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s030",
+   "text": "The motive is cost: commercial search APIs bring high costs, rate limits and third-party dependencies during training.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [
+    "4429878c784dc5cc2cd1ea664f8280d6:1077-1412"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s031",
+   "text": "DR-Anything builds a local search environment from a document collection and a few seed questions.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [
+    "4429878c784dc5cc2cd1ea664f8280d6:1912-2083"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s032",
+   "text": "The authors report search costs of about eighteen dollars in simulation versus over four thousand on the live web.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [
+    "n:ai-687c8d741cc2:f5"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s033",
+   "text": "If you're following agent memory or open models, this is a concrete design to look at.",
+   "story_ref": "ai-687c8d741cc2",
+   "cites": [
+    "4429878c784dc5cc2cd1ea664f8280d6:246-405",
+    "4429878c784dc5cc2cd1ea664f8280d6:766-827",
+    "4429878c784dc5cc2cd1ea664f8280d6:1077-1412",
+    "4429878c784dc5cc2cd1ea664f8280d6:1912-2083",
+    "4429878c784dc5cc2cd1ea664f8280d6:2501-2619",
+    "4429878c784dc5cc2cd1ea664f8280d6:2620-2733",
+    "n:ai-687c8d741cc2:f0",
+    "n:ai-687c8d741cc2:f1",
+    "n:ai-687c8d741cc2:f2",
+    "n:ai-687c8d741cc2:f3",
+    "n:ai-687c8d741cc2:f4",
+    "n:ai-687c8d741cc2:f5",
+    "n:ai-687c8d741cc2:f6",
+    "n:ai-687c8d741cc2:f7",
+    "n:ai-687c8d741cc2:ctx"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s034",
+   "text": "And finally, a cybersecurity test result.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s035",
+   "text": "The UK AI Security Institute says two OpenAI models, GPT-6 Astra and GPT-6.2 Astra, solved Zero Energy, its hardest cyber range yet.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [
+    "88310f4db66deacae8405fe68be35f1d:302-606"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s036",
+   "text": "Unlike earlier ranges, it has no deliberately planted route to compromise.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [
+    "88310f4db66deacae8405fe68be35f1d:2127-2295"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s037",
+   "text": "The institute says GPT-6.2 Astra's fastest solve took 5 hours 18 minutes and cost an estimated 50 dollars.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [
+    "88310f4db66deacae8405fe68be35f1d:3020-3260"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s038",
+   "text": "The Guardian reports the range took human experts five months to build.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [
+    "78209838127e5f8c04b17e5dce85f6d4:0-222"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s039",
+   "text": "The models were tested with cyber safeguards disabled.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [
+    "88310f4db66deacae8405fe68be35f1d:302-606"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s040",
+   "text": "OpenAI says the version it launched has tighter safeguards for higher-risk cybersecurity assistance.",
+   "story_ref": "ai-3fc770d6022d",
+   "cites": [
+    "6a8566a694fd4bc765f5a7fae27eea02:2757-2915"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s041",
+   "text": "That's the brief.",
+   "story_ref": null,
+   "cites": [],
+   "kind": "outro"
+  },
+  {
+   "sid": "s042",
+   "text": "What would you like to dig into?",
+   "story_ref": null,
+   "cites": [],
+   "kind": "outro"
+  }
+ ],
+ "est_duration_s": 264
+}

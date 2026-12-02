@@ -1,0 +1,343 @@
+{
+ "run_id": "rewrite-2026-11-27",
+ "user_id": null,
+ "job": "rewrite",
+ "arm": "full",
+ "events": [
+  {
+   "step": "C7",
+   "kind": "llm",
+   "role": "cos.write_brief",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_brief_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 8695,
+    "tokens_out": 1814,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:14.156812Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2790,
+    "tokens_out": 426,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:16.498764Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2340,
+    "tokens_out": 355,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:19.462993Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3207,
+    "tokens_out": 744,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:22.983529Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2490,
+    "tokens_out": 327,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:25.615590Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3043,
+    "tokens_out": 676,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:29.285544Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3682,
+    "tokens_out": 418,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:16.673131Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3877,
+    "tokens_out": 560,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:17.281030Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3157,
+    "tokens_out": 456,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:16.875804Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 2484,
+    "tokens_out": 337,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:20.106576Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 3691,
+    "tokens_out": 669,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:22.758879Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 4283,
+    "tokens_out": 505,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:19.166320Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 3086,
+    "tokens_out": 316,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:22.037863Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 4344,
+    "tokens_out": 580,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:25.257477Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 5,
+    "stories": {
+     "ai-6b5d8d763b8d": {
+      "status": "kept",
+      "flagged": [
+       {
+        "sid": "ai-6b5d8d763b8d~r02",
+        "text": "In other words, the company is auditing its own supply chain before it sends more hardware into the region.",
+        "verdict": "partial",
+        "reason": "Passages say Nvidia is assessing whether regional partners meet export requirements, but do not say it is auditing its own supply chain or that it is before sending more hardware; this is a reframing beyond the passages' claim.",
+        "after_repair": 1
+       },
+       {
+        "sid": "ai-6b5d8d763b8d~r15",
+        "text": "How long the pause lasts, and what Nvidia's review finds, will show how much of that access can actually be shut off.",
+        "verdict": "partial",
+        "reason": "The passages say the pause is unspecified and Nvidia is assessing compliance; the forward-looking framing about the review and access being shut off is an interpretation the passages do not state directly, so the claim that the review will show how much access can be shut off is not in the passages.",
+        "after_repair": 2
+       }
+      ],
+      "teaser_ok": true
+     },
+     "ai-1e0e12f0c930": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "u:d41171df299f": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "u:f81b8ae246e0": {
+      "status": "repaired",
+      "flagged": [
+       {
+        "sid": "s023",
+        "text": "Only two small reactor designs have been approved for use in the United States so far.",
+        "verdict": "partial",
+        "reason": "The passages say the BWRX-300 is the second-ever domestic reactor construction approval, but do not state that only two small reactor designs are approved for use in the US."
+       }
+      ],
+      "teaser_ok": true
+     },
+     "energy-96a0cbbd7b50": {
+      "status": "repaired",
+      "flagged": [
+       {
+        "sid": "s026",
+        "text": "The Senate has passed a bipartisan permitting bill, the American Affordability and Jobs Act, by sixty-two to thirty-three.",
+        "verdict": "partial",
+        "reason": "The 62-33 Senate passage and the bill's name, American Affordability and Jobs Act, are not in the passages; the passages give the vote count but not the bill's name."
+       }
+      ],
+      "teaser_ok": true
+     }
+    },
+    "repaired": [
+     "u:f81b8ae246e0",
+     "energy-96a0cbbd7b50"
+    ],
+    "lengthened": [],
+    "dropped_stories": [],
+    "unchecked": [],
+    "replaced": {},
+    "notes": [
+     "story ai-6b5d8d763b8d: longer rewrite not used (still unsupported after 2 repairs)"
+    ],
+    "dropped_text": {}
+   },
+   "at": "2026-12-02T02:20:29.285692Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2182,
+    "tokens_out": 412,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:20:31.492026Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 1,
+    "restated": [],
+    "dropped": [
+     "rundown"
+    ],
+    "rewritten": []
+   },
+   "at": "2026-12-02T02:20:31.492073Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "writer_rundown": "Five stories this morning, starting with Nvidia pausing server shipments to Southeast Asia, then the record-setting launch of Grand Theft Auto VI, and three on nuclear and energy: X-Energy, a first for small reactors in Tennessee, and a Senate permitting bill.",
+    "used": false
+   },
+   "at": "2026-12-02T02:20:31.492079Z"
+  }
+ ],
+ "prompts": {
+  "cos.write_brief_narrative": "6a247c2f81b6",
+  "cos.check_story": "ef055aa790e4",
+  "cos.write_story_narrative": "245ceb9061f8",
+  "cos.claim_check": "4b0605c577a2"
+ }
+}

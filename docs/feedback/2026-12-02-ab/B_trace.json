@@ -1,0 +1,166 @@
+{
+ "run_id": "ab-b",
+ "user_id": "ab",
+ "job": "ab",
+ "arm": "full",
+ "events": [
+  {
+   "step": "C7",
+   "kind": "llm",
+   "role": "cos.write_brief",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_brief_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 25369,
+    "tokens_out": 1934,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:12.051756Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 5097,
+    "tokens_out": 497,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:14.512754Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 8161,
+    "tokens_out": 517,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:14.869588Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 8274,
+    "tokens_out": 510,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:16.739490Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 8702,
+    "tokens_out": 589,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:30.004628Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 5222,
+    "tokens_out": 454,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:16.782693Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 8469,
+    "tokens_out": 461,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:03:17.079471Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 6,
+    "stories": {
+     "ai-a8c2eec1a36c": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-85afdf18eab1": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-00424f80ab21": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-81b1c6ed0d72": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-687c8d741cc2": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-3fc770d6022d": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     }
+    },
+    "repaired": [],
+    "lengthened": [],
+    "dropped_stories": [],
+    "unchecked": [],
+    "replaced": {},
+    "notes": [],
+    "dropped_text": {}
+   },
+   "at": "2026-12-02T02:03:30.004753Z"
+  }
+ ],
+ "prompts": {
+  "cos.write_brief_narrative": "d3bd41048a03",
+  "cos.check_story": "ef055aa790e4"
+ }
+}

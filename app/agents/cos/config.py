@@ -115,6 +115,9 @@ class CosConfig(_Cfg):
     stored_set_extra_packs: int = 0
     # Share of the stored set beyond the brief reserved for shared digest stories (D8, 2026-11-27).
     stored_set_min_shared: float = 0.5
+    # How the brief is written (Kate, 2026-12-02): "facts" = cos.write_brief (a cited fact per sentence),
+    # "narrative" = cos.write_brief_narrative (told as prose, checked per story afterwards).
+    writer_style: str = "narrative"
 
 
 def _merge(base: dict[str, Any], over: dict[str, Any]) -> dict[str, Any]:
@@ -156,4 +159,5 @@ def cos_config(
         stored_set_size=int(stored.get("size", 20)),
         stored_set_extra_packs=int(stored.get("extra_packs", 0)),
         stored_set_min_shared=float(stored.get("min_shared_share", 0.5)),
+        writer_style=str((agent_cfg.get("writer") or {}).get("style", "narrative")),
     )

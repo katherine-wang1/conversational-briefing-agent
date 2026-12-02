@@ -127,6 +127,7 @@ class ClaimCheck(Strict):
     verdict: Literal["supported", "partial", "unsupported"]
     rewritten: str | None = None
     dropped: bool = False
+    reason: str | None = None  # why not supported (story-level check, ARCH-1)
 
 
 class AudioSegment(Strict):
@@ -134,8 +135,11 @@ class AudioSegment(Strict):
     url: str
     duration_ms: int
     story_ref: str | None = None
+    covers: list[str] = []  # later sids spoken in this same audio (a story paragraph, or a refused sentence)
+    starts_ms: list[int] = []  # with covers: estimated start of [sid, *covers] in this audio (by word count)
 
 
 class AudioManifest(Strict):
     brief_id: str
     segments: list[AudioSegment]
+    skipped: list[str] = []  # sids left out of the audio (last resort; ARCH-1)

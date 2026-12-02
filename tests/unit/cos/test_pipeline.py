@@ -18,9 +18,11 @@ from tests.unit.cos.fakes import (
     FakeSearch,
     all_text,
     claim_handler,
+    claim_text_handler,
     extract_handler,
     last_user,
     score_handler,
+    story_handler,
     tc,
     write_handler,
 )
@@ -280,39 +282,41 @@ async def test_b5_naive_respects_search_cap():
 # ---- C8 claim check behaviour -------------------------------------------------------------------
 
 
-async def test_claim_check_rewrites_and_drops():
-    # s001 = first story sentence (after intro). Rewrite it; drop s002 (no rewrite).
+async def test_claim_check_repairs_flagged_stories_and_keeps_the_rest_untouched():
+    # s001 and s002 are the first two stories' only sentences (after the intro).
     client = FakeModelClient(
         handlers(
             **{
-                "cos.claim_check": claim_handler(
-                    unsupported={"s001", "s002"}, rewrite={"s001": "A narrower claim."}
-                )
+                "cos.claim_check": claim_handler(unsupported={"s001", "s002"}),
+                "cos.write_story": story_handler("A narrower claim about {ref}."),
             }
         )
     )
     script, packs, trace, *_ = await run(client=client)
-    texts = [s.text for s in script.sentences]
-    assert "A narrower claim." in texts
-    assert len(script.stories) == 5  # the story whose only sentence was dropped is removed
-    checks = next(e.detail["checks"] for e in trace.of("C8", "code") if "checks" in e.detail)
-    assert {c["sid"]: c["dropped"] for c in checks}["s002"] is True
+    rec = next(e.detail for e in trace.of("C8", "code") if "stories" in e.detail)
+    assert len(rec["repaired"]) == 2 and not rec["dropped_stories"]
+    repaired = [s for s in script.sentences if s.text.startswith("A narrower claim")]
+    assert {s.story_ref for s in repaired} == set(rec["repaired"])
+    assert sum(1 for s in script.sentences if s.text.startswith("Story ")) == 4  # untouched
+    assert len(script.stories) == 6
     check_grounded(script, packs)
 
 
-async def test_claim_check_rewrite_failing_second_check_is_dropped():
+async def test_claim_check_failed_repair_drops_the_whole_story():
     client = FakeModelClient(
         handlers(
             **{
-                "cos.claim_check": claim_handler(
-                    unsupported={"s001"}, rewrite={"s001": "Still wrong."}, second_pass_supported=False
-                )
+                "cos.claim_check": claim_text_handler(("happened",)),
+                "cos.write_story": story_handler("{ref} still happened."),
             }
         )
     )
-    script, *_ = await run(client=client)
-    assert "Still wrong." not in [s.text for s in script.sentences]
-    assert len(script.stories) == 5
+    script, packs, trace, *_ = await run(client=client)
+    rec = next(e.detail for e in trace.of("C8", "code") if "stories" in e.detail)
+    # every story and every reserve fails: all dropped, never a lone sentence
+    assert len(rec["dropped_stories"]) >= 6 and script.stories == []
+    assert [s.kind for s in script.sentences] == ["intro", "outro"]
+    assert any("one story fewer" in n for n in rec["notes"])
 
 
 async def test_uncited_story_sentences_are_dropped_by_code():
@@ -355,7 +359,7 @@ async def test_answered_followups_open_the_brief():
     )
     # greeting, the code-built rundown, then the answers before any story
     assert [s.kind for s in script.sentences[:3]] == ["intro", "intro", "followup_answer"]
-    assert script.sentences[1].text.startswith("You have six stories today")
+    assert script.sentences[1].text.startswith("Six stories this morning")
     assert script.sentences[2].cites == ["fq:0-20"]
     assert any(pk.story_ref == "followup:q1" for pk in packs)
     assert "Who funds Hooli?" in seen[0]  # open questions feed personal search

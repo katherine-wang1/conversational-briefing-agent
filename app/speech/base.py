@@ -25,7 +25,12 @@ class TtsAudio(BaseModel):
 class TTSProvider(Protocol):
     name: str
 
-    async def synthesize(self, text: str, *, voice: str | None = None) -> TtsAudio: ...
+    async def synthesize(
+        self, text: str, *, voice: str | None = None, context: str | None = None
+    ) -> TtsAudio:
+        """Speak `text`. `context` (the sentence before it) is for understanding only and is never
+        spoken; a chat-model TTS uses it when a sentence read alone gets refused (ARCH-1)."""
+        ...
 
 
 class STTProvider(Protocol):

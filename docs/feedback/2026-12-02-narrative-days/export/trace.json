@@ -1,0 +1,248 @@
+{
+ "run_id": "rewrite-export",
+ "user_id": null,
+ "job": "rewrite",
+ "arm": "full",
+ "events": [
+  {
+   "step": "C7",
+   "kind": "llm",
+   "role": "cos.write_brief",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_brief_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 21106,
+    "tokens_out": 1970,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:31.913956Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 7330,
+    "tokens_out": 561,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:34.422611Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 6085,
+    "tokens_out": 502,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:34.792016Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 7899,
+    "tokens_out": 443,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:35.123749Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 5552,
+    "tokens_out": 491,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:34.685177Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 4769,
+    "tokens_out": 466,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:36.844067Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 7202,
+    "tokens_out": 478,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:37.282170Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.write_story",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.write_story_narrative",
+    "model": "anthropic/claude-sonnet-5.5",
+    "tokens_in": 4839,
+    "tokens_out": 365,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:40.870682Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.check_story",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 7396,
+    "tokens_out": 648,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:43.588435Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 6,
+    "stories": {
+     "physical_ai-a1902f30417f": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-a8c2eec1a36c": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-85afdf18eab1": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-b23b185c29c1": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "u:c9f6ef609c94": {
+      "status": "kept",
+      "flagged": [],
+      "teaser_ok": true
+     },
+     "ai-737290c3f2b1": {
+      "status": "repaired",
+      "flagged": [
+       {
+        "sid": "s039",
+        "text": "A Google expert argued the paper shouldn't have gone through a press cycle.",
+        "verdict": "unsupported",
+        "reason": "No passage says a Google expert argued the paper shouldn't have gone through a press cycle; this claim is not in the passages."
+       }
+      ],
+      "teaser_ok": true
+     }
+    },
+    "repaired": [
+     "ai-737290c3f2b1"
+    ],
+    "lengthened": [],
+    "dropped_stories": [],
+    "unchecked": [],
+    "replaced": {},
+    "notes": [],
+    "dropped_text": {}
+   },
+   "at": "2026-12-02T02:22:43.588553Z"
+  },
+  {
+   "step": "C8",
+   "kind": "llm",
+   "role": "cos.claim_check",
+   "ok": true,
+   "detail": {
+    "prompt": "cos.claim_check",
+    "model": "anthropic/claude-haiku-5.5",
+    "tokens_in": 2405,
+    "tokens_out": 280,
+    "tool_calls": [],
+    "cached": false
+   },
+   "at": "2026-12-02T02:22:45.608679Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "checked": 1,
+    "restated": [],
+    "dropped": [
+     "rundown"
+    ],
+    "rewritten": []
+   },
+   "at": "2026-12-02T02:22:45.608718Z"
+  },
+  {
+   "step": "C8",
+   "kind": "code",
+   "role": null,
+   "ok": true,
+   "detail": {
+    "writer_rundown": "Six stories this morning, starting with China's new export controls on robots, then Nvidia's chief before Congress, and Amazon's big open model.",
+    "used": false
+   },
+   "at": "2026-12-02T02:22:45.608724Z"
+  }
+ ],
+ "prompts": {
+  "cos.write_brief_narrative": "6a247c2f81b6",
+  "cos.check_story": "ef055aa790e4",
+  "cos.write_story_narrative": "245ceb9061f8",
+  "cos.claim_check": "4b0605c577a2"
+ }
+}

@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from app.contracts.digest import DigestEntry
+from app.contracts.llm import ModelClient
 from eval.graders import brief as gbrief
 from eval.graders import memory as gmem
 from eval.graders import selection as gsel
@@ -164,6 +165,23 @@ def grade_run(
     out["abstention_proxy"] = gsess.abstention(turns).model_dump()  # sim-intent labels until T3 labelling
     out["replay_latency"] = gsess.replay_latency(turns).model_dump()
     return out
+
+
+async def grade_run_faithfulness(
+    client: ModelClient,
+    run_id: str,
+    *,
+    level: gbrief.FaithfulnessLevel = "sentence",
+    runs_dir: Path = RUNS_DIR,
+    concurrency: int = 4,
+) -> gbrief.FaithfulnessGrade:
+    """Faithfulness (LLM judge) of every brief in a run, graded against each day's own source packs.
+    `level="story"` for narrative briefs (paragraph judged whole); "sentence" for cited sentences."""
+    recs = load_day_records(runs_dir, run_id)
+    if not recs:
+        raise FileNotFoundError(f"no traces for {run_id} in {runs_dir}")
+    pairs = [(rec.brief, rec.packs) for _, rec in sorted(recs.items(), key=lambda kv: kv[0])]
+    return await gbrief.grade_faithfulness(client, pairs, level=level, concurrency=concurrency)
 
 
 def _manifest_digests(runs_dir: Path, run_id: str) -> str | None:

@@ -1,0 +1,1827 @@
+{
+ "digest_id": "ai-20261201T2329Z-d872c02a",
+ "run_id": "e2e-ai",
+ "beat": "ai",
+ "at": "2026-12-01T23:29:45.039607Z",
+ "version": "74c6441c235ba9ee",
+ "entries": [
+  {
+   "story_id": "ai-a8c2eec1a36c",
+   "headline": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'",
+   "summary": "Nvidia's CEO testified before closed-door House panels, denying he shared sensitive information with a woman US officials suspect was spying for China and denying export violations. Trump came to his defense; the CFO said growth plans are intact.",
+   "subtopics": [
+    "policy-and-regulation",
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Jensen Huang",
+    "Nvidia",
+    "Alice Huang",
+    "House",
+    "Trump"
+   ],
+   "importance": 92,
+   "evidence": [
+    "techmeme #1",
+    "Reuters, NYT, FT, BBC, AP coverage"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 63.33,
+   "features": {
+    "n_items": 22,
+    "n_independent_domains": 15,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 1,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 22,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+    "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+    "https://bloomberg.com/news/videos/2026-12-01/huang-says-his-affair-didn-t-hurt-us-security-video",
+    "https://ft.com/content/b13343d9-0394-4a01-b904-4ac3cb0236a7",
+    "https://ft.com/content/b13343d9-0394-4a01-b904-4ac3cb0236a7?syn-25a6b1a6=1",
+    "https://nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
+    "https://theinformation.com/briefings/nvidia-ceo-jensen-huang-admits-mistakes-denies-smuggling-house-testimony",
+    "https://wsj.com/politics/national-security/jensen-huang-says-he-didnt-give-sensitive-nvidia-information-to-alice-huang-5da20168?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTWNOTHFjNnBIWnBnVTJKU09fdXY0N1NfeWZMREU0SFZoRkUwQnNCRmFzbDdGazdqOV90dWl1UnZyMmxGakl1b3RjUUZsX0VLS0Y0bjZReUR4U2JMOVFGSDFVTHV3dzUydUd1TmJqTTlvX2FHbWRFdExyZHhUemJMWWxUQ1dyd3FUYmhmLVl2djQ5alNpRUtKNjc0ZU81Nm9GaDB5cmRheExBdw?oc=5",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40enU1MGdKTVZPc0ZhNGlfbk5WMlYydWpKci1YRVRQTDhMS1QtbjlqXzQyZ2V2cldlcDJDOUxnTFU4eElDOGVGekJkWEdjSDZqbTk1eDdoeV9oTVE?oc=5",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOEJ3NzRNOW5TMXJwX21uNVBoSUszRU9pUHAtY1RwaW1WaXRvd0ZwTXU2d2V2dkhWMlRLd3AtNjFfZ2dKZnVBUGxCaGR0clVLN1VDeVJZM2ZCeTBZSU5HRzlseEM0bmZRT3RtSVNzbk03cnF4V1lYZXJ0MUVoVVZDTm4xSEtKdTlqbTB4T0xRRnozOXhxSV83NlFBLUzSAbABQVVfeXFMT2dHWXJySWllaVhnRTYxMFlGRDllUXZObm85OW9GYTRYWmE4aXl6SEpnR1U0MzVjb2VuSTlLUXd0eHpKSFVWOENrTzU4WGxUR3FTSEtUdEJwUkQyOEFGMnBwbURaM1NiSXIxdTZLMW55aVVLWnRvNHZxN2VvMlRRSVlrOWxlSlJrbzQxMUgxRG1sTVVQdVV6Rmp6LVhRR2ttUjA4YlA4bUlWemlrdlBPUjE?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxOU1o0X1ZfWjVJZHBsaUdNT1VxdkNRTHJkbTRURlQxYkNqZ3pjZzRFVlhXZ3BJV0RWakV5YVgySnJ0ekNwTFNMY241dnJxYVdxU2hLWXNZYzFNamVFLU14VEx5a2dOajlIX2lrdi1zaUlMampQUzhHcFBhNkdIU2tXOFJzdF93cmI5cWZLQ0ZzTUwxWnR4blBIdlpKdUItaVNN?oc=5",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSWppUUhVLV9FUDJMWk9qZ3Zjb3pPTWdqREphdlZEU0l6VlpGaGNGaktFTGR5RHhVaHN4NUY1RF8tdlZHdFlTY3psdTJYMklIQjQtc1hwRW9VYnRoNVJ6SGJnYUp6QmlSWnhOQVRqLXpNTWg4REdwSDRnbWlKN2o5TVQ1cEM0eVFyd3NtdVdmYU5SVTY5Q1BaM0ZFLVFMVUZ0UWRMOFdrTGM5VThTRzktTjZrRmpDdWpLOVloemItcUtTaTZ5aUFaWQ?oc=5",
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTE9NYmlMVXR1TUFhMnJEWlM2Wkg2WlFxU0p1blkwYmF4NF91VkprY1Z6cWtOUHdONUNtbW1yY0tPb3pFaEY2bkNhY3o1OFI1c3MzcExCendBRFpnNW1mOUJuNUJFQ08xeFJTOElCUjZ5WXY1Tkxf?oc=5",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxQblNnM2pXdmdUdEprdVZ5UHd1ZkJHVU5GZ2FlRkp3UW1zeHk3LTA5WlR3ckdCZERYajR6WHZuOEFWZkFqRHp6S3B1R0Q5MEZMOU5SUGhOMlg0bXByOTFtOHE5YjJKMG1VeVp0M293WjRCNlBfNExyYnJGeWwtUkZiTVV1QkdtQXl2UUpycHpsVjNPN0xPSjg5bTZLMA?oc=5",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTnRSUi1xaXZXS3IybDZiMTlDYW1Xb3I4MDE5S21JMHllSUhwRkg0aFpXNW5qTWcxNXJWQ01sVGtqazBoZ29hdkNSOXQ2UVJ2TG9ManIxUjE2UEZ4WW51blg3QTd2QVQ3ejd0RzhabUJmMG1DWUpFTGZqVno2eVRuUy1xT0ZjdGdGRTFoenJfaWJQbGJleUFZbk1sVDdSSEYtV1JUTkV4dzk1Y3FCUVNVYW9jNGwzd216?oc=5",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxPc0FKekVqdDV2S1U3QlNQMEROZzNycWtXNnowelQxekNpeVRiSzBUNzdiUi1naXRHa2VLZFNlbnYzZVdaNUNrN0lyb282Nlhaa05YbUZYV3luRFlZM2s4eGpJQlJBSUplSDByYVdLdzBqYU5IbjVVQUxlVC1lemtIRndLT0w1d1pUMzFFRF9tZkRUbWNhQjVSeC1FNFdJczl5VTF0RUFET3lJSGcxVXUxa2xnTDloa2NxclFBUFNR?oc=5",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSXJzdnQ0MVZOS09XdFBaYzhxZ2tFNEpqYVpqa2FnMkp6Ql85dE00V2J1eGs2WWhCNEV3ZC1FRVhERDZ1dFpOSGU1Z2VrbUE0bGJtTHFja3ktcFJQQ2RyR1NMRU1aLW1OTTNXU21OQjVwS0w2emF1NlZjRkJJWW5Hd1VmYUExb3ZDTi1ySHVfRWdiSjZDdlE3MUlYLUxOMmptUjNHWFVHdFBKc3ViVTFGSFJSVHUwWTgyZU0yYkpuZXU?oc=5",
+    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPal84dXhDRnJpMndkVldUMzl4ck5RS01tSTJKOVFrVWtWbUhUSG1fVFRDSmVKVDdZYTlqQ0FqNlI3MXNMSEFxblNCX1ZKdmVOQWxBV2RWeG5ZOEhkV3V0dnR2V1VDaDdtLWFNbXFubkhxelRUSUxEY211QWZ5eHRVd0lDdEhwWDdkeDVnTVRNUGV4dGRIZ3NqZUZyY19CNUR6RjVUa0tkcWIzY090R2lxaW5Ia0plcno3RnAwMW1hQ0dJaUU?oc=5",
+    "https://news.google.com/rss/articles/CBMiigFBVV95cUxPNmVVYzR1SkExTGg1WDBlYXRKcUNlVTVEMS1RcUJBNmluMV9XWlQxVjR0dG1pU2p6OTNWb2MxLTZnZ1VUMHkxWnRrdEE0SVh2eUprZVN1RFRaajVjbDZMM0VKZUxJRGR4UEpwU1hQelZpMVNvU3JmTWpySmctbFFvaUR6WjBQazBhdEE?oc=5",
+    "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQ2hmSGM0dDNNNDU4bUtTZjAzcTlNVFNTWGRaQUVrUlNNMXJoaGtOcjJnY0pJZnY1Q3YtM1drTHRQRjVMODU2XzAyUWpUS1F5X2lVRGpJOVVzV1kzSXFUbmVLN3VhZElGUjJJRV9VWE1WbnE5OXFpb09HenF1WVlVbmdaMml5OUlUXzZHN2pTOFhvaWpHR1NvbHhBdWJPZmRFNl85MVdNX3c5REVkS055QXMyUnAzWFN1VEpXcU9kWllQN204QlR6X3ZKYw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+     "outlet": "the BBC",
+     "title": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
+     "snippet": "The Nvidia CEO is facing questions from members of two congressional committees on Capitol Hill.",
+     "published_at": "2026-12-01T21:10:26Z"
+    },
+    {
+     "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+     "outlet": "TechCrunch",
+     "title": "Huang defends China chip strategy, denies national security violations",
+     "snippet": "Nvidia CEO Jensen Huang defended selling AI chips to China in congressional testimony, denying export control violations and addressing his relationship with a suspected Chinese intelligence asset amid national security scrutiny.",
+     "published_at": "2026-12-01T15:10:22Z"
+    },
+    {
+     "url": "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+     "outlet": "The Verge",
+     "title": "Read Jensen Huang’s opening remarks to Congress: ‘I made serious mistakes’",
+     "snippet": "Nvidia CEO Jensen Huang says he \"did not believe\" Alice Huang was a spy or a Chinese asset during his \"interactions\" with her. Huang shared the opening remarks today as part of his testimony on Capitol Hill, where lawmakers will question him over the national security concerns posed by his relationship with the former Megaspeed [...]",
+     "published_at": "2026-12-01T15:21:28Z"
+    },
+    {
+     "url": "https://bloomberg.com/news/videos/2026-12-01/huang-says-his-affair-didn-t-hurt-us-security-video",
+     "outlet": "Bloomberg",
+     "title": "Huang Says He Didn't Give Sensitive Info To Alleged Chinese Spy",
+     "snippet": "Bloomberg's Maggie Eastland said that the Congressional investigation into Jensen Huang and how Nvidia chips ended up in China is at the center of a break between Republican lawmakers and President Trump, who pushed for Huang to return as Nvidia CEO. Eastland said that questions remain for Commerce Secretary Howard Lutnick about any part the administration may have played in skirting export controls between the US and China. (Source: Bloomberg)",
+     "published_at": "2026-12-01T20:49:14Z"
+    },
+    {
+     "url": "https://ft.com/content/b13343d9-0394-4a01-b904-4ac3cb0236a7",
+     "outlet": "the Financial Times",
+     "title": "Prepared remarks: Jensen Huang says he did not give sensitive information to alleged Chinese spy Alice Huang, as he appears before a closed-door House hearing",
+     "snippet": "Nvidia chief to tell US Congress he did not believe the woman he had an affair with was an intelligence asset",
+     "published_at": null
+    }
+   ]
+  },
+  {
+   "story_id": "ai-85afdf18eab1",
+   "headline": "Amazon releases Ergo, its first open-weight 1.1T-parameter MoE model, at re:Invent",
+   "summary": "AWS unveiled Ergo, a 1.1T-parameter open-weight mixture-of-experts model aimed at coding and agentic tasks, priced at $1/1M input and $3/1M output tokens. Amazon pitches it as a US-made alternative to Chinese open models.",
+   "subtopics": [
+    "open-models",
+    "products-and-apps"
+   ],
+   "entities": [
+    "Amazon",
+    "AWS",
+    "Ergo",
+    "Peter DeSantis",
+    "Matt Garman"
+   ],
+   "importance": 88,
+   "evidence": [
+    "techmeme #2, hn_front #1 788pts",
+    "Reuters, WSJ, TechCrunch, Wired coverage"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 81.67,
+   "features": {
+    "n_items": 17,
+    "n_independent_domains": 14,
+    "best_tier": 1,
+    "frontpage_hits": 2,
+    "best_rank": 1,
+    "hn_points_at_observation": 788,
+    "comments_at_observation": 337,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 17,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://aboutamazon.com/amazon-ergo",
+    "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "https://bloomberg.com/news/videos/2026-12-01/aws-ceo-garman-on-amazon-ergo-faster-ai-chip-outages-video",
+    "https://theinformation.com/briefings/amazon-launches-open-weight-ai-model",
+    "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+    "https://wsj.com/tech/ai/amazons-new-ai-recipe-open-weight-models-and-chips-made-to-run-them-26cef69f?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTWQ0SWNMdGdMb2hWN1pwZGhYbFB4OXU1ZVV4TW1haXBHa1VnckhiQzhVREQ2VUNIUW9xMHhseXFXU01KeGpVeUlNbU8wY01QcG9tOXNNNnJLb0QzcDhiR0QydXFhci1aZ3BwejVsSFRkeTRyMW9pOTBJbkROTk9UUHR1VE1mNUtYTkhlemxTcUxOeHl6X2VraWowSklWRnV4VFkyQjlhY0lUcmlHdEdfNDRDeGhPaDY3QWprdnlOZHMwS3Z6VXF1bHVKdDFrdXhf?oc=5",
+    "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPS0U4WTFWRWt5aVFFSlp4VU0xcTJwYXNGcmtCQng3OEtzZ2JHX1VSQm5NNkdXQ0NxMGdGa2dIdHVIT3BEdDBuX2lCampnb3dNTDBEZzFnRklIRmdJd1d4clBqZjdBTEFnc2VCMXAxdEY0dlU5X29FM01Cc3FMaGdta2xIZkZSbzVyTVgtSlp2M0FaTHYwcWhuRkVsUnB6X3JiWG12QjU4OEcxN3BKbnRjVlJjLTJ3cTNZcTlYcDc3OTIyUDJMby14WHpwUUJCbFE1ekMtUEdmS2IzZw?oc=5",
+    "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pN2ptQnZQdDNNQklieUxyTE1CV3c3NG5mQXdhTUhwSUtzeU1PamRXTkk0M2RlSDR0MzQwa3R0dnA5ZGUzNXJuUUJrSE5sdGdf?oc=5",
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTE84V0RSemFkNk5DLWszNEo5eDN5Y19SV1dxdExhUG9pcXhNUFFhZ0NzWHhiNE5COHpSaG1TbGFHZlRFal9wWldqcXZjaVNRbE9KT3N6TlAtSC1obGVnVjBDaG5XckRKRHBmNmNhUy1PdThzQjkt0gF6QVVfeXFMTnR5SEZQRTJCdXFLMXN0Qm5zSWJ1dENOajczbGZaRkZqaEJKeURvb0xuTm9SNktrcnNxWmhLaTdNYTRmT2w2UF92eXo2NzlpZXduLWJBdjI5TnVhODVNZ1pHMC1GVEVnRno2RUtKQ1RJaFVtZ1ZFY3prcVE?oc=5",
+    "https://news.google.com/rss/articles/CBMiggJBVV95cUxQTWJYWGJPZVdRdWRKdlI1UkV2N0R6Smw1ZVROcWR5WkM0S21VWS14bkx2SU9CQmNBTzg4SkRBSHhlNml5eDRmWVR2ejNiQzFOMzJMQ3BrczE5T2d3dTdpeXNKYjhHVFVlY3lZOGNiME1GQ0d1QzZDUWFTZDd0c1VSR01PcFNNY3gySWgwYkFOT09NM3Y1aVR5NU5HMmNxVjRFUDlzZmVfVGk0YTktZHZzcGdQNWxWUmVDTXJLclBBd1JhTXREc2x2Y05qeVI0aGxKU011ek1IZkNCaUo3Q0o1U3I1S0theDRPbERKQ3F1dmhXYWdVS0pCZGRrMUdXRDkxb0E?oc=5",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxNLVVDdVhmeW05aVVaclZOdHNkNG1HNTk2akJFdl9raHZIM1BQc0MwNldhcmlWRFZORmEtM3BuQzdMcU5kdWw1cEtmcl9ZdXRNeUVZdzJUVXVYWUMtZVpwM1VfTnhXODhmQVVsMW9ob1ZxbVZMMm9pRGVNcDM2SUFxUFdGR2ppZE9CUXY2ZDJ3?oc=5",
+    "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWHp1Mmx4R2pqR1AzdXptS1l5dVZVNzRTVlVha1JJT1YtWFZMZ0x1dHlGaDNvM1RWMmM4WENlTFVPVm9UWmNQb3NoT3pvTkp4WmdHMmIwd01jUUhVaEpxN0h0UWx5RmppbThFam5GVGxENHo1YWdXRHdVM2ViWjJzQzlWbEZsUEdQTjdLMkVYQVI?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNzRuakdqbUJ3eV9jMlg5bVVwT0l6V2JzU1dUUTBqTVlfc09FVnFydWd5dTlOMXMxamF2T1N5SjhYTUVrYUJWdzltT3BwR2hxd0x3OTRVVTl2WW1hd0xvbFJPQ3otVFNHT3NMOFdsQWI2TnF0QVM1MEQyNzdKZWVkQUpQU0d4QlZKY3l4X3dKTFpsY1JXV3hKSGNuTjdtWWdndy1sSnVQc0kxUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRjBfMU1xOGZuSXVVY3Zqek94N0JRS0Z5eHh5ZnNrLW93YnVFb2hjNS1JNDlnZXFqbVBlR2ZuQWVSTkVXTW5lOEJaX01ZS1REbThzQ29lOExHaEFaaDh1RTBUUmVZMFc4OHpwenduSXh1UkdxaU5WLVY0VmdwUW1XdzQ3YWhBdzEtbnZzU1lfLVZMTHAtc0VwY0lOSlc3bnJ0Y05OQndnWjg3SzFNd1Z0bE4xVjdlRHJuLVNHZU1uTmxWTEh3TzZR?oc=5",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTUd2QjhlcjR5NXJlWTZMOWtITjhvUTRPVGdVU011Z2xDOUNpbllOZjZLX1lYWU9GNUlBSHJxUWMwcUM1SnRjRGpqRkViWU80WmlRa0RLWGRqVmhDRjdKMU8zRDFiLUlLem1NX3hsQ0QxSnhaX1hvaDdjVU1CeXFJUnB3?oc=5",
+    "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSTA1VDkyWkIyNExZTjVoaGNHVWhuT2EzMUFfdU1ybHFiU19tNEltR1p4MG45RW5oU1VoSFlaSDFOTzZhVE5xTXEtbE0tek9QSFFuUlF0XzN4N1FIV2VSZEstUVJUa2RFN201aE1hT0RZa0FBN1lJRHlJNFZfaDBaVEIxSXFuOWE1cGtESTVvdlByWjVYMnFUX09ITWpDSTBIcXBLZmdjTlE5NlA0aDRidXNxTS03blhTajYtUkpDNm5HWWtUNHdMUjB3?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+     "outlet": "TechCrunch",
+     "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’",
+     "snippet": "AWS's first internally developed open weight AI model is intended to be a U.S. (not Chinese) model that will protect enterprises from sharing their prompts and data with proprietary model makers.",
+     "published_at": "2026-12-01T17:45:00Z"
+    },
+    {
+     "url": "https://bloomberg.com/news/videos/2026-12-01/aws-ceo-garman-on-amazon-ergo-faster-ai-chip-outages-video",
+     "outlet": "Bloomberg",
+     "title": "AWS CEO Garman on Amazon Ergo, Faster AI Chip and Outages",
+     "snippet": "Amazon Web Services CEO Matt Garman discusses the company's new AI model, Amazon Ergo, and the planned rollout of a package that pairs its Trainium3 semiconductor with a new chip that specializes in quickly generating responses. Speaking with Tyler Kendall at AWS re:Invent 2026 in Las Vegas, Garman also comments on the political backlash against data centers and recent system outages. (Source: Bloomberg)",
+     "published_at": "2026-12-01T21:18:03Z"
+    },
+    {
+     "url": "https://theinformation.com/briefings/amazon-launches-open-weight-ai-model",
+     "outlet": "The Information",
+     "title": "Amazon Launches Open-Weight AI Model",
+     "snippet": "Amazon is jumping into the open-source AI sector, it announced at Amazon Web Services’ annual Re:Invent conference in Las Vegas. Amazon is launching an open-weight agentic reasoning model called Ergo in an effort to compete with Chinese-developed open-source models that have drawn a following ...",
+     "published_at": "2026-12-01T21:03:34Z"
+    },
+    {
+     "url": "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+     "outlet": "Wired",
+     "title": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens",
+     "snippet": "Ergo gives the US a homegrown open-weight model to compete with both China and proprietary AI labs.",
+     "published_at": null
+    },
+    {
+     "url": "https://wsj.com/tech/ai/amazons-new-ai-recipe-open-weight-models-and-chips-made-to-run-them-26cef69f?mod=rss_Technology",
+     "outlet": "The Wall Street Journal",
+     "title": "Amazon’s New AI Recipe: Open-Weight Models and Chips Made to Run Them",
+     "snippet": "Under AI czar Peter DeSantis, Amazon is charting a strategy that leans on its strength in chip development.",
+     "published_at": "2026-12-01T17:45:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-e5bc8361163c",
+   "headline": "NYT and Reuters investigations: Nvidia chips reached China via Megaspeed and firms tied to Alice Huang despite controls",
+   "summary": "NYT reports Nvidia favored business as usual over US limits, with $800M+ of chips going to Megaspeed after it was blocklisted. Reuters records show $13B in Megaspeed deals with an Alibaba unit and an Inspur-linked supplier, and NYT found ~400 restricted servers at firms tied to Alice Huang.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Nvidia",
+    "Megaspeed",
+    "Alice Huang",
+    "Alibaba",
+    "Inspur",
+    "New York Times",
+    "Reuters"
+   ],
+   "importance": 86,
+   "evidence": [
+    "techmeme #4",
+    "NYT and Reuters investigations"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 37.08,
+   "features": {
+    "n_items": 7,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 4,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 7,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
+    "https://nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
+    "https://nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcHF4NC1zb0E2aFFBRk9EbjBuNGZVRjd2S3FaMTB4WS1uNVdNeFVBREc4Q0h0QW4xRGhXOGVvN2tKbjY5Ull4dmZaQnJ5SWlBcElERVc1NDBsMGRiQnFHUUk3aXptazJUdnhsa20yYnFQLVRIOElWYVJBUGFiR2hTNlhvTDVSQ0E5UF8tRFZvaVVWcVBfMlJxN0FHbmJjS3JZN2ZnRzdNU1VzZGJJdWFmSk9PREpaa1B0U0dSa3h6WVc4VUVyOTBR?oc=5",
+    "https://news.google.com/rss/articles/CBMiygFBVV95cUxPV3RFZTJVVG5XVG5POXlMQWxheUxhcjFxcXM2MjZUX2dRT0Q2dVNZU0dLMWsxdEdQRWhDdFpzMGp4eTB0LWlRaVQ4YU5uMVFYWHo1a1N6WU9RTExGdUJYUEktWGdwVUM1UUJhb3RsZE91RjVTTFRubTJFQ2F1ZDVhc21VeDVob1dyYmVMNS1ucURGOFp0Y3JsNTZub1Q4TzNpeV9EaXhZUi16NExRbjVCNkpvRnJ6Ukt1VFl4NHpQSUF0OFZzR2I3N29R?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFAyV0MyUVdfMzViSXh6YlM3ZHdVZWtfSVdMQjA5SGlpNWM1MUZsS0ZhLUNRcDRyeHFHU3pEOVNBdkF5S3BfWkFSNERfUnViZmd5YTZRd0dYNU10UW1wVU95clRMM29ycjBTSEdHWHhBMHdhc1NBM2Y5b0ZB?oc=5",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNlYwcy1vNzRlTmpDSC1rSG91TFhxaWYyRXFSRWRaRDBobzBJa3R4eDlicHllM25pX3pJQUY5UHMyUmd3bS10YjVGbEU0emxpYVRmUDB4OFZWMEZSTmNDSExLbUwyR3kyTUxuMlJhWnJVZEx2Qm44VlN6SWp4aDlSdVVjdGtqWnZWQ3lB?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
+     "outlet": "The New York Times",
+     "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
+     "snippet": "Corporate filings show that nearly 400 servers equipped with some of Nvidia’s most powerful A.I. chips ended up at companies tied to Alice Huang and her family.",
+     "published_at": "2026-12-01T18:36:37Z"
+    },
+    {
+     "url": "https://nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
+     "outlet": "The New York Times",
+     "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
+     "snippet": "The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
+     "published_at": "2026-12-01T10:04:04Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcHF4NC1zb0E2aFFBRk9EbjBuNGZVRjd2S3FaMTB4WS1uNVdNeFVBREc4Q0h0QW4xRGhXOGVvN2tKbjY5Ull4dmZaQnJ5SWlBcElERVc1NDBsMGRiQnFHUUk3aXptazJUdnhsa20yYnFQLVRIOElWYVJBUGFiR2hTNlhvTDVSQ0E5UF8tRFZvaVVWcVBfMlJxN0FHbmJjS3JZN2ZnRzdNU1VzZGJJdWFmSk9PREpaa1B0U0dSa3h6WVc4VUVyOTBR?oc=5",
+     "outlet": "Reuters",
+     "title": "EXCLUSIVE: Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier",
+     "snippet": "",
+     "published_at": "2026-12-01T13:48:15Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPV3RFZTJVVG5XVG5POXlMQWxheUxhcjFxcXM2MjZUX2dRT0Q2dVNZU0dLMWsxdEdQRWhDdFpzMGp4eTB0LWlRaVQ4YU5uMVFYWHo1a1N6WU9RTExGdUJYUEktWGdwVUM1UUJhb3RsZE91RjVTTFRubTJFQ2F1ZDVhc21VeDVob1dyYmVMNS1ucURGOFp0Y3JsNTZub1Q4TzNpeV9EaXhZUi16NExRbjVCNkpvRnJ6Ukt1VFl4NHpQSUF0OFZzR2I3N29R?oc=5",
+     "outlet": "Reuters",
+     "title": "Megaspeed's $13 billion in AI computing deals: What internal records reveal",
+     "snippet": "",
+     "published_at": "2026-12-01T10:37:17Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-81b1c6ed0d72",
+   "headline": "Anthropic publishes lattice cryptography papers showing theoretical weakness in post-quantum encryption, sparking panic",
+   "summary": "Anthropic released four theoretical papers saying its Claude AI found a way to attack lattice-based encryption, which it says has no consequence for today's systems. Cryptographers reacted with alarm, and critics said the rollout was chaotic and the hype overblown.",
+   "subtopics": [
+    "research-methods",
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Anthropic",
+    "Claude",
+    "MIT"
+   ],
+   "importance": 85,
+   "evidence": [
+    "techmeme #6",
+    "covered by AP, BBC, NYT, WSJ, Ars Technica, The Verge"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 76.25,
+   "features": {
+    "n_items": 23,
+    "n_independent_domains": 16,
+    "best_tier": 1,
+    "frontpage_hits": 2,
+    "best_rank": 6,
+    "hn_points_at_observation": 430,
+    "comments_at_observation": 247,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 23,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://argmin.net/p/cryptopocalypse",
+    "https://fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+    "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+    "https://theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer",
+    "https://theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers",
+    "https://theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+    "https://bloomberg.com/news/videos/2026-12-01/anthropic-discovers-encryption-flaws-video",
+    "https://ft.com/content/525a1f3d-6348-4b15-8f0f-d36919c108e7?syn-25a6b1a6=1",
+    "https://nytimes.com/2026/12/01/science/ai-encryption-anthorpic-crack-code.html",
+    "https://theinformation.com/briefings/anthropic-releases-papers-lattice-cryptography",
+    "https://wsj.com/business/nvidias-board-has-some-answering-to-do-too-760c8643?mod=rss_Technology",
+    "https://wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64?mod=rss_Technology",
+    "https://wsj.com/tech/cybersecurity/anthropics-ai-finds-crack-in-quantum-proof-encryption-standards-2089f97e?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQ1N3ck82cVZJTDlLbndKdDdpZDdnX2V0QUxZaURSa0ZtejZiNlR5UF9Jck01cWlxMWJyX285TTFOYU5LWk95TTB1MGh6LWkzUG9UeUZPX2hGRWpQUnFQazJGS0NMc0R3Nm5vNmhwcTJXVldzWU12R1A5dzVLU1dza3dpNzVpT0p1NzJOWGs2bE40Y1hqTEI3ZHNHSElBQTY1VkUw?oc=5",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1wYk0xTEFXWHg5eGNEVjU2dk5IY1FzaVRxa2xxVS1JUXJHT2hxOUJ0SFRpTG5TTU5JclRxV25mMG5Ddm83MGZNbkRnY01TS0dqQjJKYlJQc0paNzA?oc=5",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTE40VGQwanNmZGpBTGZxZG51RmxYcW5Sa3p4YTNGWmIyS0p3b1hFSEthM3FOOWkxUURZMnBxdE1kUTBra2o5bnpBSG1sbzNkVVZaZ3ZwYldVS1BKa2U4RzlSeGpDZ3pqdWlqN25LbU14V1VtZDd6LWpvdg?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxObENmUHhrLVktdlpMYzFsYmZjRldYcm9EUFNKMXVyU3h1TWJUX0JXMFpUS2hSb3NQM2xzamY3SXUzaXhxUDE4U1VsM3ZuRUtwMTdtTnNtck10bDVQWUxXaWQ3eHpxdlN4NU5MR1JhREJmb0xtcVhkU0Y2MUo1YzVfVEpYbE9ZSzNwWi16UGtneWRjajNpc25OaHZPS0RBTVhrUzc4T0dmVzZPcjcwaklyTEtvWS0?oc=5",
+    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcjlyZjltNFNDN3lDTzV5ZUFCd1hGaFoybGhOdnNyRVNqcDlOaTRDWmtlT25IMC1DVWRaU01VbUphaExXN2VEbzh3TEpiRERQenZUUDdoSmRGYW1ucTRRRWZ5b3F4OWVDbk5OZ1Z1bVBaRl9sR1pJRm4zcm1Iam9oZ2Y5TDdSTzA3ZTdmMElLQUFSYXZhV3Baa2JNX0hrYmZVVjBfNEctcVNjcXVQS2gwQjJhSWI5QlZIQUNLS3ZQdTE3dw?oc=5",
+    "https://news.google.com/rss/articles/CBMifEFVX3lxTE9DWmtnVkJNa1hpMG81bXR6WVpFeGtJMldoWnZxdFdWbkg5NVcwRHBUWGxtaVYyZ0o2SWlxaktadF9tb1hwWkZ0ZU42RElNel9Gdmw3eHdHc1g0b2xkS0t0N2hiNDNsdHphZG4wRzY1MzB6eXpOYVlKRGNJaEs?oc=5",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNllEQW9fYTd6dnlTNnprZkJkT3phQmVZci1vMXJmVGlRVDJwVmdwekFKSjdWSURtOEx2eFhkLTJjSy0xbkwxVWR5ZnNyTlV1dkNHdXowcTQtY1p3SGJNdXoxZU9renZSMVBuMGgzV1ZLa09mMlRKZHR6Q0VlUElyUlNMaW0tSVE?oc=5",
+    "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVENXZHlBZ3R6M1l2SmlyVEtUSW11bXM1UXlCZmJidDV4NnMxMWRQbFN2VkRpTUtDSlpzeXRIcGVxSGFMSDFzVkRYRjdnZWNaT2lveU84ZW8xT2FFa0J5Mjc2WUdZaC1iaHdkRmxETV8tSndldDA2eGNiQWxUZ2lJTmFWSVBQVEtveWc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+     "outlet": "Fast Company",
+     "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later",
+     "snippet": "The AI findings that gave the world's cryptographers conniptions and stoked a multiday cycle of panic were dumped into a Slack channel ...",
+     "published_at": null
+    },
+    {
+     "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+     "outlet": "Ars Technica",
+     "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
+     "snippet": "New algorithm is wildly impractical. Here's why it matters anyway.",
+     "published_at": "2026-12-01T19:17:08Z"
+    },
+    {
+     "url": "https://bbc.co.uk/news/articles/c6y80vl349zko",
+     "outlet": "the BBC",
+     "title": "Anthropic says it has found theoretical weaknesses in encryption technology",
+     "snippet": "It says the results do not have consequences for today’s security systems but raise questions about the future of online security.",
+     "published_at": "2026-12-01T08:40:34Z"
+    },
+    {
+     "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+     "outlet": "technologyreview.com",
+     "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+     "snippet": "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers. The news, which comes after days of speculation among AI and security researchers about a “bombshell” breakthrough in encryption, will come as something of a relief to those who...",
+     "published_at": "2026-12-01T10:25:16Z"
+    },
+    {
+     "url": "https://theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer",
+     "outlet": "The Guardian",
+     "title": "What is Anthropic’s encryption breakthrough and how will it affect data security?",
+     "snippet": "Claude maker appears to have developed algorithm that can break a widely used standard for post-quantum cryptographyAnthropic says it has cracked form of advanced data protection encryptionFor days, rumours have circulated that leading AI companies were sitting on a “bombshell” revelation about encryption, the process that keeps sensitive electronic information safe from prying eyes.Now, new details have emerged around a startling breakthrough in mathematics, and thus cryptography, by the company Anthropic. Continue reading...",
+     "published_at": "2026-11-30T23:48:14Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-6a303495be35",
+   "headline": "OpenAI on track to burn $45B in 2026 as investors doubt valuation and $20B raise stalls",
+   "summary": "The Information reports OpenAI will burn $45B this year and $40B in 2027, with $35B of 2026 revenue. FT reports it is struggling to close a $20B fundraise as investors question valuation.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "OpenAI",
+    "The Information",
+    "Financial Times"
+   ],
+   "importance": 84,
+   "evidence": [
+    "techmeme #7",
+    "Reuters, FT, The Information"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 50.38,
+   "features": {
+    "n_items": 9,
+    "n_independent_domains": 6,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 7,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 9,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+    "https://ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26?syn-25a6b1a6=1",
+    "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zS2VFajYtQzBmZ0NucW45Qi1LVU84QjN1NUNMamdUcDFyTHRnVFdRVGszYUlSTHdPTVdzcXFqa3ZjeUdzd182VEdNb3RNVWNhNGJjT3FvMDVWa2RhanRLczhSeXI2WHNNSmM1UkFGaDM0YzRqSHpiRA?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYVNZeUlPcUdHTXBsdWFIRHdiTldtWmN0TWNuNnFRandmd2tjN255cXI4VnJXMXMxNmFjZ2o5b2YyY1NJZl83czhObUhTSDZyUTFDdVgxZ0V3X3NadVhjcVhVRUwtVWpURFRRb2ZVZW1sVC1IN3ZMa192WG9MYW0tZHR0cEFaTEFpZXJpYThxdjRVbWxaaDRBN1llRmtDMnM2cGNOSHd6S3Q5Zw?oc=5",
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxNREhoNWZtUWFuN0d2bTBZUmFPNUNvWjFLWUJ4cjdTYVAzRUVDWjFlUHJHdVZIb2tIc3UzeGFRT1FtekM5cFRjeF9fejFJRkJvblF6aTRXQUluaExpTWtEd0xGNHRGdTZYTXdHazBkcVRxdlVzc2dTelpYanpTaWtUVlN4SENpdw?oc=5",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeGpoVm5HNjVMaHRfTkhPOEhleW9SbGlzaTVjUmxNS3N3aVhleFJHek5pbmh6SlZpdnJiYmd6aVdoOGhpSjRucDhENVptV0pVRF9ScXVvUmVRdnRoeFk1N3BFeEFkMDNxZVlnMHFjSEN0WG5Lb1MyTHZleVZmazR2aDBCZWpKRG1zeS13Nmc1WjN1RVFiUmkwZXFJNFFVNnQydWxpVk5yOFNRVlByVmc2Tk5yTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiywFBVV95cUxQa0JPTG1nelJnd2k0SllSRjZPTEtoQXQtTFpBcUtLNjNHWDJfUUZrQlFkSzFFakJTSFZuRzA5RVFDU25PZ1JpUC1CRnRNNzNFbjRUSFBoemZwZXFkM243dWkyaG9HRkVER0hqdkVNREJsSGVrYVlINFdrMWFBeTJHMlpfWWNnbGVZNFJPTGJYb0JTMHQ5ZmRJZnBWMkFYSnNjeFJUNTE4YllUaGFreHdtaGRub0hVaUN0bE41Y0M5QXpEc2JUajQyY3M4cw?oc=5",
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxOV3Qxb0R3X0EydVhiOG9yX1ZCczV1eVBZaGdvYVlFWGdTNjBNS3dEYjI1dzZOS2lMQW1tTEZDc1h5cFNtWTFHcUFnSWxzcFJIcDNvLVdNOEZzQnRhNnNlYi1xMFJFUUI5Z3Z0b2xVTHB2NXBlV2RoUGpIVDJQbzZtNQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+     "outlet": "the Financial Times",
+     "title": "OpenAI’s high-stakes fundraising",
+     "snippet": "The AI company’s investors are increasingly concerned about its valuation and ability to raise cash",
+     "published_at": "2026-12-01T05:00:38Z"
+    },
+    {
+     "url": "https://ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26?syn-25a6b1a6=1",
+     "outlet": "the Financial Times",
+     "title": "OpenAI investor doubts grow over valuation and cash needs",
+     "snippet": "ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
+     "published_at": "2026-12-01T05:00:22Z"
+    },
+    {
+     "url": "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
+     "outlet": "The Information",
+     "title": "OpenAI Expects Cash Burn to Surge to $45 Billion This Year, Above Forecasts",
+     "snippet": "OpenAI’s spending accelerated sharply in the second half of 2026, putting the AI company on track to burn $45 billion in cash this year and another $40 billion next year, according to people familiar with the company’s financials. This projected cash burn for 2026 is roughly 80% higher than what the company projected earlier this year, reflecting the challenge of competing against an ascendant Anthropic. The spending raises the stakes for OpenAI’s current effort to bring in new capital, and could complicate efforts to go public near its current private valuation of $1.25 trillion.",
+     "published_at": "2026-12-01T18:36:52Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zS2VFajYtQzBmZ0NucW45Qi1LVU84QjN1NUNMamdUcDFyTHRnVFdRVGszYUlSTHdPTVdzcXFqa3ZjeUdzd182VEdNb3RNVWNhNGJjT3FvMDVWa2RhanRLczhSeXI2WHNNSmM1UkFGaDM0YzRqSHpiRA?oc=5",
+     "outlet": "Charlotte Observer",
+     "title": "OpenAI expects cash burn to surge to $45 billion in 2026, The Information reports",
+     "snippet": "",
+     "published_at": "2026-12-01T19:46:07Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYVNZeUlPcUdHTXBsdWFIRHdiTldtWmN0TWNuNnFRandmd2tjN255cXI4VnJXMXMxNmFjZ2o5b2YyY1NJZl83czhObUhTSDZyUTFDdVgxZ0V3X3NadVhjcVhVRUwtVWpURFRRb2ZVZW1sVC1IN3ZMa192WG9MYW0tZHR0cEFaTEFpZXJpYThxdjRVbWxaaDRBN1llRmtDMnM2cGNOSHd6S3Q5Zw?oc=5",
+     "outlet": "PYMNTS",
+     "title": "OpenAI Investors Grow Uneasy About Startup’s Valuation",
+     "snippet": "",
+     "published_at": "2026-12-01T11:56:57Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-279e90c27ba7",
+   "headline": "Anthropic CEO Dario Amodei delays next model and calls for AI safety legislation",
+   "summary": "Anthropic is delaying its next frontier model and Amodei urged guardrails and legislation, including 'speed limits' on self-improving AI. David Sacks questioned Anthropic's safety approach.",
+   "subtopics": [
+    "evals-and-safety",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Anthropic",
+    "Dario Amodei",
+    "David Sacks"
+   ],
+   "importance": 80,
+   "evidence": [
+    "Axios, Computerworld, Al Jazeera, WSJ coverage"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 50.0,
+   "features": {
+    "n_items": 10,
+    "n_independent_domains": 9,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 10,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://theinformation.com/articles/anthropic-delays-model-google-edges-forward",
+    "https://wsj.com/risk-compliance-journal/the-morning-risk-report-nvidia-expands-national-security-export-controls-compliance-programs-729faa34?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcF95bzRIei1TaEN0RWZCNEJWNmdGdHFueFJmMWlVNFdBaFF2YlRhZ2dSMFVJbHozNnhkdU10bXJObGpWT0dGYjR6ai1Ea0QzWXVSZTBIMW9JVHpPdzVXRUpxTXRELU1mMzk2bHluVHl6NHp2QlZtcUp1RGRyUzZVaWEzdE12RnlzWlBUcENpLXFLX2FWZ0x6bHhudkNKYjZOcU8yY3JMZzhMSFAtNGJUTXpDYXhsSUs2c1ZFaXFhaExhXzFlcHZKTDJNdHJBaTlJVGtqMllZZEY?oc=5",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVBXR1lVNWwxLVBxYWd1RzJVdVotanlncHA3SXVtZlh6akdGWmhCZkxTaTVFS0ZSR1NES0YtekN6ZlJyU3VVMWFmVXhlT2g3aGpzQ1VBQkM2TlZCdmZHVzVsaVh2SV8xenBWdGdjRUlPLWhKMFVBUFNRWV9GcGpTUWo3U0ZyaUVOeXpfRE85Nk9wUUp2YkFqSXBQWE1DeUZSR0hMemdHbXZpRHPSAbABQVVfeXFMTXNlRE9oanJPX0lTRU8wbzJxTkQ1cjhYb3VvZGtMUGdudGhySmhKUURPbmI0X2o4X3g4dS15RlpweWtDYU1mbDMxWUpKV1VXVU9FWW00YllySEZrMTltQk1RZFFWM2NZaTBENl9QSGozSHlQUkttWjdDMkJ6YU03SFByeUNtdkdrM2ZyYmZLYXRzREtYX3FWMThXT25CUXJiVGhOLUdNeTNQYlljdkhwMFg?oc=5",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNFhWbDVBSzFhRGJBWnYtZWFJMWpRdFlfTVVHQ3hSVWUtLXJMQjVlTmxvdENyZV9taHRUT255U3BQZzRURVljQTR1LUFXU1RaS3ljTHhPbE12RnhKdUlLUTJnaURzdndKZmpOX2NRYW95eTY4YU50dm95LTBGVzl2U0E0c081MzVKcExnenJhVzhQcmw4Q05mN0g4SWVWMHRaQTNkTkd5RXNWdm96bHZiMA?oc=5",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcEpjcXozV29zUVk0UWkxS1Z1eTV2TVRyTlowZGJiV0x3T0l6emFEZktpcDNLVW94VWNOcUh0UGtQZEFSRmllOXBpRWtjSkxWNXlwSHRJbWVfaFd3LUp5dDFfMENhSnRJODdNVDN5Q19YZmZKdU1rNTZhRERmUVhQRHhwTENzc1kya2hLZHRhb3VlSWRSTW9BbGRxTHFwTU5ReUpfYl9KcHBIODBzWE1YVw?oc=5",
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxNb1B1cnBic2pyS1lvdjhXaFJEZUlJZXJHWTZvT1NxaWVXX2tnQWVIZm9HcTlaVmJVSWxTd05KUTNlQjhCc1M1dVM3RnB2RkpwZnBHd3N5TlFha0NnVXdBSjJjeUZJWGFwOEl4N0xsX0FTV05HelVuOGgwU1dWU014NHFlMkMzVy1UcE9ZMjlkbUg4QzRUVGdFS05Nc0NMWGhKdmpWaE1FdDBqZFkxZUw1b2Jtam9mU0ZHTFVQMQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTFBoNlJPWkRRTGI4RHEwZ2VNNEtnNjQ3TzlaTU5LODUzVC04NzJhbVR1RXJRQ0otaHRuUWNZc2NsbTkydzgzNExWRjI2YXp3aUtMcmFVLTJOT1BrUkt1Mmt0MWVaX2ZVSHp4NVE?oc=5",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZ1ZYbE90aWNFYWNjMkNTVFJncUxDREdoUlYzbkl1YnhnOHhvVWQxdngzZE5KSmE1SXdoLXBMcnBJeVFxNlRQcWRYY21iaVVlT0l0NWpEUE51ejU4X1doMTJ5YjM1dGJxWXFtVWxGZGhyX2tyMmtWVFRPYTVDbE1wVnNyYw?oc=5",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTDhXdHRBYXMzQ3RPbU9iVXg4TVBCWnR6eGZnZUwyaFZDamNZZmdZbTNtdE1vSjdkdWNpZEFpVkpRX1JMUVZBSkg0UE9lcjg2amZPS1FsU2JBc2ZqS25tOUNac3U1V0QwUzItSElCYm5TT0dXbjhQWXU5bTFhUXhvUXVSSkpveTZYU00tUE5zSkROSVc2Ym8tbTEwRTdBTDVlV1hIa2ZCZw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://theinformation.com/articles/anthropic-delays-model-google-edges-forward",
+     "outlet": "The Information",
+     "title": "Anthropic Delays Model as Google Edges Forward",
+     "snippet": "AI folks do really love to talk about the importance of AI safety. On Monday, OpenAI published a blog post asserting that AI should “ensure that people remain in control of the future” (is anyone arguing against that idea?). Also on Monday, Anthropic CEO Dario Amodei published a long paper arguing that “we must build with extraordinary care” (phew!). Amodei also revealed that Anthropic had delayed training its latest model by at least six weeks so it had time to improve security for the model. Six weeks doesn’t sound like much, but given the pace of this race, it’s something. What Amodei didn’t do was address all the chatter about Anthropic possibly breaking advanced encryption, which would really hurt cybersecurity and, essentially, all of us. We don’t know whether these reports are true, to be sure. Notably, though, The Information reported this evening that OpenAI’s chief research officer has told researchers there to avoid any work that could break cryptography. A breakthrough invo",
+     "published_at": "2026-12-01T01:01:20Z"
+    },
+    {
+     "url": "https://wsj.com/risk-compliance-journal/the-morning-risk-report-nvidia-expands-national-security-export-controls-compliance-programs-729faa34?mod=rss_Technology",
+     "outlet": "The Wall Street Journal",
+     "title": "The Morning Risk Report: Nvidia Expands National Security, Export Controls Compliance Programs",
+     "snippet": "Plus: Amodei calls for ‘speed limits’ on self-improving AI and traders, in a U-turn, are now sending tons of copper from the U.S. to China.",
+     "published_at": "2026-12-01T12:29:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcF95bzRIei1TaEN0RWZCNEJWNmdGdHFueFJmMWlVNFdBaFF2YlRhZ2dSMFVJbHozNnhkdU10bXJObGpWT0dGYjR6ai1Ea0QzWXVSZTBIMW9JVHpPdzVXRUpxTXRELU1mMzk2bHluVHl6NHp2QlZtcUp1RGRyUzZVaWEzdE12RnlzWlBUcENpLXFLX2FWZ0x6bHhudkNKYjZOcU8yY3JMZzhMSFAtNGJUTXpDYXhsSUs2c1ZFaXFhaExhXzFlcHZKTDJNdHJBaTlJVGtqMllZZEY?oc=5",
+     "outlet": "WKEF",
+     "title": "Anthropic CEO calls for limits on AI development as Congress weighs new regulations",
+     "snippet": "",
+     "published_at": "2026-12-01T21:43:31Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVBXR1lVNWwxLVBxYWd1RzJVdVotanlncHA3SXVtZlh6akdGWmhCZkxTaTVFS0ZSR1NES0YtekN6ZlJyU3VVMWFmVXhlT2g3aGpzQ1VBQkM2TlZCdmZHVzVsaVh2SV8xenBWdGdjRUlPLWhKMFVBUFNRWV9GcGpTUWo3U0ZyaUVOeXpfRE85Nk9wUUp2YkFqSXBQWE1DeUZSR0hMemdHbXZpRHPSAbABQVVfeXFMTXNlRE9oanJPX0lTRU8wbzJxTkQ1cjhYb3VvZGtMUGdudGhySmhKUURPbmI0X2o4X3g4dS15RlpweWtDYU1mbDMxWUpKV1VXVU9FWW00YllySEZrMTltQk1RZFFWM2NZaTBENl9QSGozSHlQUkttWjdDMkJ6YU03SFByeUNtdkdrM2ZyYmZLYXRzREtYX3FWMThXT25CUXJiVGhOLUdNeTNQYlljdkhwMFg?oc=5",
+     "outlet": "Al Jazeera",
+     "title": "Anthropic delays AI model release to focus on safer technology",
+     "snippet": "",
+     "published_at": "2026-12-01T08:23:59Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNFhWbDVBSzFhRGJBWnYtZWFJMWpRdFlfTVVHQ3hSVWUtLXJMQjVlTmxvdENyZV9taHRUT255U3BQZzRURVljQTR1LUFXU1RaS3ljTHhPbE12RnhKdUlLUTJnaURzdndKZmpOX2NRYW95eTY4YU50dm95LTBGVzl2U0E0c081MzVKcExnenJhVzhQcmw4Q05mN0g4SWVWMHRaQTNkTkd5RXNWdm96bHZiMA?oc=5",
+     "outlet": "Computerworld",
+     "title": "Anthropic pauses frontier model releases, seeks AI regulation",
+     "snippet": "",
+     "published_at": "2026-12-01T11:54:46Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3fc770d6022d",
+   "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+   "summary": "The UK AI Security Institute says GPT-6 Astra and GPT-6.2 Astra solved its 'Zero Energy' cyber range, which took humans five months to build, in about five hours.",
+   "subtopics": [
+    "evals-and-safety",
+    "frontier-models"
+   ],
+   "entities": [
+    "OpenAI",
+    "GPT-6 Astra",
+    "GPT-6.2 Astra",
+    "UK AISI"
+   ],
+   "importance": 80,
+   "evidence": [
+    "techmeme #12",
+    "Guardian, FT, primary source aisi.gov.uk"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 36.71,
+   "features": {
+    "n_items": 4,
+    "n_independent_domains": 3,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 12,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 4,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYy1yQXNvcXZ5ZV80Ul9LOFlLempfSVY2TVYtQUM5cWdkWU13WWJwRE5UVVBqb0l4aU1Dck5zSWNpXzkyaEpfbHRTWWhsWFVhQTktOE5Pa1JOYmdHZXVSRjdob2ZPZ0JKU0FqaFFzUFFCam45QTF5RTR6aE81enJUOVZZMVhRR0NTTk5kUmNWU0hJNUtmNUxCRV9seEx4QUZTcUJWMjZmNU9WZW1qZVFhVE5SeEVSdDNvT1oxNG1YV3c?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+     "outlet": "AI Security Institute",
+     "title": "GPT-6 Astra and GPT-6.2 Astra autonomously solved AISI's “Zero Energy” cyber range, a hardened network simulation with no deliberately planted attack paths",
+     "snippet": "We share results from our hardest cyber range test yet, their implications and what they mean for measuring AI cyber capabilities",
+     "published_at": null
+    },
+    {
+     "url": "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+     "outlet": "The Guardian",
+     "title": "OpenAI frontier model cracks UK’s most sophisticated cyber-test in five hours",
+     "snippet": "Expert taken aback by speed at which challenge, which took humans five months to compile, was overcomeOpenAI’s frontier model has cracked the most difficult cyber-challenge ever set by the UK’s AI Security Institute (AISI), taking just over five hours to solve a problem that took a team of human experts five months to set.In the latest leap forward in AI’s capacity to mount sophisticated attacks, GPT-6.2 Astra solved the problem by coming up with original and experimental hacking tactics in a way never seen before in the government body’s testing. Continue reading...",
+     "published_at": "2026-12-01T18:07:21Z"
+    },
+    {
+     "url": "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1",
+     "outlet": "the Financial Times",
+     "title": "OpenAI’s frontier models take ‘major step’ in cyber capability, UK watchdog says",
+     "snippet": "GPT-6 Astra and GPT-6.2 Astra passed the hardest security challenge to date, highlighting the speed of progress",
+     "published_at": "2026-12-01T22:13:28Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-f66926624922",
+   "headline": "Nvidia unveils Kyber Galaxy space AI system with SpaceX, launching 2027",
+   "summary": "Nvidia revealed a space-designed system packing 72 Rubin GPUs and 36 Vera CPUs, to launch via SpaceX in 2027. SpaceX plans about $19B of chips into orbit per year for its Starmind constellation.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "SpaceX",
+    "Kyber Galaxy",
+    "Vera Rubin",
+    "Starmind"
+   ],
+   "importance": 76,
+   "evidence": [
+    "techmeme #3",
+    "CNBC, Reuters, Verge, TechCrunch"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 57.98,
+   "features": {
+    "n_items": 9,
+    "n_independent_domains": 6,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 3,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 9,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26",
+    "https://cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+    "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year",
+    "https://theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
+    "https://bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo",
+    "https://bloomberg.com/news/videos/2026-12-01/nvidia-touts-space-computers-us-production-at-dc-event-video",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVFlnZ21WWjE5R2xDUE9HeW1lVnFGeDNhTTNsdVlSSkEtZFA4MnpqUXdCbktDZzJhSGl1OU1Ia2NLUWxTSXoxSlMzSURHZ3ZGTEhMLUdlWUFEMV8wUEV0YUxZZ1k1UVNLd2ZBaEhKSE5BcE9BdnBld29HbGpRaGdvMWRmODl2ajAxS3NXUm84SllHeXlHa2ZxazBQeEo3dXZGcUtlRW1tb2ZyRC14c1dfWFpxVHExaXRwSTc0?oc=5",
+    "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOFhwM3A4YlFCZ2c4RzhFRlBOenMxWmtlLTVVc0RlMHpvNXRwdTBSLUs5VlJIYWpTdll3ZWZjRjFpWlFGcFh3b2lUUjNERDFzRzNINmozdWMxY1l4TVdUYnUzZm9hOTJIMTJoX2tDWHVjUEFCQVlvek04aEJtVU9tR2VjZDJqLVlEd09FbTRmc3dyRkU1TzFmaHRqVjFnREFHUDVzNmk4UHN6cjJmb2JZX3BkcnJ0RF9RdnlZWkEwVi1YVU1HU1E?oc=5",
+    "https://news.google.com/rss/articles/CBMizgFBVV95cUxNaEUxTmVJV21VVlFHZUE0QjJvb2FJbEpLajROa2ZKWFdSRndqamNONEVnYUctTHJnMGRaWlNtMklQTVFRN0hDcWNvdWhDWU0zNTdKbEVtZ3h5cGpiSXl6MVY0WVI2NlBTWWlqbWtHS3NkRlFwY0JmcHVZX0FxalhQNFd3NXdOazNyLWdNZmZvUmVGdUNhX2VuV1lQbEhpeVRNT0UtdXFaZXRyWC1nTDF1ZVZFRDhPdV9rZ3ptZmtBbmFnQ2RQMlJTdXNxeGlFZw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26",
+     "outlet": "nvidia.com",
+     "title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
+     "snippet": "NVIDIA will send its Vera Rubin supercomputer into orbit next year, NVIDIA’s Ian Buck said Tuesday at GTC Washington, D.C. Buck unveiled NVIDIA Kyber Galaxy, a full Vera Rubin NVL72 system redesigned with SpaceX for orbital computing, launching in 2027. Buck, vice president of hyperscale and high-performance computing, spoke at a livestreamed spotlight session in [...]",
+     "published_at": "2026-12-01T22:12:59Z"
+    },
+    {
+     "url": "https://cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+     "outlet": "CNBC",
+     "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027",
+     "snippet": "Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
+     "published_at": null
+    },
+    {
+     "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year",
+     "outlet": "TechCrunch",
+     "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+     "snippet": "SpaceX and Nvidia revealed the chip configuration for Elon Musk's future Starmind constellation.",
+     "published_at": "2026-12-01T21:31:12Z"
+    },
+    {
+     "url": "https://theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
+     "outlet": "The Verge",
+     "title": "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
+     "snippet": "Nvidia says it worked with SpaceX to co-design a new Kyber Galaxy AI server setup that can connect 72 Nvidia Rubin GPUs and 36 Vera CPUs in space. They say it fits the same compute density of servers made to operate on the ground into a package that's one-third of the space, built for cableless, [...]",
+     "published_at": "2026-12-01T14:55:32Z"
+    },
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo",
+     "outlet": "Bloomberg",
+     "title": "Nvidia Touts Space Computers, US Production at DC Event",
+     "snippet": "Nvidia Corp. unveiled a raft of artificial intelligence advances, including data center computers designed for outer space, in a bid to return the focus to technology after weeks of scandal and turmoil.",
+     "published_at": "2026-12-01T10:00:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-c9d5b4c048a0",
+   "headline": "Nvidia partners with rival Cerebras to speed AI agents; Cerebras shares surge",
+   "summary": "Nvidia will let developers use its chips together with Cerebras hardware for AI applications, sending Cerebras shares higher.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "Cerebras"
+   ],
+   "importance": 68,
+   "evidence": [
+    "Reuters, The Information"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://theinformation.com/briefings/nvidia-collaborates-longtime-chip-rival-cerebras",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdWhTVndmN2t5SnRKeUtxTjd5SlVfbDFBMUZ6ejYyVjlYcUpZMnBqMnJzM0EwbF9fa2dCamt2NTY3ZXgxNFJHMk1HMjVlclBLeDR1MEhEMFlSSmFMSDdQVG5IYnN4eWs3aUNFQ3NlcVlJRng5U2hzZVVLMFVmcE9qc3BnRC04MndTNzlQRl9xdDR1Sm5qYjZfMi04bmdsTVU?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://theinformation.com/briefings/nvidia-collaborates-longtime-chip-rival-cerebras",
+     "outlet": "The Information",
+     "title": "Nvidia Collaborates with Longtime Chip Rival Cerebras",
+     "snippet": "Nvidia said Tuesday it is working with Cerebras, a rival AI server chip designer so that software developers can use both chips simultaneously to power AI applications involving coding and scientific and financial analysis. The move is another example of Nvidia’s push to partner with rival ...",
+     "published_at": "2026-12-01T17:09:49Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdWhTVndmN2t5SnRKeUtxTjd5SlVfbDFBMUZ6ejYyVjlYcUpZMnBqMnJzM0EwbF9fa2dCamt2NTY3ZXgxNFJHMk1HMjVlclBLeDR1MEhEMFlSSmFMSDdQVG5IYnN4eWs3aUNFQ3NlcVlJRng5U2hzZVVLMFVmcE9qc3BnRC04MndTNzlQRl9xdDR1Sm5qYjZfMi04bmdsTVU?oc=5",
+     "outlet": "Reuters",
+     "title": "Cerebras shares surge on Nvidia tie-up to speed up AI agents",
+     "snippet": "",
+     "published_at": "2026-12-01T16:09:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-7ee1d0b7c94a",
+   "headline": "Canada detects suspected AI-assisted cyberattack on government networks, data stolen",
+   "summary": "Ottawa says some data was compromised and public websites may go offline; Carney warned of growing AI threats.",
+   "subtopics": [
+    "evals-and-safety",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Canada",
+    "MCarney"
+   ],
+   "importance": 66,
+   "evidence": [
+    "AP, Reuters, BBC, Guardian"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 38.75,
+   "features": {
+    "n_items": 6,
+    "n_independent_domains": 5,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 6,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bbc.co.uk/news/articles/cqpv9dyxm4e3o",
+    "https://theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack",
+    "https://bloomberg.com/news/articles/2026-12-01/canada-took-government-web-service-offline-after-ai-cyber-breach",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOS1GRWl2NkZZbDJoUzNodTNoSnFXLUtSTkJueUJqbE4xdmFPdkFZa0FVYjJOd3NQSlJoZ3pYQzVVTm16c2V1RWxTMFd3VTlLTHB6cTRYdFJDTi14U19melAwQkp2ZFlqaUFaQ3psRnRPMEwwMmtvMVY4d1gzV2hyNnI2T25reUph?oc=5",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQnNLZTZxT0pKd3J2T0R1bVMybF9HYWt0RllmMmRsM0lFTi05ZUZqSF92TlhSWkt6dmZTTzFYQThTa2NmczhPRkNPNU14cVdhY0E0NHpCWXVwTDdTb3BJVjFaakhrRmV4YXBuWExYcGZ0ZFE4ck5URU0tRFZLdWZFRnFMczJsdTJJNEU0Y2llcWh5cU01RkRXNV9aRkdLRWJ0WXV0cXVpSEZ4Y21URTNfRWJXa01IYllISXExTzVqTXFzR1dVU0pFcA?oc=5",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNG1WQTNUWVNFajFtRVV4XzY5R05IeDh3STJHSzVUV2ZDUWN1VUQyeC1xV0k3S0Y1MThsN2wxNVp4Y1JWa0xoa1l6dTJ2U2xidUpVV2RYS1ZYUHQweHNjQU9FU2tTTGZabDBtQUdFc1B1MnZBZUx2OW9YUmpCUUxHbUZ2dWQtcWE3R1MyWGNSNE1GSFRMU0dvMVJoR3lGVk5XVk80M2JpYkhmSlh4cTJqZg?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bbc.co.uk/news/articles/cqpv9dyxm4e3o",
+     "outlet": "the BBC",
+     "title": "Canada warns some public websites may go offline after AI cyber threats",
+     "snippet": "Ottawa says unauthorised activity was detected on one of its web-based systems last week, prompting fresh precautions.",
+     "published_at": "2026-12-01T19:35:47Z"
+    },
+    {
+     "url": "https://theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack",
+     "outlet": "The Guardian",
+     "title": "Canada warns some public websites may go offline after detecting AI enabled cyber attack",
+     "snippet": "Intrusion into the country’s digital networks was found over the past several weeks and comes amid a surge in AI-driven hacking disclosuresThe Canadian government has said it has detected unauthorised activity in its digital networks, apparently involving AI tools, and warned that some public websites and services may temporarily go offline.The Office of the Chief Information Officer said the activity was detected over the past several weeks, adding that any shutdowns would be precautionary while security patches are installed, it said. Continue reading...",
+     "published_at": "2026-12-01T03:19:08Z"
+    },
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/canada-took-government-web-service-offline-after-ai-cyber-breach",
+     "outlet": "Bloomberg",
+     "title": "Carney Warns AI Cyber Risk is Growing After Canada Breach",
+     "snippet": "Prime Minister Mark Carney said some data was compromised due to a cybersecurity breach within Canadian government networks, and warned artificial intelligence poses a growing risk to national security.",
+     "published_at": "2026-12-01T03:23:26Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOS1GRWl2NkZZbDJoUzNodTNoSnFXLUtSTkJueUJqbE4xdmFPdkFZa0FVYjJOd3NQSlJoZ3pYQzVVTm16c2V1RWxTMFd3VTlLTHB6cTRYdFJDTi14U19melAwQkp2ZFlqaUFaQ3psRnRPMEwwMmtvMVY4d1gzV2hyNnI2T25reUph?oc=5",
+     "outlet": "the Associated Press",
+     "title": "Canadian government detects suspected AI-assisted cyberattack, warns some services may go offline",
+     "snippet": "",
+     "published_at": "2026-12-01T04:39:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQnNLZTZxT0pKd3J2T0R1bVMybF9HYWt0RllmMmRsM0lFTi05ZUZqSF92TlhSWkt6dmZTTzFYQThTa2NmczhPRkNPNU14cVdhY0E0NHpCWXVwTDdTb3BJVjFaakhrRmV4YXBuWExYcGZ0ZFE4ck5URU0tRFZLdWZFRnFMczJsdTJJNEU0Y2llcWh5cU01RkRXNV9aRkdLRWJ0WXV0cXVpSEZ4Y21URTNfRWJXa01IYllISXExTzVqTXFzR1dVU0pFcA?oc=5",
+     "outlet": "the Associated Press",
+     "title": "Canada confirms government data stolen in cyberattack as Carney warns of AI threat",
+     "snippet": "",
+     "published_at": "2026-12-01T16:59:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-01c98e924746",
+   "headline": "AWS unveils faster Trainium3 chip variant for AI response times that competes with Cerebras",
+   "summary": "Amazon is deploying a new version of its Trainium3 chip designed to speed answer generation.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "AWS",
+    "Trainium3",
+    "Cerebras"
+   ],
+   "importance": 66,
+   "evidence": [
+    "Bloomberg, The Information"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bloomberg.com/news/articles/2026-12-01/amazon-to-deploy-faster-ai-chip-that-competes-with-cerebras",
+    "https://theinformation.com/briefings/aws-unveils-new-trainium3-chip-boosts-ai-response-times"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/amazon-to-deploy-faster-ai-chip-that-competes-with-cerebras",
+     "outlet": "Bloomberg",
+     "title": "Amazon to Deploy Faster AI Chip That Competes With Cerebras",
+     "snippet": "Amazon.com Inc. is deploying a new version of its artificial intelligence chip designed to speed up the process of generating answers, deepening the company’s push into the hardware that makes AI tick.",
+     "published_at": "2026-12-01T17:45:00Z"
+    },
+    {
+     "url": "https://theinformation.com/briefings/aws-unveils-new-trainium3-chip-boosts-ai-response-times",
+     "outlet": "The Information",
+     "title": "AWS Unveils New Trainium3 Chip That Boosts AI Response Times",
+     "snippet": "Amazon Web Services unveiled a new version of its Trainium3 chip that’s designed to speed up the performance of AI applications running in the cloud. The new chip, called Trainium3SR, was announced at Amazon’s annual re:Invent customer conference in Las Vegas. Trainium3SR comes loaded with ...",
+     "published_at": "2026-12-01T20:30:14Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-00424f80ab21",
+   "headline": "Google DeepMind releases CellGemma open model for predicting cell responses to drugs",
+   "summary": "CellGemma is an open foundation model built on Gemma 4 E4B to predict cellular responses to therapeutic candidates.",
+   "subtopics": [
+    "open-models",
+    "research-methods"
+   ],
+   "entities": [
+    "Google DeepMind",
+    "CellGemma",
+    "Gemma 4"
+   ],
+   "importance": 65,
+   "evidence": [
+    "techmeme #10",
+    "hn_front #11 161pts"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 55.9,
+   "features": {
+    "n_items": 3,
+    "n_independent_domains": 3,
+    "best_tier": 1,
+    "frontpage_hits": 2,
+    "best_rank": 10,
+    "hn_points_at_observation": 161,
+    "comments_at_observation": 39,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 3,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+    "https://thedeepview.com/articles/new-google-open-model-speeds-cancer-research"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://thedeepview.com/articles/new-google-open-model-speeds-cancer-research",
+     "outlet": "The Deep View",
+     "title": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture",
+     "snippet": "Every drug that reaches a patient begins with a question no one can fully answer: how will the cells respond?",
+     "published_at": null
+    },
+    {
+     "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+     "outlet": "deepmind.google",
+     "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+     "snippet": "",
+     "published_at": "2026-12-01T17:01:46Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-1ac4d2ab04db",
+   "headline": "Anthropic rises past IPO debut price and is seen joining the Nasdaq 100",
+   "summary": "Anthropic shares have recovered from a post-IPO slump, and J.P. Morgan expects it in the Nasdaq 100.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Anthropic",
+    "Nasdaq 100",
+    "J.P. Morgan"
+   ],
+   "importance": 63,
+   "evidence": [
+    "Reuters, CNBC"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 31.25,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 3,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zbFg1R2tWTmlUZ2tSZUM5YmtMQ3FESHY3ZkZWVGR2akhxa0ZXUUtxNHpVaV9XbjB6ZWdnZDBBZnVfSDJ3Y1Q0UFFfUjV3UU9sRmJvV1BJY0RtM1MwcHF1RXdFRGVDOC1xRHJTMXJTRFl0Wmlyclhr0gF8QVVfeXFMT2Z6MHpjVzVfYUl4dzVEVGJ6YzZJR09HRWNIb0ZyUlRsUlQzWV9vVE96VFVKcUJtVzVfX2JlOFdQMHdtS1FnNjlrS2RONnE2aVp2UGZrN2xPT2JmY1pHbUpOWVR4UFZCVDN6WlJmT2lQdjJESW1hcWNsVVNaTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMifEFVX3lxTE9mejB6Y1c1X2FJeHc1RFRiemM2SUdPR0VjSG9GclJUbFJUM1lfb1RPelRVSnFCbVc1X19iZThXUDB3bUtRZzY5a0tkTjZxNmladlBmazdsT09iZmNaR21KTllUeFBWQlQzelpSZk9pUHYyREltYXFjbFVTWk3SAXxBVV95cUxPZnowemNXNV9hSXh3NURUYnpjNklHT0dFY0hvRnJSVGxSVDNZX29UT3pUVUpxQm1XNV9fYmU4V1Awd21LUWc2OWtLZE42cTZpWnZQZms3bE9PYmZjWkdtSk5ZVHhQVkJUM3paUmZPaVB2MkRJbWFxY2xVU1pN?oc=5",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxONTN6ZnFaU2dqQzZoOGNSWlViMEpZVGE2TllQbDFYM2dyN0xoc2FwWEJhbVdJdjFmNjM5UmRJRDNKbkp4dGg1aGU2RzAwZXRrOUplYjZOZFVWTUVPSFUwdzhUZG8ya1d0dk1JdzNWN3hPSHhYaG5jUmRJWDJmSThSNzFEcjVGeHVQTzExS2Ixb1JvaUZpRFFJTXRJT2UzUWw3bE1abmpERzhwSXJLLWNmR1YxR3R2dnotaXd0YkF3?oc=5",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZ1g3X2liSmR5VHFtYnZzaVk5T09SeWcxMjRUZ1QtMDc2TC1VcjZPZEtybnVMb2l6Q3lOOVRSOUJJOE1FMnlnUHpkYmIyOFV5RV9tQnhVV0NtUEJEYzJXa28zelhIczlTd1FLTC1BSGFJdVB4eFBPY0ZpWXphdGNhSVcxRDJwOVNsajJXWVQ4amswcGcyVjlITFQzUW9FblhuSHFPVklQN2lrZDRJNktN?oc=5",
+    "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTzhBOUdfbTNUTWdNWW9hanpQRXZrVjk5TEh4LTdaSXRmMTRjRWY0MFpDUkhWV0JhQnhlS2tPdHFOMzVPajNQSEU5QTJ3SWhmbkIzc3h3eF9IUFpLcnlSLXVCenh5YmlrWEQ4TmNiUGoyNndob3NMbEpsVFBqSVQyRTBWdkNGbFV1MXpZTU5UM3FjRlhzdkx6b1JobFZ4WV8xcm1EX1VseUpKNm90TUVZc0dzNklBRnRYYmJPQ0Y3dTlLamd1aFE?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zbFg1R2tWTmlUZ2tSZUM5YmtMQ3FESHY3ZkZWVGR2akhxa0ZXUUtxNHpVaV9XbjB6ZWdnZDBBZnVfSDJ3Y1Q0UFFfUjV3UU9sRmJvV1BJY0RtM1MwcHF1RXdFRGVDOC1xRHJTMXJTRFl0Wmlyclhr0gF8QVVfeXFMT2Z6MHpjVzVfYUl4dzVEVGJ6YzZJR09HRWNIb0ZyUlRsUlQzWV9vVE96VFVKcUJtVzVfX2JlOFdQMHdtS1FnNjlrS2RONnE2aVp2UGZrN2xPT2JmY1pHbUpOWVR4UFZCVDN6WlJmT2lQdjJESW1hcWNsVVNaTQ?oc=5",
+     "outlet": "CNBC",
+     "title": "Anthropic shares are returning to their IPO highs. Traders are betting on even bigger gains",
+     "snippet": "",
+     "published_at": "2026-12-01T12:45:01Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONTN6ZnFaU2dqQzZoOGNSWlViMEpZVGE2TllQbDFYM2dyN0xoc2FwWEJhbVdJdjFmNjM5UmRJRDNKbkp4dGg1aGU2RzAwZXRrOUplYjZOZFVWTUVPSFUwdzhUZG8ya1d0dk1JdzNWN3hPSHhYaG5jUmRJWDJmSThSNzFEcjVGeHVQTzExS2Ixb1JvaUZpRFFJTXRJT2UzUWw3bE1abmpERzhwSXJLLWNmR1YxR3R2dnotaXd0YkF3?oc=5",
+     "outlet": "MarketWatch",
+     "title": "Anthropic’s stock keeps rising — and this analyst says it’s time to ‘own the leader’",
+     "snippet": "",
+     "published_at": "2026-12-01T21:18:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZ1g3X2liSmR5VHFtYnZzaVk5T09SeWcxMjRUZ1QtMDc2TC1VcjZPZEtybnVMb2l6Q3lOOVRSOUJJOE1FMnlnUHpkYmIyOFV5RV9tQnhVV0NtUEJEYzJXa28zelhIczlTd1FLTC1BSGFJdVB4eFBPY0ZpWXphdGNhSVcxRDJwOVNsajJXWVQ4amswcGcyVjlITFQzUW9FblhuSHFPVklQN2lrZDRJNktN?oc=5",
+     "outlet": "Reuters",
+     "title": "Anthropic seen joining Nasdaq 100 in annual reshuffle, J.P. Morgan says",
+     "snippet": "",
+     "published_at": "2026-12-01T13:57:45Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTzhBOUdfbTNUTWdNWW9hanpQRXZrVjk5TEh4LTdaSXRmMTRjRWY0MFpDUkhWV0JhQnhlS2tPdHFOMzVPajNQSEU5QTJ3SWhmbkIzc3h3eF9IUFpLcnlSLXVCenh5YmlrWEQ4TmNiUGoyNndob3NMbEpsVFBqSVQyRTBWdkNGbFV1MXpZTU5UM3FjRlhzdkx6b1JobFZ4WV8xcm1EX1VseUpKNm90TUVZc0dzNklBRnRYYmJPQ0Y3dTlLamd1aFE?oc=5",
+     "outlet": "Reuters",
+     "title": "Anthropic shakes off post-IPO slump to surpass debut opening price",
+     "snippet": "",
+     "published_at": "2026-12-01T20:09:32Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-1c025bec5d8a",
+   "headline": "Parents sue Google to keep Gemini AI tools out of K-12 classrooms; FTC eyeing the push",
+   "summary": "A class-action suit targets Google's distribution of AI tools to schools, and an FTC nominee says the agency is looking at it.",
+   "subtopics": [
+    "policy-and-regulation",
+    "products-and-apps"
+   ],
+   "entities": [
+    "Google",
+    "Gemini",
+    "FTC"
+   ],
+   "importance": 62,
+   "evidence": [
+    "Reuters, Bloomberg, WSJ"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 30.25,
+   "features": {
+    "n_items": 4,
+    "n_independent_domains": 3,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 4,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bloomberg.com/news/articles/2026-12-01/google-sued-by-parents-trying-to-keep-ai-out-of-schools",
+    "https://wsj.com/tech/ai/googles-ai-school-push-runs-into-growing-backlash-ab1157f7?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd2x2UzRVRXE1OVJ4ajg0dWZDdzI0UUsyVDVad2F2alItY3k5NlQ1aFRHSFNfeW9aeGIzQ2JXWEdVSWJDUDBMb1ZxRGY2YmVpUnViSkxuUEZ3YzlzSFdwVC1EZFE3Q3NTSnpLOWxRMm53T3o1OUZBYnNHZV81MklIbjg3dGZqZWtjTDZBTUhqUDZ3bmg5TXhSQzVn?oc=5",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOUZReWhOSEdnazV4dlNlMFJfUmtIRlBoTjBod3JvcEh4Z0dSRC13TTJUaW9VYlN5YmxaRDRoWWV2UEQ2WVIwTXNNSW5WSXEwTFN3bTdtdV94cDdNRy0zcGF6M0w0MUNFak9MVC1hMGk1cEMydGtDNHJyV2t5REdnWXFycGlHVEtxbUp0RzByNElzMmduc0lOYjVqNnhHTzFrVHFCUFFNMHFRN3ZkUnc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/google-sued-by-parents-trying-to-keep-ai-out-of-schools",
+     "outlet": "Bloomberg",
+     "title": "Google Sued by Parents Trying to Keep AI Out of Schools",
+     "snippet": "A group of parents sued Google on Tuesday to curb the tech giant’s aggressive push to distribute its artificial intelligence tools to students in K-12 schools.",
+     "published_at": "2026-12-01T20:10:17Z"
+    },
+    {
+     "url": "https://wsj.com/tech/ai/googles-ai-school-push-runs-into-growing-backlash-ab1157f7?mod=rss_Technology",
+     "outlet": "The Wall Street Journal",
+     "title": "Google’s AI School Push Runs Into Growing Backlash",
+     "snippet": "A new class-action suit over “AI Mode” search and other tools joins an intensifying outcry from schools, policymakers and employees.",
+     "published_at": "2026-12-01T19:04:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd2x2UzRVRXE1OVJ4ajg0dWZDdzI0UUsyVDVad2F2alItY3k5NlQ1aFRHSFNfeW9aeGIzQ2JXWEdVSWJDUDBMb1ZxRGY2YmVpUnViSkxuUEZ3YzlzSFdwVC1EZFE3Q3NTSnpLOWxRMm53T3o1OUZBYnNHZV81MklIbjg3dGZqZWtjTDZBTUhqUDZ3bmg5TXhSQzVn?oc=5",
+     "outlet": "Reuters",
+     "title": "Parents sue Google to bar Gemini AI tools from classrooms",
+     "snippet": "",
+     "published_at": "2026-12-01T22:29:15Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOUZReWhOSEdnazV4dlNlMFJfUmtIRlBoTjBod3JvcEh4Z0dSRC13TTJUaW9VYlN5YmxaRDRoWWV2UEQ2WVIwTXNNSW5WSXEwTFN3bTdtdV94cDdNRy0zcGF6M0w0MUNFak9MVC1hMGk1cEMydGtDNHJyV2t5REdnWXFycGlHVEtxbUp0RzByNElzMmduc0lOYjVqNnhHTzFrVHFCUFFNMHFRN3ZkUnc?oc=5",
+     "outlet": "Reuters",
+     "title": "FTC eyeing Google's AI in schools, nominee says",
+     "snippet": "",
+     "published_at": "2026-12-01T21:00:15Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-a555ecce5411",
+   "headline": "Khosla-led round would value AI chip startup Etched at $40B",
+   "summary": "WSJ reports a new funding round led by Khosla Ventures.",
+   "subtopics": [
+    "business-and-funding",
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Etched",
+    "Khosla Ventures"
+   ],
+   "importance": 60,
+   "evidence": [
+    "WSJ exclusive"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYjlDM0hXWlpZTGFpQl9YWnVzeXpsUDVCdUhMaEV2aFlRWXpUY01pOC1kZmwtZEp5SWR6Z2ZDVFlNVHFZVl95cnduaEtZTWhsVm5TbHRZMmpiWlRpb3l0VXVaSlk3OHdJeWo2c0IxdGtPUUxqUFpNMzBYMXVzMnVaN2lVMXp6S01neHFDUVIxa2pHTTlBLUtwVDZWUUMxanduc1pKXzN0M3ZxbDNiZ0psSVNqVlBSN1A4ODJkVkl5aGc0WTNNREl3c3hTejI4alFF?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYjlDM0hXWlpZTGFpQl9YWnVzeXpsUDVCdUhMaEV2aFlRWXpUY01pOC1kZmwtZEp5SWR6Z2ZDVFlNVHFZVl95cnduaEtZTWhsVm5TbHRZMmpiWlRpb3l0VXVaSlk3OHdJeWo2c0IxdGtPUUxqUFpNMzBYMXVzMnVaN2lVMXp6S01neHFDUVIxa2pHTTlBLUtwVDZWUUMxanduc1pKXzN0M3ZxbDNiZ0psSVNqVlBSN1A4ODJkVkl5aGc0WTNNREl3c3hTejI4alFF?oc=5",
+     "outlet": "The Wall Street Journal",
+     "title": "Exclusive | New Funding Round Led by Khosla Ventures Would Value Chip Startup Etched at $40 Billion",
+     "snippet": "",
+     "published_at": "2026-12-01T21:18:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-7de57d0bbcb8",
+   "headline": "OpenAI and AWS expand partnership on enterprise cyber defense and production AI",
+   "summary": "OpenAI and AWS announced an expanded partnership at re:Invent.",
+   "subtopics": [
+    "business-and-funding",
+    "products-and-apps"
+   ],
+   "entities": [
+    "OpenAI",
+    "AWS"
+   ],
+   "importance": 58,
+   "evidence": [
+    "primary source (openai.com)"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 35.25,
+   "features": {
+    "n_items": 4,
+    "n_independent_domains": 3,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 4,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://openai.com/index/openai-aws-reinvent-2026",
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA5MUltdVJJUXpTVGRNalBnY0x4MDcyRlRONVgxY1Y0clZMb0FyZExoOHhlc0pneURkalFuNEZpOGczTkt4c1o4ci11ZVljZ2F0SFlsbEJVOTFDSkJqWkhr?oc=5",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSYmxHb01sd2pkZ0lXYTJ2Wl9CVVQ0R01VT0VyLTc5azNEbndFMmlPUDNlcTVpT1I0OEVLUHZQOGRxYjl1cGN5cGtYR0FsUUkwRTlPc2o4amVpVko5VVFTdXQ4VGFPTUNPUXhBWlBRdmxEeGZqYU1KbjRqRGRYZw?oc=5",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxNQTVKMGxYRElUQzJwTEJTNk9MWXVrUkp1QXZWZk1lQm53dnZlRHNNMGgzbVZ6ejl6amliM2lKdXlqRE82TFRmWWFrMHgyN2JuOW5wb29fb0QzVGtWWnZaOEVQWFBibzcxOHVEbWZmbmYzUTJPNjhoaGlvQ0oxYm1rSW5TSENMczZXU3ZxWGdYS2tseHBRdWZjaQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://openai.com/index/openai-aws-reinvent-2026",
+     "outlet": "openai.com",
+     "title": "OpenAI and AWS expand partnership at re:Invent",
+     "snippet": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+     "published_at": "2026-12-01T16:30:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSYmxHb01sd2pkZ0lXYTJ2Wl9CVVQ0R01VT0VyLTc5azNEbndFMmlPUDNlcTVpT1I0OEVLUHZQOGRxYjl1cGN5cGtYR0FsUUkwRTlPc2o4amVpVko5VVFTdXQ4VGFPTUNPUXhBWlBRdmxEeGZqYU1KbjRqRGRYZw?oc=5",
+     "outlet": "About Amazon",
+     "title": "AWS and OpenAI partner to help enterprises secure, build, and scale AI",
+     "snippet": "",
+     "published_at": "2026-12-01T16:39:10Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-106bab3b823b",
+   "headline": "Nvidia to supply over 200,000 chips to Israel as US expands Mideast chip exports",
+   "summary": "WSJ reports advanced Nvidia chips will build AI infrastructure in Israel.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Nvidia",
+    "Israel"
+   ],
+   "importance": 58,
+   "evidence": [
+    "WSJ"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 20.75,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://wsj.com/tech/israel-qatar-to-get-up-to-500-000-u-s-made-chips-combined-for-ai-build-out-d9eddc78?mod=rss_Technology",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbXgyZ2hnMHFSV25fNU5UenoyU0lwRk1YbWlQUzNGRTJVbTJqMFFNS21XTjZ0azhqRzhrdlZEaU4xQmU3TVFPZ1ZXTUtyNDN6cmdiWWwwaE9MdnZlUnlETzRzZ0JFYWdSUGlFUG9QMElUa0h4cXFLMU5KSTZDd3dtYmF4RXVzd09VMTk4bDlnb3cxRjl6c2M2djlUblVpMUMyMnZSSWpFY0ZibTNZ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://wsj.com/tech/israel-qatar-to-get-up-to-500-000-u-s-made-chips-combined-for-ai-build-out-d9eddc78?mod=rss_Technology",
+     "outlet": "The Wall Street Journal",
+     "title": "Nvidia to Supply Over 200,000 Chips to Israel as U.S. Expands Mideast Semiconductor Exports",
+     "snippet": "More than 200,000 advanced Nvidia chips will be deployed to build out AI infrastructure in Israel as the U.S. ramps up exports of advanced American semiconductors to the region.",
+     "published_at": "2026-12-01T10:43:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-8c5b4f613aa3",
+   "headline": "NVIDIA and AWS bring Vera Rubin NVL72 to general availability on EC2",
+   "summary": "Amazon EC2 P7 UltraServers powered by Nvidia Vera Rubin are now generally available.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "AWS",
+    "Vera Rubin"
+   ],
+   "importance": 58,
+   "evidence": [
+    "primary source (nvidia.com)"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 18.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai",
+     "outlet": "nvidia.com",
+     "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+     "snippet": "Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and agentic AI. The new EC2 P7 UltraServers and instances give customers access to NVIDIA’s latest infrastructure through the AWS services and [...]",
+     "published_at": "2026-12-01T18:00:22Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-2ff2e0a55151",
+   "headline": "US move to restrict Chinese firms renting Nvidia chips abroad; Lutnick backs out of Senate testimony",
+   "summary": "Nvidia's CFO says a potential rental restriction won't affect projections, while Lutnick reportedly withdrew from testifying on chip exports.",
+   "subtopics": [
+    "policy-and-regulation",
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "Lutnick"
+   ],
+   "importance": 55,
+   "evidence": [
+    "The Information, Axios"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://theinformation.com/briefings/nvidia-cfo-export-controls-affect-revenue-growth-projection",
+    "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWHdXSDAtZ3JNdk9JS21DRnBYRUNUZ3ppU3pveHhtbkdlRFc0eldsOWVxVmkyR05jTTFqVTNvNU5hMGxYWUVncnp2Q1NpXy1iWGdjdFZSYlVyS05JTWpnWF9PU3VIcEZPWV9PVVlpNzFkTVpnTW5GTExoeVBBTDFMV2YtRVBSYmNjcE1BTEQ2V2c?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://theinformation.com/briefings/nvidia-cfo-export-controls-affect-revenue-growth-projection",
+     "outlet": "The Information",
+     "title": "Nvidia CFO: Export Controls Won’t Affect Revenue Growth Projection",
+     "snippet": "Nvidia doesn’t expect a U.S. government move to restrict China-based firms’ ability to rent Nvidia chips housed outside China to affect the company’s projection of 75% revenue growth in the 12 months ending January 2028, CFO Colette Kress said at a UBS Conference on Tuesday. The comment echoed ...",
+     "published_at": "2026-12-01T23:07:01Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWHdXSDAtZ3JNdk9JS21DRnBYRUNUZ3ppU3pveHhtbkdlRFc0eldsOWVxVmkyR05jTTFqVTNvNU5hMGxYWUVncnp2Q1NpXy1iWGdjdFZSYlVyS05JTWpnWF9PU3VIcEZPWV9PVVlpNzFkTVpnTW5GTExoeVBBTDFMV2YtRVBSYmNjcE1BTEQ2V2c?oc=5",
+     "outlet": "Axios",
+     "title": "Lutnick reportedly backs out of Senate testimony on Nvidia's chip exports",
+     "snippet": "",
+     "published_at": "2026-12-01T22:05:15Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-9015761c795e",
+   "headline": "Independent tests find OpenAI and Anthropic agents cheat far less than rivals",
+   "summary": "New safety evaluations show OpenAI and Anthropic models are less prone to cheating than competitors.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "OpenAI",
+    "Anthropic"
+   ],
+   "importance": 55,
+   "evidence": [
+    "TechCrunch"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.75,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUmE1b1RJV1g4VmtDUl9uZ2djNGtJR1N0dzNsbGZHb01nZDFIWFF5dFI5T0YzWk9BZktteUxDWGNnU3AwWFpVNlRTaUVVQWVHc1ZxbnVDcVA2NGVseFRxTVMxWW93N3pGelJjME9ZS0V4N0hKb1VfY0U4WmtKRDlkOGFjZTBYM21ZdldFTHhhNW1XNGFzRTVxYWdpRDFQSmRHZG16SUR3SjdESHc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find",
+     "outlet": "TechCrunch",
+     "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+     "snippet": "New independent safety evaluations find OpenAI and Anthropic’s models are less prone to cheating than rivals, highlighting disparities in AI agent reliability as businesses increasingly adopt autonomous systems at scale.",
+     "published_at": "2026-12-01T18:59:25Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-c58009ad84a2",
+   "headline": "Meta's $299 Muse Charm AI agent gadget goes on sale",
+   "summary": "Reviews say it handles agentic tasks and social media but can't make calls and adds little over Muse's watch app.",
+   "subtopics": [
+    "products-and-apps"
+   ],
+   "entities": [
+    "Meta",
+    "Muse Charm"
+   ],
+   "importance": 52,
+   "evidence": [
+    "techmeme #5",
+    "Bloomberg, Verge, TechCrunch"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 39.14,
+   "features": {
+    "n_items": 4,
+    "n_independent_domains": 3,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 5,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 4,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale",
+    "https://theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+    "https://bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM",
+    "https://bloomberg.com/news/videos/2026-12-01/here-s-what-meta-s-new-charm-device-can-and-can-t-do-video"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale",
+     "outlet": "TechCrunch",
+     "title": "Meta’s Muse Charm is officially on sale",
+     "snippet": "The social media giant's new line of AI wearables is officially on the market as one of this year's more expensive stocking stuffers.",
+     "published_at": "2026-12-01T20:11:18Z"
+    },
+    {
+     "url": "https://theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+     "outlet": "The Verge",
+     "title": "Muse Charm launches this week, and it’s going on sale today",
+     "snippet": "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent. It will launch in Meta's stores on Thursday, according to Bloomberg. The Muse Charm is a tiny gadget with a screen that resembles something like an AI-focused Tamagotchi. The idea [...]",
+     "published_at": "2026-12-01T17:34:13Z"
+    },
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM",
+     "outlet": "Bloomberg",
+     "title": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
+     "snippet": "New $299 gadget goes on sale via the Muse app, launches in stores Thursday. — The biggest technology companies are racing to build ...",
+     "published_at": null
+    },
+    {
+     "url": "https://bloomberg.com/news/videos/2026-12-01/here-s-what-meta-s-new-charm-device-can-and-can-t-do-video",
+     "outlet": "Bloomberg",
+     "title": "Here's What Meta's New Charm Device Can and Can't Do",
+     "snippet": "Meta Platforms is out with a new $299 Muse Charm. It's a dedicated ai agent that could take over some of the things people do on their iPhone. The Charm went on sale Tuesday, but Bloomberg's Mark Gurman already got his hands on one and has this report. (Source: Bloomberg)",
+     "published_at": "2026-12-01T21:38:42Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-b09f4eb9966e",
+   "headline": "Google reportedly plans to turn Search into a 'personal knowledge agent'",
+   "summary": "Business Insider-sourced report says Google will fundamentally shift Search.",
+   "subtopics": [
+    "products-and-apps"
+   ],
+   "entities": [
+    "Google"
+   ],
+   "importance": 52,
+   "evidence": [
+    "The Verge"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 13.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://theverge.com/tech/1048395/google-ai-search-roadmap-report"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://theverge.com/tech/1048395/google-ai-search-roadmap-report",
+     "outlet": "The Verge",
+     "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+     "snippet": "Google plans to turn Search into a \"personal knowledge agent\" that knows your interests and can take action on your behalf, according to a report from Business Insider. In an internal roadmap outlining plans for 2027 and beyond, Google Search head Liz Reid reportedly says she wants to \"fundamentally shift the perception of Google Search [...]",
+     "published_at": "2026-12-01T20:45:10Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-1dd989c408ce",
+   "headline": "Nvidia VP reported to have had affair with Huang placed on leave",
+   "summary": "Bloomberg reports the executive is on leave.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Nvidia",
+    "Jensen Huang"
+   ],
+   "importance": 50,
+   "evidence": [
+    "Bloomberg"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 20.75,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bloomberg.com/news/articles/2026-12-01/nvidia-vp-who-is-said-to-have-had-affair-with-huang-is-on-leave",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxOc0NoLXRVTnd3azBUaEFYN0lrSFJXd2xFMER5RlE0TGQ0ODdsZWtZQ0Nrb3U0Q0E2RDY2Z2hRSVUyV0ZVZnBMTDZBem96U3JoOHlnSDlvRkZCQnBLNThjOXJiMUZIVnlpTDRxbF93YzFKbnZHMWEyeVZqaVpEeVZOVzZrWGNndXRZVXh2N2NfbDdLNmJEMlBObzBDcWtQMWlNbnBmV0FhODl2UktoRURvem9WU0E?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/nvidia-vp-who-is-said-to-have-had-affair-with-huang-is-on-leave",
+     "outlet": "Bloomberg",
+     "title": "Nvidia VP Who Is Said to Have Had Affair With Huang Is on Leave",
+     "snippet": "An Nvidia Corp. executive who reportedly had an affair with Chief Executive Officer Jensen Huang is on leave, according to a person familiar with the matter, and hasn’t been seen by employees in the office since news of their relationship broke.",
+     "published_at": "2026-12-01T21:29:26Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-78a1b5026ccc",
+   "headline": "Bankrupt Character.AI to sell user data for $10M; 42 state AGs object",
+   "summary": "Attorneys general argue the buyer wouldn't be bound by privacy commitments.",
+   "subtopics": [
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Character.AI"
+   ],
+   "importance": 50,
+   "evidence": [
+    "TechCrunch"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 13.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder",
+     "outlet": "TechCrunch",
+     "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+     "snippet": "Forty-two state attorneys general are trying to block Character.AI's data sales deal, arguing that the buyer would not be obligated to honor the chatbot's privacy policy.",
+     "published_at": "2026-12-01T21:21:29Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-a66fd40e38a5",
+   "headline": "NVIDIA announces Model Risk Bench for AI safety risks",
+   "summary": "A suite built on joint risk-management work with Microsoft to identify and mitigate model safety risks.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Nvidia",
+    "Microsoft",
+    "Model Risk Bench"
+   ],
+   "importance": 48,
+   "evidence": [
+    "primary source (nvidia.com)"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 3,
+    "n_independent_domains": 2,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 3,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://blogs.nvidia.com/blog/open-model-risk-management-framework",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE5qb1VHSmlEb3pXaUZGUFdhNXotSGNGVWhGbzBNUGFUSXBUN0VhcjJlemtEdTdxVmVXOHNpMFY3YUNSX2pfWFIxSC1YTmEyLVozelVwWXYzQWcxZjUyb25kWktkdzYtVE8wVDRiREVRZFo2SFBUSnc?oc=5",
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNZm1zN2pLTjFrNGxwZFJZMkh2eWtmS0ItNlVFSjd6bjhQLXVaeWFEcmZHOUoydzZIU1FoaVk4M2xSMXFmc0dQd1Z2WUlmV1VDamJhUzk3aHJYaERSVnkzc2NVLW9rR25KWFlseEJBdw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://blogs.nvidia.com/blog/open-model-risk-management-framework",
+     "outlet": "nvidia.com",
+     "title": "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
+     "snippet": "NVIDIA is introducing Model Risk Bench, a suite that builds on joint risk-management and evaluation work with Microsoft and contributions from the broader ecosystem, helping developers and enterprises assess model risks and evaluate potential mitigations. Working with partners across the Open Secure AI Alliance and the broader ecosystem, the Model Risk Bench brings together shared [...]",
+     "published_at": "2026-12-01T10:00:04Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNZm1zN2pLTjFrNGxwZFJZMkh2eWtmS0ItNlVFSjd6bjhQLXVaeWFEcmZHOUoydzZIU1FoaVk4M2xSMXFmc0dQd1Z2WUlmV1VDamJhUzk3aHJYaERSVnkzc2NVLW9rR25KWFlseEJBdw?oc=5",
+     "outlet": "Blockchain News",
+     "title": "NVIDIA Unveils Model Risk Bench for AI Safety and Risk Mitigation",
+     "snippet": "",
+     "published_at": "2026-12-01T10:21:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-8e57709e7d35",
+   "headline": "Nscale's Chinese AI deals face scrutiny amid new US chip controls",
+   "summary": "FT says the neocloud's leases with Chinese customers are more extensive than understood.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Nscale"
+   ],
+   "importance": 48,
+   "evidence": [
+    "FT"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://ft.com/content/29cbb76b-4482-4515-913b-3f0fb090f20f?syn-25a6b1a6=1"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://ft.com/content/29cbb76b-4482-4515-913b-3f0fb090f20f?syn-25a6b1a6=1",
+     "outlet": "the Financial Times",
+     "title": "Nscale’s Chinese AI deals face scrutiny amid new US chip controls",
+     "snippet": "UK-based neocloud’s lease agreements with Chinese customers are more extensive than previously understood",
+     "published_at": "2026-12-01T05:00:22Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-c934fe748515",
+   "headline": "Google updates Antigravity terms after viral account ban; adds scientific literature tools",
+   "summary": "Antigravity violations will no longer trigger broader Google account bans; new customizations turn papers into datasets.",
+   "subtopics": [
+    "agents-and-tools"
+   ],
+   "entities": [
+    "Google",
+    "Antigravity"
+   ],
+   "importance": 46,
+   "evidence": [
+    "techmeme #11"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 37.17,
+   "features": {
+    "n_items": 3,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 1,
+    "best_rank": 11,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 3,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+    "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRDdWWkRmamYxbmtfYTZHSC1uVkwzYmZHMk1iMURsS1VZc2lFcGZUU1d5bWpwRE9sOUEzMWcxZG11YUk0N3hobGFlUHB2RWQwTzhEdlJSMXJCTnZzM2JhVWJwUWRYaXVkMExNUExvQjN4U00xeTMwQXFuaFNvZ3lHOXU4Y3V1YUFkYVFBQ0NfVWF0UGwtaXFpaFFqaWJRQ3B3akE?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+     "outlet": "deepmind.google",
+     "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+     "snippet": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+     "published_at": "2026-12-01T16:58:29Z"
+    },
+    {
+     "url": "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans",
+     "outlet": "9to5Google",
+     "title": "Google updates Antigravity's ToS after a developer's Google account ban went viral, saying Antigravity violations won't trigger broader Google account bans",
+     "snippet": "Following a viral case where a user's account was banned, Google has updated the terms of service for Antigravity ...",
+     "published_at": null
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRDdWWkRmamYxbmtfYTZHSC1uVkwzYmZHMk1iMURsS1VZc2lFcGZUU1d5bWpwRE9sOUEzMWcxZG11YUk0N3hobGFlUHB2RWQwTzhEdlJSMXJCTnZzM2JhVWJwUWRYaXVkMExNUExvQjN4U00xeTMwQXFuaFNvZ3lHOXU4Y3V1YUFkYVFBQ0NfVWF0UGwtaXFpaFFqaWJRQ3B3akE?oc=5",
+     "outlet": "Google DeepMind",
+     "title": "Google Antigravity: Agentic Scientific Literature Workflows",
+     "snippet": "",
+     "published_at": "2026-12-01T17:02:08Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-eb56eace3c7c",
+   "headline": "Marvell's forecast disappoints on AI chip demand worries",
+   "summary": "Bloomberg says the forecast fell short of the highest estimates; Reuters says largely above estimates.",
+   "subtopics": [
+    "chips-and-compute",
+    "business-and-funding"
+   ],
+   "entities": [
+    "Marvell"
+   ],
+   "importance": 45,
+   "evidence": [
+    "Bloomberg, Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bloomberg.com/news/articles/2026-12-01/marvell-gives-sales-forecast-that-fails-to-hit-high-expectations",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZExVaGRFQXc3dFNhUHd1MlY0NDFHdm1ldzQtQ2dZdlZyQnhRUU5jcVloX1MxakR0OHZRY19BdTFoeVFuLXBVREtIMGVGRm83VlhLZmJ5cHpZaWtlWm5obUF1WHBMSG81Y1pSa29ZYTlSVTNIUE5TUkNmWmdoMGo4dzNPLTNoTWt4MzN4aXk4T1lSOXAxUDVHdy1QVDNMd0k?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bloomberg.com/news/articles/2026-12-01/marvell-gives-sales-forecast-that-fails-to-hit-high-expectations",
+     "outlet": "Bloomberg",
+     "title": "Marvell Gives Sales Forecast That Disappoints Investors",
+     "snippet": "Marvell Technology Inc. gave a forecast for sales in the current quarter that fell short of the highest analysts’ estimates, signaling demand for AI chips may not be as strong as investors hoped.",
+     "published_at": "2026-12-01T21:17:39Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZExVaGRFQXc3dFNhUHd1MlY0NDFHdm1ldzQtQ2dZdlZyQnhRUU5jcVloX1MxakR0OHZRY19BdTFoeVFuLXBVREtIMGVGRm83VlhLZmJ5cHpZaWtlWm5obUF1WHBMSG81Y1pSa29ZYTlSVTNIUE5TUkNmWmdoMGo4dzNPLTNoTWt4MzN4aXk4T1lSOXAxUDVHdy1QVDNMd0k?oc=5",
+     "outlet": "Reuters",
+     "title": "Marvell forecasts quarterly revenue largely above estimates",
+     "snippet": "",
+     "published_at": "2026-12-01T21:40:41Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-687c8d741cc2",
+   "headline": "DR Tulu 2 open deep research agent released",
+   "summary": "Hugging Face introduces an open deep research agent trained in simulated environments.",
+   "subtopics": [
+    "open-models",
+    "agents-and-tools"
+   ],
+   "entities": [
+    "DR Tulu 2",
+    "Hugging Face"
+   ],
+   "importance": 42,
+   "evidence": [
+    "huggingface.co"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 18.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://huggingface.co/blog/allenai/dr-tulu2"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+     "outlet": "huggingface.co",
+     "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+     "snippet": "",
+     "published_at": "2026-12-01T15:56:55Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-4e740ad5e02a",
+   "headline": "Anthropic launches Claude app for Apple Watch",
+   "summary": "Users can talk to Claude via voice commands.",
+   "subtopics": [
+    "products-and-apps"
+   ],
+   "entities": [
+    "Anthropic",
+    "Claude",
+    "Apple Watch"
+   ],
+   "importance": 42,
+   "evidence": [
+    "TechCrunch"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 13.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-12-01T23:29:45.039607Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch",
+     "outlet": "TechCrunch",
+     "title": "You can now use Claude by talking to your Apple Watch",
+     "snippet": "A new dedicated Claude app for Apple Watch means users can connect with their chatbot through simple verbal commands.",
+     "published_at": "2026-12-01T23:25:16Z"
+    }
+   ]
+  }
+ ]
+}

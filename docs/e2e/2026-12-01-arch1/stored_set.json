@@ -1,0 +1,392 @@
+{
+ "user_id": "00000000-0000-0000-0000-000000000001",
+ "brief_id": "b_d444bddef607585e",
+ "local_date": "2026-12-01",
+ "stories": [
+  {
+   "story_ref": "ai-a8c2eec1a36c",
+   "rank": 1,
+   "headline": "Jensen Huang tells Congress he did not believe Alice Huang was a Chinese spy, admits 'serious mistakes'",
+   "summary": "Nvidia's CEO testified before closed-door House panels, denying he shared sensitive information with a woman US officials suspect was spying for China and denying export violations. Trump came to his defense; the CFO said growth plans are intact.",
+   "beat": "ai",
+   "urls": [
+    "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+    "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+    "https://bloomberg.com/news/videos/2026-12-01/huang-says-his-affair-didn-t-hurt-us-security-video",
+    "https://ft.com/content/b13343d9-0394-4a01-b904-4ac3cb0236a7"
+   ],
+   "in_brief": true,
+   "relevance": 0.3,
+   "importance": 92.0,
+   "why": [
+    "big news"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-85afdf18eab1",
+   "rank": 2,
+   "headline": "Amazon releases Ergo, its first open-weight 1.1T-parameter MoE model, at re:Invent",
+   "summary": "AWS unveiled Ergo, a 1.1T-parameter open-weight mixture-of-experts model aimed at coding and agentic tasks, priced at $1/1M input and $3/1M output tokens. Amazon pitches it as a US-made alternative to Chinese open models.",
+   "beat": "ai",
+   "urls": [
+    "https://aboutamazon.com/amazon-ergo",
+    "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "https://bloomberg.com/news/videos/2026-12-01/aws-ceo-garman-on-amazon-ergo-faster-ai-chip-outages-video",
+    "https://theinformation.com/briefings/amazon-launches-open-weight-ai-model",
+    "https://wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date"
+   ],
+   "in_brief": true,
+   "relevance": 0.7,
+   "importance": 88.0,
+   "why": [
+    "big news",
+    "i-open"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-687c8d741cc2",
+   "rank": 3,
+   "headline": "DR Tulu 2 open deep research agent released",
+   "summary": "Hugging Face introduces an open deep research agent trained in simulated environments.",
+   "beat": "ai",
+   "urls": [
+    "https://huggingface.co/blog/allenai/dr-tulu2"
+   ],
+   "in_brief": true,
+   "relevance": 0.8,
+   "importance": 42.0,
+   "why": [
+    "for you",
+    "i-open",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "u:b0e779fcb3d6",
+   "rank": 4,
+   "headline": "Building a Model Card for Sovereign, Measurable AI Memory",
+   "summary": "## What comes next The Agent Memory System Card is the first concrete piece of a longer research project on sovereign, measurable, portable memory for AI agents. To start evaluating your memory system and populating your card with empirical evidence, you can use HEAMS (Holistic Evaluation of Agent",
+   "beat": null,
+   "urls": [
+    "https://blog.mozilla.org/en/mozilla/ams-card-template"
+   ],
+   "in_brief": false,
+   "relevance": 0.85,
+   "importance": 40.0,
+   "why": [
+    "for you",
+    "cut from the brief",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "ai-81b1c6ed0d72",
+   "rank": 5,
+   "headline": "Anthropic publishes lattice cryptography papers showing theoretical weakness in post-quantum encryption, sparking panic",
+   "summary": "Anthropic released four theoretical papers saying its Claude AI found a way to attack lattice-based encryption, which it says has no consequence for today's systems. Cryptographers reacted with alarm, and critics said the rollout was chaotic and the hype overblown.",
+   "beat": "ai",
+   "urls": [
+    "https://argmin.net/p/cryptopocalypse",
+    "https://fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+    "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means",
+    "https://bbc.co.uk/news/articles/c6y80vl349zko",
+    "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 85.0,
+   "why": [
+    "for you",
+    "cut from the brief",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-3fc770d6022d",
+   "rank": 6,
+   "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+   "summary": "The UK AI Security Institute says GPT-6 Astra and GPT-6.2 Astra solved its 'Zero Energy' cyber range, which took humans five months to build, in about five hours.",
+   "beat": "ai",
+   "urls": [
+    "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYy1yQXNvcXZ5ZV80Ul9LOFlLempfSVY2TVYtQUM5cWdkWU13WWJwRE5UVVBqb0l4aU1Dck5zSWNpXzkyaEpfbHRTWWhsWFVhQTktOE5Pa1JOYmdHZXVSRjdob2ZPZ0JKU0FqaFFzUFFCam45QTF5RTR6aE81enJUOVZZMVhRR0NTTk5kUmNWU0hJNUtmNUxCRV9seEx4QUZTcUJWMjZmNU9WZW1qZVFhVE5SeEVSdDNvT1oxNG1YV3c?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.5,
+   "importance": 80.0,
+   "why": [
+    "outside your usual",
+    "cut from the brief",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "u:be12ce1c64cd",
+   "rank": 7,
+   "headline": "Amazon Ergo Open Weights: Price, Speed, How to Try | explainx.ai Blog",
+   "summary": "Amazon also claims Ergo ranks first among U.S. open-weights models on seven coding benchmarks in its table and first or second among open-weights models on the compared set. Treat vendor tables as a starting point; hold-out FMR-Bench AI SWE at 65.4% is the internal line Amazon highlights for real en",
+   "beat": "ai",
+   "urls": [
+    "https://explainx.ai/blog/amazon-ergo-open-weight-bedrock-trainium3-december-2026"
+   ],
+   "in_brief": false,
+   "relevance": 0.75,
+   "importance": 45.0,
+   "why": [
+    "for you",
+    "personal",
+    "i-open"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "ai-00424f80ab21",
+   "rank": 8,
+   "headline": "Google DeepMind releases CellGemma open model for predicting cell responses to drugs",
+   "summary": "CellGemma is an open foundation model built on Gemma 4 E4B to predict cellular responses to therapeutic candidates.",
+   "beat": "ai",
+   "urls": [
+    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+    "https://thedeepview.com/articles/new-google-open-model-speeds-cancer-research"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 65.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-open"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "u:f7193b2de4dc",
+   "rank": 9,
+   "headline": "This startup says AI agents are tripping over each other. It raised $5.5 million from A16z to help them work together. - Business Insider",
+   "summary": "AI coding tools can help individual developers move faster. Alike, a San Francisco and London-based startup, has raised $5.5 million to build a system to coordinate those agents and ensure they don't duplicate tasks, contradict one another, and lose track of decisions made elsewhere. Other agents ca",
+   "beat": "ai",
+   "urls": [
+    "https://www.businessinsider.com/alike-startup-funding-ai-coding-agents-work-together-a16z-2026-11"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 45.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:f421f3ee8419",
+   "rank": 10,
+   "headline": "PRISM: A Personalized Dual-Memory Self-Evolving Framework",
+   "summary": "According to Alg. 4, each episodic memory is evaluated using a composite score that accounts for temporal utility, importance, and learnability. Interaction trajectories that contain explicit user corrections are assigned higher learnability scores and are therefore retained in the interaction pool",
+   "beat": "ai",
+   "urls": [
+    "https://arxiv.org/html/2611.41123v1"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 40.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:ecc2f3e72142",
+   "rank": 11,
+   "headline": "AI changes who can build, not the cost of running what gets built - The Next Web",
+   "summary": "On 30 November 2026, OpenAI switched off Agent Builder, the visual canvas thousands of teams had used to assemble AI agents by dragging boxes together. Builders who had wired real workflows into that canvas woke up to find the canvas gone and their logic needing a new home. OpenAI is pointing them a",
+   "beat": "ai",
+   "urls": [
+    "https://thenextweb.com/news/building-with-ai-after-production-procesio"
+   ],
+   "in_brief": false,
+   "relevance": 0.55,
+   "importance": 50.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:5a593a8e893f",
+   "rank": 12,
+   "headline": "How Nuclear Reactors Work: Fission, PWRs, SMRs and Costs | MLQ.ai",
+   "summary": "A construction permit lets a developer build; it does not authorize operation, which needs a separate operating license or a combined license issued under the NRC's newer process. None of the designs in the table was producing commercial power in the US as of November 2026. Three of the five also de",
+   "beat": "energy",
+   "urls": [
+    "https://mlq.ai/academy/energy-and-power-for-ai/how-nuclear-reactors-work"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 35.0,
+   "why": [
+    "for you",
+    "personal",
+    "i-smr"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "ai-c934fe748515",
+   "rank": 13,
+   "headline": "Google updates Antigravity terms after viral account ban; adds scientific literature tools",
+   "summary": "Antigravity violations will no longer trigger broader Google account bans; new customizations turn papers into datasets.",
+   "beat": "ai",
+   "urls": [
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+    "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRDdWWkRmamYxbmtfYTZHSC1uVkwzYmZHMk1iMURsS1VZc2lFcGZUU1d5bWpwRE9sOUEzMWcxZG11YUk0N3hobGFlUHB2RWQwTzhEdlJSMXJCTnZzM2JhVWJwUWRYaXVkMExNUExvQjN4U00xeTMwQXFuaFNvZ3lHOXU4Y3V1YUFkYVFBQ0NfVWF0UGwtaXFpaFFqaWJRQ3B3akE?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.55,
+   "importance": 46.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "u:ea57982352e8",
+   "rank": 14,
+   "headline": "How to Run LingSanté 3.1 Air-VL Locally for Medical Document Analysis | MindStudio",
+   "summary": "It’s released as an open-weight model, meaning the weights are publicly downloadable for local deployment rather than gated behind a paid API only. Check the specific license on its Hugging Face model card for terms on commercial use. ### Can LingSanté replace a doctor? [...] LingSanté is a multimo",
+   "beat": "ai",
+   "urls": [
+    "https://www.mindstudio.ai/blog/run-lingsante-medical-model-locally"
+   ],
+   "in_brief": false,
+   "relevance": 0.6,
+   "importance": 30.0,
+   "why": [
+    "for you",
+    "personal",
+    "i-open"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "u:241671ed1dea",
+   "rank": 15,
+   "headline": "Beyond Static GUI Agent: Evolving LLM-based GUI Testing via Dynamic Memory",
+   "summary": "### IV-B Ablation Study (RQ2) To evaluate the contribution of each memory layer in MemoDroid, we conduct an ablation study by selectively removing one layer at a time and comparing the performance with the full system. Specifically, we consider three variants: w/o Episodic Memory, w/o Reflective Me",
+   "beat": "ai",
+   "urls": [
+    "https://arxiv.org/html/2611.41444v1"
+   ],
+   "in_brief": false,
+   "relevance": 0.55,
+   "importance": 40.0,
+   "why": [
+    "for you",
+    "adjacent",
+    "i-agents"
+   ],
+   "note_status": "per_user"
+  },
+  {
+   "story_ref": "ai-b09f4eb9966e",
+   "rank": 16,
+   "headline": "Google reportedly plans to turn Search into a 'personal knowledge agent'",
+   "summary": "Business Insider-sourced report says Google will fundamentally shift Search.",
+   "beat": "ai",
+   "urls": [
+    "https://theverge.com/tech/1048395/google-ai-search-roadmap-report"
+   ],
+   "in_brief": false,
+   "relevance": 0.45,
+   "importance": 52.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-9015761c795e",
+   "rank": 17,
+   "headline": "Independent tests find OpenAI and Anthropic agents cheat far less than rivals",
+   "summary": "New safety evaluations show OpenAI and Anthropic models are less prone to cheating than competitors.",
+   "beat": "ai",
+   "urls": [
+    "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUmE1b1RJV1g4VmtDUl9uZ2djNGtJR1N0dzNsbGZHb01nZDFIWFF5dFI5T0YzWk9BZktteUxDWGNnU3AwWFpVNlRTaUVVQWVHc1ZxbnVDcVA2NGVseFRxTVMxWW93N3pGelJjME9ZS0V4N0hKb1VfY0U4WmtKRDlkOGFjZTBYM21ZdldFTHhhNW1XNGFzRTVxYWdpRDFQSmRHZG16SUR3SjdESHc?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.4,
+   "importance": 55.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-c58009ad84a2",
+   "rank": 18,
+   "headline": "Meta's $299 Muse Charm AI agent gadget goes on sale",
+   "summary": "Reviews say it handles agentic tasks and social media but can't make calls and adds little over Muse's watch app.",
+   "beat": "ai",
+   "urls": [
+    "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale",
+    "https://theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+    "https://bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM",
+    "https://bloomberg.com/news/videos/2026-12-01/here-s-what-meta-s-new-charm-device-can-and-can-t-do-video"
+   ],
+   "in_brief": false,
+   "relevance": 0.4,
+   "importance": 52.0,
+   "why": [
+    "for you",
+    "digest",
+    "i-agents"
+   ],
+   "note_status": "shared"
+  },
+  {
+   "story_ref": "ai-6a303495be35",
+   "rank": 19,
+   "headline": "OpenAI on track to burn $45B in 2026 as investors doubt valuation and $20B raise stalls",
+   "summary": "The Information reports OpenAI will burn $45B this year and $40B in 2027, with $35B of 2026 revenue. FT reports it is struggling to close a $20B fundraise as investors question valuation.",
+   "beat": "ai",
+   "urls": [
+    "https://ft.com/content/18f6e7ee-f81c-4373-849f-4edbcf2eab18?syn-25a6b1a6=1",
+    "https://ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26?syn-25a6b1a6=1",
+    "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTE5zS2VFajYtQzBmZ0NucW45Qi1LVU84QjN1NUNMamdUcDFyTHRnVFdRVGszYUlSTHdPTVdzcXFqa3ZjeUdzd182VEdNb3RNVWNhNGJjT3FvMDVWa2RhanRLczhSeXI2WHNNSmM1UkFGaDM0YzRqSHpiRA?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYVNZeUlPcUdHTXBsdWFIRHdiTldtWmN0TWNuNnFRandmd2tjN255cXI4VnJXMXMxNmFjZ2o5b2YyY1NJZl83czhObUhTSDZyUTFDdVgxZ0V3X3NadVhjcVhVRUwtVWpURFRRb2ZVZW1sVC1IN3ZMa192WG9MYW0tZHR0cEFaTEFpZXJpYThxdjRVbWxaaDRBN1llRmtDMnM2cGNOSHd6S3Q5Zw?oc=5"
+   ],
+   "in_brief": false,
+   "relevance": 0.2,
+   "importance": 84.0,
+   "why": [
+    "for you",
+    "digest"
+   ],
+   "note_status": "shared"
+  }
+ ],
+ "created_at": "2026-12-01T23:29:45.039607Z"
+}

@@ -16,8 +16,10 @@ Protocol notes for clients (W-F web app, W-G simulator):
   sends the brief sentences from the current segment as `transcript` messages (role agent,
   turn_id = segment id). The client "reads" them and may `interrupt` at any segment, or send
   `playback{segment_id: <last>, completed: true}` when done. No `tts_chunk`s in text mode.
-- Answers stream as one `transcript` message per sentence (same turn_id), each followed, in voice
-  mode with server TTS, by a `tts_chunk` (sentence_id = "<turn_id>-<n>").
+- Answers stream as one `transcript` message per sentence (same turn_id). In voice mode with server
+  TTS, audio follows as `tts_chunk`s: the first sentence of the turn (and the first after a tool call)
+  alone, for latency; the rest in groups of a few sentences read in one TTS call, so the intonation
+  carries across sentences. sentence_id = "<turn_id>-<n>", n = the group's first sentence.
 - After an answer, if the brief was interrupted, the server auto-resumes after a short pause:
   `resume_brief{segment_id}` = restart that segment from 0 (the start of the interrupted sentence).
 """
@@ -38,7 +40,9 @@ from app.agents.memory.edit import render_interests
 from app.agents.newsroom.note_store import NoteStore
 from app.agents.voice.citations import CitationIndex
 from app.agents.voice.context import (
+    is_bare_reply,
     is_meta_sentence,
+    is_resume_command,
     note_cite_id,
     position_line,
     prefix_messages,
@@ -82,7 +86,7 @@ from app.contracts.session import (
 from app.contracts.tools import SearchResult, Tool, ToolContext
 from app.db.ids import new_id
 from app.feedback import MAX_TEXT as FEEDBACK_MAX_TEXT
-from app.speech.base import SpeechUnavailable, STTProvider, TTSProvider
+from app.speech.base import SpeechMismatch, SpeechUnavailable, STTProvider, TTSProvider
 from app.speech.sentence_splitter import SentenceSplitter, strip_citations
 
 log = logging.getLogger(__name__)
@@ -94,6 +98,10 @@ Send = Callable[[Any], Awaitable[None]]
 RECORD_TOOLS = frozenset(
     {"session_feedback", "note_preference", "save_for_later", "bookmark_question", "update_interests"}
 )
+# Tools that fetch something for the answer. The sentence the model says right before calling one is
+# its plan ("Let me look that up."), not an answer: it is held and discarded (ARCH-1); the session
+# says its own filler while a search runs.
+LOOKUP_TOOLS = frozenset({"quick_search", "get_story"})
 
 
 @dataclass
@@ -106,6 +114,10 @@ class VoiceConfig:
     max_tool_rounds: int = 3
     turn_input_tokens: int = 100_000
     filler: str = "Let me check."
+    # Answer audio after the first sentence: one TTS call per group of up to this many sentences or
+    # about this many words (per-sentence TTS resets the intonation every sentence).
+    tts_group_sentences: int = 3
+    tts_group_words: int = 45
     resume_prompt: str = "Back to the brief?"
     voice: str | None = None
 
@@ -179,6 +191,8 @@ class VoiceSession:
         self.position: dict[str, Any] | None = None  # last playback {segment_id, offset_ms}
         self.interrupted_at: dict[str, Any] | None = None
         self.brief_completed = False
+        # The agent's last answer ended with this question (VO-11): no auto-resume until it's answered.
+        self.awaiting_reply: str | None = None
         self.furthest_idx = -1
         self.history: list[tuple[str, str]] = []
         self.turn_seq = 0
@@ -218,7 +232,7 @@ class VoiceSession:
         prev = self.state
         self.state = state
         await self.debug_event("state", f"{prev} → {state}", prev=prev, state=state)
-        await self.send(StateMsg(state=state))
+        await self.send(StateMsg(state=state, awaiting_reply=self.awaiting_reply is not None))
         if state in ("OPEN_FLOOR", "LISTENING"):
             self._arm_idle()
         elif self._idle_task:
@@ -285,7 +299,10 @@ class VoiceSession:
         await self.debug_event(
             "memory",
             f"signal {type_}{' on ' + story_ref if story_ref else ''}{extra}",
-            type=type_, story_ref=story_ref, explicit=explicit, strength=strength,
+            type=type_,
+            story_ref=story_ref,
+            explicit=explicit,
+            strength=strength,
         )
 
     async def _error(self, code: str, message: str) -> None:
@@ -342,8 +359,10 @@ class VoiceSession:
     async def _on_interrupt(self, msg: Interrupt) -> None:
         was = self.state
         await self.debug_event(
-            "info", f"interrupt in {was} at {msg.segment_id or '-'} +{msg.offset_ms} ms",
-            segment_id=msg.segment_id, offset_ms=msg.offset_ms,
+            "info",
+            f"interrupt in {was} at {msg.segment_id or '-'} +{msg.offset_ms} ms",
+            segment_id=msg.segment_id,
+            offset_ms=msg.offset_ms,
         )
         await self._cancel_tasks()
         if was == "PLAYING_BRIEF":
@@ -413,6 +432,7 @@ class VoiceSession:
                 )
 
     async def _resume(self) -> None:
+        self.awaiting_reply = None
         sid = (self.interrupted_at or self.position or {}).get("segment_id")
         if sid is None or self.brief_completed:
             await self.set_state("OPEN_FLOOR")
@@ -453,11 +473,19 @@ class VoiceSession:
         if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
             self.interrupted_at = dict(self.position)  # implicit interrupt (barge-in)
         await self._cancel_tasks()
+        if is_resume_command(text) and self.interrupted_at and not self.brief_completed:
+            # "Go on" / "back to the brief": resume at the interrupted sentence, no model call (VO-11).
+            self.awaiting_reply = None
+            await self.debug_event("info", f'"{text}" taken as resume', resume=True)
+            self.history.append(("user", text))
+            await self._resume()
+            return
         self._turn_task = asyncio.create_task(self._run_turn(text, end_of_speech_ts))
 
     async def _run_turn(self, text: str, end_of_speech_ts: float | None) -> None:
         t0 = time.time()
         turn_id = new_id("t")
+        asked, self.awaiting_reply = self.awaiting_reply, None
         await self.set_state("THINKING")
         target = self._story_of(self._current_sid()) if not self.brief_completed else None
         await self.store.add_turn(
@@ -473,7 +501,9 @@ class VoiceSession:
         )
         await self.send(TranscriptMsg(role="user", text=text, turn_id=turn_id + "u"))
         await self.debug_event(
-            "heard", f"heard: {text}", turn_id=turn_id,
+            "heard",
+            f"heard: {text}",
+            turn_id=turn_id,
             eos_lag_ms=int((t0 - end_of_speech_ts) * 1000) if end_of_speech_ts else None,
         )
         self.history.append(("user", text))
@@ -486,16 +516,80 @@ class VoiceSession:
         story_hits: set[str] = set()
         aborted = False
 
-        async def speak(sentence: str) -> None:
-            nonlocal n_sent
+        audio_on = self.tts is not None and not self.text_mode
+        group: list[tuple[int, str]] = []  # said, not yet synthesized: (n, text)
+        last_audio: str | None = None  # the last text synthesized (TTS retry context, never read)
+        lead = True  # the next sentence is synthesized alone: start of the turn, or after a tool call
+
+        async def send_audio(items: list[tuple[int, str]], context: str | None) -> None:
+            """One TTS call for these sentences, sent as one tts_chunk. A refused group falls back to
+            one call per sentence; only sentences still refused are reported."""
+            nonlocal last_audio
+            assert self.tts is not None
+            text = " ".join(t for _, t in items)
+            n0, n1 = items[0][0], items[-1][0]
+            label = f"#{n0}" if n0 == n1 else f"#{n0}-{n1}"
+            ts0 = time.time()
+            try:
+                # Context is for a retry only (never read): a sentence read alone can be refused by the
+                # chat-model TTS (ARCH-1).
+                audio = await self.tts.synthesize(text, voice=self.cfg.voice, context=context)
+            except SpeechMismatch as e:
+                if len(items) > 1:
+                    await self.debug_event("error", f"TTS refused {label} together; reading them one by one")
+                    for i, item in enumerate(items):
+                        await send_audio([item], items[i - 1][1] if i else context)
+                    return
+                log.warning("voice turn %s: TTS would not read %r: %s", turn_id, text[:200], e)
+                await self._error("tts_failed", "That sentence couldn't be read aloud; it's on screen.")
+                await self.debug_event("error", f"TTS refused a sentence (shown, not spoken): {text[:200]}")
+                return
+            except SpeechUnavailable as e:
+                await self._error("tts_failed", str(e))
+                await self.debug_event("error", f"TTS failed: {e}"[:300])
+                return
+            last_audio = text
+            tts_ms = int((time.time() - ts0) * 1000)
+            if "first_audio_ms" not in timings:
+                timings["first_audio_ms"] = int((time.time() - t0) * 1000)
+            await self.debug_event(
+                "tts",
+                f"TTS {label}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
+                ms=tts_ms,
+                bytes=len(audio.data),
+                sentences=len(items),
+            )
+            self.tts_seq += 1
+            await self.send(
+                TtsChunk(
+                    seq=self.tts_seq,
+                    format=audio.format,
+                    sentence_id=f"{turn_id}-{n0}",
+                    data_b64=base64.b64encode(audio.data).decode(),
+                )
+            )
+
+        async def flush_audio() -> None:
+            """Synthesize the sentences said but not yet voiced (round end, before a tool, turn end)."""
+            if not group:
+                return
+            items = group[:]
+            group.clear()  # cleared first: an interrupt mid-call drops them
+            await send_audio(items, last_audio)
+
+        async def speak(sentence: str, *, alone: bool = False) -> bool:
+            """Say one sentence; False when it was not said (empty, or narration about the listener).
+            The transcript line goes out at once; the audio is grouped (see VoiceConfig.tts_group_*).
+            `alone`: voice it at once in its own TTS call (the filler before a search)."""
+            nonlocal n_sent, lead
             clean, cites = strip_citations(sentence)
             if not clean:
-                return
+                return False
             clean = spoken_form(clean)
             if is_meta_sentence(clean):
                 log.info("voice turn %s: dropped a meta sentence: %r", turn_id, clean[:200])
                 await self.debug_event("drop", f"dropped a meta sentence: {clean[:200]}", turn_id=turn_id)
-                return
+                return False
             if "first_sentence_ms" not in timings:
                 timings["first_sentence_ms"] = int((time.time() - t0) * 1000)
                 if end_of_speech_ts:
@@ -510,32 +604,54 @@ class VoiceSession:
             )
             names = ", ".join(sorted({c.source or "?" for c in sources}))
             await self.debug_event(
-                "speak", f"say #{n_sent}: {clean}" + (f"  [{names}]" if names else ""),
-                turn_id=turn_id, n=n_sent, at_ms=int((time.time() - t0) * 1000), cites=len(cites),
+                "speak",
+                f"say #{n_sent}: {clean}" + (f"  [{names}]" if names else ""),
+                turn_id=turn_id,
+                n=n_sent,
+                at_ms=int((time.time() - t0) * 1000),
+                cites=len(cites),
             )
-            if self.tts is not None and not self.text_mode:
-                ts0 = time.time()
-                try:
-                    audio = await self.tts.synthesize(clean, voice=self.cfg.voice)
-                except SpeechUnavailable as e:
-                    await self._error("tts_failed", str(e))
-                    await self.debug_event("error", f"TTS failed: {e}"[:300])
-                    return
-                tts_ms = int((time.time() - ts0) * 1000)
-                await self.debug_event(
-                    "tts", f"TTS #{n_sent}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
-                    ms=tts_ms, bytes=len(audio.data),
-                )
-                self.tts_seq += 1
-                await self.send(
-                    TtsChunk(
-                        seq=self.tts_seq,
-                        format=audio.format,
-                        sentence_id=f"{turn_id}-{n_sent}",
-                        data_b64=base64.b64encode(audio.data).decode(),
-                    )
-                )
+            if not audio_on:
+                return True
+            if alone:
+                await flush_audio()  # what was said before it plays first
+            group.append((n_sent, clean))
+            words = sum(len(t.split()) for _, t in group)
+            full = len(group) >= self.cfg.tts_group_sentences or words >= self.cfg.tts_group_words
+            if alone or lead or full:
+                if not alone:
+                    lead = False
+                await flush_audio()
+            return True
 
+        async def release(held: list[str], said: list[str]) -> None:
+            for h in held:
+                if await speak(h):
+                    said.append(h)
+            held.clear()
+
+        async def take_rest(held: list[str], said: list[str], splitter: SentenceSplitter) -> None:
+            """The splitter's unfinished text is the newest sentence: what was held before it is said."""
+            rest = [r for r in splitter.flush() if r.strip()]
+            if rest:
+                await release(held, said)
+                held.extend(rest[-1:])
+                for r in rest[:-1]:  # never more than one in practice
+                    if await speak(r):
+                        said.append(r)
+
+        async def discard_preamble(held: list[str], names: list[str]) -> None:
+            """Drop the held sentence(s) when the next event is a lookup call: they were its plan."""
+            if not held or not any(n in LOOKUP_TOOLS for n in names):
+                return
+            for h in held:
+                log.info("voice turn %s: dropped the plan before a lookup: %r", turn_id, h[:200])
+                note = f"not said (plan before {', '.join(names)}): {h[:200]}"
+                await self.debug_event("drop", note, turn_id=turn_id)
+            held.clear()
+
+        if asked and is_bare_reply(text):
+            await self.debug_event("info", f'"{text}" answers: {asked[:120]}', answers=asked)
         messages = turn_messages(
             self._prefix,
             self.history[:-1],
@@ -543,6 +659,7 @@ class VoiceSession:
             text,
             self.open_questions,
             render_interests(self.interests),
+            asked=asked or "",
         )
         budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
         searches = 0
@@ -559,21 +676,27 @@ class VoiceSession:
                     cache_namespace=self.run_id,
                 )
                 splitter = SentenceSplitter()
-                round_text: list[str] = []
+                round_said: list[str] = []  # what was actually said this round (the model's history)
                 said_before = n_sent
                 calls: list[ToolCall] = []
                 rt0 = time.time()
                 first_ms: int | None = None
+                # Each finished sentence waits for the model's next event (ARCH-1): more text means it was
+                # part of the answer and is said; a lookup tool call means it was the plan for that call
+                # ("Let me look that up.") and is dropped. Costs only the gap to the next token.
+                held: list[str] = []
                 async for ev in self.model.stream(req):
                     if first_ms is None and ev.type in ("text_delta", "tool_call"):
                         first_ms = int((time.time() - rt0) * 1000)
                     if ev.type == "done" and ev.response:
                         await self._debug_model(ev.response, round_no, first_ms)
                     if ev.type == "text_delta" and ev.text:
-                        round_text.append(ev.text)
                         for s in splitter.feed(ev.text):
-                            await speak(s)
+                            await release(held, round_said)
+                            held.append(s)
                     elif ev.type == "tool_call" and ev.tool_call:
+                        await take_rest(held, round_said, splitter)
+                        await discard_preamble(held, [ev.tool_call.name])
                         calls.append(ev.tool_call)
                     elif ev.type == "done" and ev.response:
                         if "ttft_ms" not in timings:
@@ -583,11 +706,14 @@ class VoiceSession:
                                 calls.append(c)
                     elif ev.type == "error":
                         raise RuntimeError(ev.error or "model error")
-                for s in splitter.flush():
-                    await speak(s)
+                await take_rest(held, round_said, splitter)
+                await discard_preamble(held, [c.name for c in calls])
+                await release(held, round_said)
+                await flush_audio()  # the round's audio goes out before any tool runs
                 if not calls:
                     break
-                messages.append(Message(role="assistant", content="".join(round_text), tool_calls=calls))
+                lead = True  # a tool call is a pause: the next sentence is voiced alone again
+                messages.append(Message(role="assistant", content=" ".join(round_said), tool_calls=calls))
                 tool_failed = False
                 for call in calls:
                     sid_arg = self._valid_story(
@@ -596,8 +722,10 @@ class VoiceSession:
                     if sid_arg:
                         story_hits.add(sid_arg)
                     await self.debug_event(
-                        "tool", f"tool call {call.name}({_args_summary(call.arguments)})",
-                        name=call.name, turn_id=turn_id,
+                        "tool",
+                        f"tool call {call.name}({_args_summary(call.arguments)})",
+                        name=call.name,
+                        turn_id=turn_id,
                     )
                     if call.name == "quick_search":
                         if searches >= self.cfg.max_quick_searches:
@@ -606,7 +734,7 @@ class VoiceSession:
                             searches += 1
                             if not filler_said:
                                 filler_said = True
-                                await speak(self.cfg.filler)
+                                await speak(self.cfg.filler, alone=True)
                             result = await self._quick_search(str(call.arguments.get("query", "")), budget)
                     else:
                         result = await self._run_voice_tool(call, turn_id, nav)
@@ -631,17 +759,26 @@ class VoiceSession:
             if not spoken:
                 await speak("Sorry, something went wrong there.")
         finally:
+            if not aborted:
+                await flush_audio()  # the last group (an interrupted turn just drops it)
             timings["total_ms"] = int((time.time() - t0) * 1000)
             if not aborted:
                 first = timings.get("first_sentence_ms")
                 await self.debug_event(
-                    "info", f"turn done: {n_sent} sentences in {timings['total_ms']} ms"
+                    "info",
+                    f"turn done: {n_sent} sentences in {timings['total_ms']} ms"
                     + (f", first after {first} ms" if first is not None else ""),
-                    turn_id=turn_id, **timings,
+                    turn_id=turn_id,
+                    **timings,
                 )
             answer = " ".join(spoken)
             if answer:
                 self.history.append(("agent", answer))
+            # An answer that ends by asking the listener something keeps the brief paused (VO-11).
+            # Live 2026-12-01: "Which one would you like…? You offered both, and…" asks, then explains.
+            if not aborted:
+                q = next((x for x in reversed(spoken[-2:]) if x.rstrip().endswith("?")), None)
+                self.awaiting_reply = q.strip() if q else None
             await asyncio.shield(
                 self._finish_turn(turn_id, answer, citations, timings, aborted, target, story_hits)
             )
@@ -701,7 +838,16 @@ class VoiceSession:
                 await self._play_from(first, announce=True)
                 return
         if self.interrupted_at and not self.brief_completed:
-            if self.cfg.auto_resume:
+            if self.awaiting_reply:
+                # The answer asked the listener something: hold the brief until they answer, say
+                # "go on", or resume it themselves (VO-11; live 2026-12-01 run 2: "Sure" landed as an
+                # interruption of the next story because the brief had already resumed).
+                await self.debug_event(
+                    "info", f"brief held: waiting for a reply to: {self.awaiting_reply[:120]}"
+                )
+                await self.set_state("OPEN_FLOOR")
+            elif self.cfg.auto_resume:
+                await self.set_state("OPEN_FLOOR")
                 self._resume_task = asyncio.create_task(self._auto_resume())
             else:
                 await self.set_state("OPEN_FLOOR")
@@ -740,8 +886,11 @@ class VoiceSession:
         if r.ok and isinstance(r.data, SearchResult):
             self.citations.add_hits(r.data.hits)
             await self.debug_event(
-                "tool", f"search {query!r}: {len(r.data.hits)} hits in {ms} ms", query=query,
-                hits=len(r.data.hits), ms=ms,
+                "tool",
+                f"search {query!r}: {len(r.data.hits)} hits in {ms} ms",
+                query=query,
+                hits=len(r.data.hits),
+                ms=ms,
             )
         else:
             await self.debug_event("tool", f"search {query!r}: failed in {ms} ms ({(r.error or '')[:120]})")
@@ -760,9 +909,16 @@ class VoiceSession:
             + f" · {u.tokens_in} in ({u.tokens_cached} cached) / {u.tokens_out} out"
             + f" · ${cost:.4f} (session ${self._debug_cost:.4f})"
             + (f" · {len(resp.tool_calls)} tool call(s)" if resp.tool_calls else ""),
-            role="voice.turn", model=resp.model, provider=resp.provider, latency_ms=resp.latency_ms,
-            first_ms=first_ms, tokens_in=u.tokens_in, tokens_out=u.tokens_out,
-            tokens_cached=u.tokens_cached, cost_usd=cost, cached=resp.cached,
+            role="voice.turn",
+            model=resp.model,
+            provider=resp.provider,
+            latency_ms=resp.latency_ms,
+            first_ms=first_ms,
+            tokens_in=u.tokens_in,
+            tokens_out=u.tokens_out,
+            tokens_cached=u.tokens_cached,
+            cost_usd=cost,
+            cached=resp.cached,
         )
 
     async def _get_story(self, ref: str) -> str:
@@ -845,7 +1001,10 @@ class VoiceSession:
             await self.debug_event(
                 "tool",
                 f"feedback saved{' (' + topic + ')' if topic else ''}: {text[:200]}",
-                name="session_feedback", feedback_id=row.get("id"), topic=topic, story_ref=story,
+                name="session_feedback",
+                feedback_id=row.get("id"),
+                topic=topic,
+                story_ref=story,
                 turn_id=turn_id,
             )
             return "feedback saved; acknowledge it in one short sentence, then carry on"
@@ -924,8 +1083,14 @@ class VoiceSession:
 
 
 def _change_text(c: InterestChange) -> str:
-    verb = {"add": "added", "remove": "removed", "more": "more on", "less": "less on", "pin": "pinned",
-            "unpin": "unpinned"}[c.op]
+    verb = {
+        "add": "added",
+        "remove": "removed",
+        "more": "more on",
+        "less": "less on",
+        "pin": "pinned",
+        "unpin": "unpinned",
+    }[c.op]
     return f"{verb} {c.label}"
 
 

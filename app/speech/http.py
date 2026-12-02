@@ -32,7 +32,9 @@ class OpenAICompatibleTTS:
         self.voice = voice
         self.client = client or httpx.AsyncClient(timeout=timeout_s)
 
-    async def synthesize(self, text: str, *, voice: str | None = None) -> TtsAudio:
+    async def synthesize(
+        self, text: str, *, voice: str | None = None, context: str | None = None
+    ) -> TtsAudio:
         try:
             r = await self.client.post(
                 f"{self.base_url}/audio/speech",
