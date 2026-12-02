@@ -1,0 +1,38 @@
+[intro] Good morning.
+[intro] Four stories this morning, starting with Nvidia pauses server shipments to four Southeast Asian countries, then A thousand Claude agents formalized Fermat's Last Theorem and The first U.S. utility cleared to build a small reactor.
+[story] Nvidia has told manufacturing partners, including Dell and Super Micro, to pause server shipments to Malaysia, Singapore, Thailand and Indonesia.
+[story] According to the Wall Street Journal, as reported by TechCrunch, the pause has no set length while Nvidia checks whether its regional partners meet US export requirements.
+[story] In other words, the company is looking at who is on the receiving end of its hardware before any more of it goes out the door.
+[story] The reason for these four countries is that Chinese companies have been tapping Nvidia chips remotely from data centers there, a loophole the US Commerce Department closed earlier this month, reportedly grudgingly.
+[story] That means the chips never had to be shipped to China at all; the computing power was simply rented across a border.
+[story] The stakes are large.
+[story] The think tank Institute for Progress estimates that remote data centers like these supply about twenty-four percent of China's AI computing power.
+[story] What to watch is how long the pause lasts and which partners pass Nvidia's review.
+[transition] Next, an experiment from Anthropic with a very large team of AI agents.
+[story] Anthropic researcher Lance Martin describes an experiment in which a thousand Claude agents, one lead and nine hundred ninety-nine helpers, formalized Fermat's Last Theorem in the Lean proof language over about thirty hours.
+[story] The run covered sixty statements in the proof.
+[story] What stands out is how little help they had.
+[story] There was no domain-specific harness, no human steering on the solution, and only two tools, Git and a SQL database.
+[story] About five minutes in, the lead agent built database tables on its own to run the team, including one for global broadcasts, one for assigning worker roles, one for sharing notes on progress, and one marking which Lean code had actually landed.
+[story] Martin's point is that agents can now build the primitives they need for hard problems.
+[story] In his words, they are sufficiently advanced to do that, and nobody told them to build those tables.
+[story] He also argues that newer models manage their own memory far better than earlier ones, which is what makes such long, loosely scaffolded work possible.
+[transition] Now, to nuclear power and a licensing milestone.
+[story] The Tennessee Valley Authority has become the first American power utility authorized to build a commercial small modular reactor.
+[story] That happened at the end of September, and the project will use GE Vernova Hitachi's BWRX-300 design.
+[story] These are miniature reactors built in a factory and then assembled on site, in whatever numbers and configurations a particular plant needs.
+[story] The approval is described as the second reactor construction granted domestically.
+[story] It comes after years of hype that were followed by years of fizzling and delay for what was supposed to be a small modular reactor revolution.
+[story] TVA has not set a date to break ground, though the decision is called a turning point for American civilian nuclear energy.
+[story] The wider field is crowded: more than one hundred twenty designs have been recorded globally, up from eighty-three in 2022, but many have not achieved licensing, and most are still on the long road to commercial deployment.
+[story] So the thing to watch is when construction actually starts.
+[transition] And finally, a memory system for AI-generated video.
+[story] Researchers have built a system called Agentic LongLive to fix a persistent problem in real-time AI video: keeping characters, objects and places consistent across a long, interactive story.
+[story] Today's generators can stream minutes of video and accept new prompts on the fly, but over a long story people and places tend to drift.
+[story] Its approach is a separate memory agent, running on its own GPUs, that reads only the prompts revealed so far, never the generated video.
+[story] It keeps a text state and evolving images for every person, object and scene.
+[story] On a new benchmark of twenty-five stories, revealed one shot at a time, it improved persistent-state accuracy over its base generator by twenty-six points, protagonist identity by nearly forty-five points, and revisited-place consistency by about forty points, at roughly one percent extra generation time.
+[story] The full system still streams faster than real time on one eight-GPU node, and image quality held steady over fourteen-minute stories.
+[story] The team also reports better identity on two other generators, one of which also runs in real time with it.
+[outro] That's the brief.
+[outro] What would you like to dig into?

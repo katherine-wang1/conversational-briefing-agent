@@ -1,0 +1,528 @@
+{
+ "brief_id": "rw-editor_to_brief",
+ "user_id": "00000000-0000-0000-0000-000000000001",
+ "local_date": "2026-11-26",
+ "arm": "full",
+ "stories": [
+  {
+   "story_ref": "ai-5166002f4d42",
+   "slot": "big_news",
+   "headline": "Nvidia tells server partners to pause shipments to Malaysia, Singapore, Thailand and Indonesia as US tightens export controls",
+   "why_tag": "big news",
+   "aliases": []
+  },
+  {
+   "story_ref": "u:ea4591aaee04",
+   "slot": "for_you",
+   "headline": "1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic｜AI Engineer — BigGo Finance",
+   "why_tag": "for you",
+   "aliases": []
+  },
+  {
+   "story_ref": "u:f81b8ae246e0",
+   "slot": "for_you",
+   "headline": "Small Modular Reactors Finally Have Real Momentum in the U.S. | OilPrice.com",
+   "why_tag": "for you",
+   "aliases": []
+  },
+  {
+   "story_ref": "u:9ad8c83ad888",
+   "slot": "for_you",
+   "headline": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation | alphaXiv",
+   "why_tag": "for you",
+   "aliases": []
+  }
+ ],
+ "sentences": [
+  {
+   "sid": "s000",
+   "text": "Good morning.",
+   "story_ref": null,
+   "cites": [],
+   "kind": "intro"
+  },
+  {
+   "sid": "s001",
+   "text": "Four stories this morning, starting with Nvidia pauses server shipments to four Southeast Asian countries, then A thousand Claude agents formalized Fermat's Last Theorem and The first U.S. utility cleared to build a small reactor.",
+   "story_ref": null,
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657"
+   ],
+   "kind": "intro"
+  },
+  {
+   "sid": "s002",
+   "text": "Nvidia has told manufacturing partners, including Dell and Super Micro, to pause server shipments to Malaysia, Singapore, Thailand and Indonesia.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s003",
+   "text": "According to the Wall Street Journal, as reported by TechCrunch, the pause has no set length while Nvidia checks whether its regional partners meet US export requirements.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s004",
+   "text": "In other words, the company is looking at who is on the receiving end of its hardware before any more of it goes out the door.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s005",
+   "text": "The reason for these four countries is that Chinese companies have been tapping Nvidia chips remotely from data centers there, a loophole the US Commerce Department closed earlier this month, reportedly grudgingly.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s006",
+   "text": "That means the chips never had to be shipped to China at all; the computing power was simply rented across a border.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s007",
+   "text": "The stakes are large.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s008",
+   "text": "The think tank Institute for Progress estimates that remote data centers like these supply about twenty-four percent of China's AI computing power.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s009",
+   "text": "What to watch is how long the pause lasts and which partners pass Nvidia's review.",
+   "story_ref": "ai-5166002f4d42",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s010",
+   "text": "Next, an experiment from Anthropic with a very large team of AI agents.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s011",
+   "text": "Anthropic researcher Lance Martin describes an experiment in which a thousand Claude agents, one lead and nine hundred ninety-nine helpers, formalized Fermat's Last Theorem in the Lean proof language over about thirty hours.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s012",
+   "text": "The run covered sixty statements in the proof.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s013",
+   "text": "What stands out is how little help they had.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s014",
+   "text": "There was no domain-specific harness, no human steering on the solution, and only two tools, Git and a SQL database.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s015",
+   "text": "About five minutes in, the lead agent built database tables on its own to run the team, including one for global broadcasts, one for assigning worker roles, one for sharing notes on progress, and one marking which Lean code had actually landed.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s016",
+   "text": "Martin's point is that agents can now build the primitives they need for hard problems.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s017",
+   "text": "In his words, they are sufficiently advanced to do that, and nobody told them to build those tables.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s018",
+   "text": "He also argues that newer models manage their own memory far better than earlier ones, which is what makes such long, loosely scaffolded work possible.",
+   "story_ref": "u:ea4591aaee04",
+   "cites": [
+    "3514377c54bd884b0d4ecc657836f4ac:14-242",
+    "3514377c54bd884b0d4ecc657836f4ac:251-517",
+    "3514377c54bd884b0d4ecc657836f4ac:1597-1788",
+    "3514377c54bd884b0d4ecc657836f4ac:2249-2503",
+    "3514377c54bd884b0d4ecc657836f4ac:2721-2881",
+    "3514377c54bd884b0d4ecc657836f4ac:2651-2720"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s019",
+   "text": "Now, to nuclear power and a licensing milestone.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s020",
+   "text": "The Tennessee Valley Authority has become the first American power utility authorized to build a commercial small modular reactor.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s021",
+   "text": "That happened at the end of September, and the project will use GE Vernova Hitachi's BWRX-300 design.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s022",
+   "text": "These are miniature reactors built in a factory and then assembled on site, in whatever numbers and configurations a particular plant needs.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s023",
+   "text": "The approval is described as the second reactor construction granted domestically.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s024",
+   "text": "It comes after years of hype that were followed by years of fizzling and delay for what was supposed to be a small modular reactor revolution.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s025",
+   "text": "TVA has not set a date to break ground, though the decision is called a turning point for American civilian nuclear energy.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s026",
+   "text": "The wider field is crowded: more than one hundred twenty designs have been recorded globally, up from eighty-three in 2022, but many have not achieved licensing, and most are still on the long road to commercial deployment.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s027",
+   "text": "So the thing to watch is when construction actually starts.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956",
+    "e9c42d63067edbd5e75065a697c2c5d8:2173-2360",
+    "f3ffef0bc4c8236bd28588c5b22362fe:0-136",
+    "f3ffef0bc4c8236bd28588c5b22362fe:494-717",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2503-2657",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2658-2793",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2795-2921",
+    "f3ffef0bc4c8236bd28588c5b22362fe:2173-2360"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s028",
+   "text": "And finally, a memory system for AI-generated video.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s029",
+   "text": "Researchers have built a system called Agentic LongLive to fix a persistent problem in real-time AI video: keeping characters, objects and places consistent across a long, interactive story.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s030",
+   "text": "Today's generators can stream minutes of video and accept new prompts on the fly, but over a long story people and places tend to drift.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s031",
+   "text": "Its approach is a separate memory agent, running on its own GPUs, that reads only the prompts revealed so far, never the generated video.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s032",
+   "text": "It keeps a text state and evolving images for every person, object and scene.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s033",
+   "text": "On a new benchmark of twenty-five stories, revealed one shot at a time, it improved persistent-state accuracy over its base generator by twenty-six points, protagonist identity by nearly forty-five points, and revisited-place consistency by about forty points, at roughly one percent extra generation time.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s034",
+   "text": "The full system still streams faster than real time on one eight-GPU node, and image quality held steady over fourteen-minute stories.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s035",
+   "text": "The team also reports better identity on two other generators, one of which also runs in real time with it.",
+   "story_ref": "u:9ad8c83ad888",
+   "cites": [
+    "292b44986b3f1eab9e020390933dae89:9-200",
+    "292b44986b3f1eab9e020390933dae89:502-680",
+    "292b44986b3f1eab9e020390933dae89:1171-1481",
+    "292b44986b3f1eab9e020390933dae89:1482-1747"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s036",
+   "text": "That's the brief.",
+   "story_ref": null,
+   "cites": [],
+   "kind": "outro"
+  },
+  {
+   "sid": "s037",
+   "text": "What would you like to dig into?",
+   "story_ref": null,
+   "cites": [],
+   "kind": "outro"
+  }
+ ],
+ "est_duration_s": 302
+}

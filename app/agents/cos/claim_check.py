@@ -127,6 +127,10 @@ async def _judge(
     return {c.sid: c for c in res.checks}
 
 
+# Public name: the verdicts as the model returned them (no rewrites, no drops), for one-off checks.
+judge_claims = _judge
+
+
 async def check_claims(
     cc: CallCtx, sentences: list[ToCheck], passages: dict[str, Passage], *, step: str = "C8"
 ) -> list[CheckOutcome]:

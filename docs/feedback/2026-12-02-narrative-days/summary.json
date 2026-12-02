@@ -1,0 +1,84 @@
+[
+ {
+  "run": "2026-11-27",
+  "stories_in": 5,
+  "stories_out": 5,
+  "repaired": [
+   "u:f81b8ae246e0",
+   "energy-96a0cbbd7b50"
+  ],
+  "lengthened": [],
+  "dropped": [],
+  "unchecked": [],
+  "split_recordings": 0,
+  "writer_rundown": false,
+  "words": 641,
+  "est_s": 256
+ },
+ {
+  "run": "run3_write_truncated",
+  "stories_in": 6,
+  "stories_out": 6,
+  "repaired": [],
+  "lengthened": [
+   "physical_ai-4486d9df69ba",
+   "u:c3a6c974e788",
+   "ai-a1ca943c2df4"
+  ],
+  "dropped": [],
+  "unchecked": [],
+  "split_recordings": 0,
+  "writer_rundown": false,
+  "words": 730,
+  "est_s": 292
+ },
+ {
+  "run": "editor_to_brief",
+  "stories_in": 4,
+  "stories_out": 4,
+  "repaired": [
+   "ai-5166002f4d42",
+   "u:f81b8ae246e0"
+  ],
+  "lengthened": [
+   "u:ea4591aaee04",
+   "u:9ad8c83ad888"
+  ],
+  "dropped": [],
+  "unchecked": [],
+  "split_recordings": 0,
+  "writer_rundown": false,
+  "words": 754,
+  "est_s": 302
+ },
+ {
+  "run": "export",
+  "stories_in": 6,
+  "stories_out": 6,
+  "repaired": [
+   "ai-737290c3f2b1"
+  ],
+  "lengthened": [],
+  "dropped": [],
+  "unchecked": [],
+  "split_recordings": 0,
+  "writer_rundown": false,
+  "words": 658,
+  "est_s": 263
+ },
+ {
+  "run": "2026-12-01-run2",
+  "stories_in": 6,
+  "stories_out": 6,
+  "repaired": [],
+  "lengthened": [
+   "ai-737290c3f2b1"
+  ],
+  "dropped": [],
+  "unchecked": [],
+  "split_recordings": 0,
+  "writer_rundown": false,
+  "words": 677,
+  "est_s": 271
+ }
+]

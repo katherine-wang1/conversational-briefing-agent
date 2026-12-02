@@ -18,9 +18,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from app.agents.cos.brief_notes import add_notes_to_packs, listener_history, swap_thin_stories
-from app.agents.cos.claim_check import ToCheck, check_claims
+from app.agents.cos.claim_check import ToCheck, judge_claims
 from app.agents.cos.config import CosConfig, cos_config
-from app.agents.cos.llm import CallCtx
+from app.agents.cos.llm import CallCtx, StructuredOutputFailure
 from app.agents.cos.naive import run_naive
 from app.agents.cos.packs import build_pack
 from app.agents.cos.plan import plan_searches
@@ -64,7 +64,7 @@ from app.contracts.brief import (
     SelectedStory,
     SourcePack,
 )
-from app.contracts.common import TokenBudget
+from app.contracts.common import BudgetExceeded, TokenBudget
 from app.contracts.digest import Digest
 from app.contracts.llm import ModelClient
 from app.contracts.memory import MemorySnapshot
@@ -483,8 +483,33 @@ async def writer_rundown(
     if not line or settled.replaced or settled.order != order or set(settled.teasers) != set(order):
         return None
     cites = list(dict.fromkeys(c for ref in order for c in settled.teasers[ref].cites))
-    out = await check_claims(cc, [ToCheck("rundown", line, cites)], passages, step="C8")
-    ok = out[0].record.verdict == "supported" and out[0].text == line
+    # The story count and order are facts of the brief, not of the news: give the checker the brief's own
+    # outline as a passage (live 2026-12-02: five of five lines judged "partial" for "six stories").
+    n = len(order)
+    outline = Passage(
+        passage_id="brief:outline",
+        doc_id="brief",
+        url="",
+        source="this brief",
+        text=f"This brief has {n} {'story' if n == 1 else 'stories'}, in this order: "
+        + "; ".join(settled.teasers[ref].text for ref in order)
+        + ".",
+        char_start=0,
+        char_end=0,
+    )
+    try:
+        got = await judge_claims(
+            cc,
+            [ToCheck("r:rundown", line, ["brief:outline", *cites])],
+            {**passages, outline.passage_id: outline},
+            "C8",
+        )
+    except (BudgetExceeded, StructuredOutputFailure):
+        got = {}
+    # One item checked: take its verdict whatever id the model copied (live: it answered under
+    # "r:rundown-0" and "brief:outline").
+    verdicts = list(got.values())
+    ok = len(verdicts) == 1 and verdicts[0].verdict == "supported"
     cc.trace.add("C8", "code", writer_rundown=line, used=ok)
     return BriefSentence(sid="rundown", text=line, kind="intro", cites=cites) if ok else None
 

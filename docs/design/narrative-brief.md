@@ -54,6 +54,13 @@ it to "the institute" because the per-sentence-era check missed that context. Co
   reads each story's paragraph whole against all of its passages, reason before label;
   `grade_faithfulness(..., level="story")`. The sentence-level judge stays the default. Open: a labelling
   adapter for story-level claim rows (`eval/labeling/store.py`).
-- **Robustness**: `scripts/rewrite_saved.py` re-writes saved runs with the current writer on identical
-  stories and packs; results in `docs/feedback/2026-12-02-narrative-days/summary.md`.
+- **Robustness** (`scripts/rewrite_saved.py`, re-writes saved runs on identical stories and packs;
+  `docs/feedback/2026-12-02-narrative-days/`, five saved runs from Nov 27 and Dec 1, $0.45 with audio):
+  27 of 27 stories kept, none dropped, no story recording had to be split, 4.3 to 5 minutes. The check
+  repaired 5 stories, all real catches (a bill name and vote count not in the sources, "only two small
+  reactor designs approved", a quote credited to a Google expert the pack doesn't contain, speculative
+  forward-looking lines) and lengthened 6. Two bugs found and fixed on the way: the writer returned no
+  stories when `rundown_line` came after `stories` in the schema (now before, plus a retry), and the
+  writer's opening line was always rejected (the checker called the story count unsupported and answered
+  under another id): it now gets the brief's outline as a passage and the single verdict is taken as is.
 - Still to do: remove the `facts` prompts after a few days of real narrative briefs.

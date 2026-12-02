@@ -1,0 +1,496 @@
+{
+ "brief_id": "rw-2026-11-27",
+ "user_id": "00000000-0000-0000-0000-000000000001",
+ "local_date": "2026-11-27",
+ "arm": "full",
+ "stories": [
+  {
+   "story_ref": "ai-6b5d8d763b8d",
+   "slot": "big_news",
+   "headline": "Nvidia tells partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia after new US rule tightens China chip access",
+   "why_tag": "big news",
+   "aliases": []
+  },
+  {
+   "story_ref": "ai-1e0e12f0c930",
+   "slot": "big_news",
+   "headline": "Anthropic goes public, trading as ANT",
+   "why_tag": "big news",
+   "aliases": []
+  },
+  {
+   "story_ref": "u:d41171df299f",
+   "slot": "for_you",
+   "headline": "X-Energy (XE): Key Milestones Ahead in Advanced Nuclear Deployment",
+   "why_tag": "for you",
+   "aliases": []
+  },
+  {
+   "story_ref": "u:f81b8ae246e0",
+   "slot": "for_you",
+   "headline": "Small Modular Reactors Finally Have Real Momentum in the U.S. | OilPrice.com",
+   "why_tag": "for you",
+   "aliases": []
+  },
+  {
+   "story_ref": "energy-96a0cbbd7b50",
+   "slot": "outside_usual",
+   "headline": "Senate OKs permitting bill that would boost clean and dirty energy",
+   "why_tag": "outside your usual",
+   "aliases": []
+  }
+ ],
+ "sentences": [
+  {
+   "sid": "s000",
+   "text": "Good morning.",
+   "story_ref": null,
+   "cites": [],
+   "kind": "intro"
+  },
+  {
+   "sid": "s001",
+   "text": "Five stories this morning, starting with Nvidia pausing server shipments to Southeast Asia, then Grand Theft Auto VI's record launch and X-Energy's next nuclear milestones.",
+   "story_ref": null,
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "7aa896c7cb490e59f4cc2e461b760cbd:280-541",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476"
+   ],
+   "kind": "intro"
+  },
+  {
+   "sid": "s002",
+   "text": "Nvidia has told manufacturing partners, including Dell and Super Micro, to pause server shipments to Malaysia, Singapore, Thailand and Indonesia.",
+   "story_ref": "ai-6b5d8d763b8d",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s003",
+   "text": "According to the Wall Street Journal, the pause has no set length while Nvidia checks whether its regional partners are meeting American export requirements.",
+   "story_ref": "ai-6b5d8d763b8d",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s004",
+   "text": "The reason is that Chinese companies have been tapping Nvidia chips remotely from data centers in those countries, a loophole the Commerce Department closed earlier this month, reportedly grudgingly.",
+   "story_ref": "ai-6b5d8d763b8d",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s005",
+   "text": "The stakes are large.",
+   "story_ref": "ai-6b5d8d763b8d",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s006",
+   "text": "The think tank Institute for Progress estimates that remote data centers like these supply about twenty-four percent of China's AI computing power.",
+   "story_ref": "ai-6b5d8d763b8d",
+   "cites": [
+    "33b3d08d99aeb285e8bea951b21c283a:100-387",
+    "33b3d08d99aeb285e8bea951b21c283a:388-589",
+    "33b3d08d99aeb285e8bea951b21c283a:590-739"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s007",
+   "text": "Next, a story about a video game and a very big week.",
+   "story_ref": "ai-1e0e12f0c930",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s008",
+   "text": "Grand Theft Auto VI came out last week, and it has landed as the highest-rated game of all time on Metacritic.",
+   "story_ref": "ai-1e0e12f0c930",
+   "cites": [
+    "7aa896c7cb490e59f4cc2e461b760cbd:0-279",
+    "7aa896c7cb490e59f4cc2e461b760cbd:280-541",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1150-1367",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1368-1433",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1896-2080",
+    "7aa896c7cb490e59f4cc2e461b760cbd:2882-3030"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s009",
+   "text": "It made three point seven nine billion dollars on release day, which TechCrunch says may be the biggest entertainment event ever, ahead of Avengers: Endgame.",
+   "story_ref": "ai-1e0e12f0c930",
+   "cites": [
+    "7aa896c7cb490e59f4cc2e461b760cbd:0-279",
+    "7aa896c7cb490e59f4cc2e461b760cbd:280-541",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1150-1367",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1368-1433",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1896-2080",
+    "7aa896c7cb490e59f4cc2e461b760cbd:2882-3030"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s010",
+   "text": "The game arrived at nearly the same moment as Anthropic's record-breaking IPO.",
+   "story_ref": "ai-1e0e12f0c930",
+   "cites": [
+    "7aa896c7cb490e59f4cc2e461b760cbd:0-279",
+    "7aa896c7cb490e59f4cc2e461b760cbd:280-541",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1150-1367",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1368-1433",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1896-2080",
+    "7aa896c7cb490e59f4cc2e461b760cbd:2882-3030"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s011",
+   "text": "What makes it stand out in that company is how it was built: about five thousand people worked on it for more than a decade, entirely without generative AI.",
+   "story_ref": "ai-1e0e12f0c930",
+   "cites": [
+    "7aa896c7cb490e59f4cc2e461b760cbd:0-279",
+    "7aa896c7cb490e59f4cc2e461b760cbd:280-541",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1150-1367",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1368-1433",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1896-2080",
+    "7aa896c7cb490e59f4cc2e461b760cbd:2882-3030"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s012",
+   "text": "Ben Feder, a former chief executive of Rockstar's parent company, Take-Two, says he thinks it is likely the last game of its kind to be made this way.",
+   "story_ref": "ai-1e0e12f0c930",
+   "cites": [
+    "7aa896c7cb490e59f4cc2e461b760cbd:0-279",
+    "7aa896c7cb490e59f4cc2e461b760cbd:280-541",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1150-1367",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1368-1433",
+    "7aa896c7cb490e59f4cc2e461b760cbd:1896-2080",
+    "7aa896c7cb490e59f4cc2e461b760cbd:2882-3030"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s013",
+   "text": "Now, to nuclear power, and a company called X-Energy.",
+   "story_ref": "u:d41171df299f",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s014",
+   "text": "X-Energy designs small modular reactors and makes specialized fuel.",
+   "story_ref": "u:d41171df299f",
+   "cites": [
+    "6cbf9d790f7cde0bc4df56bde98fccfc:0-191",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:192-377",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:872-1045",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1477-1623",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:2296-2371"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s015",
+   "text": "Its Xe-100 is a high-temperature gas-cooled reactor producing up to eighty megawatts of electricity per module.",
+   "story_ref": "u:d41171df299f",
+   "cites": [
+    "6cbf9d790f7cde0bc4df56bde98fccfc:0-191",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:192-377",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:872-1045",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1477-1623",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:2296-2371"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s016",
+   "text": "The company's fuel plant in Oak Ridge, Tennessee, has already won the first commercial fuel-fabrication license from the Nuclear Regulatory Commission in more than fifty years.",
+   "story_ref": "u:d41171df299f",
+   "cites": [
+    "6cbf9d790f7cde0bc4df56bde98fccfc:0-191",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:192-377",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:872-1045",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1477-1623",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:2296-2371"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s017",
+   "text": "The bigger test is a construction permit for a four-unit plant at Dow's site in Seadrift, Texas, which management says could come by early 2027.",
+   "story_ref": "u:d41171df299f",
+   "cites": [
+    "6cbf9d790f7cde0bc4df56bde98fccfc:0-191",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:192-377",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:872-1045",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1477-1623",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:2296-2371"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s018",
+   "text": "A yes would be the first permit of its type in the country, and the first real regulatory validation of the design.",
+   "story_ref": "u:d41171df299f",
+   "cites": [
+    "6cbf9d790f7cde0bc4df56bde98fccfc:0-191",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:192-377",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:872-1045",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1477-1623",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:2296-2371"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s019",
+   "text": "The company reported about one point eight billion dollars in cash and no debt.",
+   "story_ref": "u:d41171df299f",
+   "cites": [
+    "6cbf9d790f7cde0bc4df56bde98fccfc:0-191",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:192-377",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:872-1045",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1252-1476",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:1477-1623",
+    "6cbf9d790f7cde0bc4df56bde98fccfc:2296-2371"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s020",
+   "text": "And staying with small reactors, a milestone in Tennessee.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s021",
+   "text": "After years of hype and delay, small modular reactors have a real marker.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s022",
+   "text": "These are miniature nuclear reactors, built in a factory and then assembled on site in whatever numbers and configurations a particular plant needs.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s023",
+   "text": "At the end of September, the Tennessee Valley Authority became the first American power utility authorized to build a commercial small reactor.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s024",
+   "text": "The project will use GE Vernova Hitachi's BWRX-300, and it is only the second reactor construction approval of its kind granted in the country.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s025",
+   "text": "That follows a long stretch in which the promised small reactor revolution fizzled and slipped.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s026",
+   "text": "TVA has not yet set a date to break ground, but the decision is being described as a turning point for American civilian nuclear energy.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s027",
+   "text": "What to watch now is whether a groundbreaking date follows.",
+   "story_ref": "u:f81b8ae246e0",
+   "cites": [
+    "e9c42d63067edbd5e75065a697c2c5d8:0-136",
+    "e9c42d63067edbd5e75065a697c2c5d8:494-717",
+    "e9c42d63067edbd5e75065a697c2c5d8:2503-2657",
+    "e9c42d63067edbd5e75065a697c2c5d8:2658-2793",
+    "e9c42d63067edbd5e75065a697c2c5d8:2794-2956"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s028",
+   "text": "Finally, to Capitol Hill, where an energy permitting bill cleared the Senate.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [],
+   "kind": "transition"
+  },
+  {
+   "sid": "s029",
+   "text": "The Senate has passed a bipartisan bill that would make it easier to build energy infrastructure, both clean and fossil, by a vote of sixty-two to thirty-three.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:67-208",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:577-845",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:1660-1807",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2068-2452",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2722-2957",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:0-69",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:70-124"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s030",
+   "text": "It now goes to the House.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:67-208",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:577-845",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:1660-1807",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2068-2452",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2722-2957",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:0-69",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:70-124"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s031",
+   "text": "Two Democrats and two Republicans co-wrote it, but the Sierra Club and the Natural Resources Defense Council oppose it.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:67-208",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:577-845",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:1660-1807",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2068-2452",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2722-2957",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:0-69",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:70-124"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s032",
+   "text": "The disagreement comes down to emissions.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:67-208",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:577-845",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:1660-1807",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2068-2452",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2722-2957",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:0-69",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:70-124"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s033",
+   "text": "Rhodium Group and Resources for the Future project the bill would cut them, while other modelers say it would spur so much fossil construction that emissions would rise.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:67-208",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:577-845",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:1660-1807",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2068-2452",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2722-2957",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:0-69",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:70-124"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s034",
+   "text": "Meanwhile, a Princeton study says the country needs to double or triple its transmission capacity by the mid-2030s.",
+   "story_ref": "energy-96a0cbbd7b50",
+   "cites": [
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:67-208",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:577-845",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:1660-1807",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2068-2452",
+    "2eb766a0f11af9bb50ffbcc2c29bf6a5:2722-2957",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:0-69",
+    "0a9fcf2fc5477d6880ede69c97b6fbd6:70-124"
+   ],
+   "kind": "story"
+  },
+  {
+   "sid": "s035",
+   "text": "That's the brief.",
+   "story_ref": null,
+   "cites": [],
+   "kind": "outro"
+  },
+  {
+   "sid": "s036",
+   "text": "What would you like to dig into?",
+   "story_ref": null,
+   "cites": [],
+   "kind": "outro"
+  }
+ ],
+ "est_duration_s": 256
+}
