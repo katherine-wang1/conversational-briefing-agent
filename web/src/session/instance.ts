@@ -16,6 +16,14 @@ export function getConversation(): Conversation {
       createSession: (briefId) => api.createSession(briefId),
       wsUrl: (u) => resolveWsUrl(u, auth.get().token),
       settings: () => settings.get(),
+      // Its brief was rebuilt (or the session ended): a fresh conversation picks up the current brief.
+      onSessionGone: (code) => {
+        if (code !== 4404 && code !== 4410) return; // sign-in problems are handled by the auth flow
+        void import("./today").then((t) => {
+          resetConversation();
+          t.reloadToday();
+        });
+      },
     });
     // Speed and live log apply immediately when changed in Settings.
     const c = conv;

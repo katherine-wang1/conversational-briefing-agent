@@ -73,15 +73,15 @@ def test_full_flow_onboarding_brief_session_over_websocket(client, pgdb, tmp_pat
         ws.send_text(
             json.dumps({"type": "hello", "session_id": sess["session_id"], "client": {"mode": "text"}})
         )
-        assert ws.receive_json() == {"type": "state", "state": "READY"}
+        assert ws.receive_json() == {"type": "state", "state": "READY", "awaiting_reply": False}
         ws.send_text(json.dumps({"type": "control", "action": "play"}))
         got = recv_until(ws, lambda m: m.get("turn_id") == sids[-1])
-        assert got[0] == {"type": "state", "state": "PLAYING_BRIEF"}
+        assert got[0] == {"type": "state", "state": "PLAYING_BRIEF", "awaiting_reply": False}
         assert [m["turn_id"] for m in got[1:]] == sids
 
         # interrupt mid-story → question → streamed answer → auto-resume from the interrupted sentence
         ws.send_text(json.dumps({"type": "interrupt", "segment_id": sids[1], "offset_ms": 800}))
-        assert ws.receive_json() == {"type": "state", "state": "LISTENING"}
+        assert ws.receive_json() == {"type": "state", "state": "LISTENING", "awaiting_reply": False}
         ws.send_text(
             json.dumps(
                 {
@@ -111,11 +111,11 @@ def test_full_flow_onboarding_brief_session_over_websocket(client, pgdb, tmp_pat
         ws.send_text(
             json.dumps({"type": "playback", "segment_id": sids[-1], "offset_ms": 900, "completed": True})
         )
-        assert ws.receive_json() == {"type": "state", "state": "OPEN_FLOOR"}
+        assert ws.receive_json() == {"type": "state", "state": "OPEN_FLOOR", "awaiting_reply": False}
         ws.send_text(json.dumps({"type": "nonsense"}))
         assert ws.receive_json()["type"] == "error"
         ws.send_text(json.dumps({"type": "control", "action": "end"}))
-        assert ws.receive_json() == {"type": "state", "state": "ENDED"}
+        assert ws.receive_json() == {"type": "state", "state": "ENDED", "awaiting_reply": False}
 
     turns = u.get(f"/api/sessions/{sess['session_id']}/transcript").json()["turns"]
     assert [t["role"] for t in turns] == ["system", "user", "agent", "user", "agent"]
@@ -280,3 +280,35 @@ def test_pending_brief_reports_gathering_news_while_first_digests_build(client, 
     finally:
         with psycopg.connect(pgdb.owner_dsn, autocommit=True) as c:
             c.execute("delete from jobs where dedupe_key = 'nr-api'")
+
+
+def test_deleted_brief_is_built_again(client, pgdb, tmp_path):
+    """2026-12-01: scripts/rebrief.py deleted today's brief; today's cos_daily job had already run, so the
+    dedupe key blocked a new one and the app showed "Writing your brief…" forever."""
+    seed_digest(pgdb)
+    u = ApiUser(client, pgdb)
+    u.onboard()
+    u.get("/api/briefs/today")
+    run_jobs(pgdb, tmp_path)
+    first = u.get("/api/briefs/today").json()
+    assert first["status"] == "ready"
+    with psycopg.connect(pgdb.owner_dsn, autocommit=True) as c:
+        c.execute("delete from source_packs where brief_id = %s", [first["id"]])
+        c.execute("delete from briefs where id = %s", [first["id"]])
+    r = u.get("/api/briefs/today")
+    assert r.status_code == 202 and r.json()["status"] == "pending"
+    assert "cos_daily" in run_jobs(pgdb, tmp_path)
+    again = u.get("/api/briefs/today").json()
+    assert again["status"] == "ready" and again["id"]
+
+
+def test_finished_job_is_not_requeued_while_its_brief_exists(client, pgdb, tmp_path):
+    seed_digest(pgdb)
+    u = ApiUser(client, pgdb)
+    u.onboard()
+    u.get("/api/briefs/today")
+    run_jobs(pgdb, tmp_path)
+    with psycopg.connect(pgdb.owner_dsn, autocommit=True) as c:
+        c.execute("update briefs set status = 'rendering'")  # brief exists, audio not ready
+    u.get("/api/briefs/today")
+    assert "cos_daily" not in run_jobs(pgdb, tmp_path)

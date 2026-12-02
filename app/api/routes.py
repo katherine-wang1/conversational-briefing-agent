@@ -337,6 +337,9 @@ async def brief_today(request: Request, response: Response, user: CurrentUser = 
         user_id=user.user_id,
         dedupe_key=f"cos:{user.user_id}:{d}",
         priority=ON_DEMAND_PRIORITY,
+        # No brief at all for today, but today's job already ran (the brief was deleted, e.g. by
+        # scripts/rebrief.py): build it again instead of waiting forever.
+        requeue_done=pending is None,
     )
     response.status_code = 202
     # TODO(TDD §20): after 3 min, serve the importance-only quick brief from the digest (B1 logic).
