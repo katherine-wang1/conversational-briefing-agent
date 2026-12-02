@@ -71,12 +71,14 @@ class BriefDraft(BaseModel):
     # (`to_sentences`). v2/v3 drafts (and test fakes) give `sentences` directly.
     sentences: list[DraftSentence] = []
     intro: str = ""
+    # Narrative writer: its own spoken opening line naming the first stories (used only when every story
+    # survives C8 in order and the line passes the claim check; else code builds it from the teasers).
+    # Before `stories` on purpose: placed after them, the model wrote intro + this line and stopped
+    # (live 2026-12-02, five of five briefs empty).
+    rundown_line: str = ""
     stories: list[DraftStoryText] = []
     outro: str = ""
     rundown: list[DraftTeaser] = []
-    # Narrative writer: its own spoken opening line naming the first stories (used only when every story
-    # survives C8 in order and the line passes the claim check; else code builds it from the teasers).
-    rundown_line: str = ""
     aliases: dict[str, list[str]] = {}
 
 
@@ -437,6 +439,24 @@ async def write_brief(
     except (BudgetExceeded, StructuredOutputFailure) as e:
         cc.trace.degraded("C7", f"{type(e).__name__}: deterministic fallback brief")
         return fallback_draft(selected, packs)
+    if selected and not draft.stories and not draft.sentences:
+        # A reply without the stories (the model stopped early): ask once more, then fall back.
+        cc.trace.degraded("C7", "writer returned no stories: asking again")
+        try:
+            draft = await call_structured(
+                cc,
+                prompt,
+                payload + "\n\nWrite every story above: the `stories` list must have one entry per story.",
+                BriefDraft,
+                step="C7",
+                max_output_tokens=10000,
+            )
+        except (BudgetExceeded, StructuredOutputFailure) as e:
+            cc.trace.degraded("C7", f"{type(e).__name__}: deterministic fallback brief")
+            return fallback_draft(selected, packs)
+        if not draft.stories and not draft.sentences:
+            cc.trace.degraded("C7", "writer returned no stories twice: deterministic fallback brief")
+            return fallback_draft(selected, packs)
     # Paragraph drafts are split into cited sentences here. A story well under its word budget is
     # rewritten per story in C8 (`story_check.py`), with the same call that repairs unsupported claims.
     return to_sentences(draft, packs) if draft.stories else draft

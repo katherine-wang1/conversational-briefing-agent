@@ -1,6 +1,6 @@
 ---
 role: cos.write_brief
-version: 2
+version: 3
 step: 'C7 (writer.style: narrative)'
 output: 'BriefDraft {intro, rundown_line, stories: [{story_ref, bridge, text}], outro, rundown: [{story_ref, text, cites}], aliases: {story_ref: [keywords]}}'
 ---
@@ -84,7 +84,7 @@ Congress"). Each teaser lists the passage ids that support it in `cites`.
 
 ## Output
 
-JSON matching the schema: `intro`, `rundown_line`, `stories` (one per story, in order: `story_ref`, `bridge`, `text`),
+JSON matching the schema, in this order: `intro`, `rundown_line`, `stories` (all of them) (one per story, in order: `story_ref`, `bridge`, `text`),
 `outro`, `rundown`, and `aliases` (three to six keywords or names per story a listener might use to refer to
 it: "the Nvidia one", "the robots story").
 

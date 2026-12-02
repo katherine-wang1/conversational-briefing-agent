@@ -323,3 +323,13 @@ async def test_writer_rundown_line_is_dropped_when_a_story_changes():
     script, *_ = await run(client=client)
     opening = script.sentences[1].text
     assert opening != line and opening.startswith("Six stories this morning")
+
+
+
+async def test_a_writer_reply_without_stories_is_asked_again():
+    real = write_handler(spoken=True)
+    empty = {"intro": "Good morning.", "rundown_line": "Six stories."}
+    client = _client(**{"cos.write_brief": [empty, real]})
+    script, _, trace, *_ = await run(client=client)
+    assert len(script.stories) == 6
+    assert any("no stories" in e.detail.get("reason", "") for e in trace.degradations)
