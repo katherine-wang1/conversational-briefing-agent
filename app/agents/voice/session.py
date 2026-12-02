@@ -16,8 +16,10 @@ Protocol notes for clients (W-F web app, W-G simulator):
   sends the brief sentences from the current segment as `transcript` messages (role agent,
   turn_id = segment id). The client "reads" them and may `interrupt` at any segment, or send
   `playback{segment_id: <last>, completed: true}` when done. No `tts_chunk`s in text mode.
-- Answers stream as one `transcript` message per sentence (same turn_id), each followed, in voice
-  mode with server TTS, by a `tts_chunk` (sentence_id = "<turn_id>-<n>").
+- Answers stream as one `transcript` message per sentence (same turn_id). In voice mode with server
+  TTS, audio follows as `tts_chunk`s: the first sentence of the turn (and the first after a tool call)
+  alone, for latency; the rest in groups of a few sentences read in one TTS call, so the intonation
+  carries across sentences. sentence_id = "<turn_id>-<n>", n = the group's first sentence.
 - After an answer, if the brief was interrupted, the server auto-resumes after a short pause:
   `resume_brief{segment_id}` = restart that segment from 0 (the start of the interrupted sentence).
 """
@@ -112,6 +114,10 @@ class VoiceConfig:
     max_tool_rounds: int = 3
     turn_input_tokens: int = 100_000
     filler: str = "Let me check."
+    # Answer audio after the first sentence: one TTS call per group of up to this many sentences or
+    # about this many words (per-sentence TTS resets the intonation every sentence).
+    tts_group_sentences: int = 3
+    tts_group_words: int = 45
     resume_prompt: str = "Back to the brief?"
     voice: str | None = None
 
@@ -510,9 +516,72 @@ class VoiceSession:
         story_hits: set[str] = set()
         aborted = False
 
-        async def speak(sentence: str) -> bool:
-            """Say one sentence; False when it was not said (empty, or narration about the listener)."""
-            nonlocal n_sent
+        audio_on = self.tts is not None and not self.text_mode
+        group: list[tuple[int, str]] = []  # said, not yet synthesized: (n, text)
+        last_audio: str | None = None  # the last text synthesized (TTS retry context, never read)
+        lead = True  # the next sentence is synthesized alone: start of the turn, or after a tool call
+
+        async def send_audio(items: list[tuple[int, str]], context: str | None) -> None:
+            """One TTS call for these sentences, sent as one tts_chunk. A refused group falls back to
+            one call per sentence; only sentences still refused are reported."""
+            nonlocal last_audio
+            assert self.tts is not None
+            text = " ".join(t for _, t in items)
+            n0, n1 = items[0][0], items[-1][0]
+            label = f"#{n0}" if n0 == n1 else f"#{n0}-{n1}"
+            ts0 = time.time()
+            try:
+                # Context is for a retry only (never read): a sentence read alone can be refused by the
+                # chat-model TTS (ARCH-1).
+                audio = await self.tts.synthesize(text, voice=self.cfg.voice, context=context)
+            except SpeechMismatch as e:
+                if len(items) > 1:
+                    await self.debug_event("error", f"TTS refused {label} together; reading them one by one")
+                    for i, item in enumerate(items):
+                        await send_audio([item], items[i - 1][1] if i else context)
+                    return
+                log.warning("voice turn %s: TTS would not read %r: %s", turn_id, text[:200], e)
+                await self._error("tts_failed", "That sentence couldn't be read aloud; it's on screen.")
+                await self.debug_event("error", f"TTS refused a sentence (shown, not spoken): {text[:200]}")
+                return
+            except SpeechUnavailable as e:
+                await self._error("tts_failed", str(e))
+                await self.debug_event("error", f"TTS failed: {e}"[:300])
+                return
+            last_audio = text
+            tts_ms = int((time.time() - ts0) * 1000)
+            if "first_audio_ms" not in timings:
+                timings["first_audio_ms"] = int((time.time() - t0) * 1000)
+            await self.debug_event(
+                "tts",
+                f"TTS {label}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
+                ms=tts_ms,
+                bytes=len(audio.data),
+                sentences=len(items),
+            )
+            self.tts_seq += 1
+            await self.send(
+                TtsChunk(
+                    seq=self.tts_seq,
+                    format=audio.format,
+                    sentence_id=f"{turn_id}-{n0}",
+                    data_b64=base64.b64encode(audio.data).decode(),
+                )
+            )
+
+        async def flush_audio() -> None:
+            """Synthesize the sentences said but not yet voiced (round end, before a tool, turn end)."""
+            if not group:
+                return
+            items = group[:]
+            group.clear()  # cleared first: an interrupt mid-call drops them
+            await send_audio(items, last_audio)
+
+        async def speak(sentence: str, *, alone: bool = False) -> bool:
+            """Say one sentence; False when it was not said (empty, or narration about the listener).
+            The transcript line goes out at once; the audio is grouped (see VoiceConfig.tts_group_*).
+            `alone`: voice it at once in its own TTS call (the filler before a search)."""
+            nonlocal n_sent, lead
             clean, cites = strip_citations(sentence)
             if not clean:
                 return False
@@ -521,7 +590,6 @@ class VoiceSession:
                 log.info("voice turn %s: dropped a meta sentence: %r", turn_id, clean[:200])
                 await self.debug_event("drop", f"dropped a meta sentence: {clean[:200]}", turn_id=turn_id)
                 return False
-            before = spoken[-1] if spoken else None
             if "first_sentence_ms" not in timings:
                 timings["first_sentence_ms"] = int((time.time() - t0) * 1000)
                 if end_of_speech_ts:
@@ -543,39 +611,17 @@ class VoiceSession:
                 at_ms=int((time.time() - t0) * 1000),
                 cites=len(cites),
             )
-            if self.tts is not None and not self.text_mode:
-                ts0 = time.time()
-                try:
-                    # The previous sentence is context for a retry (never read): a sentence read alone
-                    # can be refused by the chat-model TTS (ARCH-1).
-                    audio = await self.tts.synthesize(clean, voice=self.cfg.voice, context=before)
-                except SpeechMismatch as e:
-                    log.warning("voice turn %s: TTS would not read %r: %s", turn_id, clean[:200], e)
-                    await self._error("tts_failed", "That sentence couldn't be read aloud; it's on screen.")
-                    await self.debug_event(
-                        "error", f"TTS refused a sentence (shown, not spoken): {clean[:200]}"
-                    )
-                    return True
-                except SpeechUnavailable as e:
-                    await self._error("tts_failed", str(e))
-                    await self.debug_event("error", f"TTS failed: {e}"[:300])
-                    return True
-                tts_ms = int((time.time() - ts0) * 1000)
-                await self.debug_event(
-                    "tts",
-                    f"TTS #{n_sent}: {tts_ms} ms, {len(audio.data) // 1024} KB {audio.format}",
-                    ms=tts_ms,
-                    bytes=len(audio.data),
-                )
-                self.tts_seq += 1
-                await self.send(
-                    TtsChunk(
-                        seq=self.tts_seq,
-                        format=audio.format,
-                        sentence_id=f"{turn_id}-{n_sent}",
-                        data_b64=base64.b64encode(audio.data).decode(),
-                    )
-                )
+            if not audio_on:
+                return True
+            if alone:
+                await flush_audio()  # what was said before it plays first
+            group.append((n_sent, clean))
+            words = sum(len(t.split()) for _, t in group)
+            full = len(group) >= self.cfg.tts_group_sentences or words >= self.cfg.tts_group_words
+            if alone or lead or full:
+                if not alone:
+                    lead = False
+                await flush_audio()
             return True
 
         async def release(held: list[str], said: list[str]) -> None:
@@ -663,8 +709,10 @@ class VoiceSession:
                 await take_rest(held, round_said, splitter)
                 await discard_preamble(held, [c.name for c in calls])
                 await release(held, round_said)
+                await flush_audio()  # the round's audio goes out before any tool runs
                 if not calls:
                     break
+                lead = True  # a tool call is a pause: the next sentence is voiced alone again
                 messages.append(Message(role="assistant", content=" ".join(round_said), tool_calls=calls))
                 tool_failed = False
                 for call in calls:
@@ -686,7 +734,7 @@ class VoiceSession:
                             searches += 1
                             if not filler_said:
                                 filler_said = True
-                                await speak(self.cfg.filler)
+                                await speak(self.cfg.filler, alone=True)
                             result = await self._quick_search(str(call.arguments.get("query", "")), budget)
                     else:
                         result = await self._run_voice_tool(call, turn_id, nav)
@@ -711,6 +759,8 @@ class VoiceSession:
             if not spoken:
                 await speak("Sorry, something went wrong there.")
         finally:
+            if not aborted:
+                await flush_audio()  # the last group (an interrupted turn just drops it)
             timings["total_ms"] = int((time.time() - t0) * 1000)
             if not aborted:
                 first = timings.get("first_sentence_ms")
