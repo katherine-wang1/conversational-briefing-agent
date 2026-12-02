@@ -39,8 +39,27 @@ export class BriefPlayer {
     return this.playing;
   }
 
-  indexOf(segmentId: string): number {
-    return this.segments.findIndex((s) => s.sid === segmentId);
+  /** Index of the segment that speaks sentence `sid` (its own, or one that covers it). */
+  indexOf(sid: string): number {
+    return this.segments.findIndex((s) => s.sid === sid || (s.covers ?? []).includes(sid));
+  }
+
+  /** Where sentence `sid` starts: its segment and the offset into it (a story recording covers several). */
+  locate(sid: string): { index: number; offsetMs: number } | null {
+    const index = this.indexOf(sid);
+    if (index < 0) return null;
+    const seg = this.segments[index];
+    const k = [seg.sid, ...(seg.covers ?? [])].indexOf(sid);
+    return { index, offsetMs: k > 0 ? (seg.starts_ms?.[k] ?? 0) : 0 };
+  }
+
+  /** A position in a recording as a sentence position: the sentence playing at `offsetMs`. */
+  static sentenceAt(seg: AudioSegment, offsetMs: number): Position {
+    const sids = [seg.sid, ...(seg.covers ?? [])];
+    const starts = seg.starts_ms ?? [];
+    let k = 0;
+    for (let i = 1; i < sids.length && i < starts.length; i++) if (offsetMs >= starts[i]) k = i;
+    return { segment_id: sids[k], offset_ms: Math.max(0, Math.round(offsetMs - (k > 0 ? starts[k] : 0))) };
   }
 
   /** Start (or restart) playback at segment `index`, `offsetMs` into it. */
@@ -71,7 +90,7 @@ export class BriefPlayer {
   position(): Position | null {
     const seg = this.segments[this.index];
     if (!seg) return null;
-    return { segment_id: seg.sid, offset_ms: this.playing ? this.out.positionMs() : 0 };
+    return BriefPlayer.sentenceAt(seg, this.playing ? this.out.positionMs() : 0);
   }
 
   /** Index of the first segment of the next story after the current one (for "skip"). */
@@ -98,13 +117,17 @@ export class BriefPlayer {
       const src = this.cache.get(i) ?? this.resolveUrl(seg.url);
       void this.preload(i + 1);
       this.ev.onSegment?.(i, seg);
-      this.ev.onPosition?.({ segment_id: seg.sid, offset_ms: offsetMs });
+      this.ev.onPosition?.(BriefPlayer.sentenceAt(seg, offsetMs));
       const result = await this.out.play(src, offsetMs, "brief", seg.sid);
       offsetMs = 0;
       if (run !== this.run) return;
       if (result === "stopped") return;
-      if (result === "ended")
-        this.ev.onPosition?.({ segment_id: seg.sid, offset_ms: Math.round(seg.duration_ms), completed: true });
+      if (result === "ended") {
+        // Completion is reported on the last sentence this recording speaks (the server ends the brief
+        // when its last sentence completes).
+        const last = seg.covers?.length ? seg.covers[seg.covers.length - 1] : seg.sid;
+        this.ev.onPosition?.({ segment_id: last, offset_ms: Math.round(seg.duration_ms), completed: true });
+      }
       // "error": skip the broken segment rather than stalling the brief.
       this.evict(i - 1);
     }

@@ -178,11 +178,11 @@ def test_near_duplicates_are_reported_and_kept():
 def test_rundown_counts_and_lists_surviving_stories():
     t = {"a": Teaser("a", "Acme shipping X-1", ["p1"]), "b": Teaser("b", "Bolt's new plant", ["p2"])}
     r = rundown_sentence([story("a"), story("b")], t)
-    assert r.text == "You have two stories today: Acme shipping X-1 and Bolt's new plant."
+    assert r.text == "Two stories this morning: Acme shipping X-1 and Bolt's new plant."
     assert r.kind == "intro" and r.cites == ["p1", "p2"]
     three = rundown_sentence([story("a"), story("b"), story("c")], t)
-    assert three.text == "You have three stories today, starting with Acme shipping X-1 and Bolt's new plant."
-    assert rundown_sentence([story("c")], t).text == "You have one story today."
+    assert three.text == "Three stories this morning, starting with Acme shipping X-1, then Bolt's new plant."
+    assert rundown_sentence([story("c")], t).text == "One story this morning."
     assert rundown_sentence([], t) is None
 
 
@@ -190,7 +190,7 @@ def test_finish_inserts_rundown_after_greeting_and_ends_with_outro():
     sents = [S("s000", "Good morning.", "intro", None), S("s001", "Acme released X-1.")]
     fin = finish_script(sents, [story("a")], {"a": Teaser("a", "Acme shipping X-1", ["p1"])})
     assert [s.kind for s in fin.sentences] == ["intro", "intro", "story", "outro"]
-    assert fin.sentences[1].text == "You have one story today: Acme shipping X-1."
+    assert fin.sentences[1].text == "One story this morning: Acme shipping X-1."
 
 
 # ---- end to end through run_cos_daily -------------------------------------------------------------
@@ -206,7 +206,7 @@ async def _first_story_ref():
 async def test_spoken_run_has_rundown_signposts_and_hooks():
     script = await _first_story_ref()
     n = len(script.stories)
-    assert script.sentences[1].text.startswith("You have six stories today, starting with")
+    assert script.sentences[1].text.startswith("Six stories this morning, starting with")
     assert n == 6
     first = script.stories[0].story_ref
     kinds = [s.kind for s in script.sentences if s.story_ref == first]
@@ -264,7 +264,7 @@ async def test_failed_teaser_only_leaves_the_rundown():
     script, packs, *_ = await run(client=client)
     assert ref in [s.story_ref for s in script.stories]
     assert f"the {ref} story" not in script.sentences[1].text
-    assert script.sentences[1].text.startswith("You have six stories today")
+    assert script.sentences[1].text.startswith("Six stories this morning")
     assert "cos.write_story" not in client.roles()
 
 
@@ -292,3 +292,34 @@ async def test_a_second_repair_can_save_the_story():
     rec = next(e.detail for e in trace.of("C8", "code") if "stories" in e.detail)
     assert rec["repaired"] == [ref] and rec["stories"][ref]["flagged"][-1]["after_repair"] == 1
     check_grounded(script, packs)
+
+
+def _with_line(line: str):
+    base = write_handler(spoken=True)
+
+    def h(req):  # noqa: ANN001,ANN202
+        return {**base(req), "rundown_line": line}
+
+    return h
+
+
+async def test_writer_rundown_line_is_used_when_every_story_survives():
+    line = "Six stories this morning, starting with the first one."
+    client = _client(**{"cos.write_brief": _with_line(line), "cos.claim_check": claim_handler()})
+    script, *_ = await run(client=client)
+    assert script.sentences[1].text == line
+
+
+async def test_writer_rundown_line_is_dropped_when_a_story_changes():
+    base = await _first_story_ref()
+    ref = base.stories[0].story_ref
+    line = "Six stories this morning, starting with the first one."
+    client = _client(
+        **{
+            "cos.write_brief": _with_line(line),
+            "cos.claim_check": claim_text_handler((f"Story {ref} happened", f"{ref} was fixed")),
+        }
+    )
+    script, *_ = await run(client=client)
+    opening = script.sentences[1].text
+    assert opening != line and opening.startswith("Six stories this morning")

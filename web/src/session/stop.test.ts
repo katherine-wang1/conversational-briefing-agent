@@ -76,6 +76,10 @@ function makeConv() {
     pause: vi.fn(() => ({ segment_id: "s2", offset_ms: 1400 })),
     playFrom: vi.fn(),
     indexOf: (sid: string) => ["s0", "s1", "s2", "s3"].indexOf(sid),
+    locate: (sid: string) => {
+      const index = ["s0", "s1", "s2", "s3"].indexOf(sid);
+      return index < 0 ? null : { index, offsetMs: 0 };
+    },
     dispose: vi.fn(),
   };
   const internals = conv as unknown as Record<string, unknown>;

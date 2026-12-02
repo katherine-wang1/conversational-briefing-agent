@@ -212,9 +212,8 @@ export class Conversation {
       },
       resolveAudioUrl,
     );
-    // Report sentences the audio couldn't carry (ARCH-1): folded into a neighbour, or left out.
-    const folded = manifest.segments.flatMap((g) => (g.covers ?? []).map((c) => `${c} (read with ${g.sid})`));
-    if (folded.length) debugLog.add("info", `brief audio: read together with the sentence before: ${folded.join(", ")}`);
+    // Report sentences the audio couldn't carry (ARCH-1). Recordings covering several sentences are normal
+    // (one per story paragraph), so only what was left out is reported.
     if (manifest.skipped?.length) debugLog.add("error", `brief audio: left out (TTS refused): ${manifest.skipped.join(", ")}`);
     // Resume where this device left off in this brief (reload, or iOS evicting the tab).
     const saved = loadProgress(manifest.brief_id);
@@ -709,14 +708,15 @@ export class Conversation {
       this.unlock();
       this.socket?.send({ type: "control", action: "resume" });
     }
-    const idx = this.player?.indexOf(segmentId) ?? -1;
-    const at = idx >= 0 ? idx : this.s.segmentIndex;
+    // A story recording covers several sentences: start at the interrupted sentence inside it.
+    const loc = this.player?.locate(segmentId) ?? null;
+    const at = loc ? loc.index : this.s.segmentIndex;
     this.clearResumeTimer();
     this.acceptingTts = false;
     this.answers.clear();
     this.patch({ phase: "playing", pendingResume: null, interruptedAt: null, awaitingReply: false });
     setPlaybackState("playing");
-    this.player?.playFrom(at, 0);
+    this.player?.playFrom(at, loc?.offsetMs ?? 0);
     this.maybeArmBargeIn();
   }
 

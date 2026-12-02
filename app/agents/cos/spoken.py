@@ -49,6 +49,13 @@ def _join(items: list[str]) -> str:
     return ", ".join(items[:-1]) + f", and {items[-1]}"
 
 
+def _then(items: list[str]) -> str:
+    """ "a, then b and c": the order the listener will hear them."""
+    if len(items) <= 1:
+        return "".join(items)
+    return f"{items[0]}, then {_join(items[1:])}"
+
+
 def rundown_sentence(stories: list[BriefStory], teasers: dict[str, Teaser]) -> BriefSentence | None:
     if not stories:
         return None
@@ -59,15 +66,19 @@ def rundown_sentence(stories: list[BriefStory], teasers: dict[str, Teaser]) -> B
     # (F16); the rest are heard in the brief itself.
     have = have[:RUNDOWN_NAMED]
     phrases = [t.text for t in have]
+    count = _number(n).capitalize()
     if not phrases:
-        text = f"You have {_number(n)} {what} today."
+        text = f"{count} {what} this morning."
     elif len(have) == n:
-        text = f"You have {_number(n)} {what} today: {_join(phrases)}."
+        text = f"{count} {what} this morning: {_join(phrases)}."
     else:
         # "starting with" only when the named stories really are the first ones heard.
         first = [st.story_ref for st in stories[: len(have)]] == [t.story_ref for t in have]
-        link = "starting with" if first else "among them"
-        text = f"You have {_number(n)} {what} today, {link} {_join(phrases)}."
+        text = (
+            f"{count} {what} this morning, starting with {_then(phrases)}."
+            if first
+            else f"{count} {what} this morning, among them {_join(phrases)}."
+        )
     cites = list(dict.fromkeys(c for t in have for c in t.cites))
     return BriefSentence(sid="rundown", text=text, kind="intro", cites=cites)
 
@@ -95,14 +106,17 @@ def near_duplicates(sentences: list[BriefSentence], threshold: float = DUP_THRES
 
 
 def finish_script(
-    sentences: list[BriefSentence], stories: list[BriefStory], teasers: dict[str, Teaser]
+    sentences: list[BriefSentence],
+    stories: list[BriefStory],
+    teasers: dict[str, Teaser],
+    rundown_line: BriefSentence | None = None,
 ) -> Finished:
     """Apply the spoken-script rules above to the post-C8 sentences."""
     notes = near_duplicates(sentences)
     live = {s.story_ref for s in sentences if s.kind == "story"}
     stories = [st for st in stories if st.story_ref in live]
     sents = [s for s in sentences if s.story_ref is None or s.story_ref in live]
-    rundown = rundown_sentence(stories, teasers)
+    rundown = rundown_line or rundown_sentence(stories, teasers)
     if rundown is not None:
         intro_end = 1 if sents and sents[0].kind == "intro" else 0
         sents.insert(intro_end, rundown)

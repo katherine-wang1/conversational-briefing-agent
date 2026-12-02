@@ -135,7 +135,8 @@ class AudioSegment(Strict):
     url: str
     duration_ms: int
     story_ref: str | None = None
-    covers: list[str] = []  # later sids spoken in this same audio (a sentence the TTS refused alone)
+    covers: list[str] = []  # later sids spoken in this same audio (a story paragraph, or a refused sentence)
+    starts_ms: list[int] = []  # with covers: estimated start of [sid, *covers] in this audio (by word count)
 
 
 class AudioManifest(Strict):

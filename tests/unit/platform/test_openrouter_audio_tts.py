@@ -298,3 +298,48 @@ async def test_render_provider_failure_is_not_skipped(tmp_path):
     tts, _ = make(FakeOpenRouter(status=500))
     with pytest.raises(SpeechUnavailable, match="HTTP 500"):
         await render_brief_audio(_script(2), tts, LocalDiskStorage(str(tmp_path)))
+
+
+def _story_script() -> BriefScript:
+    def S(sid, text, kind, ref=None):  # noqa: ANN001,ANN202
+        return BriefSentence(sid=sid, text=text, kind=kind, story_ref=ref)
+
+    return BriefScript(
+        brief_id="br_story", user_id=str(uuid4()), local_date=date(2026, 12, 2), stories=[],
+        est_duration_s=30,
+        sentences=[
+            S("s000", "Good morning.", "intro"),
+            S("s001", "You have two stories today.", "intro"),
+            S("s002", "Acme shipped its battery. [p:a]", "story", "a"),
+            S("s003", "It charges in ten minutes and the company plans a second plant.", "story", "a"),
+            S("s004", "Next, a story about chips.", "transition", "b"),
+            S("s005", "Bolt opened a plant.", "story", "b"),
+            S("s006", "That's the brief.", "outro"),
+            S("s007", "What would you like to dig into?", "outro"),
+        ],
+    )
+
+
+async def test_by_story_reads_each_paragraph_in_one_recording(tmp_path):
+    fake = FakeOpenRouter()
+    tts, _ = make(fake)
+    m = await render_brief_audio(_story_script(), tts, LocalDiskStorage(str(tmp_path)), by_story=True)
+    assert [(s.sid, s.covers) for s in m.segments] == [
+        ("s000", ["s001"]), ("s002", ["s003"]), ("s004", []), ("s005", []), ("s006", ["s007"]),
+    ]
+    scripts = [script_of(b) for b in fake.bodies]
+    para = "Acme shipped its battery. It charges in ten minutes and the company plans a second plant."
+    assert para in scripts
+    # 1 s of audio per call (the fake), plus the pause: 1.2 s before the signpost, 0.4 s before its story
+    dur = {s.sid: s.duration_ms for s in m.segments}
+    assert dur["s002"] == 1000 + 1200 and dur["s004"] == 1000 + 1200 and dur["s005"] == 1000 + 400
+    # the second sentence starts after the pause, in proportion to the words before it
+    assert m.segments[1].starts_ms[0] == 1200 and 1200 < m.segments[1].starts_ms[1] < 2200
+
+
+async def test_by_story_paragraph_refused_whole_is_read_sentence_by_sentence(tmp_path):
+    para = "Acme shipped its battery. It charges in ten minutes and the company plans a second plant."
+    fake = RefusesSome(set(), always=True, never={para})
+    tts, _ = make(fake)
+    m = await render_brief_audio(_story_script(), tts, LocalDiskStorage(str(tmp_path)), by_story=True)
+    assert [s.sid for s in m.segments][:4] == ["s000", "s002", "s003", "s004"] and not m.skipped

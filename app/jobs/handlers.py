@@ -424,7 +424,12 @@ async def tts_render(deps: Deps, job: Job) -> None:
         prev = b.get("audio_manifest") if b.get("status") == "rendering" else None
         done = AudioManifest.model_validate(prev).segments if prev else []
         try:
-            manifest = await render_brief_audio(script, deps.tts, deps.storage, voice=None, done=done)
+            writer = loader.agent().get("writer") or {}
+            default_audio = "story" if writer.get("style", "narrative") == "narrative" else "sentence"
+            by_story = writer.get("audio", default_audio) == "story"
+            manifest = await render_brief_audio(
+                script, deps.tts, deps.storage, voice=None, done=done, by_story=by_story
+            )
         except PartialRender as e:
             if e.segments:
                 partial = AudioManifest(brief_id=script.brief_id, segments=e.segments)

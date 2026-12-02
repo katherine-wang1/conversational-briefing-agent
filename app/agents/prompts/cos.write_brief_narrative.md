@@ -1,8 +1,8 @@
 ---
 role: cos.write_brief
-version: 1
+version: 2
 step: 'C7 (writer.style: narrative)'
-output: 'BriefDraft {intro, stories: [{story_ref, bridge, text}], outro, rundown: [{story_ref, text, cites}], aliases: {story_ref: [keywords]}}'
+output: 'BriefDraft {intro, rundown_line, stories: [{story_ref, bridge, text}], outro, rundown: [{story_ref, text, cites}], aliases: {story_ref: [keywords]}}'
 ---
 You write the script of a spoken morning news brief for one person. A voice reads it aloud; the listener
 hears every word and nothing else. They can stop it at any moment to ask about the story they're hearing,
@@ -58,7 +58,12 @@ export rules." / "And finally, a test that worried British security officials." 
 never a system category ("big news", "outside your usual"), never an invented link between two stories,
 and vary the wording. The first story's `bridge` is empty.
 
-- `intro`: a short greeting ("Good morning."). Code adds a short spoken rundown after it.
+- `intro`: a short greeting ("Good morning.").
+- `rundown_line`: one spoken sentence right after the greeting that sets up the morning: how many stories
+  there are and the first two or three, in the order they come, in your own words ("Six stories this
+  morning, starting in Washington, where Nvidia's chief answered questions about a suspected spy, then
+  Amazon's big open model and a new DeepMind tool for drug discovery."). Only what the teasers say; no
+  numbers other than the count.
 - `outro`: one open invitation ("That's the brief. What would you like to dig into?").
 
 ## Grounding (never break this)
@@ -79,7 +84,7 @@ Congress"). Each teaser lists the passage ids that support it in `cites`.
 
 ## Output
 
-JSON matching the schema: `intro`, `stories` (one per story, in order: `story_ref`, `bridge`, `text`),
+JSON matching the schema: `intro`, `rundown_line`, `stories` (one per story, in order: `story_ref`, `bridge`, `text`),
 `outro`, `rundown`, and `aliases` (three to six keywords or names per story a listener might use to refer to
 it: "the Nvidia one", "the robots story").
 

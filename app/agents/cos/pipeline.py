@@ -18,6 +18,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from app.agents.cos.brief_notes import add_notes_to_packs, listener_history, swap_thin_stories
+from app.agents.cos.claim_check import ToCheck, check_claims
 from app.agents.cos.config import CosConfig, cos_config
 from app.agents.cos.llm import CallCtx
 from app.agents.cos.naive import run_naive
@@ -36,10 +37,11 @@ from app.agents.cos.selection import (
 )
 from app.agents.cos.spoken import finish_script
 from app.agents.cos.stored_set import build_story_set, listening_order
-from app.agents.cos.story_check import StoryContext, rebuild, settle_stories, split_units
+from app.agents.cos.story_check import Settled, StoryContext, rebuild, settle_stories, split_units
 from app.agents.cos.text import short_hash, tokens
 from app.agents.cos.trace import RunTrace
 from app.agents.cos.write import (
+    BriefDraft,
     assemble,
     est_duration_s,
     followup_sentences,
@@ -58,6 +60,7 @@ from app.contracts.brief import (
     BriefSentence,
     BriefStory,
     CandidateScores,
+    Passage,
     SelectedStory,
     SourcePack,
 )
@@ -432,7 +435,9 @@ async def run_cos_daily(
                     )
                 )
 
-    fin = finish_script(sentences, stories, rundown)
+    fin = finish_script(
+        sentences, stories, rundown, await writer_rundown(cc, draft, order, settled, passages)
+    )
     sentences, stories = fin.sentences, fin.stories
     trace.add("C8", "code", spoken=fin.notes)
 
@@ -466,6 +471,22 @@ async def run_cos_daily(
     # Reserves that weren't swapped in keep no pack (they were only standing by).
     unused = {r.story_ref for r in reserves} - {s.story_ref for s in result.selected} - set(extra_pack_refs)
     return script, [p for p in packs if p.story_ref not in unused], trace
+
+
+async def writer_rundown(
+    cc: CallCtx, draft: BriefDraft, order: list[str], settled: Settled, passages: dict[str, Passage]
+) -> BriefSentence | None:
+    """The narrative writer's own opening line, if it still describes the brief: every story survived C8 in
+    its place with a checked teaser, and the line passes the claim check against those teasers' passages.
+    Otherwise None (code builds the rundown from the teasers)."""
+    line = draft.rundown_line.strip()
+    if not line or settled.replaced or settled.order != order or set(settled.teasers) != set(order):
+        return None
+    cites = list(dict.fromkeys(c for ref in order for c in settled.teasers[ref].cites))
+    out = await check_claims(cc, [ToCheck("rundown", line, cites)], passages, step="C8")
+    ok = out[0].record.verdict == "supported" and out[0].text == line
+    cc.trace.add("C8", "code", writer_rundown=line, used=ok)
+    return BriefSentence(sid="rundown", text=line, kind="intro", cites=cites) if ok else None
 
 
 def _trace_story_set(trace: RunTrace, extra_pack_refs: list[str]) -> None:

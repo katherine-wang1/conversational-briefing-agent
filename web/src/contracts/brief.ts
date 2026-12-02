@@ -7,8 +7,10 @@ export interface AudioSegment {
   url: string;
   duration_ms: number;
   story_ref?: string | null;
-  /** Later sentence ids spoken in this same audio (a sentence the TTS refused to read alone). */
+  /** Later sentence ids spoken in this same audio (a story paragraph, or a refused sentence). */
   covers?: string[];
+  /** With covers: estimated start (ms) of [sid, ...covers] in this audio. */
+  starts_ms?: number[];
 }
 
 export interface AudioManifest {

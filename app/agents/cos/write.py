@@ -74,6 +74,9 @@ class BriefDraft(BaseModel):
     stories: list[DraftStoryText] = []
     outro: str = ""
     rundown: list[DraftTeaser] = []
+    # Narrative writer: its own spoken opening line naming the first stories (used only when every story
+    # survives C8 in order and the line passes the claim check; else code builds it from the teasers).
+    rundown_line: str = ""
     aliases: dict[str, list[str]] = {}
 
 

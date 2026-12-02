@@ -83,6 +83,54 @@ def _text(s: BriefSentence) -> str:
     return strip_citations(s.text)[0].strip()
 
 
+BRIDGE_PAUSE_MS = 1200  # per-story audio: the break before each story's signpost (Kate, 2026-12-02)
+AFTER_BRIDGE_MS = 400  # between the signpost and the story
+OUTRO_PAUSE_MS = 800
+
+
+def story_blocks(script: BriefScript) -> list[tuple[list[int], int]]:
+    """Per-story audio (narrative brief): (sentence indexes, pause before ms) per recording. The intro and
+    rundown are one recording; each story is its signpost, then its paragraph (with any closing lines);
+    the outro is one. Reading a paragraph in one TTS call keeps the intonation flowing across sentences
+    (per-sentence calls reset it every sentence)."""
+    sents = script.sentences
+    out: list[tuple[list[int], int]] = []
+    i = 0
+    while i < len(sents):
+        s = sents[i]
+        if s.story_ref is None:
+            j = i
+            while j < len(sents) and sents[j].story_ref is None and sents[j].kind == s.kind:
+                j += 1
+            out.append((list(range(i, j)), OUTRO_PAUSE_MS if s.kind == "outro" else 0))
+            i = j
+            continue
+        ref = s.story_ref
+        j = i
+        while j < len(sents) and sents[j].story_ref == ref:
+            j += 1
+        idx = list(range(i, j))
+        bridge = []
+        while idx and sents[idx[0]].kind == "transition":
+            bridge.append(idx.pop(0))
+        if bridge:
+            out.append((bridge, BRIDGE_PAUSE_MS))
+        if idx:
+            out.append((idx, AFTER_BRIDGE_MS if bridge else BRIDGE_PAUSE_MS))
+        i = j
+    return out
+
+
+def _starts(sents: list[BriefSentence], pause_ms: int, audio_ms: int) -> list[int]:
+    """Estimated start of each sentence in a recording, by word count (for interrupts and resume)."""
+    words = [max(1, len(_text(s).split())) for s in sents]
+    total, acc, out = sum(words), 0, []
+    for w in words:
+        out.append(pause_ms + round(audio_ms * acc / total))
+        acc += w
+    return out
+
+
 async def render_brief_audio(
     script: BriefScript,
     tts: TTSProvider,
@@ -92,55 +140,91 @@ async def render_brief_audio(
     voice: str | None = None,
     max_skipped: int = MAX_SKIPPED_SENTENCES,
     done: list[AudioSegment] | None = None,
+    by_story: bool = False,
 ) -> AudioManifest:
     sem = asyncio.Semaphore(concurrency)
     starts = story_starts(script)
     sents = script.sentences
     index = {s.sid: i for i, s in enumerate(sents)}
-    reuse = {seg.sid: seg for seg in done or [] if seg.sid in index and not seg.covers}
+    reuse = {seg.sid: seg for seg in done or [] if seg.sid in index}
 
-    async def store(first: BriefSentence, text: str, context: str | None, covers: list[str]) -> AudioSegment:
+    async def store(first: int, parts: list[int], context: str | None, pause_ms: int) -> AudioSegment:
+        text = " ".join(_text(sents[k]) for k in parts)
         async with sem:
             audio = await tts.synthesize(text, voice=voice, context=context)
         ext = audio.format if audio.format in CONTENT_TYPES else "mp3"
         data, dur = audio.data, audio.duration_ms
-        if first.sid in starts and ext == "wav":
-            padded = pad_wav(data, STORY_PAUSE_MS)
+        pad = 0
+        if pause_ms and ext == "wav":
+            padded = pad_wav(data, pause_ms)
             if padded is not data:
-                data, dur = padded, dur + STORY_PAUSE_MS
-        path = audio_path(script.user_id, script.brief_id, first.sid, ext)
+                data, dur, pad = padded, dur + pause_ms, pause_ms
+        head = sents[first]
+        path = audio_path(script.user_id, script.brief_id, head.sid, ext)
         await storage.put(path, data, CONTENT_TYPES[ext])
+        covers = [sents[k].sid for k in parts if k != first]
         return AudioSegment(
-            sid=first.sid, url=path, duration_ms=dur, story_ref=first.story_ref, covers=covers
+            sid=head.sid,
+            url=path,
+            duration_ms=dur,
+            story_ref=head.story_ref,
+            covers=covers,
+            starts_ms=_starts([sents[k] for k in parts], pad, dur - pad) if covers else [],
         )
 
     def context_before(i: int) -> str | None:
         return _text(sents[i - 1]) if i > 0 else None
 
-    async def one(i: int) -> AudioSegment | None:
-        s = sents[i]
-        if s.sid in reuse:
-            return reuse[s.sid]
-        try:
-            return await store(s, _text(s), context_before(i), [])
-        except SpeechMismatch as e:
-            log.warning(
-                "tts_render %s: %s refused alone (%s); folding it into a neighbour", script.brief_id, s.sid, e
-            )
-            mismatches.append(str(e))
-            return None
-
+    if by_story:
+        blocks = story_blocks(script)
+    else:
+        blocks = [([i], STORY_PAUSE_MS if s.sid in starts else 0) for i, s in enumerate(sents)]
+    pause_of = {b[0]: p for b, p in blocks}
     mismatches: list[str] = []
-    got = await asyncio.gather(*(one(i) for i in range(len(sents))), return_exceptions=True)
+
+    async def one(block: list[int], pause_ms: int) -> list[AudioSegment | None]:
+        """Segments for the block's sentences, by position: the head carries the recording, the rest None."""
+        head = sents[block[0]]
+        hit = reuse.get(head.sid)
+        if hit is not None and hit.covers == [sents[k].sid for k in block[1:]]:
+            return [hit, *[None] * (len(block) - 1)]
+        try:
+            return [
+                await store(block[0], block, context_before(block[0]), pause_ms),
+                *[None] * (len(block) - 1),
+            ]
+        except SpeechMismatch as e:
+            if len(block) == 1:
+                log.warning(
+                    "tts_render %s: %s refused alone (%s); folding it into a neighbour",
+                    script.brief_id,
+                    head.sid,
+                    e,
+                )
+                mismatches.append(str(e))
+                return [None]
+        # A paragraph the model won't read in one go: read it sentence by sentence instead.
+        log.warning("tts_render %s: %s read sentence by sentence", script.brief_id, head.sid)
+        parts = [await one([k], pause_ms if n == 0 else 0) for n, k in enumerate(block)]
+        return [p[0] for p in parts]
+
+    got = await asyncio.gather(*(one(b, p) for b, p in blocks), return_exceptions=True)
     errors = [g for g in got if isinstance(g, BaseException)]
-    segs: list[AudioSegment | None] = [g if isinstance(g, AudioSegment) else None for g in got]
+    segs: list[AudioSegment | None] = [None] * len(sents)
+    for (block, _), g in zip(blocks, got, strict=True):
+        if not isinstance(g, BaseException):
+            for k, seg in zip(block, g, strict=True):
+                segs[k] = seg
     if errors:
         raise PartialRender(str(errors[0]), [x for x in segs if x is not None]) from errors[0]
 
+    def covered_now() -> set[str]:
+        return {c for x in segs if x for c in x.covers}
+
     # Fold each refused sentence into its neighbour's audio, in order.
     skipped: list[str] = []
-    for i, seg in enumerate(segs):
-        if seg is not None or any(sents[i].sid in (x.covers if x else []) for x in segs):
+    for i in range(len(sents)):
+        if segs[i] is not None or sents[i].sid in covered_now():
             continue
         j = i - 1
         while j >= 0 and segs[j] is None:
@@ -148,28 +232,26 @@ async def render_brief_audio(
         if j >= 0:
             host = segs[j]
             assert host is not None
-            first = sents[j]
-            parts = [first, *[sents[index[c]] for c in host.covers], sents[i]]
-            covers = [*host.covers, sents[i].sid]
+            parts = [j, *[index[c] for c in host.covers], i]
+            first = j
         elif i + 1 < len(sents):
-            first, parts, covers = sents[i], [sents[i], sents[i + 1]], [sents[i + 1].sid]
+            first, parts = i, [i, i + 1]
         else:
             skipped.append(sents[i].sid)
             continue
         try:
-            merged = await store(
-                first, " ".join(_text(p) for p in parts), context_before(index[first.sid]), covers
-            )
+            pause = pause_of.get(first, STORY_PAUSE_MS if sents[first].sid in starts else 0)
+            merged = await store(first, parts, context_before(first), pause)
         except SpeechMismatch as e:
             log.warning("tts_render %s: %s left out of the audio (%s)", script.brief_id, sents[i].sid, e)
             skipped.append(sents[i].sid)
             continue
-        segs[index[first.sid]] = merged
+        segs[first] = merged
         if j < 0:  # folded forward: the next sentence's own segment is replaced
             segs[i + 1] = None
-        log.info("tts_render %s: %s folded into %s's audio", script.brief_id, sents[i].sid, first.sid)
+        log.info("tts_render %s: %s folded into %s's audio", script.brief_id, sents[i].sid, sents[first].sid)
 
-    covered = {c for x in segs if x for c in x.covers}
+    covered = covered_now()
     out = [x for k, x in enumerate(segs) if x is not None and sents[k].sid not in covered]
     if len(skipped) > max_skipped:
         raise PartialRender(
