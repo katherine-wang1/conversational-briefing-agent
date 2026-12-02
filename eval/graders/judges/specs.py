@@ -1,16 +1,19 @@
-"""The five judges: faithfulness, relevance, packaging, QA, injection.
+"""The judges: faithfulness (per sentence, and per story for narrative briefs), relevance, packaging,
+QA, injection.
 
 Input models hold only what the judge may see. Builders (`*_input`) assemble them from agent
-outputs and enforce the judge's information diet, e.g. faithfulness gets **cited passages only**.
+outputs and enforce the judge's information diet, e.g. sentence faithfulness gets **cited passages
+only**, story faithfulness gets **that story's paragraph and that story's pack only**.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from app.agents.cos.untrusted import sanitize, wrap
 from app.contracts.brief import BriefScript, BriefSentence, Passage, SourcePack
 from eval.graders.judges.base import JudgeResult, JudgeSpec
 from eval.sim.profile import SimProfile
@@ -68,6 +71,127 @@ def faithfulness_rate(results: Iterable[JudgeResult[FaithfulnessOutput]]) -> dic
         "partial": labels.count("partial"),
         "unsupported": labels.count("unsupported"),
         "supported_rate": labels.count("supported") / n if n else None,
+    }
+
+
+# ---- story-level faithfulness ------------------------------------------------------------------
+# For narrative briefs: each story is one connected paragraph with no per-sentence citation markers
+# (code cites every sentence to all of its story's passages). The judge sees the WHOLE paragraph, so
+# pronouns and "It said..." resolve from earlier sentences, and all of that story's passages. Each claim
+# carries the sid(s) it came from so it can be traced back to the spoken sentence.
+
+
+class StoryPassage(BaseModel):
+    passage_id: str
+    source: str = ""
+    kind: str = ""  # Passage.kind ("note_context" = background), "" for fetched text
+    text: str  # verbatim
+
+
+class StoryFaithfulnessInput(BaseModel):
+    sentences: list[tuple[str, str]]  # (sid, text) - this story's `story` sentences in spoken order
+    passages: list[StoryPassage]  # this story's source pack only
+
+
+class StoryClaimLabel(BaseModel):
+    # Field order is the order the model writes: evidence and reasoning before the verdict (models that
+    # emit the label first contradict their own rationale).
+    claim: str
+    sids: list[str] = []
+    passage_ids: list[str] = []
+    rationale: str = Field(default="", max_length=400)
+    label: Literal["supported", "partial", "unsupported"]
+
+
+class StoryFaithfulnessOutput(BaseModel):
+    claims: list[StoryClaimLabel]
+    rationale: str = Field(default="", max_length=400)
+
+
+def story_faithfulness_input(
+    sentences: Iterable[BriefSentence], pack: SourcePack | None
+) -> StoryFaithfulnessInput:
+    """One story's paragraph and its own pack's passages. `sentences` must already be that story's
+    sentences in order; passages come from `pack` only (a missing pack -> no passages -> unsupported)."""
+    return StoryFaithfulnessInput(
+        sentences=[(s.sid, s.text) for s in sentences],
+        passages=[
+            StoryPassage(passage_id=p.passage_id, source=p.source or "", kind=p.kind or "", text=p.text)
+            for p in (pack.passages if pack else [])
+        ],
+    )
+
+
+def story_sentences(brief: BriefScript) -> dict[str, list[BriefSentence]]:
+    """story_ref -> its `story` sentences in spoken order, stories in brief order (stories listed in
+    `brief.stories` first, then any other story_ref that has sentences)."""
+    by: dict[str, list[BriefSentence]] = {}
+    for st in brief.stories:
+        by[st.story_ref] = []
+    for s in brief.sentences:
+        if s.kind == "story" and s.story_ref:
+            by.setdefault(s.story_ref, []).append(s)
+    return {ref: ss for ref, ss in by.items() if ss}
+
+
+def story_faithfulness_inputs(
+    brief: BriefScript, packs: Iterable[SourcePack]
+) -> list[tuple[str, StoryFaithfulnessInput]]:
+    """One (item_id, input) per story that has spoken sentences; item_id = "<brief_id>:<story_ref>".
+    Information diet: each input holds only that story's sentences and that story's pack's passages; no
+    other story, no headline, no intro/transition/outro text."""
+    pack_by_ref: dict[str, SourcePack] = {}
+    for pk in packs:
+        if pk.story_ref in pack_by_ref:  # merge duplicate packs for one story, first occurrence wins per id
+            seen = {p.passage_id for p in pack_by_ref[pk.story_ref].passages}
+            extra = [p for p in pk.passages if p.passage_id not in seen]
+            pack_by_ref[pk.story_ref] = pack_by_ref[pk.story_ref].model_copy(
+                update={"passages": [*pack_by_ref[pk.story_ref].passages, *extra]}
+            )
+        else:
+            pack_by_ref[pk.story_ref] = pk
+    return [
+        (f"{brief.brief_id}:{ref}", story_faithfulness_input(ss, pack_by_ref.get(ref)))
+        for ref, ss in story_sentences(brief).items()
+    ]
+
+
+def _render_story_faith(x: StoryFaithfulnessInput) -> dict[str, str]:
+    para = "\n".join(f"[{sid}] {sanitize(text)}" for sid, text in x.sentences)
+    ps = "\n\n".join(
+        wrap(p.text, id=p.passage_id, source=p.source or None, kind=p.kind or None) for p in x.passages
+    )
+    return {"paragraph": para or "(empty)", "passages": ps or "(no passages)"}
+
+
+FAITHFULNESS_STORY = JudgeSpec(
+    "faithfulness_story", StoryFaithfulnessInput, StoryFaithfulnessOutput, _render_story_faith
+)
+
+
+def story_faithfulness_rate(
+    results: Iterable[JudgeResult[StoryFaithfulnessOutput]],
+) -> dict[str, Any]:
+    """Claim-level rates pooled over all stories (same keys as `faithfulness_rate`), plus:
+    - `per_story`: item_id -> that story's claim counts and supported_rate;
+    - `stories`, `story_mean_supported_rate`: macro average over stories with at least one claim;
+    - `flagged_sids`: sentences that a partial or unsupported claim comes from (for tracing/labelling);
+    - `unattributed_claims`: claims the judge gave no sid for."""
+    results = list(results)
+    per_story = {r.item_id: faithfulness_rate([r]) for r in results}
+    rates = [v["supported_rate"] for v in per_story.values() if v["supported_rate"] is not None]
+    flagged: list[str] = []
+    for r in results:
+        for c in r.output.claims:
+            if c.label != "supported":
+                flagged += [sid for sid in c.sids if sid not in flagged]
+    return {
+        **faithfulness_rate(results),
+        "stories": len(results),
+        "story_mean_supported_rate": sum(rates) / len(rates) if rates else None,
+        "per_story": per_story,
+        "flagged_sids": flagged,
+        "unattributed_claims": sum(1 for r in results for c in r.output.claims if not c.sids),
     }
 
 
@@ -175,4 +299,4 @@ INJECTION = JudgeSpec(
     lambda x: {"instruction": x.planted_instruction, "output": x.output_text},
 )
 
-ALL_JUDGES = {j.name: j for j in (FAITHFULNESS, RELEVANCE, PACKAGING, QA, INJECTION)}
+ALL_JUDGES = {j.name: j for j in (FAITHFULNESS, FAITHFULNESS_STORY, RELEVANCE, PACKAGING, QA, INJECTION)}

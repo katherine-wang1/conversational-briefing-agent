@@ -25,6 +25,7 @@ roles:
   sim.user: {provider: tinker, model: inkling-small}
   sim.rate: {provider: tinker, model: inkling-small}
   judge.faithfulness: {provider: tinker, model: inkling-small}
+  judge.faithfulness_story: {provider: tinker, model: inkling-small}   # story-level faithfulness (narrative briefs, EV-9)
   judge.relevance: {provider: tinker, model: inkling-small}
   judge.packaging: {provider: tinker, model: inkling-small}
   judge.qa: {provider: tinker, model: inkling-small}
