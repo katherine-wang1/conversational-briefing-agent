@@ -20,6 +20,7 @@ import os
 from pathlib import Path
 from uuid import UUID
 
+from app.config.env_file import load_env_file
 from app.config.settings import get_settings
 from app.db.pool import Database
 from app.jobs.deps import build_deps
@@ -30,6 +31,9 @@ DEV_USER = "00000000-0000-4000-8000-000000000001"
 
 
 async def main(user: str) -> None:
+    # Like the server and worker: keys that are only in .env (OPENROUTER_API_KEY) must reach the model
+    # layer, which reads os.environ. Without this the run fell back to placeholder agents.
+    load_env_file()
     os.environ.setdefault("TRACE_DIR", "var/traces")
     s = get_settings()
     db = Database(s.database_url, min_size=1, max_size=3, name="rebrief")
