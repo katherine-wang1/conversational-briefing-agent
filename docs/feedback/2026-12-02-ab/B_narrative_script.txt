@@ -1,0 +1,40 @@
+[intro] Good morning.
+[intro] You have six stories today, starting with Nvidia's chief before Congress, Amazon's new open model Ergo, and DeepMind's CellGemma for drug prediction.
+[story] Nvidia's chief executive, Jensen Huang, has told Congress he never believed Alice Huang was a Chinese spy.
+[story] She's a former executive at Megaspeed, a Singapore-based Nvidia customer, and is alleged to have worked with Chinese intelligence.
+[story] In prepared remarks for a closed-door hearing before two House committees, he said he doesn't believe he gave her sensitive information and never received a government intelligence briefing about her.
+[story] He also said Nvidia hasn't knowingly sold restricted chips to customers it thought would divert them to China.
+[story] Then came a personal admission: he said he was unfaithful to his wife, and that his affairs brought turmoil to the company he helped build.
+[transition] Next, a big open model from Amazon.
+[story] Amazon has released Ergo, its first internally developed open-weight model, announced at its re:Invent event.
+[story] It has 1.1 trillion parameters, though it activates only about 55 billion at a time, and it's built for long, multi-step agent work.
+[story] Amazon says it ranks first among U.S. open models on all seven coding benchmarks it reports, and runs at over four hundred tokens per second on its own Trainium chips.
+[story] Wired notes it still trails the best closed models from Anthropic and OpenAI.
+[story] The pitch is a U.S.-made alternative to Chinese open models, one that lets companies keep their prompts and data away from proprietary model makers.
+[transition] Now, an open model aimed at biology.
+[story] Google DeepMind has released CellGemma, an open model that predicts how human cells respond to candidate treatments.
+[story] The idea is to let researchers screen thousands of drugs and gene targets virtually, since lab trial and error is slow and expensive.
+[story] In tests with academic partners, it helped find drugs that made previously resistant tumor cells vulnerable to CAR T immunotherapy.
+[story] Pretreated tumor cells were eliminated, while CAR T cells alone could not do it.
+[story] Google also says it captures nearly fifty percent more true biological signal than a simple statistical average, at one-sixth the size of last year's larger model, and it can run on a single workstation graphics card.
+[transition] Next, a security scare that fizzled.
+[story] Anthropic published research suggesting a theoretical weakness in lattice-based encryption, and for a weekend parts of the security world panicked.
+[story] The work targets the math behind ML-KEM and ML-DSA, the post-quantum standards.
+[story] But the attack is wildly impractical.
+[story] A review panel called its scale galactic, and a Google cryptography expert told Ars Technica that simply guessing every possible key would be faster.
+[story] Anthropic itself says there's no practical threat today, though the results lower its long-term confidence in structured lattices.
+[story] Both Anthropic and the panel say the move to post-quantum encryption should continue.
+[transition] Now, a research agent you can run yourself.
+[story] Hugging Face has released DR Tulu 2, an open deep research agent.
+[story] The four-billion-parameter model, trained without distillation, sets a new state of the art among open research agents on nine of ten benchmarks.
+[story] The bigger idea is a framework called DR-Anything, which builds a local, simulated search environment from a document collection and a few seed questions.
+[story] That matters because commercial search APIs make training expensive: the authors report about seventeen dollars in simulation versus more than four thousand on the live web.
+[story] They saw no gap when the trained agents moved to real web search.
+[transition] And finally, a cyber test that fell faster than expected.
+[story] The UK's AI Security Institute says two OpenAI models, GPT-6 Astra and GPT-6.2 Astra, solved its hardest cyber range yet.
+[story] Unlike earlier tests, this one had no deliberately planted route to compromise.
+[story] The faster model solved it in just over five hours, for about fifty dollars, on a challenge human experts took five months to build.
+[story] The institute's chief executive said the range was expected to hold far longer.
+[story] The models were tested with safeguards switched off, but Britain's National Cyber Security Centre still called it a significant step up and said a proportion of UK business networks could now be compromised.
+[outro] That's the brief.
+[outro] What would you like to dig into?

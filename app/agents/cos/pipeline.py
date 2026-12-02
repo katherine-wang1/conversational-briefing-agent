@@ -352,6 +352,7 @@ async def run_cos_daily(
         int(length_s) if length_s else None,
         listener=listener_interests(scores, memory.interests),
         heard=heard,
+        style=cfg.writer_style,
     )
     sentences, stories, wnotes = assemble(
         draft, result.selected, headlines, pack_by_ref, followup_sentences(answered), entities
@@ -386,6 +387,7 @@ async def run_cos_daily(
         note_ids=note_ids,
         check=cfg.flags.claim_check,
         length_check=bool(draft.stories),
+        style=cfg.writer_style,
     )
     subj = {c.story_ref: subjects(c) for c in scored}
     cap = cfg.selection.max_per_entity

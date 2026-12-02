@@ -33,6 +33,12 @@ from app.speech.sentence_splitter import split_sentences, strip_citations
 WORDS_PER_SECOND = 2.5
 EXPAND_BELOW = 0.85  # a story under this share of its word budget is rewritten once (C8, story_check.py)
 DEFAULT_OUTRO = "That's the brief. What would you like to dig into?"
+# writer.style -> (brief prompt, per-story prompt). "narrative" writes without citation markers: every
+# sentence is then cited to its story's passages, and C8 checks the paragraph whole.
+WRITER_PROMPTS = {
+    "facts": ("cos.write_brief", "cos.write_story"),
+    "narrative": ("cos.write_brief_narrative", "cos.write_story_narrative"),
+}
 # A number on its own ("24 percent", "1,000 agents", "3.5"), not digits inside a name ("GPT-5", "BWRX-300").
 _NUMBER = re.compile(r"(?<![\w\-.])\d[\d,.]*(?![\w\-])")
 
@@ -410,8 +416,9 @@ async def write_brief(
     target_s: int | None,
     listener: dict[str, list[str]] | None = None,
     heard: dict[str, str] | None = None,
+    style: str = "facts",
 ) -> BriefDraft:
-    prompt = load_prompt("cos.write_brief")
+    prompt = load_prompt(WRITER_PROMPTS[style][0])
     payload = _payload(selected, headlines, packs, delivery, answered, target_s, listener, heard)
     try:
         draft = await call_structured(

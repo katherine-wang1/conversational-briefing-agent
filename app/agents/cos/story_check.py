@@ -35,7 +35,7 @@ from app.agents.cos.llm import CallCtx, StructuredOutputFailure, call_structured
 from app.agents.cos.prompts import load_prompt
 from app.agents.cos.text import word_count
 from app.agents.cos.untrusted import sanitize, wrap
-from app.agents.cos.write import EXPAND_BELOW, Teaser
+from app.agents.cos.write import EXPAND_BELOW, WRITER_PROMPTS, Teaser
 from app.common.concurrency import gather_bounded
 from app.contracts.brief import BriefSentence, ClaimCheck, Passage, SourcePack
 from app.contracts.common import BudgetExceeded
@@ -110,6 +110,7 @@ class StoryContext:
     note_ids: dict[str, list[str]]
     check: bool = True  # claim_check flag
     length_check: bool = True  # only for paragraph (v4) drafts
+    style: str = "facts"  # writer.style: which cos.write_story prompt, and whether to show [p:] markers
 
 
 # ---- grouping ---------------------------------------------------------------------------------------
@@ -244,7 +245,8 @@ def _write_payload(
         "Bridge: " + ("write one short plain handoff into this story." if bridge else "leave it empty."),
     ]
     if unit is not None:
-        lines += ["", "## Current paragraph", unit.marked_text(), "", "## Fix these problems"]
+        current = unit.marked_text() if ctx.style == "facts" else " ".join(s.text for s in unit.body)
+        lines += ["", "## Current paragraph", current, "", "## Fix these problems"]
         lines += [f"- {i}" for i in issues]
     else:
         lines += ["", "## Write this story (it replaces a story that was dropped)"]
@@ -257,7 +259,7 @@ async def write_story(
     try:
         return await call_structured(
             cc,
-            load_prompt("cos.write_story"),
+            load_prompt(WRITER_PROMPTS[ctx.style][1]),
             _write_payload(unit, ref, ctx, issues, bridge=bridge),
             StoryRewrite,
             step="C8",

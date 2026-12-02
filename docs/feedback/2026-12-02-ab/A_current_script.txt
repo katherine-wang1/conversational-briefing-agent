@@ -1,0 +1,43 @@
+[intro] Good morning.
+[intro] You have six stories today, starting with Jensen Huang answering Congress on chips, Amazon releasing its open model Ergo, and DeepMind's CellGemma for predicting drug responses.
+[story] Nvidia chief executive Jensen Huang told Congress he does not believe he gave sensitive information to Alice Huang, who is not related to him.
+[story] The BBC reports he appeared at a closed-door hearing before two House committees asking whether Nvidia's advanced chips reached China.
+[story] Alice Huang is a former executive at Megaspeed, a Singapore-based Nvidia customer, and is alleged to have worked with Chinese intelligence.
+[story] Huang said he did not believe she was a spy, and that Nvidia has not knowingly sold restricted chips to customers it believed would divert them.
+[story] He also admitted being unfaithful to his wife, saying it brought turmoil to the company.
+[transition] Next, an open model release from Amazon.
+[story] Amazon announced Ergo, its first internally developed open-weight model, at its re:Invent event on Tuesday.
+[story] Wired reports it has 1.1 trillion parameters and activates only 55 billion at a time, using a mixture-of-experts design.
+[story] Amazon says it ranks first among American open-weights models on all seven coding benchmarks it reports.
+[story] Wired notes it still lags the best closed models from Anthropic and OpenAI.
+[story] It costs one dollar per million input tokens and three dollars per million output tokens.
+[story] If you're following open models, this is a notable American option for enterprises wanting to protect their data.
+[transition] Also today, another open model, this one from Google DeepMind.
+[story] Google DeepMind introduced CellGemma, an open foundation model that predicts how cells respond to candidate treatments.
+[story] It was trained on more than 564 million cell states.
+[story] Google says it captures nearly 50 percent more true biological signal than a simple statistical average, at one-sixth the size of last year's 27B model.
+[story] In lab tests with academic partners, its predictions identified drugs that sensitize resistant tumor cells to CAR T immunotherapy.
+[story] That matters because choosing which drugs to test is unreliable, and lab trial and error is slow and expensive.
+[story] For open models, it's a specialized release worth a look.
+[transition] Another story is about Anthropic and encryption.
+[story] Anthropic says one of its latest models found potential flaws in lattice-based encryption, including the standards ML-KEM and ML-DSA.
+[story] The company says there's no practical threat to today's systems, but the result lowers its long-term confidence in lattices.
+[story] Ars Technica reports the attack is wildly theoretical and poses zero practical danger.
+[story] Google's Sophie Schmieg said brute-forcing a key would be faster, and the paper should not have gone through the press cycle.
+[story] MIT Technology Review adds that quantum computers can't yet run even simple algorithms, so there's nothing to worry about just yet.
+[transition] Meanwhile, a release on research agents.
+[story] Hugging Face announced DR Tulu 2, an open deep research agent, along with a framework called DR-Anything.
+[story] The four-billion-parameter model sets a new state of the art among open research agents on nine of ten hard benchmarks, with no distillation.
+[story] The motive is cost: commercial search APIs bring high costs, rate limits and third-party dependencies during training.
+[story] DR-Anything builds a local search environment from a document collection and a few seed questions.
+[story] The authors report search costs of about eighteen dollars in simulation versus over four thousand on the live web.
+[story] If you're following agent memory or open models, this is a concrete design to look at.
+[transition] And finally, a cybersecurity test result.
+[story] The UK AI Security Institute says two OpenAI models, GPT-6 Astra and GPT-6.2 Astra, solved Zero Energy, its hardest cyber range yet.
+[story] Unlike earlier ranges, it has no deliberately planted route to compromise.
+[story] The institute says GPT-6.2 Astra's fastest solve took 5 hours 18 minutes and cost an estimated 50 dollars.
+[story] The Guardian reports the range took human experts five months to build.
+[story] The models were tested with cyber safeguards disabled.
+[story] OpenAI says the version it launched has tighter safeguards for higher-risk cybersecurity assistance.
+[outro] That's the brief.
+[outro] What would you like to dig into?
