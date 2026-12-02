@@ -34,8 +34,26 @@ B = narrative writer with per-story audio. Both at 1.2x (the app default). Scrip
 NCSC quote is right (the Guardian passage says "It said…" after naming the NCSC); A's repair had moved
 it to "the institute" because the per-sentence-era check missed that context. Cost $0.11.
 
-## If Kate picks B
+## Kate picked B (2026-12-02): what was built
 
-Switch the default to `narrative`; render brief audio per story in `tts_render` (segment = story,
-`covers` = its sentences; interrupts resume at the start of the story's paragraph, or map the offset to
-a sentence); keep the pause and signpost; remove the `facts` prompts once settled.
+- **Default writer** `writer.style: narrative` (`config/agent.yaml`); prompt `cos.write_brief_narrative`
+  v2 also writes `rundown_line`, the writer's own opening sentence, used only when all stories survive C8
+  in place and it passes the claim check (`pipeline.writer_rundown`); otherwise code builds "Six stories
+  this morning, starting with X, then Y and Z."
+- **Brief audio per story** (`writer.audio: story`, `render.story_blocks`): intro + rundown in one
+  recording; per story a 1.2 s pause, the signpost, 0.4 s, then the paragraph in one TTS call; the outro.
+  Segments carry `covers` and `starts_ms` (estimated by word count). A paragraph the TTS refuses whole is
+  read sentence by sentence. The web player maps a position inside a recording to the sentence playing
+  (`BriefPlayer.sentenceAt`), so interrupts, "go on" and the voice agent's position stay per sentence, and
+  resume starts at that sentence's offset inside the recording (`locate`).
+- **Voice answers** (`voice.turn` v11): the same writing rules ("tell it, don't list it"; attribute
+  sparingly). Audio: the first sentence of a turn (and the first after a tool call) alone for latency,
+  then groups of up to 3 sentences or 45 words per TTS call (`VoiceConfig.tts_group_*`); a refused group
+  falls back to one sentence at a time. To check live: a gap after the first sentence if the model is slow.
+- **Evaluation**: a story-level faithfulness judge (`faithfulness_story`, role `judge.faithfulness_story`)
+  reads each story's paragraph whole against all of its passages, reason before label;
+  `grade_faithfulness(..., level="story")`. The sentence-level judge stays the default. Open: a labelling
+  adapter for story-level claim rows (`eval/labeling/store.py`).
+- **Robustness**: `scripts/rewrite_saved.py` re-writes saved runs with the current writer on identical
+  stories and packs; results in `docs/feedback/2026-12-02-narrative-days/summary.md`.
+- Still to do: remove the `facts` prompts after a few days of real narrative briefs.
