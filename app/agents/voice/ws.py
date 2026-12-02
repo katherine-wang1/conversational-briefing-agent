@@ -73,20 +73,28 @@ def _story_set(brief: dict[str, Any] | None) -> UserStorySet | None:
         return None
 
 
+async def refuse(websocket: WebSocket, code: int, reason: str) -> None:
+    await websocket.accept()
+    await websocket.close(code=code, reason=reason)
+
+
 @router.websocket("/ws/session/{session_id}")
 async def ws_session(websocket: WebSocket, session_id: str, token: str | None = Query(default=None)) -> None:
     st = websocket.app.state
+    # Refusals are sent after accepting: a close before the handshake reaches the browser only as a
+    # failed connection (code 1006), so it kept retrying a session deleted by a brief rebuild, every
+    # few seconds, forever (2026-12-01). With the code, the client stops and loads the current brief.
     try:
         user = await resolve_user(st, token or bearer(websocket))
     except AuthError as e:
-        await websocket.close(code=4403 if e.status == 403 else 4401, reason=e.code)
+        await refuse(websocket, 4403 if e.status == 403 else 4401, e.code)
         return
     ctx = await load_session_context(st.db, user.user_id, session_id)
     if ctx is None:
-        await websocket.close(code=4404, reason="unknown session")
+        await refuse(websocket, 4404, "unknown session")
         return
     if ctx["session"]["ended_at"] is not None:
-        await websocket.close(code=4410, reason="session ended")
+        await refuse(websocket, 4410, "session ended")
         return
     await websocket.accept()
 

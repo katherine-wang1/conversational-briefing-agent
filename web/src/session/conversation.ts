@@ -111,6 +111,8 @@ export interface ConversationDeps {
   wsUrl(wsUrl: string): string;
   settings(): ClientSettings;
   output?: AudioOutput;
+  /** The session is gone for good (its brief was rebuilt, or it ended): start over with today's brief. */
+  onSessionGone?(code: number): void;
 }
 
 export class Conversation {
@@ -254,6 +256,12 @@ export class Conversation {
       }),
       {
         onMessage: (m) => this.onServer(m),
+        onGone: (code, reason) => {
+          debugLog.add("ws", `session closed for good (${code} ${reason}): loading today's brief again`);
+          this.stopEverything();
+          this.socket = null;
+          this.deps.onSessionGone?.(code);
+        },
         onStatus: (conn, detail) => {
           this.patch({ conn });
           debugLog.add("ws", `websocket ${conn}${detail ? ` (${detail})` : ""}`);

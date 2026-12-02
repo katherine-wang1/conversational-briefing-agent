@@ -74,10 +74,15 @@ class JobQueue:
         priority: int | None = None,
         run_at: datetime | None = None,
         max_attempts: int | None = None,
+        requeue_done: bool = False,
     ) -> int | None:
         """Insert a job. With a dedupe key that already exists, nothing new is created; a still-queued
         duplicate is promoted to the higher priority / earlier run_at. Returns the job id (or None if
-        the existing job had already started or finished)."""
+        the existing job had already started or finished).
+
+        `requeue_done`: a duplicate that already finished successfully is queued again (fresh attempts),
+        for work whose result was since removed (today's brief deleted by a rebuild: the app polled
+        "Writing your brief…" forever, 2026-12-01). Running or failed jobs are left alone."""
         spec = JOB_SPECS.get(type, JobSpec(5, 3))
         params = {
             "type": type,
@@ -88,15 +93,24 @@ class JobQueue:
             "priority": spec.priority if priority is None else priority,
             "run_at": run_at,
             "max_attempts": max_attempts or spec.max_attempts,
+            "requeue_done": requeue_done,
         }
         q = """
             insert into jobs (type, payload, user_id, run_id, dedupe_key, priority, run_at, max_attempts)
             values (%(type)s, %(payload)s, %(user_id)s, %(run_id)s, %(dedupe_key)s, %(priority)s,
                     coalesce(%(run_at)s::timestamptz, now()), %(max_attempts)s)
             on conflict (dedupe_key) do update
-              set priority = least(jobs.priority, excluded.priority),
-                  run_at = least(jobs.run_at, excluded.run_at)
-              where jobs.status = 'queued'
+              set priority = case when jobs.status = 'queued'
+                                  then least(jobs.priority, excluded.priority) else excluded.priority end,
+                  run_at = case when jobs.status = 'queued'
+                                then least(jobs.run_at, excluded.run_at) else excluded.run_at end,
+                  payload = case when jobs.status = 'queued' then jobs.payload else excluded.payload end,
+                  attempts = case when jobs.status = 'queued' then jobs.attempts else 0 end,
+                  max_attempts = excluded.max_attempts,
+                  last_error = case when jobs.status = 'queued' then jobs.last_error else null end,
+                  finished_at = case when jobs.status = 'queued' then jobs.finished_at else null end,
+                  status = 'queued'
+              where jobs.status = 'queued' or (%(requeue_done)s and jobs.status = 'done')
             returning id
         """
         async with self.db.system_scope() as s:

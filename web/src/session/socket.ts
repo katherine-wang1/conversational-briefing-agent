@@ -5,7 +5,13 @@ export interface SocketEvents {
   onStatus?(status: "connecting" | "open" | "closed", detail?: string): void;
   /** Every frame in/out, before payloads are elided (for the live log). */
   onFrame?(dir: "in" | "out", msg: ClientMessage | ServerMessage): void;
+  /** The server refused the session for good (see FINAL_CLOSE_CODES): no reconnect follows. */
+  onGone?(code: number, reason: string): void;
 }
+
+/** Close codes after which reconnecting can't help: not signed in (4401), not allowed (4403), the
+ * session no longer exists (4404, e.g. its brief was rebuilt) or has ended (4410). */
+export const FINAL_CLOSE_CODES = new Set([4401, 4403, 4404, 4410]);
 
 /**
  * WebSocket for /ws/session/{id}. Sends `hello` on every (re)connect, queues messages while
@@ -74,6 +80,12 @@ export class SessionSocket {
       if (this.ws !== ws) return;
       this.ws = null;
       this.ev.onStatus?.("closed", `code ${e.code}${e.reason ? ` ${e.reason}` : ""}`);
+      if (!this.closed && FINAL_CLOSE_CODES.has(e.code)) {
+        this.closed = true;
+        this.queue = [];
+        this.ev.onGone?.(e.code, e.reason);
+        return;
+      }
       if (!this.closed) {
         const delay = Math.min(10_000, 500 * 2 ** this.attempt++);
         this.retryTimer = setTimeout(() => this.open(), delay);
