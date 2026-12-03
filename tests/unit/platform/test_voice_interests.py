@@ -57,6 +57,7 @@ def test_prompt_version_and_transcript_review_rules():
         "call navigate(resume_brief) at once and say nothing",  # "continue with the brief" retold the story
         "Don't restate those facts",  # answers repeated the brief
         "Don't fill the answer by repeating the brief",
+        "explain it in one or two plain sentences of general",  # 2026-12-03: refused to define a PBC
     ):
         assert rule in text, rule
 
