@@ -225,6 +225,15 @@ export class Conversation {
     if (this.s.phase === "idle") this.patch({ phase: "ready" });
   }
 
+  /** "Start over" on the drive screen: play today's brief from its first sentence, forgetting where
+   * this device left off. Must be called from a tap handler (unlocks iOS audio). */
+  async startOver(briefId: string): Promise<void> {
+    if (this.s.phase !== "ready") return;
+    clearProgress();
+    this.patch({ segmentIndex: 0, storyRef: null });
+    await this.play(briefId);
+  }
+
   /** Big play button. Must be called from a tap handler (unlocks iOS audio). */
   async play(briefId: string): Promise<void> {
     this.unlock();

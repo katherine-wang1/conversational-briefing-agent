@@ -153,6 +153,16 @@ export function Today() {
             </p>
           )}
           {view.hint && <p className="drive-hint">{view.hint}</p>}
+          {s.phase === "ready" && s.segmentIndex > 0 && briefId && (
+            <button
+              className="text-btn drive-restart"
+              data-chrome
+              data-testid="start-over"
+              onClick={() => void conv.startOver(briefId).catch((e) => conv.state.patch({ error: String(e) }))}
+            >
+              Start over
+            </button>
+          )}
           {cue && cue === briefId && s.phase === "open_floor" && (
             <div className="feedback-cue" data-chrome data-testid="feedback-cue">
               <button className="feedback-cue-open" onClick={() => openFeedback("brief_end")}>
