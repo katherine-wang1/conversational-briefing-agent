@@ -43,12 +43,6 @@ const st = () =>
     const s = c.state.get();
     return { phase: s.phase, seg: s.segmentIndex, t: c.out.el.currentTime, paused: c.out.el.paused, pending: s.pendingResume };
   });
-const playTo = (seg, secs) =>
-  page.waitForFunction(
-    ([n, t]) => window.__conv.state.get().segmentIndex === n && window.__conv.out.el.currentTime > t,
-    [seg, secs],
-    { timeout: 40000 },
-  );
 try {
   await page.goto(`http://127.0.0.1:${WEB}/?vad=energy&stt=browser`);
   await page.getByTestId("dev-login").click({ timeout: 5000 }).catch(() => {});
