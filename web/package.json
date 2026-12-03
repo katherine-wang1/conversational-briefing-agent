@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "node scripts/copy-vad-assets.mjs && node e2e/smoke.mjs",
+    "e2e:story": "node scripts/copy-vad-assets.mjs && node e2e/story_pause.mjs",
     "e2e:prod": "node scripts/copy-vad-assets.mjs && tsc -b && VITE_DEV_BYPASS=true vite build && E2E_PREVIEW=1 node e2e/smoke.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run e2e"
   },

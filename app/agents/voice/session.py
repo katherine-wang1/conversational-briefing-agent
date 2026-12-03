@@ -640,12 +640,18 @@ class VoiceSession:
                     if await speak(r):
                         said.append(r)
 
-        async def discard_preamble(held: list[str], names: list[str]) -> None:
-            """Drop the held sentence(s) when the next event is a lookup call: they were its plan."""
-            if not held or not any(n in LOOKUP_TOOLS for n in names):
+        async def discard_preamble(held: list[str], tool_calls: list[ToolCall]) -> None:
+            """Drop the held sentence(s) when the next event is a lookup call (they were its plan) or a
+            return to the brief (a wind-up like "Back to the Nvidia story now." before the brief itself
+            says it, live 2026-12-02)."""
+            names = [c.name for c in tool_calls]
+            to_brief = any(
+                c.name == "navigate" and c.arguments.get("action") == "resume_brief" for c in tool_calls
+            )
+            if not held or not (to_brief or any(n in LOOKUP_TOOLS for n in names)):
                 return
             for h in held:
-                log.info("voice turn %s: dropped the plan before a lookup: %r", turn_id, h[:200])
+                log.info("voice turn %s: dropped the plan before %s: %r", turn_id, ", ".join(names), h[:200])
                 note = f"not said (plan before {', '.join(names)}): {h[:200]}"
                 await self.debug_event("drop", note, turn_id=turn_id)
             held.clear()
@@ -696,7 +702,7 @@ class VoiceSession:
                             held.append(s)
                     elif ev.type == "tool_call" and ev.tool_call:
                         await take_rest(held, round_said, splitter)
-                        await discard_preamble(held, [ev.tool_call.name])
+                        await discard_preamble(held, [ev.tool_call])
                         calls.append(ev.tool_call)
                     elif ev.type == "done" and ev.response:
                         if "ttft_ms" not in timings:
@@ -707,7 +713,7 @@ class VoiceSession:
                     elif ev.type == "error":
                         raise RuntimeError(ev.error or "model error")
                 await take_rest(held, round_said, splitter)
-                await discard_preamble(held, [c.name for c in calls])
+                await discard_preamble(held, calls)
                 await release(held, round_said)
                 await flush_audio()  # the round's audio goes out before any tool runs
                 if not calls:

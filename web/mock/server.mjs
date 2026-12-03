@@ -213,18 +213,18 @@ export function startMockServer({
   audioScale = Number(process.env.MOCK_AUDIO_SCALE ?? 1),
   answerDelayMs = Number(process.env.MOCK_ANSWER_DELAY_MS ?? 400),
   quiet = false,
+  // One recording per story (covers + starts_ms), like real narrative briefs; default one per sentence.
+  storyAudio = process.env.MOCK_STORY_AUDIO === "1",
 } = {}) {
   const log = (...a) => quiet || console.log("[mock]", ...a);
   const script = briefScript();
-  const manifest = {
-    brief_id: BRIEF_ID,
-    segments: script.sentences.map((s) => ({
-      sid: s.sid,
-      url: `/audio/${BRIEF_ID}/${s.sid}.mp3`,
-      duration_ms: durationFor(s.text, audioScale),
-      story_ref: s.story_ref,
-    })),
-  };
+  const perSentence = script.sentences.map((s) => ({
+    sid: s.sid,
+    url: `/audio/${BRIEF_ID}/${s.sid}.mp3`,
+    duration_ms: durationFor(s.text, audioScale),
+    story_ref: s.story_ref,
+  }));
+  const manifest = { brief_id: BRIEF_ID, segments: storyAudio ? byStory(perSentence) : perSentence };
 
   const db = {
     me: {
@@ -599,4 +599,18 @@ export function startMockServer({
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   void startMockServer();
+}
+
+/** Merge consecutive sentences of one story into one recording that covers the rest (real briefs do this). */
+function byStory(segs) {
+  const out = [];
+  for (const g of segs) {
+    const last = out[out.length - 1];
+    if (last && g.story_ref && last.story_ref === g.story_ref) {
+      last.covers.push(g.sid);
+      last.starts_ms.push(last.duration_ms);
+      last.duration_ms += g.duration_ms;
+    } else out.push({ ...g, covers: [], starts_ms: [0] });
+  }
+  return out.map((g) => (g.covers.length ? g : { ...g, starts_ms: [] }));
 }

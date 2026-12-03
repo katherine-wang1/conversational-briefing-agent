@@ -185,11 +185,19 @@ def position_line(brief: BriefScript | None, segment_id: str | None, completed: 
     refs = [st.story_ref for st in brief.stories]
     n = refs.index(sent.story_ref) + 1 if sent.story_ref in refs else "?"
     head = next((st.headline for st in brief.stories if st.story_ref == sent.story_ref), "")
-    in_story = [s.sid for s in brief.sentences if s.story_ref == sent.story_ref]
-    k = in_story.index(segment_id) + 1
+    in_story = [s for s in brief.sentences if s.story_ref == sent.story_ref]
+    k = [s.sid for s in in_story].index(segment_id) + 1
+    # The story's sentences they've heard, spelled out (live 2026-12-02: answers retold them; the rule
+    # alone wasn't enough, the model couldn't tell what had been heard).
+    heard = " ".join(f"«{strip_citations(s.text)[0]}»" for s in in_story[:k] if s.kind == "story")
+    # Where the brief stopped, not what the question is about: the listener may ask about any story
+    # (live 2026-12-02: asked about story 1 while story 2 played, and the model reasoned aloud about the
+    # mismatch).
     return (
-        f"POSITION: user interrupted during story {n} (story_id={sent.story_ref}, '{head}'), "
-        f"sentence {k} (segment {segment_id})."
+        f"POSITION: the brief stopped in story {n} (story_id={sent.story_ref}, '{head}'), "
+        f"sentence {k} (segment {segment_id}). The listener has heard every earlier story in full and, "
+        f"from this one: {heard or '(only its introduction)'} Their question can be about any story: answer "
+        "the story they name, without remarking on where the brief stopped."
     )
 
 
@@ -222,15 +230,34 @@ def _norm(text: str) -> str:
     return " ".join(re.sub(r"[^a-z' ]+", " ", text.lower()).split())
 
 
+# A longer utterance that ends by asking for the brief back ("oops, that's what I meant, you can continue
+# with the brief now", live 2026-12-02). Only at the end, so "continue the brief, but first what's X?" is
+# still a question for the model.
+_RESUME_TAIL = re.compile(
+    r"\b(?:continue|go on|carry on|keep going) with the brief|\b(?:continue|resume|play) the brief"
+    r"|\bgo back to the brief|\bback to the brief"
+)
+_RESUME_END = frozenset("now please then thanks thank you okay ok".split())
+_QUESTION_START = frozenset("what who why how when where which whats is are does do did can could".split())
+
+
 def is_resume_command(text: str) -> bool:
-    """ "Go on", "continue", "back to the brief" (with fillers): resume the paused brief now (VO-11)."""
+    """ "Go on", "continue", "back to the brief" (with fillers), or a longer remark that ends by asking
+    for the brief back: resume the paused brief now, without a model call (VO-11)."""
     t = _norm(text)
-    if not t or len(t.split()) > 7:
+    if not t:
         return False
-    for phrase in _RESUME:
-        if f" {phrase} " in f" {t} " and all(w in _FILLER or w in phrase.split() for w in t.split()):
-            return True
-    return False
+    words = t.split()
+    if len(words) <= 7:
+        for phrase in _RESUME:
+            if f" {phrase} " in f" {t} " and all(w in _FILLER or w in phrase.split() for w in words):
+                return True
+    if "?" in text or len(words) > 16 or words[0] in _QUESTION_START:
+        return False
+    while words and words[-1] in _RESUME_END:
+        words.pop()
+    tail = " ".join(words[-6:])
+    return any(m.end() == len(tail) for m in _RESUME_TAIL.finditer(tail))
 
 
 def is_bare_reply(text: str) -> bool:
@@ -273,6 +300,9 @@ SPOKEN_REMINDER = "\n\n(Reply with only the words you say to the listener, addre
 _META = re.compile(
     r"^(?:(?:okay|ok|sure|alright|right|great),?\s+)?"
     r"(?:the (?:listener|user) (?:is|was|wants|asked|asks|means|might|seems|probably|said|says|just)\b"
+    r"|the (?:listener|user)(?:'s|’s) (?:interrupt|position|question|request|last|current)\b"
+    r"|i(?:'ll| will) (?:answer|respond to|address) (?:that|this|it|the question),? "
+    r"(?:directly|from|based|without|in plain|plainly)\b"
     r"|they(?:'re| are) asking\b|their (?:position|question) is\b"
     r"|i should (?:answer|respond|reply|say|note|mention|ask|clarify|call|use|explain)\b"
     r"|i(?:'ll| will) answer (?:from|based)\b"
@@ -280,7 +310,9 @@ _META = re.compile(
     r"|(?:this|that)(?:'s| is) (?:feedback|a preference)\b"
     r"|the [\"“'](?:that|this|it)\b[^\"”']{0,30}[\"”'] (?:here )?"
     r"(?:is|means|refers to|(?:most )?(?:likely|plausibly) refers to)\b)"
-    r"|\bposition line\b|\bstory_id\b",
+    r"|\bposition line\b|\bstory_id\b|\binterrupt position\b"
+    # live 2026-12-02 (docs/feedback/2026-12-02-run2): "…from what I have without needing a search."
+    r"|\bwithout (?:needing |doing |running )?a search\b",
     re.IGNORECASE,
 )
 _CORPUS = re.compile(r"\bthe corpus\b", re.IGNORECASE)

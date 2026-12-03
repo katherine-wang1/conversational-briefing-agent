@@ -51,6 +51,12 @@ def test_prompt_version_and_transcript_review_rules():
         "Never say you have no memory of their interests",  # (g)
         '"My interests" never means today\'s stories',
         "update_interests(changes)",
+        # live 2026-12-02 (docs/feedback/2026-12-02-run2)
+        "Never talk about the listener in the third person",  # reasoning said aloud
+        "Don't ask which story they meant after answering",
+        "call navigate(resume_brief) at once and say nothing",  # "continue with the brief" retold the story
+        "Don't restate those facts",  # answers repeated the brief
+        "Don't fill the answer by repeating the brief",
     ):
         assert rule in text, rule
 
