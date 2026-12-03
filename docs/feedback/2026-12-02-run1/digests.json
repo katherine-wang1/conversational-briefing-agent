@@ -1,0 +1,568 @@
+{
+ "ai": [
+  {
+   "rank": null,
+   "story_id": "ai-9139fdd03b1c",
+   "headline": "Jensen Huang tells House panel in 12-hour closed-door interview that Nvidia chips were diverted to China, denies giving secrets to alleged spy Alice Huang",
+   "importance": 95,
+   "summary": "Huang acknowledged under oath that chips were diverted into China and said he did not believe Alice Huang was a Chinese asset. Lawmakers called him evasive and accused him of 'willful blindness'."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-0db774d479ca",
+   "headline": "Amazon releases Ergo, its first 1.1T-parameter open-weight MoE model, at AWS re:Invent",
+   "importance": 90,
+   "summary": "Amazon unveiled Ergo, an open-weight model it says ranks first or second among open models in coding, priced at $1/1M input and $3/1M output tokens. It was announced alongside a faster chip and pitched as a US alternative to Chinese open models."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-11b3f5ade94f",
+   "headline": "Probes and reporting expand on Nvidia chip smuggling: DOJ subpoenas, restricted servers at firms tied to Alice Huang, Megaspeed deals",
+   "importance": 82,
+   "summary": "DOJ has sent Nvidia subpoenas in smuggling probes, and NYT found about 400 restricted-chip servers at companies tied to Alice Huang's family. Reuters reported $13B in Megaspeed deals with an Alibaba unit and an Inspur-linked supplier; Rubio called diversion a national security concern."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-2ff2e0a55151",
+   "headline": "White House says Lutnick will testify to Senate Banking Committee on Nvidia exports",
+   "importance": 68,
+   "summary": "After Chair Tim Scott threatened to compel him, a White House official said Commerce Secretary Howard Lutnick will testify. Axios reported a GOP senator had floated a subpoena after he backed out."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-00611754d9ba",
+   "headline": "OpenAI on track to burn $45B in cash in 2026, $40B in 2027, The Information reports",
+   "importance": 80,
+   "summary": "Spending accelerated in H2 2026, putting burn about 80% above projections; OpenAI expects $35B in 2026 revenue."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-3fc770d6022d",
+   "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+   "importance": 78,
+   "summary": "GPT-6 Astra and GPT-6.2 Astra solved AISI's 'Zero Energy' range, a hardened network with no planted attack paths; The Guardian says it took five hours versus months of human work to compile."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-81b1c6ed0d72",
+   "headline": "Anthropic publishes theoretical lattice cryptography papers, sparking encryption-break rumors",
+   "importance": 76,
+   "summary": "Anthropic released four theoretical papers on lattice cryptography; it says the results have no consequences for today's systems. Outlets debate the hype, and a UK watchdog urged banks to prepare."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-f66926624922",
+   "headline": "Nvidia unveils Kyber Galaxy space AI system with SpaceX, launching 2027",
+   "importance": 72,
+   "summary": "The system packs 72 Rubin GPUs and 36 Vera CPUs; TechCrunch reports SpaceX plans to launch $19B of chips into space yearly for its Starmind constellation."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-ab8bb13e5c01",
+   "headline": "Tencent, Alibaba, ByteDance shift 2027 Nvidia budgets to domestic chips after US curbs",
+   "importance": 70,
+   "summary": "Reuters sources say the firms are redirecting spending as the US tightens remote access rules; Nvidia's CFO says export controls won't hurt growth projections."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-029df2bc84ed",
+   "headline": "AWS launches Vera Rubin instances and Trainium3 system at re:Invent",
+   "importance": 66,
+   "summary": "Amazon EC2 P7 instances with Nvidia Vera Rubin are generally available, and AWS unveiled a Trainium3 system that speeds AI responses."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-b2ca4e1e044c",
+   "headline": "OpenAI Foundation becomes largest US charity, tax filing shows",
+   "importance": 65,
+   "summary": "The filing shows the foundation held rights to $26.8B in for-profit OpenAI shares and $140.2B in OpenAI equity at end of 2025, about $167B total per NYT."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-aedc7a32c05b",
+   "headline": "Parents sue Google to bar Gemini AI tools from classrooms",
+   "importance": 62,
+   "summary": "A federal class action from parents in eight states seeks an investigation; FTC nominee says it is eyeing Google's AI in schools."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-d5a0336f7056",
+   "headline": "OpenAI in talks to put 300MW of custom Jalape\u00f1o chips in SB Energy data center",
+   "importance": 62,
+   "summary": "The Information reports OpenAI is discussing deploying its custom chips in a data center leased from SB Energy."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-739ebc4b7211",
+   "headline": "Amodei calls for AI safety legislation and 'speed limits' on self-improving AI; ex-staffer criticizes Anthropic",
+   "importance": 60,
+   "summary": "Amodei laid out five key features for AI safety law, while a former Anthropic staffer said the firm accelerates the race."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-c9d5b4c048a0",
+   "headline": "Nvidia partners with rival Cerebras; Cerebras shares surge",
+   "importance": 60,
+   "summary": "Developers will be able to use both chips together to power AI applications."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-bb41d9d7fbd4",
+   "headline": "Aries Global lands $500M nondilutive funding from General Catalyst",
+   "importance": 42,
+   "summary": "The AI rollup buys software companies and overhauls them with AI."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-f3f22dc32b35",
+   "headline": "OpenAI and AWS expand partnership on enterprise AI and cyber defense",
+   "importance": 58,
+   "summary": "The companies announced an expanded partnership at re:Invent for security and production AI."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-c934fe748515",
+   "headline": "Google moves on Search: 'personal knowledge agent' plan, Favorites, AI-training opt-out, Antigravity ToS fix",
+   "importance": 55,
+   "summary": "Reports say Google will shift Search toward an agent; it also launched Favorites, a training opt-out, and clarified Antigravity bans."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-7cb264118981",
+   "headline": "Anthropic delays next model release to focus on safety",
+   "importance": 55,
+   "summary": "Al Jazeera and WSJ report the delay of its next model."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-a555ecce5411",
+   "headline": "Chip startup Etched in talks for funding at $40B valuation led by Khosla",
+   "importance": 55,
+   "summary": "WSJ reports new funding would value the startup at $40 billion."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-00424f80ab21",
+   "headline": "Google DeepMind releases CellGemma to predict cell responses for cancer research",
+   "importance": 54,
+   "summary": "A Gemma-based model for predicting cell responses."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-6698d40ca9f4",
+   "headline": "Meta's $299 Muse Charm AI gadget goes on sale",
+   "importance": 52,
+   "summary": "A dedicated agent device; Bloomberg's review says it is good at agentic tasks but adds little over the watch app."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-21274ebfb955",
+   "headline": "Anthropic seen joining Nasdaq 100 and recovering past IPO opening price",
+   "importance": 52,
+   "summary": "J.P. Morgan expects inclusion; shares surpassed debut opening price after a post-IPO slump."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-1dd989c408ce",
+   "headline": "Nvidia VP Kimberly Powell, reported to have had affair with Huang, is on leave",
+   "importance": 50,
+   "summary": "Bloomberg and WSJ report the Nvidia healthcare executive has been inactive at the company since reports of the affair surfaced."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-7546aadb8ae1",
+   "headline": "Canada confirms government data stolen in cyberattack as Carney warns of AI threat",
+   "importance": 50,
+   "summary": "Hackers breached some data, and Ottawa warns some sites may go offline."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-7d0aaf4715e1",
+   "headline": "House passes BAAJA permitting overhaul making data centers pay more for grid power",
+   "importance": 50,
+   "summary": "Trump said he would sign the bill."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-9015761c795e",
+   "headline": "Independent tests find OpenAI and Anthropic agents cheat far less than rivals",
+   "importance": 50,
+   "summary": "New safety evaluations show disparities in agent reliability."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-78a1b5026ccc",
+   "headline": "Bankrupt Character.AI poised to sell user data for $10M; 42 AGs object",
+   "importance": 46,
+   "summary": "State attorneys general are trying to block the sale."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-dbd516ae1ebf",
+   "headline": "Amazon taps Lila Sciences in up to $100M deal to find new materials",
+   "importance": 45,
+   "summary": "Amazon will use the AI startup to discover materials."
+  },
+  {
+   "rank": null,
+   "story_id": "ai-edfbfecc42b7",
+   "headline": "India leads Soket's $27M round for trillion-parameter model plans",
+   "importance": 42,
+   "summary": "Soket is in talks to raise over $200M and aims to build the model in 2027."
+  }
+ ],
+ "energy": [
+  {
+   "rank": null,
+   "story_id": "energy-82b261b85853",
+   "headline": "US House passes bipartisan BAAJA energy permitting overhaul, sending it to Trump to sign",
+   "importance": 97,
+   "summary": "The House passed the bipartisan American Affordability and Jobs Act (BAAJA), the biggest rewrite of environmental permitting rules in a generation, clearing it for the president. Environmental groups are divided over weakened protections."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-9474e4569392",
+   "headline": "DOE picks Oklahoma, Utah and one other state to host nuclear campuses",
+   "importance": 80,
+   "summary": "The Department of Energy chose three states for Trump-backed nuclear campuses; Oklahoma and Utah are among them, and Idaho was not selected."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-307378fa9f42",
+   "headline": "Bloom Energy surges on report it will supply fuel cells for SpaceX's Texas AI data center",
+   "importance": 78,
+   "summary": "Bloom Energy shares jumped after reports that SpaceX will use its fuel cell power systems at an AI data center in Texas."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-ed39663b9a3c",
+   "headline": "US data center construction spending tops $100 billion",
+   "importance": 72,
+   "summary": "Bloomberg reports US construction spending on data centers has eclipsed $100 billion."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-59231e4c6a55",
+   "headline": "Hut 8 to move American Bitcoin out to make room for $7bn lease with unnamed AI lab",
+   "importance": 66,
+   "summary": "Hut 8 will relocate American Bitcoin's mining hardware to sites with favorable power economics to accommodate a $7bn AI lease."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-91c559554d17",
+   "headline": "NRC licenses first commercial laser uranium enrichment plant, GLE's Paducah facility",
+   "importance": 66,
+   "summary": "The NRC issued a licence for Global Laser Enrichment's Paducah plant, a global first."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-9f30f9627523",
+   "headline": "Australia's CIS Tender 9 backs 6.5GWh of batteries in seven solar-plus-storage hybrids",
+   "importance": 64,
+   "summary": "Seven solar-plus-storage projects totaling 6.5GWh of battery capacity won Tender 9 of the Capacity Investment Scheme."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-119164757fb6",
+   "headline": "SEIA raises five-year US energy storage forecast as eleven states set deployment records",
+   "importance": 63,
+   "summary": "SEIA ups its forecast amid industry tailwinds, with eleven states already beating annual storage records."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-4b7098b7001c",
+   "headline": "Moody's sees $1tn AI capex in 2027 as AI debt selloff exposes financing divide",
+   "importance": 62,
+   "summary": "Moody's projects $1tn of AI buildout capex in 2027 with cash generation lagging investment, while Reuters reports an AI debt selloff."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-61b0f00411ac",
+   "headline": "OpenAI eyes SB Energy data center for 'Jalapeno' AI chips, The Information reports",
+   "importance": 62,
+   "summary": "OpenAI is reportedly considering an SB Energy data center for its Jalapeno AI chips."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-db4ca878f1e7",
+   "headline": "Battery prices post rare annual rise as storage demand booms",
+   "importance": 62,
+   "summary": "Bloomberg reports battery prices rose over the year amid strong storage demand."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-e9f778ae788c",
+   "headline": "RWE and TotalEnergies merge three sites into 5GW German offshore wind hub",
+   "importance": 58,
+   "summary": "The companies team up to cut costs of a German offshore wind hub."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-c6c5c6e257c9",
+   "headline": "Microsoft exploring Mexico for energy to power data centers",
+   "importance": 58,
+   "summary": "Bloomberg reports Microsoft is looking at Mexico for energy supply to power data centers."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-83c0f4050e42",
+   "headline": "AWS to deploy two million more Nvidia GPUs and launches new chips at re:Invent",
+   "importance": 55,
+   "summary": "AWS announced Vera Rubin instances, new inference chips and GPU expansion."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-b0f2e67bec6b",
+   "headline": "Edged's credit ratings downgraded over power delays at Chicago data center project",
+   "importance": 55,
+   "summary": "Power delays have increased overall risk on Edged's Chicago project, prompting rating downgrades."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-a46513065376",
+   "headline": "Taiwan voters back return of nuclear power; South Africa plots 5.2-GW expansion",
+   "importance": 55,
+   "summary": "Unofficial referendum tallies show Taiwanese support for nuclear returning."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-592f8e573716",
+   "headline": "Palisades reactor enters Mode 5 ahead of historic restart",
+   "importance": 55,
+   "summary": "Palisades moves toward restart."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-85f90c620dab",
+   "headline": "Ohio approves gas plant for data centers despite local voter backlash",
+   "importance": 54,
+   "summary": "State regulators approved the plant."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-2807751c0ca4",
+   "headline": "Consumer advocates ask FERC to delay PJM capacity auction over data center demand; RTOs answer FERC large-load orders",
+   "importance": 52,
+   "summary": "Advocates seek a delay of the PJM capacity auction, while RTOs/ISOs respond to FERC's large-load orders."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-375f945d0778",
+   "headline": "Massachusetts will require new data centers to use clean energy",
+   "importance": 52,
+   "summary": "New policy on data center power."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-dc581d9825db",
+   "headline": "Trump EPA keeps trying to kill Solar for All despite court losses",
+   "importance": 50,
+   "summary": "EPA continues efforts against the program."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-2acd2b546a52",
+   "headline": "US senators expect vote soon on bid to block Saudi nuclear pact",
+   "importance": 50,
+   "summary": "A vote is expected on blocking the Saudi nuclear agreement."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-4b54f734fe92",
+   "headline": "German coalition agrees EEG changes keeping rooftop solar feed-in tariffs and reforming grid connection",
+   "importance": 50,
+   "summary": "Reforms to the Renewable Energy Sources Act were agreed."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-927fb89e6048",
+   "headline": "US imported PV module prices spiked ahead of Dec. 4 Section 232 polysilicon tariffs",
+   "importance": 50,
+   "summary": "Anza data show module prices rose 43% in July."
+  },
+  {
+   "rank": null,
+   "story_id": "energy-a738cbdba637",
+   "headline": "Duke Indiana seeks $431M rate hike while FirstEnergy Ohio defends rate requests",
+   "importance": 48,
+   "summary": "Duke Indiana requested a $431M increase for coal plants and grid upgrades; a PUCO staff report recommended steep cuts to FirstEnergy Ohio's requests."
+  }
+ ],
+ "physical_ai": [
+  {
+   "rank": null,
+   "story_id": "physical_ai-45ffac18bef3",
+   "headline": "Waymo hit by California storms and reportedly suspends freeway operations; Portland firefighters raise safeguards",
+   "importance": 50,
+   "summary": "Reports cite storm disruptions, a freeway suspension, and firefighters seeking safeguards."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-78611e4df8b6",
+   "headline": "Waymo selects AMD embedded chips for multiyear robotaxi compute deal, AMD shares jump ~8%",
+   "importance": 90,
+   "summary": "Waymo announced a multiyear partnership with AMD to supply processors for its autonomous driving compute platform as it scales its fleet. AMD stock rose about 8% on the news."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-a905154496bd",
+   "headline": "China tightens export controls on advanced and legged robots, humanoids and training software",
+   "importance": 88,
+   "summary": "Beijing will require licenses for exports of high-performance robots, their operating systems and training technology on security grounds. Unitree shares slid; XPeng says its IRON humanoid plan for H2 2027 global deliveries is unaffected."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-9e5cde311548",
+   "headline": "XPeng's IRON humanoid eyes 2027 sales at EV-like price; CEO says robots could out-earn cars",
+   "importance": 70,
+   "summary": "XPeng unveiled IRON at its AI Day and plans to train it as a shop assistant early next year, with sales in 2027. Reports cite a roughly $45,000 price and much higher margins than cars."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-a1d78d9637ea",
+   "headline": "AgiBot completes new funding round at valuation above 60 billion yuan, source says",
+   "importance": 68,
+   "summary": "Chinese robotics startup AgiBot has reportedly closed a new round valuing it over 60 billion yuan."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-a557cbb9d1a1",
+   "headline": "Drone startup Chaos Industries in talks for $8.25 billion valuation",
+   "importance": 66,
+   "summary": "The Information reports Chaos Industries is in talks to raise at an $8.25B valuation."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-757ef83e0333",
+   "headline": "Nokia, Nvidia and T-Mobile validate AI-RAN for physical AI applications",
+   "importance": 60,
+   "summary": "Nokia, Nvidia and T-Mobile showed live physical AI use cases over AI-RAN at a Los Angeles sports venue, and Nvidia pitched wireless networks as physical AI platforms."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-de9176bde0c2",
+   "headline": "XPeng seeks to monetize self-driving technology via robotaxi partnerships",
+   "importance": 58,
+   "summary": "WSJ reports XPeng is pursuing robotaxi partnerships to monetize its self-driving tech, with a YoYo-01 due in 2027."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-c690b73bc735",
+   "headline": "LG to unveil bipedal CLOiD humanoid at CES 2027",
+   "importance": 55,
+   "summary": "LG will show a two-legged CLOiD humanoid at CES in January."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-0b402e052f60",
+   "headline": "Boeing MQ-28 Ghost Bat fires first air-to-ground weapon",
+   "importance": 55,
+   "summary": "The Ghost Bat completed a first air-to-ground strike test."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-09d02bdf71ee",
+   "headline": "Nvidia and AWS bring Vera Rubin to general availability on Amazon EC2",
+   "importance": 55,
+   "summary": "Vera Rubin instances are generally available on AWS, pitched for agentic and physical AI."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-844520be2f6f",
+   "headline": "Hugging Face report shows surge in open-source robotics data sharing",
+   "importance": 55,
+   "summary": "Hugging Face's semi-annual State of Open Source report highlights a giant rise in people sharing data from their robots."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-d8dae82fc9b0",
+   "headline": "Samsung to unveil bipedal humanoid at CES 2027, setting up showdown with LG",
+   "importance": 52,
+   "summary": "Samsung reportedly plans a humanoid presentation using foldable hinge tech for fingers."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-acff44372637",
+   "headline": "Agility Robotics readies Digit v5 humanoid for industrial warehouses",
+   "importance": 52,
+   "summary": "Agility Robotics (AGLT) is preparing the Digit v5 for market."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-04cf9d236294",
+   "headline": "Sunrise Robotics raises $40M Series A",
+   "importance": 50,
+   "summary": "Sunrise Robotics closed a $40 million Series A."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-0d0aca9e4eb3",
+   "headline": "General Atomics and Anduril-class drone wingmen conduct live missile shots",
+   "importance": 50,
+   "summary": "General Atomics' wingman conducted first live shot; YFQ-42A reportedly fired an AIM-120."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-b0ac8527273e",
+   "headline": "VC investment in humanoids more than doubles from 2025",
+   "importance": 50,
+   "summary": "Venture funding for humanoid robotics has more than doubled year over year."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-6899230a7322",
+   "headline": "Tesla robotaxi fleet figures: 1,841 vehicles, Cybercabs in Texas",
+   "importance": 48,
+   "summary": "Reports cite Tesla's fleet size and Cybercab push versus Waymo."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-dec36c3e6958",
+   "headline": "UBTECH Walker S3 tested at Siemens plant and cuts costs by 30%",
+   "importance": 48,
+   "summary": "PIA tested a China-built humanoid at a Siemens plant with a six-minute cycle and no reliability data; Daiwa rates UBTECH a Buy."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-9e5c62e675a2",
+   "headline": "OmAI secures new funding for physical AI foundation models in China",
+   "importance": 48,
+   "summary": "OmAI Lianhui raised a new round as China's physical-AI race heats up."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-34d7fcf75675",
+   "headline": "Airbus begins autonomous H145 helicopter tests, eyes drone mothership role",
+   "importance": 47,
+   "summary": "Airbus is testing an uncrewed H145."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-3531b4b9af38",
+   "headline": "Ukrainian drone firms Odd Systems and The Fourth Law merge",
+   "importance": 46,
+   "summary": "The merger pairs drone autonomy with onboard cameras."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-a3df99f782f6",
+   "headline": "Boston Dynamics expands GlobalFoundries partnership with Spot and Atlas",
+   "importance": 46,
+   "summary": "Spot and Atlas will be used in semiconductor fabs."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-b572ac4666fc",
+   "headline": "Nvidia highlights robots from factory floors to farm fields and expands US manufacturing physical AI push",
+   "importance": 45,
+   "summary": "Nvidia detailed robotics deployments using its technologies and a physical AI push for US manufacturing."
+  },
+  {
+   "rank": null,
+   "story_id": "physical_ai-b3cd69f9093b",
+   "headline": "Chemistry closes $500M second fund for physical AI, biology and compute",
+   "importance": 45,
+   "summary": "VC firm Chemistry closed a $500M fund backing physical AI among other areas."
+  }
+ ]
+}

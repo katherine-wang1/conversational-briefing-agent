@@ -1,0 +1,86 @@
+[
+ {
+  "role": "newsroom.editor",
+  "model": "anthropic/claude-sonnet-5.5",
+  "usd": "1.3611",
+  "calls": 12
+ },
+ {
+  "role": "cos.write_brief",
+  "model": "anthropic/claude-sonnet-5.5",
+  "usd": "0.2795",
+  "calls": 4
+ },
+ {
+  "role": "newsroom.story_note",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.2272",
+  "calls": 280
+ },
+ {
+  "role": "tts",
+  "model": "openai/gpt-audio-mini",
+  "usd": "0.1688",
+  "calls": 352
+ },
+ {
+  "role": "voice.turn",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0506",
+  "calls": 48
+ },
+ {
+  "role": "cos.write_story",
+  "model": "anthropic/claude-sonnet-5.5",
+  "usd": "0.0373",
+  "calls": 2
+ },
+ {
+  "role": "cos.score",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0342",
+  "calls": 16
+ },
+ {
+  "role": "cos.extract_passages",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0298",
+  "calls": 55
+ },
+ {
+  "role": "cos.claim_check",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0210",
+  "calls": 26
+ },
+ {
+  "role": "cos.search_loop",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0103",
+  "calls": 8
+ },
+ {
+  "role": "memory.reflect",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0059",
+  "calls": 8
+ },
+ {
+  "role": "cos.plan",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0040",
+  "calls": 6
+ },
+ {
+  "role": "followup.research",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0023",
+  "calls": 6
+ },
+ {
+  "role": "memory.onboarding_extract",
+  "model": "anthropic/claude-haiku-5.5",
+  "usd": "0.0004",
+  "calls": 1
+ }
+]
