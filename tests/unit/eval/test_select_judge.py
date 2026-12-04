@@ -205,7 +205,8 @@ def test_dry_run_on_real_items(tmp_path, capsys):
     )
     c = est["cost_usd"]
     assert 0 < c["openai/gpt-6.1-terra"] < c["openai/gpt-6.2-sol"] < 0.1
-    assert c["google/gemini-4-hydrogen"] < c["openai/gpt-6.2-sol"] and not est["unpriced"]
+    # measured: gemini reasons at length, so it costs more per story than sol despite its list price
+    assert c["openai/gpt-6.2-sol"] < c["google/gemini-4-hydrogen"] and not est["unpriced"]
 
 
 def test_grounding_units_from_judged_run(tmp_path):
@@ -230,7 +231,11 @@ def test_grounding_units_from_judged_run(tmp_path):
     )
     asyncio.run(run_manifest(m, FakeAgent(), scripted_sim_client(), tmp_path))
     out = asyncio.run(judge_run(_judge(True), "g-full", runs_dir=tmp_path, model="fake"))["final"]
-    assert out["owners"] and out["sample"]["n"] == out["sample"]["pool"] and (tmp_path / "g-full" / "judged" / "faithfulness_story.json").exists()
+    assert (
+        out["owners"]
+        and out["sample"]["n"] == out["sample"]["pool"]
+        and (tmp_path / "g-full" / "judged" / "faithfulness_story.json").exists()
+    )
     profiles = {p.id: p for p in load_panel()}
     units = {"g-full": run_units("g-full", profiles, runs_dir=tmp_path)}
     assert units["g-full"]["story_unsupported"]  # keyed per (user, day)

@@ -84,6 +84,10 @@ PRICES = {
     "openai/gpt-6.1-terra": (1.4, 5.5),
     "google/gemini-4-hydrogen": (1.5, 7.5),
 }
+# USD per (story, answer) measured on this batch, 2026-12-04 (judge_calibration.md). The token estimate
+# below misses reasoning: gemini-4-hydrogen wrote ~3.9k output tokens a story and some calls hit the cap
+# and were retried, so it cost 2.2x sol per story despite the lower list price.
+MEASURED = {"openai/gpt-6.2-sol": (0.0196, 0.0042), "google/gemini-4-hydrogen": (0.0416, 0.0103)}
 # Typical output tokens a call (story: the claim list plus reasoning, 1000-1600 measured; qa: ~70).
 OUT_TOKENS = {"story": 1300, "answer": 120}
 
@@ -603,6 +607,10 @@ def estimate(
     tout = {"story": OUT_TOKENS["story"] * len(s_ids), "answer": OUT_TOKENS["answer"] * len(a_ids)}
     cost = {}
     for m in candidates:
+        if m in MEASURED:  # per-item cost seen on this batch (reasoning tokens, retries included)
+            ms, ma = MEASURED[m]
+            cost[m] = round(len(s_ids) * ms + len(a_ids) * ma, 4)
+            continue
         pi, po = PRICES.get(m, PRICES[CANDIDATES[0]])
         cost[m] = round(sum(tin.values()) * pi / 1e6 + sum(tout.values()) * po / 1e6, 4)
     return {

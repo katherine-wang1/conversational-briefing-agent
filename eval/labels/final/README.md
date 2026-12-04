@@ -83,19 +83,20 @@ exchange before it from `context`, rendered as T3 does), `answer`, `supporting_p
 search / look into it / bookmark without giving the answer) for the T3 code check "offered to search
 but didn't" and the error analysis; the judge doesn't output it.
 
-## Choosing the judge (F-9)
+## Validating the judges (F-9): two independent judges
 
-Export the db rows of collection `labels` into `labels_kate.jsonl`, one record per line exactly as
-stored (any subset; unlabelled items are skipped), then:
+Kate no longer labels these batches; they are the calibration set for two judges from different families
+(neither Anthropic, like the agent): `openai/gpt-6.2-sol` and `google/gemini-4-hydrogen`.
 
     .venv/bin/python -m eval.analysis.select_judge --dry-run    # n and estimated cost, no calls
-    .venv/bin/python -m eval.analysis.select_judge --out eval/labels/final/judge_selection.md
+    .venv/bin/python -m eval.analysis.select_judge --out eval/labels/final/judge_calibration.md
 
-Story agreement is per sentence over the four labels and collapsed (supported + no_claim vs partial +
-unsupported); answer agreement is the four labels directly. Set the recommended models on
-`judge.faithfulness_story` and `judge.qa` in `config/models.yaml`.
-
-Caveat: labels come from agent versions earlier than the frozen tag; they validate judges, not the agent.
+Writes `judge_calibration.md` (agreement, κ, each judge's rates, recommendation), `.json`, `.jsonl` (every
+verdict with its rationale) and `judge_disagreements.md` (each sentence/answer the judges disagree on, both
+rationales, a blank **Kate:** line for optional adjudication). Rule: collapsed κ ≥ 0.6 → the cheaper judge
+grades everything; else both. Result 2026-12-04 ($2.05): story sentences κ 0.40 (collapsed) → T2 graded by
+both; answers κ 0.70 → T3 by sol. If `labels_kate.jsonl` exists (the page's db rows), each judge is also
+compared with Kate's labels (story agreement per sentence, four labels and collapsed; answers four labels).
 
 # L-importance: story importance (Kate, ~15 min)
 
