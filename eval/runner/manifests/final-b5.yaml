@@ -1,0 +1,14 @@
+# Final evaluation, arm `b5_naive` (docs/eval-plan.md T1/T2): one model call with search and the profile
+# text writes the brief. Same users and days as final-full; reuses its digests (the naive pipeline doesn't
+# read them, but the voice session's story notes come from them).
+run_id: final-b5
+experiment: b5_naive
+seed: 1
+window: {start: 2026-11-24, days: 6, slice: test}
+users: [sim_kate, sim_t01, sim_t03, sim_t05, sim_t10]
+panel_split: all
+beats: [ai]
+concurrency: 5
+newsroom_hour_utc: 14
+brief_time_utc: "15:00"
+reuse: {digests_from: final-full-digests}

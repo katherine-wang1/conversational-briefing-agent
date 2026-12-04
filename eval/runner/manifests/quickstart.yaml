@@ -1,0 +1,12 @@
+# Reproducibility quick start (EP-9, README § Reproducing the evaluation): one simulated user, one
+# collected day (committed in eval/days/), arm `full`, AI beat. About 4 minutes and $0.20 on OpenRouter.
+run_id: quickstart-full
+experiment: full
+seed: 1
+window: {start: 2026-11-21, days: 1, slice: test}
+users: [sim_kate]
+panel_split: all
+beats: [ai]
+concurrency: 1
+newsroom_hour_utc: 14
+brief_time_utc: "15:00"

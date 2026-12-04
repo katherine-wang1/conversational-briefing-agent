@@ -1,0 +1,50 @@
+{
+  "beats": [
+    "ai",
+    "energy",
+    "physical_ai"
+  ],
+  "brief_time_utc": "15:00",
+  "cache_namespace": null,
+  "concurrency": 1,
+  "cos_lead_min": 60,
+  "experiment": "full",
+  "experiment_cfg": {
+    "description": "Full agent (research config)",
+    "flags": {
+      "claim_check": true,
+      "hn_signal": true,
+      "memory": "learn",
+      "newsroom_impl": null,
+      "newsroom_separation": true,
+      "personalization": true,
+      "pipeline": "standard",
+      "prefetch": true,
+      "session_ctx_weighting": true
+    },
+    "id": "full",
+    "selection_overrides": {}
+  },
+  "followup_delay_h": 2,
+  "git_sha": "98c6f4c6ecaf93f2600c85755ab13b37edd0ef63",
+  "models": "config/models.yaml",
+  "newsroom_hour_utc": 14,
+  "panel": "eval/sim/profiles/panel_v1/*.yaml",
+  "panel_split": null,
+  "reuse": {
+    "briefs_from": null,
+    "day_wise_counterfactual_from": null,
+    "digests_from": null,
+    "reuse_scores_from": null
+  },
+  "run_id": "smoke-full-s1",
+  "seed": 1,
+  "users": [
+    "sim_t01"
+  ],
+  "window": {
+    "days": 1,
+    "slice": "test",
+    "start": "2026-11-20"
+  }
+}

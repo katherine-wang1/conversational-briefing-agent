@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from eval.graders.mathutil import percentile
 from eval.graders.records import Bookmark, QuestionTurn
 
-SLOW_PATH_TOOLS = {"quick_search", "bookmark_question"}
+SLOW_PATH_TOOLS = {"quick_search", "search", "bookmark_question"}  # search: the core tool under quick_search
 
 
 # ---- pre-fetch hit rate ------------------------------------------------------------------------

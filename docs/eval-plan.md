@@ -151,12 +151,12 @@ the agent, so this is fine; say so in the report. Labelling page: see the tracke
 |---|---|---|---|
 | F-1 | This plan | Claude | done |
 | F-2 | Labelling batch (L-story, L-answer) and labelling page | Claude | doing |
-| F-3 | Bring the eval tooling from `claude/determined-mendel-wh00ev` onto current `main`; resolve conflicts (`specs.py`, `from_run.py`, `models.yaml`) | Claude | open |
-| F-4 | Judges: story-level faithfulness wired into grading; OpenAI judge candidates; judge selection script | Claude | open |
-| F-5 | `full_no_claim_check` arm; T1/T2 manifests (5 personas × Nov 24–29) | Claude | open |
+| F-3 | Bring the eval tooling from `claude/determined-mendel-wh00ev` onto current `main`; resolve conflicts (`specs.py`, `from_run.py`, `models.yaml`) | Claude | done (`eval/runner/real.py`: held briefs, story-level C8 in traces) |
+| F-4 | Judges: story-level faithfulness wired into grading; OpenAI judge candidates; judge selection script | Claude | done (`eval/analysis/judge_runs.py`, `select_judge.py`) |
+| F-5 | `full_no_claim_check` arm; T1/T2 manifests (5 personas × Nov 24–29) | Claude | done (`config/experiments/full_no_claim_check.yaml`, `eval/runner/manifests/final-*.yaml`) |
 | F-6 | T3 question replay (`voice_full` vs `voice_baseline`) from the exports, plus code checks | Claude | open |
 | F-7 | T4 scripted conversation suite | Claude | open |
-| F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | open |
+| F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | done (`docs/smoke/2026-12-04/eval_check/results.md`) |
 | K-1 | Label L-story and L-answer (~35 min) | Kate | open |
 | K-2 | Last agent change, merge, tag `eval-final` (Sat Dec 5 evening) | Kate | open |
 | F-9 | Choose the judge from Kate's labels | Claude | after K-1 |

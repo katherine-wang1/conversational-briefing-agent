@@ -1,0 +1,147 @@
+{
+ "at": "2026-12-02T14:00:00+00:00",
+ "backfill": true,
+ "sources": {
+  "techmeme": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "hn_front": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "anthropic_news": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "meta_ai_blog": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "hf_blog": {
+   "n": 923,
+   "s": 0.6
+  },
+  "hf_papers": {
+   "n": 50,
+   "s": 0.66
+  },
+  "nvidia_blog": {
+   "n": 13,
+   "s": 0.72
+  },
+  "deepmind_blog": {
+   "n": 100,
+   "s": 0.72
+  },
+  "verge_ai": {
+   "n": 0,
+   "s": 0.42
+  },
+  "techcrunch_ai": {
+   "n": 0,
+   "s": 0.48
+  },
+  "openai_news": {
+   "n": 1439,
+   "s": 1.15
+  },
+  "mit_tr_ai": {
+   "n": 8,
+   "s": 0.52
+  },
+  "ars_ai": {
+   "n": 15,
+   "s": 0.58
+  },
+  "arxiv_cs_lg": {
+   "n": 500,
+   "s": 1.97
+  },
+  "arxiv_cs_cl": {
+   "n": 259,
+   "s": 2.17
+  },
+  "arxiv_cs_ai": {
+   "n": 500,
+   "s": 2.27
+  },
+  "bloomberg_tech": {
+   "n": 0,
+   "s": 1.04
+  },
+  "ft_tech": {
+   "n": 0,
+   "s": 1.06
+  },
+  "nyt_tech": {
+   "n": 9,
+   "s": 1.29
+  },
+  "wsj_tech": {
+   "n": 11,
+   "s": 1.22
+  },
+  "import_ai": {
+   "n": 20,
+   "s": 1.3
+  },
+  "the_information": {
+   "n": 0,
+   "s": 0.63
+  },
+  "wired_ai": {
+   "n": 2,
+   "s": 0.38
+  },
+  "bbc_tech": {
+   "n": 8,
+   "s": 0.59
+  },
+  "guardian_ai": {
+   "n": 0,
+   "s": 0.69
+  },
+  "ieee_ai": {
+   "n": 27,
+   "s": 0.5
+  },
+  "gn_axios_ai": {
+   "n": 17,
+   "s": 0.76
+  },
+  "gn_reuters_ai": {
+   "n": 65,
+   "s": 0.92
+  },
+  "gn_ap_ai": {
+   "n": 0,
+   "s": 0.93
+  },
+  "gn_ai": {
+   "n": 44,
+   "s": 1.02
+  },
+  "gn_ai_models": {
+   "n": 75,
+   "s": 0.95
+  },
+  "gn_ai_chips": {
+   "n": 41,
+   "s": 0.99
+  },
+  "gn_ai_policy": {
+   "n": 62,
+   "s": 0.99
+  },
+  "gn_ai_funding": {
+   "n": 22,
+   "s": 0.79
+  },
+  "gn_ai_labs": {
+   "n": 57,
+   "s": 1.51
+  }
+ },
+ "observations": 4267
+}

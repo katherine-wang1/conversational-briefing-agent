@@ -32,9 +32,9 @@ def M(**kw) -> RunManifest:
 
 def test_example_manifests_load_and_namespaces_unique():
     ms = [load_manifest(p) for p in sorted(MANIFESTS.glob("*.yaml"))]
-    assert {m.run_id for m in ms} >= {"test-full-s1", "test-b4-s1"}
+    assert {m.run_id for m in ms} >= {"final-full", "final-b1", "final-b5", "final-nocc", "check-full"}
     assert check_namespaces(ms) == []
-    assert len(next(m for m in ms if m.run_id == "test-full-s1").profiles()) == 12
+    assert len(next(m for m in ms if m.run_id == "final-full").profiles()) == 5  # sim_kate + 4 test personas
     assert len(next(m for m in ms if m.run_id == "dev-full-s1").profiles()) == 6
 
 
@@ -147,7 +147,7 @@ async def test_grade_run_over_fake_traces(tmp_path):
 
 
 def test_cli_validate_and_fake_run(tmp_path, capsys):
-    assert cli(["validate", "--manifest", str(MANIFESTS / "test-full-s1.yaml")]) == 0
+    assert cli(["validate", "--manifest", str(MANIFESTS / "final-full.yaml")]) == 0
     mf = tmp_path / "m.yaml"
     mf.write_text(
         "run_id: smoke\nexperiment: full\nseed: 3\nwindow: {start: 2026-10-01, days: 2}\nusers: [sim_t02]\n"

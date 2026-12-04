@@ -41,8 +41,8 @@ def _git_sha() -> str | None:
         return None
 
 
-def brief_datetime(profile: SimProfile, d: date) -> datetime:
-    hh, mm = (int(x) for x in profile.brief_time.split(":"))
+def brief_datetime(profile: SimProfile, d: date, override: str | None = None) -> datetime:
+    hh, mm = (int(x) for x in (override or profile.brief_time).split(":"))
     return day_start(d, 0) + timedelta(hours=hh, minutes=mm)
 
 
@@ -97,7 +97,10 @@ class Runner:
 
     async def run_user(self, profile: SimProfile, digests: dict[date, list[Digest]]) -> dict[str, Any]:
         days = self.m.window.dates()
-        clock = SimClock(brief_datetime(profile, days[0]) - timedelta(minutes=self.m.cos_lead_min + 1))
+        clock = SimClock(
+            brief_datetime(profile, days[0], self.m.brief_time_utc)
+            - timedelta(minutes=self.m.cos_lead_min + 1)
+        )
         ctx = self._ctx(clock)
         user_id = await self.agent.create_user(profile.id, profile.onboarding, ctx)
         ok = failed = 0
@@ -116,7 +119,7 @@ class Runner:
     async def run_day(
         self, profile: SimProfile, user_id: str, i: int, d: date, digests: list[Digest], ctx: RunContext
     ) -> DayRecord:
-        bt = brief_datetime(profile, d)
+        bt = brief_datetime(profile, d, self.m.brief_time_utc)
         reused: dict[str, str] = {}
         ctx.memory_override = None
         ctx.reused_candidates = None
@@ -130,7 +133,7 @@ class Runner:
             rec = self._source_record(src, profile.id, d)
             if rec is None:
                 raise FileNotFoundError(f"briefs_from={src}: no brief for {profile.id} {d}")
-            daily = DailyBrief(brief=rec.brief, packs=rec.packs, candidates=rec.candidates)
+            daily = DailyBrief(brief=rec.brief, packs=rec.packs, candidates=rec.candidates, cos=rec.cos)
             reused["brief"] = src
         else:
             if src := self.m.reuse.reuse_scores_from:
@@ -178,6 +181,7 @@ class Runner:
             snapshot=snapshot,
             followups=followups,
             reused=reused,
+            cos=daily.cos,
         )
 
     async def run(self) -> dict[str, Any]:
@@ -196,6 +200,8 @@ class Runner:
             "days_failed": sum(u["days_failed"] for u in users),
             "wall_s": round(time.monotonic() - t0, 2),
         }
+        if hasattr(self.agent, "replay_log"):  # real agent: search caps and fetch dates (leakage)
+            summary["replay"] = self.agent.replay_log.summary()
         self.writer.summary(summary)
         return summary
 

@@ -165,7 +165,11 @@ def _render_story_faith(x: StoryFaithfulnessInput) -> dict[str, str]:
 
 
 FAITHFULNESS_STORY = JudgeSpec(
-    "faithfulness_story", StoryFaithfulnessInput, StoryFaithfulnessOutput, _render_story_faith
+    "faithfulness_story",
+    StoryFaithfulnessInput,
+    StoryFaithfulnessOutput,
+    _render_story_faith,
+    max_output_tokens=6000,
 )
 
 

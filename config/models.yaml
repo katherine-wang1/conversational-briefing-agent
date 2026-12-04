@@ -22,12 +22,15 @@ roles:
   memory.onboarding_extract: {provider: openrouter, model: TBD}
   memory.interest_edit: {provider: openrouter, model: TBD}   # interests by talking (POST /api/memory/interests/propose)
   followup.research: {provider: openrouter, model: TBD}
-  sim.user: {provider: tinker, model: inkling-small}
-  sim.rate: {provider: tinker, model: inkling-small}
-  judge.faithfulness: {provider: tinker, model: inkling-small}
-  judge.faithfulness_story: {provider: tinker, model: inkling-small}   # story-level faithfulness (narrative briefs, EV-9)
-  judge.relevance: {provider: tinker, model: inkling-small}
-  judge.packaging: {provider: tinker, model: inkling-small}
-  judge.qa: {provider: tinker, model: inkling-small}
-  judge.injection: {provider: tinker, model: inkling-small}
-  eval.qgen: {provider: tinker, model: inkling-small}   # T3 curated-question generation (W-G)
+  sim.user: {provider: openrouter, model: TBD}   # eval roles off Tinker 2026-12-01: OpenRouter only (docs/eval-plan.md E5)
+  sim.rate: {provider: openrouter, model: TBD}
+  # Judges: a different model family from the agent (writer/repair Sonnet 5.5, claim check Haiku 5.5), so
+  # never Anthropic or Tinker. Candidates (docs/eval-plan.md T2): openai/gpt-6.2-sol (default until the
+  # selection on Kate's labels) and openai/gpt-6.1-terra; eval/analysis/select_judge.py picks one.
+  judge.faithfulness: {provider: openrouter, model: "openai/gpt-6.2-sol"}
+  judge.faithfulness_story: {provider: openrouter, model: "openai/gpt-6.2-sol"}   # story-level faithfulness (narrative briefs, EV-9); the T2 judge
+  judge.relevance: {provider: openrouter, model: "openai/gpt-6.2-sol"}
+  judge.packaging: {provider: openrouter, model: "openai/gpt-6.2-sol"}
+  judge.qa: {provider: openrouter, model: "openai/gpt-6.2-sol"}
+  judge.injection: {provider: openrouter, model: "openai/gpt-6.2-sol"}
+  eval.qgen: {provider: openrouter, model: TBD}   # T3 curated-question generation (W-G)

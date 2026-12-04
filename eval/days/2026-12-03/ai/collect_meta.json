@@ -1,0 +1,147 @@
+{
+ "at": "2026-12-03T14:00:00+00:00",
+ "backfill": true,
+ "sources": {
+  "techmeme": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "hn_front": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "anthropic_news": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "meta_ai_blog": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "deepmind_blog": {
+   "n": 100,
+   "s": 0.47
+  },
+  "hf_papers": {
+   "n": 50,
+   "s": 0.53
+  },
+  "hf_blog": {
+   "n": 925,
+   "s": 0.75
+  },
+  "nvidia_blog": {
+   "n": 14,
+   "s": 0.75
+  },
+  "verge_ai": {
+   "n": 0,
+   "s": 0.53
+  },
+  "techcrunch_ai": {
+   "n": 5,
+   "s": 0.59
+  },
+  "arxiv_cs_cl": {
+   "n": 252,
+   "s": 1.26
+  },
+  "ars_ai": {
+   "n": 16,
+   "s": 0.58
+  },
+  "mit_tr_ai": {
+   "n": 10,
+   "s": 0.58
+  },
+  "openai_news": {
+   "n": 1444,
+   "s": 1.41
+  },
+  "nyt_tech": {
+   "n": 16,
+   "s": 0.47
+  },
+  "import_ai": {
+   "n": 20,
+   "s": 0.57
+  },
+  "arxiv_cs_lg": {
+   "n": 500,
+   "s": 1.95
+  },
+  "arxiv_cs_ai": {
+   "n": 500,
+   "s": 2.3
+  },
+  "the_information": {
+   "n": 2,
+   "s": 0.89
+  },
+  "wsj_tech": {
+   "n": 22,
+   "s": 1.05
+  },
+  "ft_tech": {
+   "n": 0,
+   "s": 0.98
+  },
+  "guardian_ai": {
+   "n": 0,
+   "s": 0.78
+  },
+  "bloomberg_tech": {
+   "n": 0,
+   "s": 0.98
+  },
+  "bbc_tech": {
+   "n": 11,
+   "s": 0.69
+  },
+  "wired_ai": {
+   "n": 7,
+   "s": 0.45
+  },
+  "ieee_ai": {
+   "n": 28,
+   "s": 0.57
+  },
+  "gn_axios_ai": {
+   "n": 38,
+   "s": 0.75
+  },
+  "gn_reuters_ai": {
+   "n": 64,
+   "s": 0.8
+  },
+  "gn_ap_ai": {
+   "n": 8,
+   "s": 1.19
+  },
+  "gn_ai_chips": {
+   "n": 28,
+   "s": 1.12
+  },
+  "gn_ai_models": {
+   "n": 54,
+   "s": 1.2
+  },
+  "gn_ai_labs": {
+   "n": 33,
+   "s": 1.2
+  },
+  "gn_ai": {
+   "n": 47,
+   "s": 1.2
+  },
+  "gn_ai_policy": {
+   "n": 66,
+   "s": 0.84
+  },
+  "gn_ai_funding": {
+   "n": 32,
+   "s": 0.85
+  }
+ },
+ "observations": 4292
+}
