@@ -293,9 +293,9 @@ scripts/eval_quickstart.sh run
 ```
 
 The run's files (brief, simulated conversation, per-turn tool use, memory snapshot) are in
-`eval/runs/quickstart-full/`. A full arm is `python -m eval.runner run --manifest
-eval/runner/manifests/eval-test-full-s1.yaml --agent eval.runner.real:factory --sim-client
-eval.runner.real:sim_client`, and `python -m eval.analysis.compare_arms` builds the comparison tables.
+`eval/runs/quickstart-full/`. The whole evaluation (every arm, the judges, the tables in
+`report/tables/`) is `scripts/eval_suite.sh`; `scripts/eval_check.sh` is a ~10-minute check that the
+harness still runs on the current agent.
 
 ---
 

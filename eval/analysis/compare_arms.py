@@ -131,13 +131,21 @@ def run_units(
         # is the run's per-user spend (run_id == this run; shared newsroom rows excluded) / user-days.
         total = sum(
             float(r.get("cost_usd") or 0)
-            for r in map(json.loads, ledger.read_text().splitlines())
+            for r in map(_row, ledger.read_text().splitlines())
             if r.get("run_id") == run_id
         )
         n = sum(days_by_user.values())
         for pid in days_by_user:
             u["cost_usd"][(pid, "all")] = total / n if n else 0.0
     return u
+
+
+def _row(line: str) -> dict:
+    """One ledger row; {} for a blank or torn line (arms run in parallel processes)."""
+    try:
+        return json.loads(line) if line.strip() else {}
+    except json.JSONDecodeError:
+        return {}
 
 
 def _grounding_units(u: dict[str, Units], runs_dir: Path, run_id: str, recs: Mapping) -> None:
