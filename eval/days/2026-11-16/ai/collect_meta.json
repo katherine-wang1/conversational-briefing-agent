@@ -1,0 +1,147 @@
+{
+ "at": "2026-11-16T14:00:00+00:00",
+ "backfill": true,
+ "sources": {
+  "techmeme": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "hn_front": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "anthropic_news": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "meta_ai_blog": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "arxiv_cs_lg": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.LG+AND+submittedDate:%5B202611131400+TO+202611161400%5D&start=0&max"
+  },
+  "arxiv_cs_ai": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+submittedDate:%5B202611131400+TO+202611161400%5D&start=0&max"
+  },
+  "arxiv_cs_cl": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.CL+AND+submittedDate:%5B202611131400+TO+202611161400%5D&start=0&max"
+  },
+  "hf_papers": {
+   "n": 40,
+   "s": 0.7
+  },
+  "hf_blog": {
+   "n": 905,
+   "s": 0.78
+  },
+  "nvidia_blog": {
+   "n": 0,
+   "s": 0.95
+  },
+  "verge_ai": {
+   "n": 0,
+   "s": 0.41
+  },
+  "techcrunch_ai": {
+   "n": 0,
+   "s": 0.55
+  },
+  "deepmind_blog": {
+   "n": 94,
+   "s": 0.99
+  },
+  "mit_tr_ai": {
+   "n": 0,
+   "s": 0.38
+  },
+  "openai_news": {
+   "n": 1399,
+   "s": 1.11
+  },
+  "nyt_tech": {
+   "n": 0,
+   "s": 0.31
+  },
+  "import_ai": {
+   "n": 17,
+   "s": 0.67
+  },
+  "ars_ai": {
+   "n": 0,
+   "s": 0.8
+  },
+  "wsj_tech": {
+   "n": 3,
+   "s": 0.49
+  },
+  "the_information": {
+   "n": 0,
+   "s": 0.41
+  },
+  "guardian_ai": {
+   "n": 0,
+   "s": 0.43
+  },
+  "ft_tech": {
+   "n": 0,
+   "s": 0.55
+  },
+  "wired_ai": {
+   "n": 0,
+   "s": 0.44
+  },
+  "bbc_tech": {
+   "n": 3,
+   "s": 0.63
+  },
+  "bloomberg_tech": {
+   "n": 0,
+   "s": 0.91
+  },
+  "ieee_ai": {
+   "n": 18,
+   "s": 0.55
+  },
+  "gn_axios_ai": {
+   "n": 8,
+   "s": 0.64
+  },
+  "gn_ap_ai": {
+   "n": 0,
+   "s": 0.79
+  },
+  "gn_reuters_ai": {
+   "n": 55,
+   "s": 0.96
+  },
+  "gn_ai_models": {
+   "n": 13,
+   "s": 0.56
+  },
+  "gn_ai": {
+   "n": 34,
+   "s": 0.98
+  },
+  "gn_ai_policy": {
+   "n": 13,
+   "s": 0.63
+  },
+  "gn_ai_funding": {
+   "n": 16,
+   "s": 0.45
+  },
+  "gn_ai_labs": {
+   "n": 44,
+   "s": 1.01
+  },
+  "gn_ai_chips": {
+   "n": 50,
+   "s": 1.01
+  }
+ },
+ "observations": 2712
+}

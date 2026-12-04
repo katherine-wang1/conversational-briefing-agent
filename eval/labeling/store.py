@@ -13,6 +13,7 @@ Humans never see the model's label for an item (blind labelling). Labels are app
 from __future__ import annotations
 
 import json
+import os
 import random
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
@@ -25,7 +26,8 @@ from pydantic import BaseModel, Field
 from eval.sim.profile import SimProfile, ai_subtopic_ids
 from eval.sim.simulator import render_interests, render_latent
 
-LABELS_DIR = Path(__file__).resolve().parents[1] / "data" / "labels"
+# Committed (eval/labels/), so Kate's labels travel with the repo; LABELS_DIR overrides it.
+LABELS_DIR = Path(os.environ.get("LABELS_DIR") or Path(__file__).resolve().parents[1] / "labels")
 
 Session = Literal["L1", "L2", "L3"]
 Kind = Literal["topic", "importance", "relevance", "claim", "qa"]

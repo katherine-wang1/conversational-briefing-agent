@@ -60,7 +60,7 @@ def test_l1_builder_is_blind_stratified_and_deterministic():
 
 def test_l2_and_l3_builders():
     items = store.build_l2(STORIES, panel_split("test") + panel_split("kate"), n=24)
-    assert len(items) == 24 and len({i.meta["profile_id"] for i in items}) == 12  # placeholder kate excluded
+    assert len(items) == 24 and len({i.meta["profile_id"] for i in items}) == 13  # sim_kate calibrated (2026-12-01)
     assert "Interests" in items[0].payload["profile"]
     l3 = store.build_l3(
         [{"item_id": "c1", "claim": "c", "sentence": "s", "passages": [["p1", "t"]]}],

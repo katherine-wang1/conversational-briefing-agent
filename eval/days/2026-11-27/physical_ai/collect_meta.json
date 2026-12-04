@@ -1,0 +1,71 @@
+{
+ "at": "2026-11-27T14:00:00+00:00",
+ "backfill": true,
+ "sources": {
+  "robotics247": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "hn_front": {
+   "n": 0,
+   "skipped": "current-only source (backfill)"
+  },
+  "techcrunch_robotics": {
+   "n": 19,
+   "s": 0.21
+  },
+  "arxiv_cs_ro": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.RO+AND+submittedDate:%5B202611241400+TO+202611271400%5D&start=0&max"
+  },
+  "techcrunch_transportation": {
+   "n": 17,
+   "s": 0.38
+  },
+  "robot_report": {
+   "n": 8,
+   "s": 0.79
+  },
+  "nvidia_blog": {
+   "n": 5,
+   "s": 0.8
+  },
+  "ieee_robotics": {
+   "n": 30,
+   "s": 0.81
+  },
+  "ieee_transport": {
+   "n": 30,
+   "s": 0.81
+  },
+  "gn_reuters_robotics": {
+   "n": 0,
+   "s": 0.6
+  },
+  "robotics_business_review": {
+   "n": 8,
+   "s": 0.96
+  },
+  "gn_pa_robots": {
+   "n": 74,
+   "s": 0.79
+  },
+  "gn_pa_av": {
+   "n": 51,
+   "s": 0.84
+  },
+  "gn_pa_automation": {
+   "n": 0,
+   "s": 0.5
+  },
+  "gn_pa_physical_ai": {
+   "n": 0,
+   "s": 0.81
+  },
+  "gn_pa_drones": {
+   "n": 42,
+   "s": 0.85
+  }
+ },
+ "observations": 284
+}
