@@ -96,3 +96,36 @@ unsupported); answer agreement is the four labels directly. Set the recommended 
 `judge.faithfulness_story` and `judge.qa` in `config/models.yaml`.
 
 Caveat: labels come from agent versions earlier than the frozen tag; they validate judges, not the agent.
+
+# L-importance: story importance (Kate, ~15 min)
+
+Kate does not hand-label grounding (the T2/T3 judges are validated by two independent judges, see
+`select_judge.py`). Instead she labels story importance, which validates T1's "importance recall"
+(hindsight coverage labels, `eval/tasks/coverage_labels.py`: important if ≥ k distinct outlets cover the
+story, k = 2).
+
+| File | Items | Unit | Validates |
+|---|---|---|---|
+| `items_importance.jsonl` | 50 AI-beat stories first seen Nov 24–29 (the T1 days) | yes / no / unsure per story | coverage labels `coverage_ai_2026-11-16_2026-11-29.jsonl` |
+
+Labelling page: claude.ai artifact "Importance labels" (slug `7c9ddb9c-c05f-4c30-ae20-e9a935234e28`,
+https://claude.ai/artifact/GPWt7n4ShiCkFHqH2HuGUo, private to Kate). Question per item: "Was this one of
+the day's important AI stories — something an informed follower of AI should hear about that day?"
+
+Rebuild: `python -m eval.labels.final.build_importance` (no model calls; fixed seed). Sampling: stratified
+by outlet count, 0: 8, 1: 16, 2: 12, 3: 6, 4+: 8 (26 important and 24 not at k = 2; the population on the
+T1 days is 151 / 1177 / 45 / 6 / 9, so 3 and 4+ are nearly all included), spread over the six days
+round-robin. Shown blind: the earliest outlet's headline, that one outlet, the date, a snippet when the
+feed had one (10 of 50; Google News items have none) and a link; never the outlet count or the label
+(`_hidden`). The older `eval/labels/items_L1.jsonl` was not reused: only 13 of its 50 stories are from
+the T1 days and it has no snippets.
+
+Storage: artifact database, collection `labels`, `labels/i01` … `labels/i50` (`display_order`):
+`{item_id, kind: "importance", label: "yes"|"no"|"unsure", note, updated_at}`. Backup: the page's
+"Download labels (JSON)". Export the rows to `labels_importance_kate.jsonl`, then
+
+    .venv/bin/python -m eval.analysis.importance_agreement --out eval/labels/final/importance_agreement.md
+
+reports accuracy, κ, confusion and precision/recall of the coverage label against Kate's yes/no for
+k = 1..4 (unsure left out), a population-weighted accuracy (strata weighted by their share of T1-day
+stories), Kate's yes rate per outlet count, and the k = 2 disagreements.
