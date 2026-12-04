@@ -386,3 +386,38 @@ T3, 5 questions, `voice_full`: 5 answered, 2 judged correct and supported, 1 uns
 **Review by ear:** a yes to an offered search (filler, then the answer); the spoken confirmation after
 an interest edit or a bookmark; stop while the agent is thinking; "from the top" and "say that again"
 mid-story; the stop button followed by the resume button.
+
+### Review (2026-12-04, independent pass; fixes in 1a84646)
+
+Fixed, each with a unit test in `tests/unit/platform/test_voice_session.py` (all six fail on the
+pre-review code):
+
+- **High: a pause ended the session.** `control: stop` moves the server to OPEN_FLOOR, which armed the
+  90 s idle timer. Before, a client pause sent nothing and the server stayed PLAYING_BRIEF. So a pause,
+  an open feedback sheet or a headphones pause longer than 90 s ended the session as `cut_short` and
+  wrote `not_reached` signals. A stopped session no longer arms the idle timer, and `_stop` cancels one
+  already armed (the state is unchanged after an answer, so `set_state` alone didn't).
+- **Medium: stop erased an open offer.** The client's `hold()` also runs when the menu or feedback sheet
+  opens while an offer waits, and `_stop` cleared the dialogue. A later "yes" then reached the model with
+  no context. Stop now keeps the offer (`hold_reason` is still `stopped`).
+- **Medium: a failed "yes" was silent.** If the offered action failed, it had no confirmation and
+  `call_model` was False, so nothing was said and the brief resumed. The model is now called with the
+  tool error.
+- **Low: a "yes" cancelled before its call ran lost the offer.** This covers a barge-in, a second "yes"
+  or stop. The offer is now open again; once the call has started it counts as resolved, so the action
+  never runs twice.
+- **Low:** an action in the same round as an `offer` was not confirmed. It is now. The navigate case is
+  unchanged, because the immediate resume would cut the audio.
+
+Not changed (noted):
+
+- A new client against an old server: `control: stop` gets a `bad_message` error and no other harm.
+  An old client against a new server: `immediate` is ignored, so commands resume after the quiet window.
+- Wording heuristics remain only where the build note says they do: `reply_kind` and the command lists
+  (the router), `_asks` for the fallback hold, and dropping a question sentence that duplicates an
+  offer's `ask`.
+- The `dialogue.py` types are unchanged. One wording change: `plan_reply`'s note says the call "was run",
+  not "has been done", because the model now also sees failed runs.
+
+T4 after the fixes (1 run, 28 scenarios): 26 pass. The two failures are the known ones, T4-18 and T4-25.
+Spend was under $0.10.
