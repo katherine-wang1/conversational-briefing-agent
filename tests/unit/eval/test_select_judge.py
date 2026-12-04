@@ -195,14 +195,17 @@ def test_dry_run_on_real_items(tmp_path, capsys):
     p.write_text("".join(json.dumps(r) + "\n" for r in rows))
     assert sj.main(["--labels", str(p), "--dry-run"]) == 0
     out = capsys.readouterr().out
-    assert "n: 1 stories (1 sentences), 1 answers" in out
+    assert "n: 30 stories" in out and "15 answers" in out  # the calibration judges every item
+    assert "labels: 1 stories (1 sentences), 1 answers labelled" in out
     est = sj.estimate(
         sj.story_items(items),
         sj.answer_items(ans),
         sj.load_labels(rows, sj.story_items(items), sj.answer_items(ans)),
-        sj.CANDIDATES,
+        ["openai/gpt-6.2-sol", "openai/gpt-6.1-terra", "google/gemini-4-hydrogen"],
     )
-    assert 0 < est["cost_usd"]["openai/gpt-6.1-terra"] < est["cost_usd"]["openai/gpt-6.2-sol"] < 0.1
+    c = est["cost_usd"]
+    assert 0 < c["openai/gpt-6.1-terra"] < c["openai/gpt-6.2-sol"] < 0.1
+    assert c["google/gemini-4-hydrogen"] < c["openai/gpt-6.2-sol"] and not est["unpriced"]
 
 
 def test_grounding_units_from_judged_run(tmp_path):
@@ -234,3 +237,45 @@ def test_grounding_units_from_judged_run(tmp_path):
     assert all(len(k) == 2 for k in units["g-full"]["story_unsupported"])
     md = compare(["g-full"], "g-full", units, n_resamples=50, metrics=GROUPS["t2"])
     assert "Unsupported claims per story" in md and "Relevance" not in md
+
+
+# ---- two-judge calibration ------------------------------------------------------------------------
+
+
+async def test_two_judge_calibration_and_disagreements():
+    stories, answers, _ = _load()
+    a = await sj.run_judge_model(_judge(True), "openai/a", stories, answers)
+    b = await sj.run_judge_model(_judge(False), "google/b", stories, answers)
+    assert set(a.sentences) == set(stories) and set(a.answers) == set(answers)
+    assert a.sentences["story:r1:ai-1"]["s002"][0] == "unsupported"
+    assert a.sentences["story:r1:ai-1"]["s003"] == ("no_claim", "")
+    cal = sj.inter_judge(a, b)
+    # 5 sentences (ai-3's single sentence has no claim from either judge); they differ only on s002
+    assert cal["story4"]["n"] == 5 and cal["story4"]["accuracy"] == 0.8
+    assert cal["story2"]["accuracy"] == 0.8
+    assert cal["answer4"]["accuracy"] == 1.0
+    a.cost_usd, b.cost_usd = 0.02, 0.01
+    rec = sj.recommend_calibration(cal, [a, b])
+    assert rec["answer"]["ok"] and rec["answer"]["use"] == ["google/b"]  # cheaper
+    assert not rec["story"]["ok"] and rec["story"]["use"] == ["openai/a", "google/b"]
+    rows = {r["item_id"]: r for r in STORY_ITEMS}
+    md = sj.disagreements_md(a, b, rows, {r["item_id"]: r for r in ANSWER_ITEMS})
+    assert "It plans a chip." in md and "**A: unsupported**" in md and "**B: supported**" in md
+    assert "Answers (0)" in md
+    rep = sj.report_calibration([a, b], cal, rec)
+    assert "Inter-judge agreement" in rep and "κ below threshold" in rep
+    # the human path still works off the same verdicts
+    _, _, labels = _load()
+    h = sj.compare_with_labels(a, labels)
+    assert h.story4["accuracy"] == 1.0 and h.answer4["n"] == 2
+
+
+def test_refuses_agent_family_and_tinker_judges():
+    import pytest
+
+    from eval.analysis.judge_runs import assert_not_agent_family
+
+    for m in ("anthropic/claude-haiku-5.5", "tinker:inkling-small"):
+        with pytest.raises(SystemExit):
+            assert_not_agent_family(m)
+    assert_not_agent_family("google/gemini-4-hydrogen")
