@@ -40,7 +40,29 @@ METRICS: list[tuple[str, str]] = [
     ("length_ok", "Brief length within ±20% of preferred"),
     ("prefetch_hit", "Questions answered without search or bookmark (pre-fetch hit)"),
     ("cost_usd", "Cost per user-day (USD, agent calls)"),
+    # T2 grounding: story-level judge (eval/analysis/judge_runs.py), units = brief stories
+    ("story_supported_rate", "Supported claims per story (judge `faithfulness_story`; share)"),
+    ("story_unsupported", "Unsupported claims per story (judge)"),
+    ("story_partial", "Partly supported claims per story (judge)"),
+    ("story_any_unsupported", "Stories with at least one unsupported claim (judge; share)"),
+    # T2: what the agent's own story-level claim check (C8) did, units = checked stories
+    ("c8_repaired", "Stories repaired by the claim check, C8 (share of checked stories)"),
+    ("c8_dropped", "Stories dropped by the claim check, C8 (share of checked stories)"),
 ]
+
+# Metric groups for the report tables (scripts/eval_suite.sh writes one file per group).
+GROUPS: dict[str, list[str]] = {
+    "t1": ["relevance", "importance_recall", "topic_entropy", "latent_discovery", "length_ok", "cost_usd"],
+    "t2": [
+        "story_supported_rate",
+        "story_unsupported",
+        "story_partial",
+        "story_any_unsupported",
+        "c8_repaired",
+        "c8_dropped",
+    ],
+}
+GROUPS["all"] = [k for k, _ in METRICS]
 
 
 def run_units(
@@ -103,6 +125,7 @@ def run_units(
     for pid, v in lat.per_user_surfaced_share.items():
         if v is not None:
             u["latent_discovery"][(pid, "all")] = v
+    _grounding_units(u, runs_dir, run_id, recs)
     if ledger is not None and ledger.exists():
         # Synthetic users have no UUID, so ledger rows carry the run id but no user: per user-day cost
         # is the run's per-user spend (run_id == this run; shared newsroom rows excluded) / user-days.
@@ -117,6 +140,39 @@ def run_units(
     return u
 
 
+def _grounding_units(u: dict[str, Units], runs_dir: Path, run_id: str, recs: Mapping) -> None:
+    """T2 units: the story-level judge's verdicts (if the run was judged) and the agent's own C8 record.
+    Per-story values are averaged per (user, day) so arms pair on the same user-day (different arms brief
+    different stories); the bootstrap clusters by user."""
+    per: dict[str, dict[tuple[str, str], list[float]]] = defaultdict(lambda: defaultdict(list))
+    jp = runs_dir / run_id / "judged" / "faithfulness_story.json"
+    if jp.exists():
+        j = json.loads(jp.read_text())
+        owners = j.get("owners", {})
+        for key, v in j.get("per_story", {}).items():
+            bid = next((b for b in owners if key.startswith(b + ":")), None)
+            if bid is None:
+                continue
+            unit = (owners[bid][0], owners[bid][1])  # (profile, day)
+            if v.get("claims"):
+                per["story_supported_rate"][unit].append(v["supported_rate"])
+            per["story_unsupported"][unit].append(float(v.get("unsupported", 0)))
+            per["story_partial"][unit].append(float(v.get("partial", 0)))
+            per["story_any_unsupported"][unit].append(float(v.get("unsupported", 0) > 0))
+    for (pid, d), rec in recs.items():
+        c8 = (rec.cos or {}).get("c8") or {}
+        for st in (c8.get("stories") or {}).values():
+            status = st.get("status")
+            if status == "kept_unchecked":  # claim check off (full_no_claim_check)
+                continue
+            per["c8_repaired"][(pid, d.isoformat())].append(float(status == "repaired"))
+            per["c8_dropped"][(pid, d.isoformat())].append(float(status == "dropped"))
+    for metric, by_unit in per.items():
+        for unit, vals in by_unit.items():
+            if vals:
+                u[metric][unit] = mean(vals)
+
+
 def _by_user(units: Units) -> dict[str, list[float]]:
     out: dict[str, list[float]] = defaultdict(list)
     for (user, _), v in units.items():
@@ -128,7 +184,13 @@ def _fmt(x: float | None, d: int = 3) -> str:
     return "—" if x is None else f"{x:.{d}f}"
 
 
-def compare(runs: list[str], ref: str, units: dict[str, dict[str, Units]], n_resamples: int = 10_000) -> str:
+def compare(
+    runs: list[str],
+    ref: str,
+    units: dict[str, dict[str, Units]],
+    n_resamples: int = 10_000,
+    metrics: list[str] | None = None,
+) -> str:
     lines = [
         f"Generated {datetime.now():%Y-%m-%d %H:%M} by `eval/analysis/compare_arms.py`. 95% CIs: cluster "
         f"bootstrap over users ({n_resamples} resamples). Δ vs `{ref}`: paired on the same (user, unit); "
@@ -136,6 +198,8 @@ def compare(runs: list[str], ref: str, units: dict[str, dict[str, Units]], n_res
         "",
     ]
     for key, title in METRICS:
+        if metrics is not None and key not in metrics:
+            continue
         if not any(units[r].get(key) for r in runs):
             continue
         lines += [
@@ -147,7 +211,7 @@ def compare(runs: list[str], ref: str, units: dict[str, dict[str, Units]], n_res
         for r in runs:
             vals = units[r].get(key, {})
             ci = cluster_bootstrap(_by_user(vals), n_resamples=n_resamples)
-            if r == ref or not vals:
+            if r == ref or not vals or not units[ref].get(key):
                 delta, p = "—", "—"
             else:
                 pr = paired_comparison(
@@ -170,11 +234,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ledger", type=Path, default=RUNS_DIR / "agent_ledger.jsonl")
     ap.add_argument("--resamples", type=int, default=10_000)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--group", choices=sorted(GROUPS), default="all", help="which metrics (t1, t2, all)")
     a = ap.parse_args(argv)
     profiles = {p.id: p for p in load_panel()}
     labels = [json.loads(x) for x in a.labels.read_text().splitlines() if x] if a.labels else None
     units = {r: run_units(r, profiles, runs_dir=a.runs_dir, labels=labels, ledger=a.ledger) for r in a.runs}
-    md = compare(a.runs, a.ref, units, a.resamples)
+    md = compare(a.runs, a.ref, units, a.resamples, GROUPS[a.group])
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(md + "\n")
