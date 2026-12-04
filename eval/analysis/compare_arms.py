@@ -8,6 +8,9 @@ each metric with a cluster-bootstrap CI over users and a paired comparison again
     python -m eval.analysis.compare_arms --runs test-full-s1 test-b1-s1 test-b5-s1 --ref test-full-s1 \
         --labels eval/labels/coverage_ai_2026-11-16_2026-11-29.jsonl --out report/tables/arms.md
 
+`<run>:pre_c8` names the pre-claim-check variant of a run (T2: the same run's sampled story slots as
+drafted before C8, judged by `eval/analysis/judge_runs.py`); it has only the T2 judge metrics.
+
 Units: relevance, length and cost are per (user, day); importance recall, topic entropy and latent
 discovery are per user; pre-fetch hit rate and abstention are per question (clustered by user).
 """
@@ -74,6 +77,16 @@ def run_units(
     beat: str = "ai",
     ledger: Path | None = None,
 ) -> dict[str, Units]:
+    base, _, variant = run_id.partition(":")
+    if variant:  # e.g. "final-full:pre_c8": the judged pre-C8 sample of that run, T2 judge metrics only
+        recs = load_day_records(runs_dir, base)
+        if not recs:
+            raise FileNotFoundError(f"no traces for {base} in {runs_dir}")
+        uv: dict[str, Units] = defaultdict(dict)
+        _grounding_units(
+            uv, runs_dir, base, recs, judged=f"judged/faithfulness_story_{variant}.json", c8=False
+        )
+        return uv
     recs = load_day_records(runs_dir, run_id)
     if not recs:
         raise FileNotFoundError(f"no traces for {run_id} in {runs_dir}")
@@ -148,12 +161,20 @@ def _row(line: str) -> dict:
         return {}
 
 
-def _grounding_units(u: dict[str, Units], runs_dir: Path, run_id: str, recs: Mapping) -> None:
-    """T2 units: the story-level judge's verdicts (if the run was judged) and the agent's own C8 record.
-    Per-story values are averaged per (user, day) so arms pair on the same user-day (different arms brief
-    different stories); the bootstrap clusters by user."""
+def _grounding_units(
+    u: dict[str, Units],
+    runs_dir: Path,
+    run_id: str,
+    recs: Mapping,
+    *,
+    judged: str = "judged/faithfulness_story.json",
+    c8: bool = True,
+) -> None:
+    """T2 units: the story-level judge's verdicts on the run's sampled stories (if judged) and the
+    agent's own C8 record (every checked story). Per-story values are averaged per (user, day) so arms
+    pair on the same user-day (different arms brief different stories); the bootstrap clusters by user."""
     per: dict[str, dict[tuple[str, str], list[float]]] = defaultdict(lambda: defaultdict(list))
-    jp = runs_dir / run_id / "judged" / "faithfulness_story.json"
+    jp = runs_dir / run_id / judged
     if jp.exists():
         j = json.loads(jp.read_text())
         owners = j.get("owners", {})
@@ -167,11 +188,11 @@ def _grounding_units(u: dict[str, Units], runs_dir: Path, run_id: str, recs: Map
             per["story_unsupported"][unit].append(float(v.get("unsupported", 0)))
             per["story_partial"][unit].append(float(v.get("partial", 0)))
             per["story_any_unsupported"][unit].append(float(v.get("unsupported", 0) > 0))
-    for (pid, d), rec in recs.items():
-        c8 = (rec.cos or {}).get("c8") or {}
-        for st in (c8.get("stories") or {}).values():
+    for (pid, d), rec in recs.items() if c8 else []:
+        rec_c8 = (rec.cos or {}).get("c8") or {}
+        for st in (rec_c8.get("stories") or {}).values():
             status = st.get("status")
-            if status == "kept_unchecked":  # claim check off (full_no_claim_check)
+            if status == "kept_unchecked":  # claim check off
                 continue
             per["c8_repaired"][(pid, d.isoformat())].append(float(status == "repaired"))
             per["c8_dropped"][(pid, d.isoformat())].append(float(status == "dropped"))

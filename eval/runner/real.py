@@ -12,6 +12,11 @@ runs, in process and without Postgres:
   in-process transport (no WebSocket);
 - `memory_update`: `update_memory_after_session` on a `SessionRecord` built from the store.
 
+Claim check (C8): `install_c8_capture` wraps the C8 entry point the cos pipeline calls
+(`app.agents.cos.pipeline.settle_stories`) at the harness level, so each day record keeps every story's
+pre-C8 draft and its source pack in `cos["c8_pre"]` (T2 judges pre- vs post-C8 stories of the same run;
+no `app/` change, and the wrapper only records: it passes the call through unchanged).
+
 Tools run on their live backends with `mode="live"` and the simulated time as `now`; search is capped at
 that time and fetches are recorded (eval/runner/replay_tools.py). Follow-up research is not run (T5 is
 cut for the Dec 2026 evaluation); bookmarks are recorded.
@@ -23,6 +28,7 @@ Factory for the CLI: `python -m eval.runner run --manifest m.yaml --agent eval.r
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import gzip
 import json
 import os
@@ -62,6 +68,10 @@ from eval.runner.replay_tools import ReplayLog, replay_tools
 from eval.runner.traces import RUNS_DIR
 
 DAYS_DIR = Path(os.environ.get("EVAL_DAYS_DIR", "eval/days"))
+# Pre-C8 drafts of the cos_daily call running in this context (see install_c8_capture).
+_C8_SINK: contextvars.ContextVar[list[dict[str, Any]] | None] = contextvars.ContextVar(
+    "c8_sink", default=None
+)
 HISTORY_DAYS = 14
 PRIOR_SESSIONS = 10
 
@@ -152,6 +162,48 @@ def _signal(sig: dict[str, Any], session_id: str, at: datetime) -> MemorySignal:
     )
 
 
+def pre_c8_record(order: list[str], units: dict[str, Any], ctx: Any) -> dict[str, Any]:
+    """Each story's draft as it enters the claim check: its spoken `story` sentences (the same unit the
+    T2 judge grades on the final brief) and the source pack the check and the judge use."""
+    stories: dict[str, Any] = {}
+    for ref in order:
+        u = units.get(ref)
+        if u is None:
+            continue
+        pack = (ctx.packs or {}).get(ref)
+        stories[ref] = {
+            "sentences": [
+                {"sid": s.sid, "text": s.text} for s in u.body if s.kind == "story" and s.story_ref
+            ],
+            "pack": pack.model_dump(mode="json") if pack is not None else None,
+        }
+    return {"check": bool(ctx.check), "order": [r for r in order if r in units], "stories": stories}
+
+
+def install_c8_capture() -> None:
+    """Wrap `settle_stories` where the cos pipeline looks it up (idempotent). The wrapper records the
+    pre-C8 units into the current context's sink (set by `RealAgent.cos_daily`) and then calls the
+    original with the same arguments; outside a sink it is a plain pass-through."""
+    from app.agents.cos import pipeline
+
+    orig = pipeline.settle_stories
+    if getattr(orig, "_eval_c8_capture", False):
+        return
+
+    async def settle_stories(cc, order, units, reserves, ctx, **kw):  # noqa: ANN001, ANN202
+        sink = _C8_SINK.get()
+        if sink is not None:
+            try:
+                sink.append(pre_c8_record(list(order), units, ctx))
+            except Exception as e:  # noqa: BLE001 - recording must never change the agent's run
+                sink.append({"error": f"{type(e).__name__}: {e}"[:300]})
+        return await orig(cc, order, units, reserves, ctx, **kw)
+
+    settle_stories._eval_c8_capture = True  # type: ignore[attr-defined]
+    settle_stories.__wrapped__ = orig  # type: ignore[attr-defined]
+    pipeline.settle_stories = settle_stories
+
+
 class RealAgent:
     def __init__(
         self,
@@ -178,6 +230,7 @@ class RealAgent:
         self.write_notes = notes
         self.users: dict[str, UserState] = {}
         self.note_stores: dict[date, InMemoryNoteStore] = {}
+        install_c8_capture()
 
     # -- newsroom --
 
@@ -238,19 +291,27 @@ class RealAgent:
             followed_beats=[d.beat for d in digests],
             arm=ctx.experiment.id,
         )
-        script, packs, trace = await run_cos_daily(
-            uctx,
-            digests,
-            memory,
-            history,
-            [],
-            ctx.experiment,
-            self.client,
-            self.tools,
-            note_store=self._note_store(ctx, local_date, [d.beat for d in digests]),
-        )
+        sink: list[dict[str, Any]] = []
+        token = _C8_SINK.set(sink)
+        try:
+            script, packs, trace = await run_cos_daily(
+                uctx,
+                digests,
+                memory,
+                history,
+                [],
+                ctx.experiment,
+                self.client,
+                self.tools,
+                note_store=self._note_store(ctx, local_date, [d.beat for d in digests]),
+            )
+        finally:
+            _C8_SINK.reset(token)
         u.last_trace = trace
-        return DailyBrief(brief=script, packs=packs, candidates=_candidates(trace), cos=trace_summary(trace))
+        cos = trace_summary(trace)
+        if sink:  # the last C8 call is the one that produced this brief
+            cos["c8_pre"] = sink[-1]
+        return DailyBrief(brief=script, packs=packs, candidates=_candidates(trace), cos=cos)
 
     async def open_session(self, user_id: str, daily: DailyBrief, ctx: RunContext):  # noqa: ANN201
         u = self.users[user_id]

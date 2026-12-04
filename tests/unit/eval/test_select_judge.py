@@ -226,8 +226,8 @@ def test_grounding_units_from_judged_run(tmp_path):
         brief_time_utc="15:00",
     )
     asyncio.run(run_manifest(m, FakeAgent(), scripted_sim_client(), tmp_path))
-    out = asyncio.run(judge_run(_judge(True), "g-full", runs_dir=tmp_path, model="fake"))
-    assert out["owners"] and (tmp_path / "g-full" / "judged" / "faithfulness_story.json").exists()
+    out = asyncio.run(judge_run(_judge(True), "g-full", runs_dir=tmp_path, model="fake"))["final"]
+    assert out["owners"] and out["sample"]["n"] == out["sample"]["pool"] and (tmp_path / "g-full" / "judged" / "faithfulness_story.json").exists()
     profiles = {p.id: p for p in load_panel()}
     units = {"g-full": run_units("g-full", profiles, runs_dir=tmp_path)}
     assert units["g-full"]["story_unsupported"]  # keyed per (user, day)
