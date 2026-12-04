@@ -272,6 +272,9 @@ class VoiceSession:
         self.debug = False
         self._debug_cost = 0.0
         self._last_applied: list[InterestChange] = []  # the last update_interests call's applied changes
+        # An offer a "yes" resolved, until the turn starts its offered call: if that turn is cancelled first
+        # (a barge-in, a second "yes", stop), the offer is open again rather than lost.
+        self._accepted_offer: Offer | None = None
 
     @property
     def awaiting_reply(self) -> str | None:
@@ -316,7 +319,10 @@ class VoiceSession:
     def _arm_idle(self) -> None:
         if self._idle_task:
             self._idle_task.cancel()
-        if self.cfg.idle_end_s > 0:
+            self._idle_task = None
+        # Stopped (pause control, headphones, a sheet open): the listener resumes when they want; a paused
+        # session never ends as idle (it used to stay PLAYING_BRIEF on the server, with no idle timer).
+        if self.cfg.idle_end_s > 0 and not self.dialogue.stopped:
             self._idle_task = asyncio.create_task(self._idle_timer())
 
     async def _idle_timer(self) -> None:
@@ -550,6 +556,10 @@ class VoiceSession:
                 except (asyncio.CancelledError, Exception):  # noqa: BLE001
                     pass
         self._turn_task = self._resume_task = None
+        if self._accepted_offer is not None:
+            # The "yes" turn ended before its offered call ran: the offer is still open.
+            self.dialogue.open_offer = self._accepted_offer
+            self._accepted_offer = None
 
     async def _start_turn(self, text: str, end_of_speech_ts: float | None, stt: str = "client") -> None:
         if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
@@ -579,6 +589,8 @@ class VoiceSession:
             note = (planner_offer_note if planned else offer_note)(decision.open_offer)
             asked = decision.open_question or ""
         self.dialogue.clear()  # whatever was open is answered (or superseded) by this utterance
+        if plan is not None and plan.calls and isinstance(decision, ReplyDecision):
+            self._accepted_offer = decision.offer
         self._turn_task = asyncio.create_task(
             self._run_turn(
                 text, end_of_speech_ts, plan=plan, note=note or (plan.note if plan else ""), asked=asked
@@ -906,7 +918,7 @@ class VoiceSession:
                 log.info("voice turn %s: speaker ended on a question, not said: %r", turn_id, held[:200])
                 await self.debug_event("drop", f"not said (a question outside the plan): {held[:200]}")
 
-        async def planned() -> None:
+        async def run_planned() -> None:
             """planner_speaker: plan (typed decision) -> code runs it -> the speaker says the answer.
 
             The planner streams its JSON with control, actions and offer before the answer plan: once those
@@ -1024,15 +1036,20 @@ class VoiceSession:
                         t.cancel()
 
         try:
+            call_model = plan.call_model
             if plan.calls:  # decided before the model: e.g. the action the listener just said yes to
-                pending_confirm = merge_confirmations(await run_calls(plan.calls, []))
+                self._accepted_offer = None  # running it: from here the offer is resolved
+                planned = await run_calls(plan.calls, [])
+                pending_confirm = merge_confirmations(planned)
                 said_before_next = n_sent
                 lead = True
+                if any(not o.ok for o in planned):
+                    call_model = True  # a failed action is never confirmed: the model says what happened
             for line in plan.say:
                 await speak(line)
-            if planner_speaker and plan.call_model:
-                await planned()
-            for round_no in range(self.cfg.max_tool_rounds if plan.call_model and not planner_speaker else 0):
+            if planner_speaker and call_model:
+                await run_planned()
+            for round_no in range(self.cfg.max_tool_rounds if call_model and not planner_speaker else 0):
                 req = ChatRequest(
                     role="voice.turn",
                     messages=messages,
@@ -1104,12 +1121,15 @@ class VoiceSession:
                     break
                 lead = True  # a tool call is a pause: the next sentence is voiced alone again
                 outcomes = await run_calls(calls, round_said)
-                if nav or offered is not None:
+                if nav:  # the brief speaks next, at once (immediate resume): nothing more is said
                     break
                 # The next round speaks after the results: it confirms what was done and answers anything
-                # else they asked. If it says nothing, the confirmations derived from the results are said.
+                # else they asked. If it says nothing (or there is no next round: an offer in the same
+                # round), the confirmations derived from the results are said.
                 pending_confirm = merge_confirmations(outcomes) or pending_confirm
                 said_before_next = n_sent
+                if offered is not None:
+                    break
             if pending_confirm and n_sent == said_before_next:
                 for line in pending_confirm:
                     await speak(line)
@@ -1252,13 +1272,14 @@ class VoiceSession:
         return self._current_sid() is not None
 
     async def _stop(self) -> None:
-        """The listener stopped: cancel what's running, keep the position, resume only when asked."""
+        """The listener stopped: cancel what's running, keep the position, resume only when asked. An open
+        offer stays open (stopping, or opening the menu, does not answer it: a later "yes" still runs it)."""
         await self._cancel_tasks()
         if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
             self.interrupted_at = dict(self.position)
             await self.store.update_session(position=self.interrupted_at)
-        self.dialogue.clear()
         self.dialogue.stopped = True
+        self._arm_idle()  # cancels the idle timer: it may already be armed when the state is unchanged
         await self.set_state("OPEN_FLOOR")
 
     async def _navigate(self, action: str, story: str | None) -> bool:

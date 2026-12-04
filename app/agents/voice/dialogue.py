@@ -469,7 +469,7 @@ def plan_reply(d: ReplyDecision) -> TurnPlan:
     if call is None:  # yes to a choice: the model asks again or picks
         return TurnPlan(note=f'You asked: "{d.offer.ask}" and the listener just said yes.')
     note = (
-        f'You offered: "{d.offer.ask}" and the listener said yes, so it has been done:'
+        f'You offered: "{d.offer.ask}" and the listener said yes, so it was run:'
         f" {d.offer.describe()}. Answer from the result."
     )
     # A search needs words from its results; an action is confirmed from its result by code.

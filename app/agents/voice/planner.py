@@ -87,6 +87,11 @@ def speaker_tail(
                 c.arguments.get("query") or c.arguments.get("story_ref") or c.arguments.get("story_id") or ""
             )
             lines.append(f"- {c.name}({arg!r}):\n{r[:RESULT_CHARS]}")
+    failed = [
+        (c, r) for c, r in ran if c.name not in ("quick_search", "get_story") and r.startswith("<tool_error>")
+    ]
+    for c, r in failed:
+        lines.append(f"FAILED, NOT DONE: {c.name}: {r[:300]} Say plainly that it couldn't be done.")
     if nothing_found:
         lines.append(
             "The search found nothing useful (or timed out): say so in one sentence, with anything the"

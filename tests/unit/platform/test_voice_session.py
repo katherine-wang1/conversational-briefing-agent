@@ -1095,3 +1095,118 @@ def test_prompt_asks_for_narrative_answers():
     ):
         assert rule in text, rule
     assert "Keep one idea per sentence" not in text
+
+
+# ---- review fixes: the dialogue state across stop, cancellation and failures ---------------------------
+
+
+def _save_offer() -> list:
+    return [
+        "It raised forty million [p:p2].",
+        tool_call("offer", action="save_for_later", ask="Want me to save this story?", story_id="st1"),
+    ]
+
+
+def _said(h: Harness) -> list[str]:
+    return [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+
+
+async def test_a_stopped_session_never_ends_as_idle():
+    # Pausing the brief (stop control, headphones, the feedback sheet) used to leave the server playing,
+    # with no idle timer. `control: stop` moves it to OPEN_FLOOR: that must not end the session after
+    # idle_end_s (cut_short, not_reached signals) while the listener is away.
+    h = Harness(ScriptedModel([]), idle_end_s=0.05)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Control(action="stop"))
+    await asyncio.sleep(0.15)
+    assert not h.s.ended and h.s.dialogue.hold_reason == "stopped"
+    await h.s.handle(Control(action="resume"))
+    assert h.s.state == "PLAYING_BRIEF" and h.of("resume_brief")[-1].segment_id == "s0"
+
+
+async def test_a_stop_after_an_answer_cancels_the_idle_timer_already_armed():
+    h = await _interrupted(ScriptedModel([_save_offer()]), idle_end_s=0.08)
+    await h.s.handle(Utterance(text="how much did they raise?"))
+    await h.settle()
+    assert h.s.state == "OPEN_FLOOR"  # the idle timer is armed here
+    await h.s.handle(Control(action="stop"))  # the state is unchanged: the timer must still go
+    await asyncio.sleep(0.2)
+    assert not h.s.ended
+
+
+async def test_stop_or_opening_the_menu_keeps_an_open_offer():
+    # The client's hold() (menu, feedback sheet, pause) sends control: stop while the offer waits.
+    h = await _interrupted(ScriptedModel([_save_offer()]))
+    await h.s.handle(Utterance(text="how much did they raise?"))
+    await h.settle()
+    await h.s.handle(Control(action="stop"))
+    assert h.s.dialogue.open_offer is not None and h.s.dialogue.hold_reason == "stopped"
+    await h.s.handle(Utterance(text="yes please"))
+    await h.settle()
+    assert h.store.saved == ["st1"] and _said(h)[-1] == "I've saved that story for later."
+
+
+async def test_go_on_with_an_offer_open_closes_it_and_resumes():
+    h = await _interrupted(ScriptedModel([_save_offer()]))
+    await h.s.handle(Utterance(text="how much did they raise?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="okay, go on"))
+    await h.settle()
+    assert h.s.dialogue.open_offer is None and h.store.saved == []
+    assert h.of("resume_brief")[-1].immediate is True and h.s.state == "PLAYING_BRIEF"
+    await h.s.handle(Interrupt(segment_id="s3", offset_ms=0))
+    await h.s.handle(Utterance(text="yes"))  # the offer is gone: a later "yes" runs nothing
+    await h.settle()
+    assert h.store.saved == []
+
+
+async def test_a_yes_cancelled_before_its_action_runs_leaves_the_offer_open():
+    h = await _interrupted(ScriptedModel([_save_offer()]))
+    await h.s.handle(Utterance(text="how much did they raise?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="yes"))
+    await h.s.handle(Interrupt(segment_id=None, offset_ms=0))  # a barge-in before the turn ran
+    await h.settle()
+    assert h.store.saved == [] and h.s.dialogue.open_offer is not None
+    await h.s.handle(Utterance(text="yes"))
+    await h.settle()
+    assert h.store.saved == ["st1"]  # once
+    assert h.s.dialogue.open_offer is None
+
+
+async def test_a_yes_whose_offered_action_fails_is_answered_by_the_model_not_silence():
+    offer = tool_call(
+        "offer",
+        action="update_interests",
+        ask="Want me to add that to your interests?",
+        changes=[{"op": "boost", "label": "batteries"}],
+    )
+    model = ScriptedModel([["Acme makes batteries [p:p1].", offer], "Sorry, I couldn't change that."])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="what does Acme make?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="sure"))
+    await h.settle()
+    assert len(model.requests) == 2
+    last = model.requests[1].messages[-1]
+    assert last.role == "tool" and "tool_error" in last.content
+    assert _said(h)[-1] == "Sorry, I couldn't change that."
+
+
+async def test_an_action_in_the_same_round_as_an_offer_is_still_confirmed():
+    ask = "Want me to look up who else invested?"
+    model = ScriptedModel(
+        [
+            [
+                tool_call("save_for_later", story_id="st1"),
+                tool_call("offer", action="quick_search", ask=ask, query="q"),
+            ]
+        ]
+    )
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="save this one"))
+    await h.settle()
+    assert h.store.saved == ["st1"]
+    assert _said(h) == ["I've saved that story for later.", ask]
+    assert h.s.dialogue.open_offer is not None
