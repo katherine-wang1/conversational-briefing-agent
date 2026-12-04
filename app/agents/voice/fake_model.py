@@ -69,6 +69,33 @@ class ScriptedModel:
         yield StreamEvent(type="done", response=resp)
 
 
+class RoleScriptedModel:
+    """A `ScriptedModel` per request role (`voice.plan`, `voice.speak`, `voice.turn`): the planner and a
+    speculative speaker run concurrently, so one shared script would depend on task order. `requests`
+    keeps every request in arrival order."""
+
+    def __init__(self, scripts: dict[str, list[Any]], *, chunk: int = 7, delay_s: float = 0.0):
+        self.models = {role: ScriptedModel(s, chunk=chunk, delay_s=delay_s) for role, s in scripts.items()}
+        self.requests: list[ChatRequest] = []
+
+    def _model(self, req: ChatRequest) -> ScriptedModel:
+        if req.role not in self.models:
+            self.models[req.role] = ScriptedModel([])
+        return self.models[req.role]
+
+    async def chat(self, req: ChatRequest) -> ChatResponse:
+        self.requests.append(req)
+        return await self._model(req).chat(req)
+
+    async def stream(self, req: ChatRequest) -> AsyncIterator[StreamEvent]:
+        self.requests.append(req)
+        async for ev in self._model(req).stream(req):
+            yield ev
+
+    def roles(self) -> list[str]:
+        return [r.role for r in self.requests]
+
+
 class CorpusEchoModel:
     """Dev-only stand-in (see module docstring)."""
 

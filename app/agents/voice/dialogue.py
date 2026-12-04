@@ -20,11 +20,12 @@ calls and the router through the listener's words; a later planner (Option B) ca
 
 from __future__ import annotations
 
+import json
 import re
 from itertools import count
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.contracts.llm import ToolCall
 from app.contracts.memory import InterestChange
@@ -220,6 +221,7 @@ NAV_ACTIONS: list[str] = list(NavAction.__args__)
 ControlAction = Literal[
     "resume_brief", "skip_story", "next_story", "previous_story", "repeat", "end_session", "stop"
 ]
+CONTROL_ACTIONS: list[str] = list(ControlAction.__args__)
 
 _FILLER = frozenset(
     (
@@ -479,3 +481,114 @@ def offer_note(offer: Offer | None) -> str:
         f'YOUR LAST TURN OFFERED SOMETHING: "{offer.ask}" ({offer.describe()}). The offer is now closed.'
         " If their reply asks for it, call that tool now; otherwise answer what they said."
     )
+
+
+# ---- the planner's decision (Option B: planner / speaker) -------------------------------------------
+#
+# In the `planner_speaker` architecture a planner model returns ONLY this decision (JSON, no speech);
+# code runs it (tools, offer, control) and a speaker model with no tools turns the decision and the
+# results into spoken sentences. Speech can then no longer carry an action, an offer or a control step.
+
+PlanTool = Literal[
+    "quick_search",
+    "get_story",
+    "bookmark_question",
+    "save_for_later",
+    "note_preference",
+    "update_interests",
+    "session_feedback",
+]
+PLAN_TOOLS: list[str] = list(PlanTool.__args__)
+MAX_PLANNED_CALLS = 4
+
+
+class PlannedCall(BaseModel):
+    """One tool the planner wants run, with its arguments (the voice tool specs' arguments)."""
+
+    tool: PlanTool
+    args: dict[str, Any] = {}
+
+
+class ControlPlan(BaseModel):
+    """The utterance asks to control the brief (said inside a longer remark the router didn't catch)."""
+
+    action: ControlAction
+    story_id: str | None = None
+
+
+class AnswerPlan(BaseModel):
+    """What the speaker says: about which story, the gist, which passages carry it, how long."""
+
+    story_id: str | None = None
+    say: str = ""  # the gist of the answer, in a few words (the speaker words it)
+    cite: list[str] = []  # passage / note ids the answer rests on
+    length: Literal["short", "full"] = "short"
+
+
+class PlannerDecision(BaseModel):
+    """A turn's decision, as data. Field order is the planner's output order: control and actions first."""
+
+    intent: str = "question"  # for the log: question | action | feedback | control | offer | chat
+    control: ControlPlan | None = None
+    actions: list[PlannedCall] = []
+    offer: dict[str, Any] | None = None  # validated with `offer_from_args` (the offer tool's arguments)
+    answer: AnswerPlan | None = None
+
+    @property
+    def answer_only(self) -> bool:
+        """Nothing to run, no offer, no control: only words (a speculative speaker's words can be used)."""
+        return self.control is None and not self.actions and not self.offer and self.answer is not None
+
+    def tool_calls(self) -> list[ToolCall]:
+        return [
+            ToolCall(id=f"plan_{next(_plan_ids)}", name=c.tool, arguments=dict(c.args))
+            for c in self.actions[:MAX_PLANNED_CALLS]
+        ]
+
+    def describe(self) -> str:
+        parts = [f"intent={self.intent}"]
+        if self.control:
+            parts.append(f"control={self.control.action}")
+        if self.actions:
+            parts.append("actions=" + ", ".join(c.tool for c in self.actions))
+        if self.offer:
+            parts.append(f"offer={self.offer.get('action')}")
+        if self.answer:
+            story = f", {self.answer.story_id}" if self.answer.story_id else ""
+            parts.append(f"answer({self.answer.length}{story})")
+        return " ".join(parts)
+
+
+def parse_plan(text: str) -> tuple[PlannerDecision | None, str | None]:
+    """The planner's JSON -> (decision, None) or (None, why it was rejected). Lenient about code fences,
+    unknown keys and unknown tools (dropped); strict about types."""
+    from app.llm.structured import extract_json_text
+
+    try:
+        raw = json.loads(extract_json_text(text))
+    except ValueError as e:
+        return None, f"not JSON: {e}"
+    if not isinstance(raw, dict):
+        return None, "not a JSON object"
+    raw = {k: v for k, v in raw.items() if k in PlannerDecision.model_fields}
+    acts = raw.get("actions") or []
+    if not isinstance(acts, list):
+        return None, "actions must be a list"
+    raw["actions"] = [
+        {"tool": a["tool"], "args": a.get("args") if isinstance(a.get("args"), dict) else {}}
+        for a in acts
+        if isinstance(a, dict) and a.get("tool") in PLAN_TOOLS
+    ]
+    ctl = raw.get("control")
+    if ctl is not None and not (isinstance(ctl, dict) and ctl.get("action") in CONTROL_ACTIONS):
+        raw["control"] = None
+    if isinstance(raw.get("answer"), dict):
+        raw["answer"] = {k: v for k, v in raw["answer"].items() if k in AnswerPlan.model_fields}
+    elif raw.get("answer") is not None:
+        raw["answer"] = None
+    if raw.get("offer") is not None and not isinstance(raw.get("offer"), dict):
+        raw["offer"] = None
+    try:
+        return PlannerDecision.model_validate(raw), None
+    except ValidationError as e:
+        return None, f"invalid decision: {str(e)[:300]}"

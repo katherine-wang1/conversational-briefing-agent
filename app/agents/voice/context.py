@@ -22,7 +22,8 @@ from app.contracts.notes import StoredStory, StoryNote, UserStorySet
 from app.speech.sentence_splitter import strip_citations
 from app.tools.untrusted import wrap_untrusted
 
-PROMPT_PATH = Path(__file__).parent / "prompts" / "voice.turn.md"
+PROMPTS = Path(__file__).parent / "prompts"
+PROMPT_PATH = PROMPTS / "voice.turn.md"
 PASSAGE_CHARS = 700
 STORED_LINE_CHARS = 140
 TRANSCRIPT_TURNS = 12
@@ -31,7 +32,13 @@ TRANSCRIPT_TURNS = 12
 @lru_cache
 def voice_prompt() -> tuple[str, str]:
     """(prompt text, version) from the front-matter file."""
-    raw = PROMPT_PATH.read_text()
+    return load_prompt(PROMPT_PATH.name)
+
+
+@lru_cache
+def load_prompt(name: str) -> tuple[str, str]:
+    """(prompt text, version) of a versioned prompt file under prompts/ (front matter `version:`)."""
+    raw = (PROMPTS / name).read_text()
     version = "0"
     if raw.startswith("---"):
         _, fm, body = raw.split("---", 2)
@@ -160,9 +167,15 @@ def render_corpus(packs: list[SourcePack]) -> str:
 
 
 def prefix_messages(
-    brief: BriefScript | None, packs: list[SourcePack], story_set: UserStorySet | None = None
+    brief: BriefScript | None,
+    packs: list[SourcePack],
+    story_set: UserStorySet | None = None,
+    prompt: str | None = None,
 ) -> list[Message]:
-    prompt, _ = voice_prompt()
+    """System prompt + the cached context (brief, stored set, corpus). `prompt`: another role's system
+    prompt over the same context (the planner and the speaker of the planner_speaker architecture)."""
+    if prompt is None:
+        prompt, _ = voice_prompt()
     parts = [render_brief(brief), render_stored(story_set), render_corpus(packs)]
     return [
         Message(role="system", content=prompt),
@@ -221,7 +234,11 @@ def turn_messages(
     interests: str = "",
     asked: str = "",
     note: str = "",
+    reminder: str | None = None,
+    tail: str = "",
 ) -> list[Message]:
+    """`reminder` replaces the spoken-words reminder (the planner answers in JSON); `tail` is added after
+    the utterance (the speaker's plan and results)."""
     msgs = list(prefix)
     for role, text in history[-TRANSCRIPT_TURNS:]:
         msgs.append(Message(role="user" if role == "user" else "assistant", content=text))
@@ -234,7 +251,8 @@ def turn_messages(
         )
     if note:
         extra += f"\n{note}"
-    msgs.append(Message(role="user", content=f"{position}{extra}\n\nListener: {utterance}{SPOKEN_REMINDER}"))
+    end = SPOKEN_REMINDER if reminder is None else reminder
+    msgs.append(Message(role="user", content=f"{position}{extra}\n\nListener: {utterance}{tail}{end}"))
     return msgs
 
 

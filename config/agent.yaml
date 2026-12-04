@@ -62,6 +62,11 @@ voice:
   max_utterance_s: 30
   auto_resume_delay_s: 1.5
   idle_end_s: 90
+  # single = one streamed model call answers, acts and speaks (Option A). planner_speaker = a planner returns
+  # a typed decision, code runs it, a speaker with no tools says the answer (Option B,
+  # docs/design/planner-speaker.md). Env VOICE_ARCHITECTURE overrides.
+  architecture: single
+  planner_speculate: true   # planner_speaker: start the speaker alongside the planner; kept only for answer-only plans
 schedule:
   cos_lead_min: 60
 # Bounded concurrency (asyncio). Performance only: results are merged in input order. 1 = sequential.

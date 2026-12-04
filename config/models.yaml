@@ -18,6 +18,8 @@ roles:
   cos.write_story: {provider: openrouter, model: "anthropic/claude-sonnet-5.5", params: {reasoning: {effort: low}}}   # per-story repair and reserve stories (ARCH-1); same model as the writer
   cos.claim_check: {provider: openrouter, model: TBD}
   voice.turn: {provider: openrouter, model: TBD}
+  voice.plan: {provider: openrouter, model: "anthropic/claude-haiku-5.5", params: {reasoning: {effort: none}}}   # planner_speaker architecture: the fast decision model (docs/design/planner-speaker.md)
+  voice.speak: {provider: openrouter, model: TBD}   # planner_speaker: the speaker (no tools); same model as voice.turn
   memory.reflect: {provider: openrouter, model: TBD}
   memory.onboarding_extract: {provider: openrouter, model: TBD}
   memory.interest_edit: {provider: openrouter, model: TBD}   # interests by talking (POST /api/memory/interests/propose)
