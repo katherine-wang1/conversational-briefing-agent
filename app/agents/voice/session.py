@@ -69,6 +69,7 @@ from app.agents.voice.dialogue import (
     offer_from_args,
     offer_note,
     parse_plan,
+    plan_head,
     plan_reply,
     route,
 )
@@ -146,6 +147,9 @@ class VoiceConfig:
     max_quick_searches: int = 2
     max_tool_rounds: int = 3
     turn_input_tokens: int = 100_000
+    # planner_speaker: three calls over the same ~30k-token context (planner, speculative speaker,
+    # speaker), most of it cached reads; the per-turn cap is raised so the third is not refused.
+    turn_input_tokens_planner_speaker: int = 200_000
     filler: str = "Let me check."
     # Answer audio after the first sentence: one TTS call per group of up to this many sentences or
     # about this many words (per-sentence TTS resets the intonation every sentence).
@@ -179,6 +183,7 @@ class VoiceConfig:
             "quick_search_timeout_s": b.get("quick_search_timeout_s", 3),
             "max_quick_searches": b.get("quick_searches", 2),
             "turn_input_tokens": b.get("input_tokens", 100_000),
+            "turn_input_tokens_planner_speaker": b.get("input_tokens_planner_speaker", 200_000),
         }
         kw.update(overrides)
         return cls(**kw)
@@ -780,17 +785,17 @@ class VoiceSession:
             asked=asked,
             note=note,
         )
-        budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
+        planner_speaker = self.cfg.architecture == "planner_speaker"
+        cap = self.cfg.turn_input_tokens_planner_speaker if planner_speaker else self.cfg.turn_input_tokens
+        budget = TokenBudget(input_tokens=cap, searches=self.cfg.max_quick_searches)
         searches = 0
         filler_said = False
         pending_confirm: list[str] = []  # confirmations of this turn's actions, said if the model doesn't
         said_before_next = 0
         offered: Offer | None = None  # an offer the model made this turn (opened once its question is said)
-        ran: list[
-            tuple[ToolCall, str]
-        ] = []  # every tool run this turn with its result (the speaker's RESULTS)
+        # every tool run this turn with its result (the planner_speaker speaker's RESULTS)
+        ran: list[tuple[ToolCall, str]] = []
         search_hits: list[int] = []  # hits per quick_search run this turn
-        planner_speaker = self.cfg.architecture == "planner_speaker"
 
         async def run_calls(calls: list[ToolCall], said: list[str]) -> list[ActionOutcome]:
             """Run the tool calls of one round (or of the turn plan), in order, and add them and their
@@ -902,9 +907,14 @@ class VoiceSession:
                 await self.debug_event("drop", f"not said (a question outside the plan): {held[:200]}")
 
         async def planned() -> None:
-            """planner_speaker: plan (typed decision) -> code runs it -> the speaker says the answer."""
+            """planner_speaker: plan (typed decision) -> code runs it -> the speaker says the answer.
+
+            The planner streams its JSON with control, actions and offer before the answer plan: once those
+            are in (the plan's head), code acts on them without waiting for the answer plan. A speculative
+            speaker started with the planner is kept when the head has nothing to do (an answer-only turn)."""
             nonlocal offered, lead
             spec: tuple[asyncio.Task[None], asyncio.Queue[tuple[str, Any]]] | None = None
+            plan_task: asyncio.Task[PlannerDecision | None] | None = None
             try:
                 if plan.calls:  # a yes resolved in code: the offered action has run; speak from its result
                     decision = PlannerDecision(intent="accepted", answer=AnswerPlan())
@@ -913,48 +923,71 @@ class VoiceSession:
                         spec = self._speaker(
                             b_messages(self._speak_prefix, tail=speculative_tail()), budget, turn_id
                         )
-                        await asyncio.sleep(0)  # let its request go out first
                     p0 = time.time()
-                    parsed = await self._plan(
-                        b_messages(self._plan_prefix, reminder=PLAN_REMINDER), budget, turn_id
+                    head_ready: asyncio.Future[PlannerDecision] = asyncio.get_running_loop().create_future()
+                    plan_task = asyncio.create_task(
+                        self._plan(
+                            b_messages(self._plan_prefix, reminder=PLAN_REMINDER), budget, turn_id, head_ready
+                        )
                     )
-                    timings["plan_ms"] = int((time.time() - p0) * 1000)
-                    decision = parsed or PlannerDecision(intent="unparsed", answer=AnswerPlan())
-                    await self.debug_event("info", f"plan: {decision.describe()}"[:300], turn_id=turn_id)
-                    if spec is not None and not decision.answer_only:
+                    await asyncio.wait({plan_task, head_ready}, return_when=asyncio.FIRST_COMPLETED)
+                    if head_ready.done():
+                        head = head_ready.result()
+                    else:
+                        head = plan_task.result() or PlannerDecision(intent="unparsed", answer=AnswerPlan())
+                    timings["plan_head_ms"] = int((time.time() - p0) * 1000)
+                    await self.debug_event("info", f"plan: {head.describe()}"[:300], turn_id=turn_id)
+                    if spec is not None and head.acts:
                         spec[0].cancel()
                         spec = None
                     timings["speculative"] = spec is not None
-                    if decision.control is not None:
-                        c = decision.control
+                    if spec is not None:
+                        # answer-only: the speaker is already talking; the rest of the plan is only logged
+                        await say_from_speaker(spec[1])
+                        return
+                    if head.control is not None:
+                        c = head.control
                         if c.action == "stop":
                             self.dialogue.stopped = True
                         else:
                             nav.append((c.action, self._valid_story(c.story_id)))
                         return  # the brief speaks (or waits); nothing is said
-                    calls = decision.tool_calls()
+                    calls = head.tool_calls()
                     if calls:
                         lead = True
                         outcomes = await run_calls(calls, [])
-                        # a stored story with no note and no search planned: search for it (the planner
-                        # can't see get_story's answer before it decides)
-                        if decision.answer is not None and "quick_search" not in [c.name for c in calls]:
-                            bare = [c for c, r in ran if c.name == "get_story" and NO_NOTE in r]
-                            if bare:
-                                ref = str(bare[0].arguments.get("story_ref") or "")
-                                head = self._stored[ref].headline if ref in self._stored else text
-                                q = ToolCall(
-                                    id=f"{turn_id}-gs", name="quick_search", arguments={"query": head}
-                                )
-                                await run_calls([q], [])
                         for line in merge_confirmations(outcomes):
                             await speak(line)
-                    if decision.offer:
-                        offer, err = offer_from_args(decision.offer, self._valid_story)
+                    if head.offer:
+                        offer, err = offer_from_args(head.offer, self._valid_story)
                         if offer is None:
                             await self.debug_event("error", f"planner offer rejected: {err}"[:300])
                         else:
                             offered = offer.model_copy(update={"turn_id": turn_id})
+                    full = await plan_task
+                    timings["plan_ms"] = int((time.time() - p0) * 1000)
+                    decision = head.model_copy(
+                        update={"answer": full.answer if full else (head.answer or AnswerPlan())}
+                    )
+                    if (
+                        decision.answer is not None
+                        and calls
+                        and "quick_search" not in [c.name for c in calls]
+                    ):
+                        # a stored story with no note and no search planned: search for it (the planner
+                        # can't see get_story's answer before it decides)
+                        bare = [c for c, r in ran if c.name == "get_story" and NO_NOTE in r]
+                        if bare:
+                            ref = str(bare[0].arguments.get("story_ref") or "")
+                            query = self._stored[ref].headline if ref in self._stored else text
+                            await run_calls(
+                                [
+                                    ToolCall(
+                                        id=f"{turn_id}-gs", name="quick_search", arguments={"query": query}
+                                    )
+                                ],
+                                [],
+                            )
                 if decision.answer is None:
                     return
                 empty = bool(search_hits) and not any(search_hits)
@@ -966,20 +999,20 @@ class VoiceSession:
                         args={"question": text[:500]},
                         turn_id=turn_id,
                     )
-                if spec is None:
-                    lead = True
-                    tail = speaker_tail(
-                        decision,
-                        ran,
-                        said=list(spoken),
-                        ask_after=offered.ask if offered else None,
-                        nothing_found=empty,
-                    )
-                    spec = self._speaker(b_messages(self._speak_prefix, tail=tail), budget, turn_id)
+                lead = True
+                tail = speaker_tail(
+                    decision,
+                    ran,
+                    said=list(spoken),
+                    ask_after=offered.ask if offered else None,
+                    nothing_found=empty,
+                )
+                spec = self._speaker(b_messages(self._speak_prefix, tail=tail), budget, turn_id)
                 await say_from_speaker(spec[1])
             finally:
-                if spec is not None and not spec[0].done():
-                    spec[0].cancel()
+                for t in (spec[0] if spec else None, plan_task):
+                    if t is not None and not t.done():
+                        t.cancel()
 
         try:
             if plan.calls:  # decided before the model: e.g. the action the listener just said yes to
@@ -1341,9 +1374,15 @@ class VoiceSession:
         return TraceCtx(run_id=self.run_id, user_id=self.user_id, role=role, step=turn_id)
 
     async def _plan(
-        self, messages: list[Message], budget: TokenBudget, turn_id: str
+        self,
+        messages: list[Message],
+        budget: TokenBudget,
+        turn_id: str,
+        head: asyncio.Future[PlannerDecision] | None = None,
     ) -> PlannerDecision | None:
-        """The planner's decision for this turn (None when its output can't be read: the caller answers)."""
+        """The planner's decision for this turn (None when its output can't be read: the caller answers).
+        `head` gets the decision without its answer plan as soon as control, actions and offer have
+        streamed (`plan_head`)."""
         req = ChatRequest(
             role="voice.plan",
             messages=messages,
@@ -1359,12 +1398,17 @@ class VoiceSession:
             if ev.type == "text_delta" and ev.text:
                 first_ms = first_ms if first_ms is not None else int((time.time() - t0) * 1000)
                 text += ev.text
+                if head is not None and not head.done():
+                    h = plan_head(text)
+                    if h is not None:
+                        head.set_result(h)
             elif ev.type == "done" and ev.response:
                 text = text or ev.response.content
                 await self._debug_model(ev.response, 0, first_ms, role="voice.plan")
             elif ev.type == "error":
                 raise RuntimeError(ev.error or "planner error")
         decision, err = parse_plan(text)
+        await self.debug_event("info", f"planner output: {text}"[:500], turn_id=turn_id)
         if decision is None:
             log.warning("voice turn %s: planner output unusable (%s): %r", turn_id, err, text[:300])
             await self.debug_event("error", f"planner output unusable ({err}); answering"[:300])

@@ -196,7 +196,7 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
     }
     assert h.resumes() == [] and h.s.state == "OPEN_FLOOR"  # held on the offer
     assert (
-        'AFTER YOU, THE SESSION ASKS: "Want me to look that up?"'
+        'AFTER YOU, THE SESSION SAYS: "Want me to look that up?"'
         in h.reqs("voice.speak")[1].messages[-1].content
     )
     n_plan = len(h.reqs("voice.plan"))
@@ -331,8 +331,24 @@ def test_parse_plan_is_lenient_about_format_and_strict_about_types():
         ("Gridline led it [p:p2].", None),
         ("I can't say yet whether it will close.", None),
         ("I can't find anything newer on that.", None),
+        ("On the Cognition round: I can look up what people are saying.", "offer in words"),
+        ("What I can find is one report.", None),
         ("Regulators could look again at the deal.", None),
     ],
 )
 def test_speaker_violation(sentence: str, why: str | None):
     assert speaker_violation(sentence) == why
+
+
+def test_plan_head_is_known_before_the_answer_plan_streams():
+    from app.agents.voice.dialogue import plan_head
+
+    full = plan(actions=[{"tool": "quick_search", "args": {"query": "x"}}], answer=ANSWER)
+    cut = full.index('"answer"')
+    assert plan_head(full[: cut - 3]) is None  # the answer key has not begun
+    h = plan_head(full[: cut + 12])
+    assert h is not None and h.acts and [a.tool for a in h.actions] == ["quick_search"] and h.answer is None
+    quiet = plan_head(plan(answer=ANSWER)[:-20])
+    assert quiet is not None and not quiet.acts
+    # the answer streamed before the offer: no head (an offer could still come)
+    assert plan_head('{"intent": "q", "answer": {"say": "x"}, "control": null') is None

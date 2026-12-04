@@ -95,7 +95,10 @@ def speaker_tail(
     if said:
         lines.append("ALREADY SAID BY THE SESSION (don't repeat it): " + " ".join(f'"{s}"' for s in said))
     if ask_after:
-        lines.append(f'AFTER YOU, THE SESSION ASKS: "{ask_after}" (don\'t ask it, or anything else).')
+        lines.append(
+            f"AFTER YOU, THE SESSION SAYS: \"{ask_after}\" Don't say it or anything like it: don't mention"
+            " looking anything up, searching, saving or what you could do. Just answer what you can now."
+        )
     return "\n".join(lines)
 
 
@@ -119,6 +122,12 @@ _OFFERISH = re.compile(
     r".{0,80}\b(?:look|search|check|dig|find|bookmark|save|add|keep|follow|pull)\b",
     re.IGNORECASE,
 )
+# anywhere in the sentence: the speaker announcing it would act ("…: I can look up what people say")
+_WILL_ACT = re.compile(
+    r"\bi\s*(?:\s(?:could|can)|'ll|\swill)\s+(?:also\s+|then\s+)?"
+    r"(?:look|search|check|dig|bookmark|save|add|pull|run a search|keep (?:you|an eye))\b",
+    re.IGNORECASE,
+)
 
 
 def speaker_violation(sentence: str) -> str | None:
@@ -126,7 +135,7 @@ def speaker_violation(sentence: str) -> str | None:
     clean, _ = strip_citations(sentence)
     if _TOOLISH.search(clean) or "[" in clean:
         return "tool text"
-    if _OFFERISH.search(clean.strip()):
+    if _OFFERISH.search(clean.strip()) or _WILL_ACT.search(clean):
         return "offer in words"
     return None
 

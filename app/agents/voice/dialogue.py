@@ -535,6 +535,11 @@ class PlannerDecision(BaseModel):
     answer: AnswerPlan | None = None
 
     @property
+    def acts(self) -> bool:
+        """Something for code to do: control, an action or an offer."""
+        return self.control is not None or bool(self.actions) or bool(self.offer)
+
+    @property
     def answer_only(self) -> bool:
         """Nothing to run, no offer, no control: only words (a speculative speaker's words can be used)."""
         return self.control is None and not self.actions and not self.offer and self.answer is not None
@@ -592,3 +597,16 @@ def parse_plan(text: str) -> tuple[PlannerDecision | None, str | None]:
         return PlannerDecision.model_validate(raw), None
     except ValidationError as e:
         return None, f"invalid decision: {str(e)[:300]}"
+
+
+def plan_head(text: str) -> PlannerDecision | None:
+    """The decision without its answer plan, from the planner's streamed JSON so far: available once
+    control, actions and offer have all streamed and the "answer" key has begun (they come first)."""
+    i = text.find('"answer"')
+    if i < 0:
+        return None
+    head = text[:i]
+    if not all(f'"{k}"' in head for k in ("control", "actions", "offer")):
+        return None
+    d, _ = parse_plan(head.rstrip().rstrip(",") + "}")
+    return d
