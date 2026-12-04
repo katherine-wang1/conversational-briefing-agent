@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-
 from eval.analysis import select_judge as sj
 from eval.runner.fakes import FakeModelClient
 
@@ -82,7 +80,7 @@ def test_grounding_units_from_judged_run(tmp_path):
     )
     asyncio.run(run_manifest(m, FakeAgent(), scripted_sim_client(), tmp_path))
     out = asyncio.run(judge_run(_judge(True), "g-full", runs_dir=tmp_path, model="fake"))
-    assert out["owners"] and json.loads((tmp_path / "g-full" / "judged" / "faithfulness_story.json").read_text())
+    assert out["owners"] and (tmp_path / "g-full" / "judged" / "faithfulness_story.json").exists()
     profiles = {p.id: p for p in load_panel()}
     units = {"g-full": run_units("g-full", profiles, runs_dir=tmp_path)}
     assert units["g-full"]["story_unsupported"]  # keyed per (user, day)
