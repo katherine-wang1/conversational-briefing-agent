@@ -694,13 +694,164 @@ def test_resume_and_reply_matchers():
         assert not is_bare_reply(t), t
 
 
-async def test_a_question_followed_by_one_more_sentence_still_holds_the_brief():
-    model = ScriptedModel(["Which one would you like? You offered both, so I want to pick the right one."])
+async def test_a_question_followed_by_more_sentences_holds_the_brief_through_the_offer_state():
+    """Live 2026-12-01: "Which one would you like? You offered both, and…" asks, then explains. The hold
+    comes from the open offer (a choice), not from where the question mark is (Option A item 3)."""
+    model = ScriptedModel(
+        [
+            [
+                "You offered both, so I want to pick the right one. It matters for the search.",
+                tool_call("offer", action="choose", ask="Which one would you like?"),
+            ]
+        ]
+    )
     h = await _interrupted(model)
     await h.s.handle(Utterance(text="sure"))
     await h.settle()
     assert h.of("resume_brief") == [] and h.s.awaiting_reply == "Which one would you like?"
     assert h.of("state")[-1].awaiting_reply is True
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said[-1] == "Which one would you like?"
+
+
+async def test_without_an_offer_only_a_final_question_holds_and_a_rhetorical_one_does_not():
+    # fallback (no offer tool used): the last sentence asks → hold
+    h = await _interrupted(ScriptedModel(["Gridline led it [p:p2]. Want the other investors?"]))
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    assert h.s.dialogue.hold_reason == "question" and h.of("resume_brief") == []
+    # a rhetorical question inside a closed answer → resume (it used to hold the brief: section D2)
+    h = await _interrupted(
+        ScriptedModel(["Why does it matter? Because the round doubles its runway [p:p2]."])
+    )
+    await h.s.handle(Utterance(text="why does it matter?"))
+    await h.settle()
+    assert h.s.dialogue.hold_reason is None and h.of("resume_brief")[-1].segment_id == "s2"
+
+
+# ---- Option A item 3: the open offer is state; yes / no are resolved in code ---------------------------
+
+
+def _search_offer(ask: str = "I can look up the other investors if you'd like.") -> list:
+    return [
+        "Gridline led it [p:p2].",
+        tool_call("offer", action="quick_search", ask=ask, query="Acme Voltaic round other investors"),
+    ]
+
+
+class _Search:
+    name = "search"
+
+    def __init__(self):
+        self.queries: list[str] = []
+
+    async def __call__(self, ctx, **kw):  # noqa: ANN001,ANN003
+        from app.tools.untrusted import CoreToolResult
+
+        self.queries.append(kw["query"])
+        return CoreToolResult(tool="search", ok=False, error="offline")
+
+
+async def test_an_offer_phrased_as_a_statement_holds_the_brief():
+    h = await _interrupted(ScriptedModel([_search_offer()]))
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    assert h.s.dialogue.hold_reason == "offer"
+    assert h.s.dialogue.open_offer.args == {"query": "Acme Voltaic round other investors"}
+    assert h.of("resume_brief") == [] and h.of("state")[-1].awaiting_reply is True
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said == ["Gridline led it.", "I can look up the other investors if you'd like."]
+
+
+async def test_yes_runs_exactly_the_offered_search_before_any_model_call():
+    search = _Search()
+    model = ScriptedModel([_search_offer(), "Nothing more turned up on the other investors."])
+    h = await _interrupted(model, tools={"search": search})
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Sure."))
+    await h.settle()
+    assert search.queries == ["Acme Voltaic round other investors"]  # the offered query, not a new one
+    assert len(model.requests) == 2  # the offer, then one call to speak from the search result
+    msgs = model.requests[1].messages
+    assert msgs[-2].role == "assistant" and msgs[-2].tool_calls[0].name == "quick_search"
+    assert msgs[-1].role == "tool"
+    assert "You offered:" in msgs[-3].content and "Listener: Sure." in msgs[-3].content
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said[-2:] == ["Let me check.", "Nothing more turned up on the other investors."]
+    assert h.s.dialogue.open_offer is None and h.of("resume_brief")[-1].segment_id == "s2"
+
+
+async def test_no_closes_the_offer_without_a_model_call_and_the_brief_goes_on():
+    model = ScriptedModel([_search_offer()])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="No thanks."))
+    await h.settle()
+    assert len(model.requests) == 1
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said[-1] == "No problem."
+    assert h.s.dialogue.hold_reason is None
+    assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.state == "PLAYING_BRIEF"
+
+
+async def test_yes_to_an_offered_action_runs_it_and_confirms_from_the_result():
+    model = ScriptedModel(
+        [
+            [
+                "It raised forty million [p:p2].",
+                tool_call(
+                    "offer", action="save_for_later", ask="Want me to save this story?", story_id="st1"
+                ),
+            ]
+        ]
+    )
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="how much did they raise?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="yes please"))
+    await h.settle()
+    assert len(model.requests) == 1 and h.store.saved == ["st1"]
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said[-1] == "I've saved that story for later."
+    assert h.of("resume_brief")[-1].segment_id == "s2"
+
+
+async def test_an_invalid_offer_opens_nothing():
+    model = ScriptedModel(
+        [["Gridline led it [p:p2].", tool_call("offer", action="save_for_later", ask="Save?")]]
+    )
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    assert h.s.dialogue.open_offer is None
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert "Save?" not in said
+
+
+async def test_a_longer_reply_to_an_offer_goes_to_the_model_with_the_offer_and_closes_it():
+    model = ScriptedModel([_search_offer(), "Sure, here's the background on Gridline."])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="actually tell me about Gridline instead"))
+    await h.settle()
+    last = model.requests[1].messages[-1].content
+    assert "YOUR LAST TURN OFFERED SOMETHING" in last and "quick_search" in last
+    assert h.s.dialogue.open_offer is None
+
+
+async def test_the_question_said_in_text_before_the_offer_is_not_said_twice():
+    ask = "Want me to look up the other investors?"
+    model = ScriptedModel(
+        [["Gridline led it [p:p2]. " + ask, tool_call("offer", action="quick_search", ask=ask, query="x")]]
+    )
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said == ["Gridline led it.", ask]
 
 
 # ---- answer audio: the first sentence alone, then a few sentences per TTS call (narrative voice) ----------

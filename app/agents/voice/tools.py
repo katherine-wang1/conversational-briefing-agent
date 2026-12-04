@@ -5,6 +5,7 @@ weights, or browse."""
 
 from __future__ import annotations
 
+from app.agents.voice.dialogue import OFFER_ACTIONS
 from app.config import loader
 from app.contracts.tools import ToolSpec
 
@@ -150,6 +151,38 @@ VOICE_TOOLS: list[ToolSpec] = [
             "type": "object",
             "properties": {"action": {"type": "string", "enum": NAV_ACTIONS}, "story_id": _story},
             "required": ["action"],
+        },
+    ),
+    ToolSpec(
+        name="offer",
+        description=(
+            "Offer to do something for the listener, or ask them to choose, and wait for their answer."
+            ' Use it every time you would ask "Want me to search for that?", "Shall I bookmark it?",'
+            ' "Should I save it?", "Want me to add that to your interests?" or "Which one, X or Y?". The'
+            " brief stays paused until they reply. `ask` is spoken for you, word for word: don't also say"
+            " it. If they say yes, exactly the action you describe here runs (a search with your query, a"
+            " bookmark of your question, ...); if they say no, the brief goes on. Call it last in your turn."
+        ),
+        parameters={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": OFFER_ACTIONS},
+                "ask": {
+                    "type": "string",
+                    "description": 'the short question to ask, e.g. "Want me to look that up?"',
+                },
+                "query": {
+                    "type": "string",
+                    "description": "quick_search: the query; bookmark_question: the question to research",
+                },
+                "story_id": _story,
+                "changes": {
+                    "type": "array",
+                    "description": "update_interests: the changes yes would apply ({op, label, ...})",
+                    "items": {"type": "object"},
+                },
+            },
+            "required": ["action", "ask"],
         },
     ),
 ]

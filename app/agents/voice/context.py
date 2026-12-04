@@ -273,6 +273,7 @@ def turn_messages(
     open_questions: str = "",
     interests: str = "",
     asked: str = "",
+    note: str = "",
 ) -> list[Message]:
     msgs = list(prefix)
     for role, text in history[-TRANSCRIPT_TURNS:]:
@@ -284,6 +285,8 @@ def turn_messages(
             f'\nYOUR LAST TURN ENDED WITH A QUESTION TO THE LISTENER: "{asked}" The brief is paused. A short '
             '"yes", "sure", "no" or "go ahead" answers that question; act on it, not on the brief.'
         )
+    if note:
+        extra += f"\n{note}"
     msgs.append(Message(role="user", content=f"{position}{extra}\n\nListener: {utterance}{SPOKEN_REMINDER}"))
     return msgs
 
