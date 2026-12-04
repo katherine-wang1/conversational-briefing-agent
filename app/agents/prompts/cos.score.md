@@ -1,6 +1,6 @@
 ---
 role: cos.score
-version: 1
+version: 2
 step: 'C4'
 output: 'ScoreBatch {scores: [CandidateScores]}'
 ---
@@ -11,8 +11,19 @@ the candidate's `story_ref` copied exactly.
 For each candidate output a `CandidateScores`:
 
 - `relevance` (0–1): how much this person would care, judged **only against their memory**. List the memory
-  interest ids that justify it in `because` (ids from the memory section only). 0.8–1: directly on a strong
-  interest or a followed entity. 0.4–0.7: on a weaker interest or clearly related. 0–0.3: no link to memory.
+  interest ids that justify it in `because` (ids from the memory section only).
+  Weights are relative to this person: their **strong interests** are the ones with the highest weights in
+  their memory, anything `pinned`, and anything with `source: explicit` (they asked for it), even when the
+  numbers are well below 1. Use the whole scale, so that a story squarely on what they asked for clearly
+  outranks one that is only near it:
+  - 0.85–1: the story is squarely about a strong interest or a followed entity (it names that topic,
+    company or kind of company, not just the wider field).
+  - 0.6–0.8: squarely about a weaker interest, or clearly part of a strong interest without being its
+    centre.
+  - 0.3–0.55: related or one step away (same industry or technology, a neighbouring topic).
+  - 0–0.25: no link to their memory, however big the news.
+  Judge relevance apart from importance: a huge story outside their interests is still low relevance, and a
+  small story exactly on one of their interests is still high.
 - `adjacency`: `core` = squarely inside an existing interest; `adjacent` = one step away (a related topic,
   company, person or method the person may not know to follow); `unrelated` = no meaningful link.
 - `novelty` (0–1): how new this is compared with the recently shown headlines. A repeat of a shown story is

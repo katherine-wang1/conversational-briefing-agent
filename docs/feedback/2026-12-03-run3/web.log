@@ -1,0 +1,37 @@
+INFO:     Started server process [21104]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52071 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52073 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52076 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52076 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52076 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s000.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52076 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52079 - "WebSocket /ws/session/se_01m8ynyvahv67n7fvpy2x1qf4y?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52076 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52077 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52094 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52077 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52090 - "GET /assets/index-DvuLEc-y.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52096 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52095 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52090 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52095 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52095 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52095 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52095 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52095 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s002.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52099 - "WebSocket /ws/session/se_01m8ypxee5fr71nvak60yecpxn?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52102 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s007.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52104 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s008.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52104 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s012.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52115 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s013.wav HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"

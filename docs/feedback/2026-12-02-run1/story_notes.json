@@ -1,0 +1,1545 @@
+{
+ "energy-82b261b85853": {
+  "beat": "energy",
+  "facts": [
+   {
+    "text": "The US House passed the Bipartisan American Affordability and Jobs Act (BAAJA) by a vote of 249-176.",
+    "source_urls": [
+     "https://latitudemedia.com/news/house-passes-baaja-permitting-bill"
+    ]
+   },
+   {
+    "text": "The bill now heads to President Trump, who is expected to sign it.",
+    "source_urls": [
+     "https://latitudemedia.com/news/house-passes-baaja-permitting-bill"
+    ]
+   },
+   {
+    "text": "Trump's office released a statement taking credit for the legislation shortly before the House vote.",
+    "source_urls": [
+     "https://latitudemedia.com/news/house-passes-baaja-permitting-bill"
+    ]
+   },
+   {
+    "text": "The bill would streamline permitting for energy and infrastructure projects by changing federal environmental regulations, and would also introduce policy mechanisms for data centers and the transmission grid.",
+    "source_urls": [
+     "https://canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy"
+    ]
+   },
+   {
+    "text": "The Senate passed the bill by a 62 to 33 vote before it went to the House.",
+    "source_urls": [
+     "https://canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy"
+    ]
+   },
+   {
+    "text": "The Sierra Club and the Natural Resources Defense Council came out against the bill, while some other climate groups supported it.",
+    "source_urls": [
+     "https://canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy"
+    ]
+   },
+   {
+    "text": "Opponents say the bill's changes to federal environmental laws would let bad actors push through fossil fuel and data center projects.",
+    "source_urls": [
+     "https://canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy"
+    ]
+   },
+   {
+    "text": "Rhodium Group analysis found the bill would lower emissions, while other modelers found it could raise them by spurring fossil fuel infrastructure.",
+    "source_urls": [
+     "https://canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy"
+    ]
+   },
+   {
+    "text": "A Rhodium analysis estimated the bill would save ratepayers about $50 to $78 a year by 2040.",
+    "source_urls": [
+     "https://latitudemedia.com/news/house-passes-baaja-permitting-bill"
+    ]
+   },
+   {
+    "text": "The bill would require the Federal Energy Regulatory Commission to rewrite its pricing rules so that data centers with loads over 20 megawatts pay grid costs.",
+    "source_urls": [
+     "https://latitudemedia.com/news/house-passes-baaja-permitting-bill"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "The Bipartisan American Affordability and Jobs Act is a federal permitting bill that changes how energy, transmission and infrastructure projects are approved. Permitting refers to the government reviews and approvals a project needs before construction, often under environmental laws. The bill was co-written by Democratic senators Martin Heinrich and Sheldon Whitehouse and Republican senators Mike Lee and Shelley Moore Capito.",
+  "sources": [
+   {
+    "url": "https://canarymedia.com/articles/clean-energy/senate-oks-permitting-bill-that-would-boost-clean-and-dirty-energy",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "canarymedia.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://heatmap.news/politics/baaja-passes-house",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "heatmap.news",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://latitudemedia.com/news/house-passes-baaja-permitting-bill",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "latitudemedia.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "BAAJA",
+   "US House",
+   "Trump",
+   "Sierra Club",
+   "Natural Resources Defense Council",
+   "Rhodium Group",
+   "Federal Energy Regulatory Commission"
+  ],
+  "headline": "US House passes bipartisan BAAJA energy permitting overhaul, sending it to Trump to sign",
+  "story_id": "energy-82b261b85853",
+  "digest_id": "energy-20261202T0600Z-75a3969c",
+  "created_at": "2026-12-02T06:02:32.761086Z",
+  "open_questions": [
+   "Whether the bill will actually reduce or increase greenhouse gas emissions remains disputed among analysts.",
+   "Whether President Trump will sign the bill is not yet confirmed in the sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The bill could speed up construction of transmission lines, renewable energy, fossil fuel plants and data centers, affecting utility customers and the energy industry. Environmental groups are divided over whether it strengthens or weakens protections."
+ },
+ "ai-9139fdd03b1c": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Nvidia CEO Jensen Huang told lawmakers he does not believe he gave sensitive or confidential information about Nvidia to Alice Huang.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+    ]
+   },
+   {
+    "text": "Huang said he did not believe Alice Huang was a Chinese intelligence asset or spy, and he never received a defensive intelligence briefing about her from the US government.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations"
+    ]
+   },
+   {
+    "text": "Huang's written statement was released ahead of a closed-door hearing with House committees on Capitol Hill on Tuesday.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+    ]
+   },
+   {
+    "text": "Huang said he believes Nvidia has not sold restricted chips to any customer it believed was diverting or would divert chips to China.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+    ]
+   },
+   {
+    "text": "Huang said Megaspeed did not divert chips to China, to the best of his knowledge.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+    ]
+   },
+   {
+    "text": "Huang acknowledged in his statement that he was unfaithful to his wife and said he made serious mistakes in his personal life.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+     "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress"
+    ]
+   },
+   {
+    "text": "Huang argued in his statement that restricting US suppliers could give Chinese companies such as Huawei a protected home market to build scale.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+     "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress"
+    ]
+   },
+   {
+    "text": "Nvidia's board reinstated Huang as CEO on November 23 after he had stepped down last month following reports of extramarital affairs.",
+    "source_urls": [
+     "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress"
+    ]
+   },
+   {
+    "text": "Nvidia shares rose about 3% in early trading on Tuesday after Huang's opening statement.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+    ]
+   },
+   {
+    "text": "Lawmakers including Democratic Representative Ro Khanna said they need to understand what Huang knew and what the board knew.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cj5y12ge4rd3o"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Nvidia is a US company that designs advanced computer chips used for artificial intelligence and data centers. Export control laws restrict which advanced chips can be sold to China and to customers who might pass them there. Megaspeed is a Singapore-based Nvidia customer, and Alice Huang, who is not related to Jensen Huang, is a former Megaspeed executive. A defensive intelligence briefing is a warning given by the government to people who may be targets of foreign spying.",
+  "sources": [
+   {
+    "url": "https://bbc.co.uk/news/articles/cj5y12ge4rd3o",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bbc.co.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theverge.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Jensen Huang",
+   "Nvidia",
+   "Alice Huang",
+   "Megaspeed",
+   "House Foreign Affairs Committee",
+   "Huawei",
+   "Marco Rubio",
+   "Ro Khanna"
+  ],
+  "headline": "Jensen Huang tells House panel in 12-hour closed-door interview that Nvidia chips were diverted to China, denies giving secrets to alleged spy Alice Huang",
+  "story_id": "ai-9139fdd03b1c",
+  "digest_id": "ai-20261202T0600Z-6f8aa585",
+  "created_at": "2026-12-02T06:01:00.810874Z",
+  "open_questions": [
+   "Whether advanced Nvidia chips were diverted to China through Megaspeed or other customers remains under congressional investigation.",
+   "Lawmakers have not yet resolved whether Huang knew more than he has stated about Alice Huang.",
+   "The sources do not say what the committees will decide after questioning Huang."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The hearing concerns whether Nvidia's advanced chips reached China despite restrictions and whether Huang's personal relationship posed a national security risk. Nvidia's shareholders and the wider AI industry are affected by the outcome, since the company is one of the world's most valuable."
+ },
+ "physical_ai-a905154496bd": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "China will require export licenses for certain advanced legged and wheel-legged robots that meet high-performance criteria, citing national security.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security"
+    ]
+   },
+   {
+    "text": "The measures take effect on December 29, according to China's commerce ministry and customs agency.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security"
+    ]
+   },
+   {
+    "text": "Finished two-legged humanoid robots appear broadly exempted from the new export controls.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security"
+    ]
+   },
+   {
+    "text": "The controls also cover specialised software and technologies used across legged robots, including navigation, motion control and AI model training.",
+    "source_urls": [
+     "https://news.rthk.hk/rthk/en/component/k2/1879911-20261201.htm"
+    ]
+   },
+   {
+    "text": "Unitree shares fell eight percent in Tuesday trade after the announcement.",
+    "source_urls": [
+     "https://news.rthk.hk/rthk/en/component/k2/1879911-20261201.htm"
+    ]
+   },
+   {
+    "text": "Unitree said overseas revenue accounted for more than 40 percent of its business.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security"
+    ]
+   },
+   {
+    "text": "China says the controlled items include robots that can be used for military applications such as reconnaissance and explosive ordnance disposal.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security"
+    ]
+   },
+   {
+    "text": "Among the covered criteria, legged robots moving at 20 km/h or faster, or weighing at least 80 kg with batteries, are subject to controls.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Export controls are government rules requiring a license before certain goods or technologies can be shipped abroad, usually for security reasons. Dual-use items are products that have both civilian and military applications. Legged robots, such as four-legged robot dogs, walk on legs rather than wheels and can handle rough terrain.",
+  "sources": [
+   {
+    "url": "https://bnnbloomberg.ca/business/technology/2026/12/01/what-to-know-as-china-tightens-export-controls-on-advanced-robots-citing-national-security",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bnnbloomberg.ca",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNYkFOYzNyRm5JQ0d3N200TktYb3RTMWlWX3RqdEV5eFhnRkpsLUtoODMydmZBbU1uTHR3QkNEREVFNjBPR2EtSXpTZDRWbzc5bmZDZlhPNDdOVUN2bjd4Z1NSM2JNMXJXdlZPenlmWlFxNW1rZXhQSHhHZkxEWDlVTFFxc0ZwXzh2TW5YYm1zbkV2WktjNGpIWEhZR3p5UksySmV2cUtNZUl3MFlTT1gwTW16YW5kbS12QzctQVE2MWpneTdpb1NzaVg2S0VPYVdfMl83OXp4YnN3UW9wd29MMTBNM20?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rTVVuMktILVVvSlo5WmFUVmVjRXEzLWtVSmFZUElseGJnZ0ZEUkJ3WV9kSW9TVWl5bEs4NHd2eE1Qb1l0ZU1zUHU1VGZabHF2LVc1MU1lZlBWN00?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.rthk.hk/rthk/en/component/k2/1879911-20261201.htm",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "news.rthk.hk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45OGI5cmM2azFVMGt1TkpWTVRuLWx3U2JQa2NkREJ5SDFncjhKQ2cwY3ZqbEctWk9zQkF1elBiaXFHWGhoQ0FjcU9LTHBzOVhhRlVZZ1RQZ3YyUms0VXRDQ3h1TWlRY180WWowMTBQVQ?oc=5"
+   }
+  ],
+  "entities": [
+   "China",
+   "Unitree",
+   "XPeng",
+   "IRON",
+   "Ministry of Commerce",
+   "Citi",
+   "UBTech Robotics"
+  ],
+  "headline": "China tightens export controls on advanced and legged robots, humanoids and training software",
+  "story_id": "physical_ai-a905154496bd",
+  "digest_id": "physical_ai-20261202T0600Z-dd3c7082",
+  "created_at": "2026-12-02T06:03:33.136262Z",
+  "open_questions": [
+   "Whether Chinese robot makers will move manufacturing overseas to avoid the restrictions, as one analyst suggested.",
+   "How the controls will affect humanoid robot makers such as UBTech, given most of its humanoids are sold in China."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The rules could limit overseas sales by Chinese robot makers such as Unitree, which earns a large share of revenue abroad. They also add to the technology rivalry between China and the United States."
+ },
+ "ai-0db774d479ca": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Amazon announced Ergo, an open-weight AI model, at AWS re:Invent 2026.",
+    "source_urls": [
+     "https://itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks"
+    ]
+   },
+   {
+    "text": "Ergo has 1.1 trillion parameters in total but uses only 55 billion of them for each token.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "Amazon says Ergo ranks first among U.S. open-weights models on all seven coding benchmarks it reports.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "Amazon says Ergo costs $1 per million input tokens and $3 per million output tokens.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "Ergo runs at over 400 output tokens per second on Amazon Bedrock, served on AWS Trainium3 chips.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "Running on Trainium3SR, Amazon says Ergo reaches 2,200 output tokens per second in a turbo mode that is in limited preview.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "Ergo is available under the Amazon Ergo Open Weight License, which AWS says is free of charge and allows running, fine-tuning and redistribution.",
+    "source_urls": [
+     "https://itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks"
+    ]
+   },
+   {
+    "text": "Amazon says Ergo outperforms every open-weights model it tested, and GPT-5.5 and Opus 4.8, on its held-out set of real Amazon tasks.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "Amazon says Ergo is faster and cheaper per task than Kimi K3.1 Pro on its AI SWE test, averaging 14.3 minutes and $1.41 per task.",
+    "source_urls": [
+     "https://aboutamazon.com/amazon-ergo"
+    ]
+   },
+   {
+    "text": "TechCrunch reports Amazon designed Ergo to offer a U.S.-made open-weight model that lets enterprises protect their prompts and data.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Ergo is a large language model, a type of AI system that generates text and code. It is open-weight, meaning its trained parameters are published so customers can download, run and modify it. Mixture-of-experts models activate only part of their network for each token, which lowers the compute needed per answer. Amazon Bedrock is AWS's cloud service for accessing AI models, and Trainium is Amazon's custom AI chip line.",
+  "sources": [
+   {
+    "url": "https://aboutamazon.com/amazon-ergo",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "aboutamazon.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "itpro.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTWQ0SWNMdGdMb2hWN1pwZGhYbFB4OXU1ZVV4TW1haXBHa1VnckhiQzhVREQ2VUNIUW9xMHhseXFXU01KeGpVeUlNbU8wY01QcG9tOXNNNnJLb0QzcDhiR0QydXFhci1aZ3BwejVsSFRkeTRyMW9pOTBJbkROTk9UUHR1VE1mNUtYTkhlemxTcUxOeHl6X2VraWowSklWRnV4VFkyQjlhY0lUcmlHdEdfNDRDeGhPaDY3QWprdnlOZHMwS3Z6VXF1bHVKdDFrdXhf?oc=5"
+   }
+  ],
+  "entities": [
+   "Amazon",
+   "AWS",
+   "Ergo",
+   "Peter DeSantis",
+   "Amazon Bedrock",
+   "Trainium3",
+   "Ron Diamant",
+   "Matt Wood"
+  ],
+  "headline": "Amazon releases Ergo, its first 1.1T-parameter open-weight MoE model, at AWS re:Invent",
+  "story_id": "ai-0db774d479ca",
+  "digest_id": "ai-20261202T0600Z-6f8aa585",
+  "created_at": "2026-12-02T06:01:00.810874Z",
+  "open_questions": [
+   "Amazon has not yet announced pricing for the Trainium3SR turbo mode, which is in limited preview.",
+   "TechCrunch reports it is unclear how easily Ergo can be run outside Amazon's own chips and systems at first.",
+   "Amazon's benchmark claims are its own and rely partly on held-out tasks that cannot be independently checked."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The release gives enterprises running AI agents a cloud-provider-backed open-weight option that Amazon says keeps prompts and data under customer control. Amazon also pitches it as a U.S. alternative to Chinese open models. Customers weighing speed and cost per task are the main audience Amazon describes."
+ },
+ "ai-00611754d9ba": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "The Information reports OpenAI is on track to burn $45 billion in cash in 2026.",
+    "source_urls": [
+     "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+    ]
+   },
+   {
+    "text": "The Information reports OpenAI is projected to burn $40 billion in cash in 2027.",
+    "source_urls": [
+     "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+    ]
+   },
+   {
+    "text": "The Information reports OpenAI's projected 2026 cash burn is roughly 80% higher than what the company projected earlier this year.",
+    "source_urls": [
+     "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+    ]
+   },
+   {
+    "text": "The Information reports OpenAI's spending accelerated sharply in the second half of 2026.",
+    "source_urls": [
+     "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+    ]
+   },
+   {
+    "text": "The Information reports the higher cash burn raises the stakes for OpenAI's current effort to bring in new capital.",
+    "source_urls": [
+     "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+    ]
+   },
+   {
+    "text": "The Information reports the spending could complicate efforts to go public near OpenAI's current private valuation of $1.25 trillion.",
+    "source_urls": [
+     "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts"
+    ]
+   },
+   {
+    "text": "According to the Financial Times, OpenAI has been struggling to wrap up a $20 billion funding round, even after lowering its target valuation and raise amount.",
+    "source_urls": [
+     "https://pymnts.com/news/investment-tracker/2026/openai-investors-grow-uneasy-about-startups-valuation"
+    ]
+   },
+   {
+    "text": "OpenAI said its annualized revenue run rate grew more than 70% in Q3, and its enterprise run rate doubled.",
+    "source_urls": [
+     "https://pymnts.com/news/investment-tracker/2026/openai-investors-grow-uneasy-about-startups-valuation"
+    ]
+   },
+   {
+    "text": "OpenAI now targets its IPO for the first half of 2027, after originally planning to list in 2026.",
+    "source_urls": [
+     "https://pymnts.com/news/investment-tracker/2026/openai-investors-grow-uneasy-about-startups-valuation"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "OpenAI is a major AI company that develops models such as ChatGPT. Cash burn is the amount of money a company spends beyond what it brings in, so it must be covered by investment or borrowing. Companies in this position often raise new funding rounds or go public to fund losses.",
+  "sources": [
+   {
+    "url": "https://pymnts.com/news/investment-tracker/2026/openai-investors-grow-uneasy-about-startups-valuation",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "pymnts.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYVNZeUlPcUdHTXBsdWFIRHdiTldtWmN0TWNuNnFRandmd2tjN255cXI4VnJXMXMxNmFjZ2o5b2YyY1NJZl83czhObUhTSDZyUTFDdVgxZ0V3X3NadVhjcVhVRUwtVWpURFRRb2ZVZW1sVC1IN3ZMa192WG9MYW0tZHR0cEFaTEFpZXJpYThxdjRVbWxaaDRBN1llRmtDMnM2cGNOSHd6S3Q5Zw?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNREhoNWZtUWFuN0d2bTBZUmFPNUNvWjFLWUJ4cjdTYVAzRUVDWjFlUHJHdVZIb2tIc3UzeGFRT1FtekM5cFRjeF9fejFJRkJvblF6aTRXQUluaExpTWtEd0xGNHRGdTZYTXdHazBkcVRxdlVzc2dTelpYanpTaWtUVlN4SENpdw?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeGpoVm5HNjVMaHRfTkhPOEhleW9SbGlzaTVjUmxNS3N3aVhleFJHek5pbmh6SlZpdnJiYmd6aVdoOGhpSjRucDhENVptV0pVRF9ScXVvUmVRdnRoeFk1N3BFeEFkMDNxZVlnMHFjSEN0WG5Lb1MyTHZleVZmazR2aDBCZWpKRG1zeS13Nmc1WjN1RVFiUmkwZXFJNFFVNnQydWxpVk5yOFNRVlByVmc2Tk5yTQ?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
+    "text": "OpenAI Expects Cash Burn to Surge to $45 Billion This Year, Above Forecasts\nOpenAI\u2019s spending accelerated sharply in the second half of 2026, putting the AI company on track to burn $45 billion in cash this year and another $40 billion next year, according to people familiar with the company\u2019s financials. This projected cash burn for 2026 is roughly 80% higher than what the company projected earlier this year, reflecting the challenge of competing against an ascendant Anthropic. The spending raises the stakes for OpenAI\u2019s current effort to bring in new capital, and could complicate efforts to go public near its current private valuation of $1.25 trillion.",
+    "error": null,
+    "match": null,
+    "title": "OpenAI Expects Cash Burn to Surge to $45 Billion This Year, Above Forecasts",
+    "outlet": "The Information",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "OpenAI",
+   "The Information",
+   "Anthropic",
+   "Financial Times"
+  ],
+  "headline": "OpenAI on track to burn $45B in cash in 2026, $40B in 2027, The Information reports",
+  "story_id": "ai-00611754d9ba",
+  "digest_id": "ai-20261202T0600Z-6f8aa585",
+  "created_at": "2026-12-02T06:01:00.810874Z",
+  "open_questions": [
+   "Whether OpenAI will close its pending funding round and at what valuation.",
+   "Whether the company will reach its IPO target in the first half of 2027.",
+   "How the projected 2026 cash burn compares with actual results."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "A forecast of $45 billion in 2026 cash burn suggests OpenAI needs substantial new capital, which could affect investors and the company's plans to go public. The story also reflects broader investor unease about AI spending and returns."
+ },
+ "ai-11b3f5ade94f": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Jensen Huang, CEO of Nvidia, testified before US lawmakers over allegations that Nvidia's advanced chips were diverted to China in violation of US law.",
+    "source_urls": [
+     "https://theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls"
+    ]
+   },
+   {
+    "text": "A company created by Alice Huang is under investigation for allegedly rerouting Nvidia's most powerful chips for use in training China's advanced AI models.",
+    "source_urls": [
+     "https://theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls"
+    ]
+   },
+   {
+    "text": "Jensen Huang said in a closed-door congressional committee that he does not believe he gave confidential or sensitive information to Alice Huang.",
+    "source_urls": [
+     "https://theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls"
+    ]
+   },
+   {
+    "text": "Megaspeed, a Nvidia client based in Singapore, has denied wrongdoing.",
+    "source_urls": [
+     "https://theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls"
+    ]
+   },
+   {
+    "text": "On 16 November, the US government released new rules banning chip exports to Indonesia, Malaysia, Singapore, Thailand or Brazil unless licensed by US authorities.",
+    "source_urls": [
+     "https://theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls"
+    ]
+   },
+   {
+    "text": "Secretary of State Marco Rubio says the possibility that Nvidia chips were diverted to China is a national security concern that should be investigated.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed"
+    ]
+   },
+   {
+    "text": "Bloomberg reports US authorities have sent subpoenas to Nvidia in recent weeks for help with ongoing criminal investigations into chip smuggling, according to people familiar with the matter.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Nvidia designs some of the world's most advanced AI chips, which are subject to US export controls imposed on China since 2022. Smuggling or rerouting these chips typically means moving them through third countries or companies so they reach Chinese buyers despite the restrictions. The Justice Department, or DOJ, is the US agency that brings criminal cases, including smuggling probes.",
+  "sources": [
+   {
+    "url": "https://theguardian.com/world/2026/dec/02/how-china-smuggles-in-banned-ai-chips-nvidia-us-export-controls",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theguardian.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOcHF4NC1zb0E2aFFBRk9EbjBuNGZVRjd2S3FaMTB4WS1uNVdNeFVBREc4Q0h0QW4xRGhXOGVvN2tKbjY5Ull4dmZaQnJ5SWlBcElERVc1NDBsMGRiQnFHUUk3aXptazJUdnhsa20yYnFQLVRIOElWYVJBUGFiR2hTNlhvTDVSQ0E5UF8tRFZvaVVWcVBfMlJxN0FHbmJjS3JZN2ZnRzdNU1VzZGJJdWFmSk9PREpaa1B0U0dSa3h6WVc4VUVyOTBR?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPV3RFZTJVVG5XVG5POXlMQWxheUxhcjFxcXM2MjZUX2dRT0Q2dVNZU0dLMWsxdEdQRWhDdFpzMGp4eTB0LWlRaVQ4YU5uMVFYWHo1a1N6WU9RTExGdUJYUEktWGdwVUM1UUJhb3RsZE91RjVTTFRubTJFQ2F1ZDVhc21VeDVob1dyYmVMNS1ucURGOFp0Y3JsNTZub1Q4TzNpeV9EaXhZUi16NExRbjVCNkpvRnJ6Ukt1VFl4NHpQSUF0OFZzR2I3N29R?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-01/rubio-says-possible-nvidia-chips-diversion-should-be-probed",
+    "text": "Secretary of State Marco Rubio says the possibility that Nvidia chips were diverted to China is a national security concern that should be investigated\nThe possibility that high-end chips from Nvidia Corp. were diverted to China is a national security concern that should be investigated ...",
+    "error": null,
+    "match": null,
+    "title": "Secretary of State Marco Rubio says the possibility that Nvidia chips were diverted to China is a national security concern that should be investigated",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes",
+    "text": "DOJ Sent Nvidia Subpoenas for Help in Chip Smuggling Probes\nUS authorities are ramping up scrutiny of potential smuggling of advanced computer chips to China, including sending subpoenas to Nvidia Corp. in recent weeks for help with ongoing criminal investigations, according to people familiar with the matter.",
+    "error": null,
+    "match": null,
+    "title": "DOJ Sent Nvidia Subpoenas for Help in Chip Smuggling Probes",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Nvidia",
+   "DOJ",
+   "Megaspeed",
+   "Marco Rubio",
+   "Alice Huang",
+   "Jensen Huang"
+  ],
+  "headline": "Probes and reporting expand on Nvidia chip smuggling: DOJ subpoenas, restricted servers at firms tied to Alice Huang, Megaspeed deals",
+  "story_id": "ai-11b3f5ade94f",
+  "digest_id": "ai-20261202T0600Z-6f8aa585",
+  "created_at": "2026-12-02T06:01:00.810874Z",
+  "open_questions": [
+   "Whether the company created by Alice Huang broke US law has not been established in the sources.",
+   "The scope and outcome of the DOJ criminal investigations are not yet known.",
+   "The exact details of the Megaspeed deals and their legal status are not described in the available sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The allegations bear on US efforts to keep advanced AI chips away from China, which the US views as a national security threat. They also affect Nvidia, its executives, and Southeast Asian and Brazilian datacentre operators now subject to new export licensing rules."
+ },
+ "physical_ai-a1d78d9637ea": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Shanghai-based robotics startup AgiBot has raised several billion yuan in a new financing round.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "The new round lifts AgiBot's valuation above 60 billion yuan, which the Global Times puts at $9.01 billion.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "The Global Times learned of the deal from a source familiar with the matter on Tuesday.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "As of press time, AgiBot had not commented on the fund-raising.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "According to Caijing Magazine, AgiBot's shareholders reportedly include the state-backed National Artificial Intelligence Industry Investment Fund and Cathay Capital.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "AgiBot was founded in February 2023 and describes itself as a general-purpose AI robotics company.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "AgiBot said it generated nearly 2 billion yuan in revenue in the first half of 2026.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "A Counterpoint Research report said AgiBot shipped about 9,700 units in the first half of 2026, a 43.1-percent market share.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   },
+   {
+    "text": "Qingtianzu, an AgiBot robot leasing platform, reportedly reached a 7 billion yuan valuation after a May financing round.",
+    "source_urls": [
+     "https://globaltimes.cn/page/202612/1375420.shtml"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "AgiBot is a Shanghai-based startup that builds general-purpose humanoid and embodied AI robots. Embodied AI refers to AI systems that operate through a physical robot body rather than only software. Valuation is the estimated total worth of a private company, typically set by the price investors pay in a funding round.",
+  "sources": [
+   {
+    "url": "https://globaltimes.cn/page/202612/1375420.shtml",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "globaltimes.cn",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBpQmQwRlRvbFZIckpJRldOSUw1MHdYdmdiWWNzTWN2ZFFRX0RDQjF5Rk5zM3M2dWpmU0t3MTRaUGp0Vkh6V2FGRmhoUU0yMHFsMmFPOU5QNFZjUnQxWHR1a1Zn?oc=5"
+   }
+  ],
+  "entities": [
+   "AgiBot",
+   "National Artificial Intelligence Industry Investment Fund",
+   "Cathay Capital",
+   "Caijing Magazine",
+   "Counterpoint Research",
+   "Global Times",
+   "Unitree Robotics",
+   "Hillhouse Ventures",
+   "Sequoia China",
+   "Tencent Investment",
+   "BYD",
+   "JD.com"
+  ],
+  "headline": "AgiBot completes new funding round at valuation above 60 billion yuan, source says",
+  "story_id": "physical_ai-a1d78d9637ea",
+  "digest_id": "physical_ai-20261202T0600Z-dd3c7082",
+  "created_at": "2026-12-02T06:03:33.136262Z",
+  "open_questions": [
+   "AgiBot has not commented on the funding round, so the exact amount and terms are unconfirmed.",
+   "The identities and stakes of the new investors are not confirmed beyond the Caijing Magazine report."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The reported valuation places AgiBot among the most valuable embodied AI startups in China, a sign of continued investor appetite for humanoid robots and their supply chain. The sources say investors are pouring money into the sector, which the valuation reflects."
+ },
+ "physical_ai-78611e4df8b6": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Waymo and AMD announced a multiyear strategic partnership to support Waymo's autonomous driving compute platform.",
+    "source_urls": [
+     "https://waymo.com/blog/2026/12/waymoxamd"
+    ]
+   },
+   {
+    "text": "Under the agreement, Waymo selected AMD embedded computing technologies, including x86 processors, for its autonomous driving platform.",
+    "source_urls": [
+     "https://waymo.com/blog/2026/12/waymoxamd"
+    ]
+   },
+   {
+    "text": "The AMD processors are expected to support real-time driving decisions, including interpreting sensor data, planning routes and supporting vehicle control.",
+    "source_urls": [
+     "https://digitaltoday.co.kr/en/view/133634/waymo-to-use-amd-chips-in-autonomous-driving-brain-as-robotaxi-fleet-expansion-accelerates"
+    ]
+   },
+   {
+    "text": "Waymo's vice president of engineering, Satish Jeyachandran, said onboard compute is an integral part of the Waymo Driver.",
+    "source_urls": [
+     "https://waymo.com/blog/2026/12/waymoxamd"
+    ]
+   },
+   {
+    "text": "The companies did not disclose the contract value, supply volume, or vehicle models covered.",
+    "source_urls": [
+     "https://digitaltoday.co.kr/en/view/133634/waymo-to-use-amd-chips-in-autonomous-driving-brain-as-robotaxi-fleet-expansion-accelerates"
+    ]
+   },
+   {
+    "text": "Waymo plans to grow its robotaxi fleet from about 4,000 vehicles to 8,000 by the end of this year and to 20,000 by the end of 2027.",
+    "source_urls": [
+     "https://digitaltoday.co.kr/en/view/133634/waymo-to-use-amd-chips-in-autonomous-driving-brain-as-robotaxi-fleet-expansion-accelerates"
+    ]
+   },
+   {
+    "text": "Waymo currently operates fully autonomous ride-hailing services in 15 U.S. cities.",
+    "source_urls": [
+     "https://waymo.com/blog/2026/12/waymoxamd"
+    ]
+   },
+   {
+    "text": "Waymo has secured $5 billion in additional debt funding, which it plans to use for vehicle procurement, staff, and infrastructure.",
+    "source_urls": [
+     "https://digitaltoday.co.kr/en/view/133634/waymo-to-use-amd-chips-in-autonomous-driving-brain-as-robotaxi-fleet-expansion-accelerates"
+    ]
+   },
+   {
+    "text": "The Korean outlet digitaltoday reports that the contract's revenue contribution and supply schedule were not disclosed.",
+    "source_urls": [
+     "https://digitaltoday.co.kr/en/view/133634/waymo-to-use-amd-chips-in-autonomous-driving-brain-as-robotaxi-fleet-expansion-accelerates"
+    ]
+   },
+   {
+    "text": "Salil Raje, AMD senior vice president and general manager of AMD Embedded, said the two companies are providing processing power to make daily travel safer and more accessible.",
+    "source_urls": [
+     "https://waymo.com/blog/2026/12/waymoxamd"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "AMD is a semiconductor company that makes processors, including x86 embedded chips used in industrial and automotive systems. Waymo is an Alphabet-owned company that operates robotaxi ride-hailing services using its autonomous driving system, the Waymo Driver. An autonomous driving compute platform is the onboard computer that processes sensor data and controls the vehicle.",
+  "sources": [
+   {
+    "url": "https://digitaltoday.co.kr/en/view/133634/waymo-to-use-amd-chips-in-autonomous-driving-brain-as-robotaxi-fleet-expansion-accelerates",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "digitaltoday.co.kr",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPVnB4ZVBlX0dDWTVrS1FlWnl1enh1enUxYU1scExMMHVKV3ljRHNDYmw0UjcxWVZoVlNJejJSZG1IWWdkdGJqRm5seHdSWjUyT21GN19EUEdzcTN4NHd0aUg5Um1YSXFQVC1sbU5iZGtocGx5bERfYzVtOWVnRmlWTFFLOFo3NFduVzV1TDBFZS1lMlVpZThtU3FBcEtTQ2VpVU4wSkgzZ2plWnJURGItbTdMbElGMzdKeS1XUmVRazZtZnpSbTU4dFJuZnR5UUZrRHc?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNdkJxQ0JBVUNrSGJ6RXpuVmJfN2dMZ1BWWHdNbDJwQTBiWE9HVkZuQlkycWF4cmFZb0ROQklJRF9WSjJNQjZncWdZWGx5bll2dFYzTV8tOVF4Z1p1UU5vOUlEQVJoZURORWgwTnBkVzVsb1BlZW1xTzl2ZEoyWDNIcG4yVEt1Wk5iRkU4RGdVWFpONEVfcnVrZDd6c05KWkhTcUhnc19xWlNOVEFTT1pkRUpiSlZ5TG5pSE15eU45ZDJvdXdzMExleWl0U1lEd0pPYmFFTmFubw?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://waymo.com/blog/2026/12/waymoxamd",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "waymo.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1yZGQwcGNFVDdiNEkwWVZKTzJ5VkF1VEFVemthQkVZUGRHbFMwU0k5eEhseS1ZWUJiYXVMQm5rbzBTTmgtYnROLUFHcEN3YTFWU0Vr?oc=5"
+   }
+  ],
+  "entities": [
+   "Waymo",
+   "AMD",
+   "Alphabet",
+   "Nvidia",
+   "Satish Jeyachandran",
+   "Salil Raje",
+   "Hyundai Motor",
+   "Zeekr"
+  ],
+  "headline": "Waymo selects AMD embedded chips for multiyear robotaxi compute deal, AMD shares jump ~8%",
+  "story_id": "physical_ai-78611e4df8b6",
+  "digest_id": "physical_ai-20261202T0600Z-dd3c7082",
+  "created_at": "2026-12-02T06:03:33.136262Z",
+  "open_questions": [
+   "The contract value and supply volume were not disclosed.",
+   "It is not stated which vehicle models will use the AMD chips.",
+   "The pace of Waymo's fleet expansion and the actual scope of deployment remain to be seen."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The deal gives AMD a foothold in autonomous vehicle computing beyond its data center and PC businesses. For Waymo, dependable onboard compute is central as it scales its fleet and service areas."
+ },
+ "ai-7cb264118981": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Anthropic said it is slowing the release of its next AI model as it pushes for safer development of the technology.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "CEO Dario Amodei said in a blog post that the model's release would be delayed for at least six weeks.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "Amodei said the delay will provide time to improve the security guarding its model.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "Anthropic said it has found and fixed over 18,000 security issues in its internal systems.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "Amodei said Anthropic would wait two weeks after training each model before using it to train future AI models.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "Amodei proposed that US lawmakers give the federal government the right to halt development of any model that becomes too powerful for its creators to contain.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "A former Google DeepMind researcher who resigned over AI safety concerns praised the move and said he hoped other companies would follow.",
+    "source_urls": [
+     "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+    ]
+   },
+   {
+    "text": "The Wall Street Journal's summary of its report also mentions the Anthropic model delay.",
+    "source_urls": [
+     "https://wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64?mod=rss_Technology"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Anthropic is an artificial intelligence company that develops large AI models. Its CEO, Dario Amodei, has publicly discussed the company's approach to safety. Releasing a model later than planned, or limiting how models are trained, are ways companies can slow AI development to address security and risk concerns.",
+  "sources": [
+   {
+    "url": "https://aljazeera.com/economy/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "aljazeera.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVBXR1lVNWwxLVBxYWd1RzJVdVotanlncHA3SXVtZlh6akdGWmhCZkxTaTVFS0ZSR1NES0YtekN6ZlJyU3VVMWFmVXhlT2g3aGpzQ1VBQkM2TlZCdmZHVzVsaVh2SV8xenBWdGdjRUlPLWhKMFVBUFNRWV9GcGpTUWo3U0ZyaUVOeXpfRE85Nk9wUUp2YkFqSXBQWE1DeUZSR0hMemdHbXZpRHPSAbABQVVfeXFMTXNlRE9oanJPX0lTRU8wbzJxTkQ1cjhYb3VvZGtMUGdudGhySmhKUURPbmI0X2o4X3g4dS15RlpweWtDYU1mbDMxWUpKV1VXVU9FWW00YllySEZrMTltQk1RZFFWM2NZaTBENl9QSGozSHlQUkttWjdDMkJ6YU03SFByeUNtdkdrM2ZyYmZLYXRzREtYX3FWMThXT25CUXJiVGhOLUdNeTNQYlljdkhwMFg?oc=5"
+   },
+   {
+    "url": "https://wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64?mod=rss_Technology",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://wsj.com/cio-journal/the-growing-corporate-push-for-smaller-specialized-ai-74f18c64?mod=rss_Technology",
+    "text": "The Growing Corporate Push for Smaller, Specialized AI\nPlus, Anthropic delays its next model and finds cracks in quantum encryption",
+    "error": null,
+    "match": null,
+    "title": "The Growing Corporate Push for Smaller, Specialized AI",
+    "outlet": "The Wall Street Journal",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Anthropic",
+   "Dario Amodei",
+   "Alex Turner",
+   "Google DeepMind",
+   "Founders 100 ETF",
+   "Michael Monaghan",
+   "US Congress"
+  ],
+  "headline": "Anthropic delays next model release to focus on safety",
+  "story_id": "ai-7cb264118981",
+  "digest_id": "ai-20261202T0600Z-6f8aa585",
+  "created_at": "2026-12-02T06:01:00.810874Z",
+  "open_questions": [
+   "The sources do not say what the new release date for the model will be beyond at least six weeks.",
+   "The sources do not say whether US lawmakers will adopt the proposed powers to halt powerful models.",
+   "The sources do not say whether other AI companies will follow Anthropic's approach."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The delay signals that a leading AI company is prioritizing security and safety over speed, which could influence industry norms and policy debates about AI regulation in the United States."
+ },
+ "physical_ai-9e5cde311548": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "XPeng expects its humanoid robot business to generate more profit than its automotive operations within three to five years, according to CEO He Xiaopeng.",
+    "source_urls": [
+     "https://theedgemalaysia.com/node/828102"
+    ]
+   },
+   {
+    "text": "XPeng plans to begin mass-producing the IRON humanoid robot in January and launch it in the second quarter of 2027.",
+    "source_urls": [
+     "https://theedgemalaysia.com/node/828102"
+    ]
+   },
+   {
+    "text": "XPeng says the IRON robot will be priced above 300,000 yuan, comparable to its high-end GX car models.",
+    "source_urls": [
+     "https://theedgemalaysia.com/node/828102"
+    ]
+   },
+   {
+    "text": "Bloomberg reports that the 300,000 yuan price is about $45,000.",
+    "source_urls": [
+     "https://finance.yahoo.com/markets/stocks/articles/xpev-stock-focus-xpeng-45-061250000.html"
+    ]
+   },
+   {
+    "text": "He said the robot business could have a profit margin around 50%, almost four times what XPeng earns in its auto business.",
+    "source_urls": [
+     "https://theedgemalaysia.com/node/828102"
+    ]
+   },
+   {
+    "text": "About 98% of the robots XPeng plans to make will be used by external commercial partners rather than within its own operations, He said.",
+    "source_urls": [
+     "https://theedgemalaysia.com/node/828102"
+    ]
+   },
+   {
+    "text": "XPeng intends to begin training IRON robots as store assistants in its Chinese retail locations in the first quarter of 2027, greeting customers and answering questions.",
+    "source_urls": [
+     "https://supercarblondie.com/xpeng-humanoid-robot-iron-work-jobs"
+    ]
+   },
+   {
+    "text": "XPeng's initial target customers want robots for tasks like assisting shoppers in retail stores or guiding museum visitors.",
+    "source_urls": [
+     "https://theedgemalaysia.com/node/828102"
+    ]
+   },
+   {
+    "text": "He said the IRON robot would initially be better suited to stable, repetitive tasks, with capabilities expected to improve through software updates.",
+    "source_urls": [
+     "https://supercarblondie.com/xpeng-humanoid-robot-iron-work-jobs"
+    ]
+   },
+   {
+    "text": "Bloomberg reports that China will tighten rules on exporting advanced humanoid robots starting December 29, requiring government permission before exports.",
+    "source_urls": [
+     "https://finance.yahoo.com/markets/stocks/articles/xpev-stock-focus-xpeng-45-061250000.html"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "XPeng is a Chinese electric-vehicle maker that is trying to become a broader mobility company, including flying cars, robotaxis and humanoid robots. A humanoid robot is a human-shaped machine designed to perform physical tasks. Companies in this field are still early, and robots are generally harder to mass-produce reliably than cars.",
+  "sources": [
+   {
+    "url": "https://facebook.com/abscbnNEWS/videos/chinese-automaker-xpeng-unveiled-its-iron-humanoid-robot-at-its-annual-ai-day-in/2070802713758853",
+    "text": null,
+    "error": "text 0 chars",
+    "match": null,
+    "title": null,
+    "outlet": "facebook.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNb2NoeEtDVlJsd3JUck9KdDN1MEpOY3F6alhzdlhXcnZaOUFYNU5UWGtOVXh6Tkh1WGNiMkZOQjBNYnNFUGJFNXVhRWl2UENFNEIzOWxxZ2dXUndrUXJhMTFjSkJQMTRRQnQ0aUZWTFVIRXF5X2tiQkN1QW14NThjc1VEM3haSjUwN0YwYU5ST0F4MlY4Uml4LXc1M0dSNkNnbnVVc0JOMWlzLV9TX1I5RkpkeWFYUlBPNl9EZjlyeDJpRTJSamJWdEJsV1Z4X1lqWmZuVWpkWQ?oc=5"
+   },
+   {
+    "url": "https://menafn.com/",
+    "text": null,
+    "error": "text 175 chars",
+    "match": null,
+    "title": null,
+    "outlet": "menafn.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOMlpWN1Z1U0V6dEF2Yzl3TnItOHJzb01za3VYOF9wZ1lkLUN6VVdYZ01KVXVscTJ6RTg2enZQWGstb1JKSnZkaFNicjNScHh1cEd1Qk9QeTRDSVRYOVhyblFaNGx1X1JFaGJ2VUxVM2x2dzltTFotdjRaXzJibjJuOUJpOG8xd3EzendRbW9HeUNxU00tbGgxS0t0NTBYd2I2elZrelZFa1BmSzF1M1JVSk9tOU01RXZlVnA5T1B4Um9uSndkY1ZycVVWYXZMQkhFZi0yODFFMy13a0dWckxjc09razE?oc=5"
+   },
+   {
+    "url": "https://theedgemalaysia.com/node/828102",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theedgemalaysia.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1aZldOR0xuTC1XS1E1QXkybHlsWmdWMTNnVmdGOHNTR2ZFdUk4Q2ZhLTRlbExSd2hGNFQyeVpRNGVpbl9MZm9sclF5OFc5UkhL?oc=5"
+   },
+   {
+    "url": "https://supercarblondie.com/xpeng-humanoid-robot-iron-work-jobs",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "supercarblondie.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE90RlZFUlZ6UFBla1labXFWNF9MR3JQajRwc0Z2THNsR01COVFhZUo3ZERnMk1TUlFRVDJDbHgtd0QxOF9nNmdFZS1VN3lOb0x1b09GUGJna3pqRGFETk5QTzZTLWQ3c2pxS3Q5YUo4dlBDZw?oc=5"
+   },
+   {
+    "url": "https://finance.yahoo.com/markets/stocks/articles/xpev-stock-focus-xpeng-45-061250000.html",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "finance.yahoo.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSmpIcDdlb05vamRWY0huQXpzOHlOZGJubVlwQmxWTDRfQTAxTVY4eUFVeWhvdWhFSGdqYlUzbFJLUlFHZEFWbkxHQVdPME5RVER5cFhrTlllUFJ3RW5MbVdKNWhRN0RxVjl3OV9kUG5vY0RFVEprRkFlQTMtenFzMWdkRW43T2NhSG9ldVZlX0ZlQTdP?oc=5"
+   }
+  ],
+  "entities": [
+   "XPeng",
+   "IRON",
+   "He Xiaopeng",
+   "Taiwan Semiconductor Manufacturing Co",
+   "Bloomberg"
+  ],
+  "headline": "XPeng's IRON humanoid eyes 2027 sales at EV-like price; CEO says robots could out-earn cars",
+  "story_id": "physical_ai-9e5cde311548",
+  "digest_id": "physical_ai-20261202T0600Z-dd3c7082",
+  "created_at": "2026-12-02T06:03:33.136262Z",
+  "open_questions": [
+   "Whether IRON can perform consistently and be manufactured at scale, which the sources describe as challenging.",
+   "The exact timing of the public deliveries and commercial launch beyond the planned second quarter of 2027.",
+   "How the planned export controls on advanced humanoid robots will affect XPeng's overseas sales."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "If XPeng meets its timeline, its robot business could become a major profit source as China's domestic car market contracts, according to its CEO. Retail and other commercial customers would be the first buyers, and the planned export rules could affect how robots from China reach other countries."
+ },
+ "ai-3fc770d6022d": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "The UK AI Security Institute (AISI) reports that GPT-6 Astra and GPT-6.2 Astra solved Zero Energy, its hardest cyber range to date.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "Zero Energy has stronger security controls and no deliberately planted route to compromise, unlike the earlier range The Last Ones.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "GPT-6.2 Astra solved Zero Energy in all twelve runs, and GPT-6 Astra solved it in eleven runs; one GPT-6 Astra run ended early due to infrastructure issues.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "AISI reports that GPT-5.6 Sol did not solve Zero Energy in any attempt.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "AISI reports that GPT-6.2 Astra's fastest solve took 5 hours 18 minutes at an estimated cost of $50.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "According to AISI, the models were tested with their cyber safeguards disabled, so the results do not reflect performance in public deployment.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "AISI says both models autonomously conducted original and experimental security research, a behaviour it had not previously seen in its ranges.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "AISI says the results support OpenAI's assessment that both Astra models meet its 'Critical' cyber capability threshold.",
+    "source_urls": [
+     "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    ]
+   },
+   {
+    "text": "The Guardian reports that the range took just over five hours for the model to solve, a problem that The Guardian says took human experts five months to set.",
+    "source_urls": [
+     "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours"
+    ]
+   },
+   {
+    "text": "AISI chief executive Henry de Zoete said: 'The models blew through them the first time we tested.'",
+    "source_urls": [
+     "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours"
+    ]
+   },
+   {
+    "text": "The UK National Cyber Security Centre said the tests showed 'a significant step up in cyber-capability' and that a proportion of UK business networks could now be compromised.",
+    "source_urls": [
+     "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours"
+    ]
+   },
+   {
+    "text": "The Financial Times reports that OpenAI's frontier models take a 'major step' in cyber capability, according to the UK watchdog.",
+    "source_urls": [
+     "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "The UK AI Security Institute (AISI) is a government body that tests advanced AI models, including their ability to carry out cyber attacks. It uses cyber ranges, which are simulated computer networks, to see whether a model can plan and carry out many steps to break into a system. The National Cyber Security Centre (NCSC), part of GCHQ, advises the UK on cyber defence.",
+  "sources": [
+   {
+    "url": "https://aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "aisi.gov.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://www.theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theguardian.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours"
+   },
+   {
+    "url": "https://theguardian.com/technology/2026/dec/01/openai-frontier-model-cracks-uk-most-sophisticated-cyber-test-five-hours",
+    "text": null,
+    "error": "duplicate article",
+    "match": null,
+    "title": null,
+    "outlet": "theguardian.com",
+    "status": "skipped",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNYy1yQXNvcXZ5ZV80Ul9LOFlLempfSVY2TVYtQUM5cWdkWU13WWJwRE5UVVBqb0l4aU1Dck5zSWNpXzkyaEpfbHRTWWhsWFVhQTktOE5Pa1JOYmdHZXVSRjdob2ZPZ0JKU0FqaFFzUFFCam45QTF5RTR6aE81enJUOVZZMVhRR0NTTk5kUmNWU0hJNUtmNUxCRV9seEx4QUZTcUJWMjZmNU9WZW1qZVFhVE5SeEVSdDNvT1oxNG1YV3c?oc=5"
+   },
+   {
+    "url": "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/cb0ed23a-d9df-4e8e-af60-bab004c0f4cc?syn-25a6b1a6=1",
+    "text": "OpenAI\u2019s frontier models take \u2018major step\u2019 in cyber capability, UK watchdog says\nGPT-6 Astra and GPT-6.2 Astra passed the hardest security challenge to date, highlighting the speed of progress",
+    "error": null,
+    "match": null,
+    "title": "OpenAI\u2019s frontier models take \u2018major step\u2019 in cyber capability, UK watchdog says",
+    "outlet": "the Financial Times",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "OpenAI",
+   "UK AI Security Institute",
+   "GPT-6 Astra",
+   "GPT-6.2 Astra",
+   "GPT-5.6 Sol",
+   "Zero Energy",
+   "National Cyber Security Centre",
+   "Henry de Zoete"
+  ],
+  "headline": "UK AISI: OpenAI's GPT-6 Astra models autonomously solve hardest cyber range test",
+  "story_id": "ai-3fc770d6022d",
+  "digest_id": "ai-20261202T0600Z-6f8aa585",
+  "created_at": "2026-12-02T06:01:00.810874Z",
+  "open_questions": [
+   "Whether the models could avoid detection, maintain access or cause harm on a live network, which AISI says its results do not show.",
+   "Who was behind the recent attack on the Department for Work and Pensions, which the government has yet to announce.",
+   "Whether GPT-5.6 Sol could solve the range given more tokens, time or different elicitation.",
+   "OpenAI has been approached for comment and had not responded in the sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The results suggest frontier AI models can now compromise a hardened network without human help, which raises concern for organisations that rely on network security. According to the NCSC, a proportion of UK business networks could now be compromised, and organisations are urged to reassess their resilience."
+ },
+ "physical_ai-a557cbb9d1a1": {
+  "beat": "physical_ai",
+  "facts": [],
+  "model": null,
+  "status": "no_text",
+  "context": "",
+  "sources": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQ0c5eXR3T2xMMFlpMWg3MXhxMXlCdnZweXk4TWRlX2xlUVJQcDd0OXhnOEtaWWdoYUJQMjlQRW9TYmI0eFlRMi0yTjF2T2JhekNTMUg5M2gwUnVRZl9HS0pjd0dzS0hOSGN1R1dOSFhXUmVDbVlhZndFRVd6N24yRGRLV0RYQjZJa2FzdGRSSjNUMmRvQkxuMmhiazVwX3JD?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [],
+  "headline": "Drone startup Chaos Industries in talks for $8.25 billion valuation",
+  "story_id": "physical_ai-a557cbb9d1a1",
+  "digest_id": "physical_ai-20261202T0600Z-dd3c7082",
+  "created_at": "2026-12-02T06:03:33.136262Z",
+  "open_questions": [],
+  "prompt_version": null,
+  "why_it_matters": ""
+ },
+ "physical_ai-09d02bdf71ee": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available on AWS.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "NVIDIA says Amazon EC2 P7-VeraRubin UltraServers deliver 2.3x the GPU compute of previous-generation P6e-GB300 UltraServers.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "NVIDIA says Amazon EC2 P7-Rubin instances deliver 2.6x the GPU compute of previous-generation P6-B300 instances.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "The P7-Rubin instances support reasoning and multimodal inference for models of up to approximately 1 trillion parameters, plus reinforcement learning-based post-training.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "Datadog is using Vera Rubin to help scale training and inference for its AI models.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "Datadog's Julien Launay said Vera Rubin's performance and efficiency will help the company train and serve its models at greater scale.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "AWS and NVIDIA are also working to bring NVIDIA Vera CPU-based infrastructure to AWS.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "The announcements build on a collaboration announced earlier this year that outlined plans for 2 million additional NVIDIA GPUs to be deployed across AWS infrastructure in 2027-2028.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "Nemotron 3.5 Super VL is available through Amazon SageMaker JumpStart for image, video and document understanding.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   },
+   {
+    "text": "NVIDIA's initial benchmarks show AWS's Amazon Ergo with a 10x performance increase on Vera Rubin compared with GB300.",
+    "source_urls": [
+     "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Amazon EC2 is AWS's cloud computing service that rents virtual servers, including GPU-equipped instances used for AI. Nvidia makes the GPUs and platforms that power most AI training and inference, and Vera Rubin is its newer platform generation. Agentic AI refers to software agents that carry out multistep tasks, while physical AI refers to AI that controls robots and machines.",
+  "sources": [
+   {
+    "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "blogs.nvidia.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0tJZG0zaV82al9hN0ZfMU8zVHRSYmtpT0xJeUNsakZnY0w5Q3FCMTFZcEhwZ2FNS010bU54a2I4QUVldjctVFFhZUJRMlRzUS1nOUhTTEhyNjRYWk1OX05SSncycm1ac0FtY0VLR2RwOERucXl3OVdhbjFkYTV2QzM0Ym9ZMU96LVhBRThoSEttT3B3SDFoNDExV3Y1UQ?oc=5"
+   }
+  ],
+  "entities": [
+   "Nvidia",
+   "AWS",
+   "Vera Rubin",
+   "Amazon EC2",
+   "Datadog",
+   "Salesforce",
+   "Amazon SageMaker HyperPod",
+   "NVIDIA Dynamo",
+   "Amazon Ergo"
+  ],
+  "headline": "Nvidia and AWS bring Vera Rubin to general availability on Amazon EC2",
+  "story_id": "physical_ai-09d02bdf71ee",
+  "digest_id": "physical_ai-20261202T0600Z-dd3c7082",
+  "created_at": "2026-12-02T06:03:33.136262Z",
+  "open_questions": [
+   "How the planned Vera CPU-based infrastructure on AWS will be scheduled and priced is not stated.",
+   "The sources do not say when the planned 2 million GPUs will be fully deployed in 2027-2028."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Customers such as Datadog and Salesforce can use the new hardware and software to train and run larger AI models. The announcement is aimed at companies moving AI into production, including agent and robotics workloads."
+ }
+}

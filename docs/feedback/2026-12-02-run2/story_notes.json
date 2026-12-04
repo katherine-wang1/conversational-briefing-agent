@@ -1,0 +1,1669 @@
+{
+ "ai-3c4954e1b676": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "The NSA advises national security systems owners, operators and vendors to immediately accelerate the transition to post-quantum cryptography.",
+    "source_urls": [
+     "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation"
+    ]
+   },
+   {
+    "text": "The NSA says frontier AI companies engaged with the U.S. government to responsibly disclose recent discoveries that impact some cryptographic systems in use.",
+    "source_urls": [
+     "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation"
+    ]
+   },
+   {
+    "text": "The NSA says adversaries are already collecting encrypted information to decrypt once the capabilities become available.",
+    "source_urls": [
+     "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation"
+    ]
+   },
+   {
+    "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement strongly supporting the U.S. government guidance to move to NIST post-quantum standards as soon as possible.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-post-quantum-cryptography"
+    ]
+   },
+   {
+    "text": "The NSA did not name the AI companies that privately alerted the government, according to Nextgov.",
+    "source_urls": [
+     "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516"
+    ]
+   },
+   {
+    "text": "Anthropic disclosed that an unreleased version of its Claude model found a theoretical weakness in the math behind quantum-resistant standards, two days before the NSA notice.",
+    "source_urls": [
+     "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516"
+    ]
+   },
+   {
+    "text": "The NSA urges federal buyers to write its CNSA 2.0 quantum-resistant algorithm set into contracts and verify that vendors can meet those requirements.",
+    "source_urls": [
+     "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation"
+    ]
+   },
+   {
+    "text": "Under an earlier NSA policy, new commercial national security systems must support quantum-resistant algorithms starting in 2027, and older systems must be phased out by 2030.",
+    "source_urls": [
+     "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516"
+    ]
+   },
+   {
+    "text": "The NSA warns that firmware signatures and hardware roots of trust may be difficult to update, so failing to protect them at acquisition could require costly hardware replacement.",
+    "source_urls": [
+     "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Post-quantum cryptography refers to encryption algorithms designed to resist attacks from future quantum computers. The NSA is the U.S. agency that secures government national security systems and conducts signals intelligence. NIST is the U.S. agency that sets federal technology and cryptography standards.",
+  "sources": [
+   {
+    "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "anthropic.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+    "text": null,
+    "error": "text 393 chars",
+    "match": null,
+    "title": null,
+    "outlet": "openai.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "nextgov.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "nsa.gov",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "NSA",
+   "Anthropic",
+   "OpenAI",
+   "Google",
+   "Microsoft",
+   "Amazon",
+   "Apple",
+   "Cloudflare",
+   "Oracle",
+   "NIST"
+  ],
+  "headline": "NSA urges immediate shift to post-quantum cryptography after AI firms' private warnings; Anthropic, OpenAI, Google, Microsoft and others back the call",
+  "story_id": "ai-3c4954e1b676",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "The NSA did not name the AI companies that reported the discoveries.",
+   "The sources do not specify the exact nature or severity of the weakness found in the cryptographic math."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Organizations running national security systems, and the vendors that supply them, may need to inventory their cryptography and plan costly hardware replacements. Encrypted data collected today could be decrypted later, so delay increases exposure of sensitive information."
+ },
+ "ai-d071a1a79b94": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Nvidia general counsel Tim Teter testified Wednesday that Megaspeed executive Alice Huang asked Jensen Huang for a job at Nvidia, according to Rep. Gregory Meeks.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "The job Alice Huang allegedly sought was in government relations, according to Meeks.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Meeks said Jensen Huang did not mention that request during his closed-door testimony a day earlier.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "House Foreign Affairs Chairman Brian Mast said Teter's testimony conflicted with what committee leaders heard from Jensen Huang.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Meeks said Teter told lawmakers Nvidia really had no real person in charge of compliance, while Jensen Huang had testified that Teter was really in charge.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Mast said the answer 'I don't know' or 'I don't recall' should not have been given by the CEO of the company on a number of points.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Mast and Rep. John Moolenaar said Teter was extremely forthright and never appeared evasive or invoked the Fifth Amendment.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Jensen Huang admitted in Tuesday's testimony to an extramarital affair with Alice Huang, who is not related to him, according to Meeks.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Nvidia said Teter's testimony builds on Jensen Huang's testimony and reflects a commitment to partnership between industry and government.",
+    "source_urls": [
+     "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html"
+    ]
+   },
+   {
+    "text": "Bloomberg reports that Teter's testimony to House committee leaders on Wednesday contradicted parts of what Jensen Huang said the previous day, according to lawmakers.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-02/nvidia-s-top-lawyer-heads-into-lawmakers-grilling-on-compliance"
+    ]
+   },
+   {
+    "text": "Bloomberg reports that Teter told House committee leaders he had reservations about Jensen Huang's return as chief executive, according to a Democratic lawmaker.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/teter-had-concerns-over-huang-s-return-as-ceo-us-lawmaker-says"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Nvidia is a chipmaker whose advanced AI chips are central to the global AI race. Its general counsel is its top in-house lawyer, responsible for legal and compliance matters. Congressional committees question executives in closed-door or public hearings to investigate issues like export controls, which restrict sales of advanced chips to certain countries such as China.",
+  "sources": [
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "cnbc.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbmthQWNvVjdqVzg5d3pXMm9sS2JOamk1VFBwNER4R256SHd1UGJqTnA3S1RLR0xaak42TGJEY25ITmtraUN4VWw5ZEdic0hoOGN4V0N0OXRiNEEwNkNKWnl2dDBiUnZtV3hGR24xQTJpN0lnLUhzQV9jQWV0M1hWeVBqS0dILWVXYjU2Q3hpUGZ0SElWbG5xSXZ5ZWo4cjJXMDhYZmpDZUM?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOHBZWFMtbFk2OU5TZzBMY0xZR1c3T1F6NWJGX3E2aERscHNJWnppcjl1d09WYkNrVFRFTkhZTWREeWsxUnZNekFuczhtWWFqVGtZTVJldElvOGZwU2F4YjVsRjdqUDJGV25UTlBKYXhxbWsweXdvRHRvRGdnNHkwWnQzX3g0UmxaWU9hNkhqbFFpcTFHUGxhQS1B?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 429",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-02/nvidia-s-top-lawyer-heads-into-lawmakers-grilling-on-compliance",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/3b61c0c4-b3b6-4826-bbbb-1874c034e900?syn-25a6b1a6=1",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-02/nvidia-s-top-lawyer-heads-into-lawmakers-grilling-on-compliance",
+    "text": "Lawmakers Say Nvidia\u2019s Top Lawyer Contradicted Jensen Huang\nNvidia Corp. General Counsel Tim Teter\u2019s testimony to House committee leaders on Wednesday contradicted parts of what Chief Executive Officer Jensen Huang said the previous day, according to lawmakers who interviewed both executives about the chipmaker\u2019s compliance with US export controls.",
+    "error": null,
+    "match": null,
+    "title": "Lawmakers Say Nvidia\u2019s Top Lawyer Contradicted Jensen Huang",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/teter-had-concerns-over-huang-s-return-as-ceo-us-lawmaker-says",
+    "text": "Teter Had Concerns Over Huang\u2019s Return as CEO, US Lawmaker Says\nNvidia Corp. General Counsel Tim Teter told US House committee leaders that he had reservations about Jensen Huang\u2019s return as chief executive officer, according to a Democratic lawmaker who took part in the briefing.",
+    "error": null,
+    "match": null,
+    "title": "Teter Had Concerns Over Huang\u2019s Return as CEO, US Lawmaker Says",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Nvidia",
+   "Jensen Huang",
+   "Tim Teter",
+   "Alice Huang",
+   "Megaspeed",
+   "Brian Mast",
+   "John Moolenaar",
+   "Gregory Meeks"
+  ],
+  "headline": "Nvidia general counsel Tim Teter's House testimony contradicted CEO Jensen Huang, lawmakers say",
+  "story_id": "ai-d071a1a79b94",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "Whether Alice Huang is actually a Chinese spy, which the sources say U.S. intelligence reportedly suspects but has not confirmed.",
+   "Who was actually in charge of Nvidia's compliance program, given conflicting accounts from Teter and Jensen Huang.",
+   "Whether more employees will be called to speak with congressional investigators.",
+   "What Jensen Huang will say when he publicly testifies before the Senate banking committee on Thursday."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The testimony raises new national security concerns about Nvidia chips allegedly diverted to China and adds pressure on CEO Jensen Huang, according to the reporting. Lawmakers say more people may be called to speak with congressional investigators."
+ },
+ "physical_ai-a71847cd2c5f": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Motional, majority-owned by Hyundai Motor Group, launched a fully driverless robotaxi service through Uber in Las Vegas on Wednesday.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Starting December 2, Motional's Hyundai Ioniq 5 robotaxis operate with no one at the wheel in Las Vegas.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "The launch fleet is about 24 vehicles, according to reports.",
+    "source_urls": [
+     "https://newscord.org/article/motional-launches-fully-driverless-uber-robotaxi-rides-in-las-vegas-with-24-vehi--Story_20261202_Youcannowhailarobota40acd1e0"
+    ]
+   },
+   {
+    "text": "Uber riders requesting UberX, Uber Comfort, Uber Electric, or Uber Comfort Electric may be matched with a Motional robotaxi at no additional cost.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Riders matched with a robotaxi can accept it or choose a human-driven vehicle instead.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Motional robotaxis serve designated pickup points on the Strip, the Downtown District, and the Town Square shopping center, but do not go to the airport for now.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Motional CEO Laura Major said the goal is to serve everyday riders without requiring a separate app, waitlist, or designated pickup points.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Motional and Uber had a 2022 ten-year agreement to bring robotaxis to the Uber app, but Motional struggled afterward and paused its commercial plans to change its technology approach.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Motional has recorded more than 1 million self-driving miles in Las Vegas, including miles with human monitors onboard, according to the company.",
+    "source_urls": [
+     "https://newscord.org/article/motional-launches-fully-driverless-uber-robotaxi-rides-in-las-vegas-with-24-vehi--Story_20261202_Youcannowhailarobota40acd1e0"
+    ]
+   },
+   {
+    "text": "Zoox, owned by Amazon, added its robotaxis to the Uber app in Las Vegas last month, and Waymo introduced its own service in Las Vegas in September.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   },
+   {
+    "text": "Uber CEO Dara Khosrowshahi said the company plans to add a dedicated autonomous option in its app as availability and reliability improve.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Motional is an autonomous vehicle company majority-owned by Hyundai Motor Group, formed from a joint venture between Hyundai and Aptiv. Uber is a ride-hailing platform that partners with many autonomous vehicle companies to offer robotaxi rides through its app. A robotaxi is a self-driving car used as a taxi service.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNZ0Z2ZkxicXJILWhoazItXzUtZnR4enY2WGNjNnFfVnowRHNSZWNkZThNakVyM2dEa2xkdmZxM1h1WHBpYmVaTlZOS1o2YU5DT2lhbDA1djNsekpOOHdLUGhDdFBUV0FoYmVVMHlUaDI4OTUxRWVXbEw1RHJna0kzVG83Y0J3V3BfNk5SR2x2R0Y2emxPSEpQNXpOTjEwcG5zQ2NtWVhYSzEzRFhsQTBtV2VXV2R5UGZWc2dsd1Y0TVE0ZFpySE5hdmk3WlNUamFBWmlxTWlSNTlWMlU?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://newscord.org/article/motional-launches-fully-driverless-uber-robotaxi-rides-in-las-vegas-with-24-vehi--Story_20261202_Youcannowhailarobota40acd1e0",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "newscord.org",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVjVhVkQ3Y01idjJaU09WYVRyTHlXZlJTSzNjV19DbHZ3dDBWUnppTFczZFNhbFBBVlVzbklIZks5N1VLd2dsdVNqeFl6NWtfUVRva2pPbXBOZjg0STNLWEVmanYzME9zZkZzZnVpcW96Q2FsZTQ5VzJhS0tzUmNPTWN6OXNMQ09jY1VPdDdZc1pCQXlSRnZyVGJLR2xYT0ZhNy1PRnhtS3RTbjNwZGxZQldjSkg2NVhoWmI4UzR0cWVReVVMdlA1eE9MR04xN19xUnF5SzkxSXJTNnp2MUd2eF9YeVllUURaSHc?oc=5"
+   }
+  ],
+  "entities": [
+   "Motional",
+   "Uber",
+   "Hyundai Motor Group",
+   "Las Vegas",
+   "Laura Major",
+   "Dara Khosrowshahi",
+   "Zoox",
+   "Waymo",
+   "Aptiv"
+  ],
+  "headline": "Motional launches fully driverless robotaxi service on Uber in Las Vegas",
+  "story_id": "physical_ai-a71847cd2c5f",
+  "digest_id": "physical_ai-20261203T0600Z-27065952",
+  "created_at": "2026-12-03T06:03:08.515350Z",
+  "open_questions": [
+   "How many of Motional's vehicles currently operate fully autonomously has not been disclosed.",
+   "The service area and fleet are expected to expand over time, but no timeline for airport service is given.",
+   "Uber has not yet launched a dedicated autonomous option in its app."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Riders in Las Vegas can now be matched through the Uber app with a fully driverless car, with no human at the wheel. Las Vegas becomes the first U.S. city where riders can access two fully driverless partners through Uber, alongside Zoox."
+ },
+ "ai-ce8bbd3ba31b": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Discovery Loop closed an oversubscribed seed round raising $1.2 billion, according to the company's blog.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The round was led by Radical Ventures and Khosla Ventures, per the company.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop was founded in August by Jeff Dean with Sanjay, Oriol, and Quoc, according to the company's blog post.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop is a Public Benefit Corporation whose stated aim is to bring the benefits of science and technology to the world much faster.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The company says its founding team has grown to 43 people.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The round includes more than 200 individual investors, including Geoffrey Hinton, Yann LeCun and Vint Cerf, according to the company.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The company says it has run more than 5,000 automated improvement loops with AI agents working on its models and infrastructure.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "Dean says the company is at least 10x as productive per person as what he has seen elsewhere, based on various metrics.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round",
+     "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed"
+    ]
+   },
+   {
+    "text": "The company built its own version control system, distributed file system, cluster scheduler and coding harness in-house rather than buying or adapting existing tools.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The Financial Times reports that Discovery Loop, also called Disco Loop, raised a $1.2B seed round and hired 43 staff, and is a public benefit corporation.",
+    "source_urls": [
+     "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1"
+    ]
+   },
+   {
+    "text": "The Financial Times reports that an investor in Discovery Loop predicts it could be 'the most valuable company in the world'.",
+    "source_urls": [
+     "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Jeff Dean is a well-known computer scientist who was chief scientist at Google before leaving to start a company. A public benefit corporation is a for-profit company legally required to pursue a stated public benefit goal. A seed round is an early funding round used to build a company's first team and infrastructure.",
+  "sources": [
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "discoveryloop.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://tradingview.com/news/reuters.com,2026:newsml_L6N47D14D:0-ex-google-chief-scientist-jeff-dean-s-ai-startup-discovery-loop-raises-1-2-billion-in-seed-round",
+    "text": null,
+    "error": "text 208 chars",
+    "match": null,
+    "title": null,
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPY0JzdEJZT05PeV9YWUVTOTN1M043YU81YWJMSXFXRTRSY200VnJLc3dFc3ZzYXFYbS1Kbmg1Skp2Zkl0Zm1lWjJ2ZS1GTHZpZFJDbzJjQ3Fvb3N2SlhyeFNuWENhc3hCbnZ0cXpzWUVRa2sxUDJhX3AzWHBNa3hnNXhJeXdFQUM3UWY3SkY3UlctQlJjcnZaaklQbWJpUW05T19QY0dObkE2Nm5GekZjYzNhRkE3YTlFTk9XUGRnV21uMnprZVJUV3FSTmZhQ3g5QmNxa0g5eTQyTlFpRFlDbkNlQ3l1Tm41b2xCX3pVU2lZVE4xb0hBZi1B?oc=5"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObGJWYjBlSW5mNlFiVmp6TG43eXlnVUdXSXdwOXM3MDhKUGs5T1RPbUthdF9SenhaR2dwVmdyN1FoNHcxMTlfRWtKV0p5bU5ieU1vM2ItYjZ1OUowdjdtc2RKTnhDUXVtMlBNR2kzdEszbnl4cFF0MUxnYkJfbTJJNjJrQWxJRVJLN0ZZemkwTE11MDhfTHI4YUpNVUpLNUU?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE81VGRSUzIxSW55ZndxZGNQbDV4M090QS1kRG9CcVlxaldBS2N5WnlNNVBKQlBFellJWGFobzhDSXNzU3hnVE9YaFhtVVlUb25fdkpveHMzSHpEX3RNcGdnWGJROFVITUNkaDZkSC1zR1RqZw?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1",
+    "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC\nInvestor in Jeffrey Dean's Discovery Loop predicts it could be \u2018the most valuable company in the world\u2019",
+    "error": null,
+    "match": null,
+    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC",
+    "outlet": "the Financial Times",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Jeff Dean",
+   "Discovery Loop",
+   "Radical Ventures",
+   "Khosla Ventures",
+   "Sanjay Ghemawat",
+   "Quoc Le",
+   "Oriol Vinyals",
+   "Alphabet",
+   "Geoffrey Hinton",
+   "Yann LeCun"
+  ],
+  "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+  "story_id": "ai-ce8bbd3ba31b",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "What specific products Discovery Loop plans to sell is not yet disclosed.",
+   "Which companies received the early results the company has shared is not named.",
+   "Whether the company will raise more money later is not addressed in the sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The large seed round and high-profile backers signal major investor confidence in a startup aiming to use AI to speed up scientific and engineering research. The company has said it has shared early results with a small group of outside companies."
+ },
+ "physical_ai-db76708195af": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Cognex Corp. has completed its $500 million acquisition of RealSense.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "The acquisition was initially announced in late September 2026, and the deal was finalized on December 2.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "RealSense is a provider of depth-sensing cameras and 3D vision technology for robotic perception.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "Cognex said the move positions it in the growing robotic perception market, beyond traditional machine vision applications.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "Cognex CEO Matt Moschner said Cognex had long admired RealSense even while it was within Intel.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "Moschner said Cognex estimates the robotic perception market at approximately $600 million today, possibly reaching $1.5-$1.6 billion by 2030.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "Moschner said Cognex had seriously explored bringing the businesses together about six months before the acquisition.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "Moschner said Cognex sees potential to bring its OneVision AI platform to RealSense devices, including D5x-series cameras.",
+    "source_urls": [
+     "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth"
+    ]
+   },
+   {
+    "text": "The Robot Report reports that RealSense, less than 17 months after spinning out of Intel, is joining Cognex in a $500 million deal.",
+    "source_urls": [
+     "https://therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another"
+    ]
+   },
+   {
+    "text": "The Robot Report reports that RealSense had been preparing for a possible IPO in 2028.",
+    "source_urls": [
+     "https://therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Cognex is an industrial machine vision company that makes cameras and software used to guide robots and inspect products in factories. RealSense is a camera and depth-sensing technology business that was spun out of Intel, and its products help robots perceive their surroundings. Robotic perception refers to helping autonomous machines understand and navigate changing environments, as opposed to the more fixed setups of robotic guidance.",
+  "sources": [
+   {
+    "url": "https://therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "robotics247.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another",
+    "text": "RealSense left one big company. Why is it joining another?\nLess than 17 months after spinning out of Intel, RealSense is joining Cognex in a $500 million deal. RealSense had been preparing for a possible IPO in 2028. The post RealSense left one big company. Why is it joining another? appeared first on The Robot Report.",
+    "error": null,
+    "match": null,
+    "title": "RealSense left one big company. Why is it joining another?",
+    "outlet": "therobotreport.com",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Cognex",
+   "RealSense",
+   "Intel",
+   "Matt Moschner"
+  ],
+  "headline": "Cognex completes $500M acquisition of Intel spinout RealSense",
+  "story_id": "physical_ai-db76708195af",
+  "digest_id": "physical_ai-20261203T0600Z-27065952",
+  "created_at": "2026-12-03T06:03:08.515350Z",
+  "open_questions": [
+   "Cognex has not said what specific products will result from combining the two companies' technologies.",
+   "Moschner has said Cognex expects to introduce new capabilities in 2027, but details were not provided."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The deal lets Cognex enter the robotic perception market for mobile and autonomous robots such as AMRs and humanoids, which it previously did not serve. Customers building these systems could see combined hardware and AI offerings from the two companies."
+ },
+ "physical_ai-16f10d0a160f": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "AMD said on December 1 that it had entered into a long-term strategic partnership with Waymo to support its autonomous driving computing platform.",
+    "source_urls": [
+     "https://thelec.net/news/articleView.html?idxno=16087"
+    ]
+   },
+   {
+    "text": "Waymo will integrate AMD's x86-based embedded processors into its autonomous driving platform, working alongside Waymo's proprietary software stack.",
+    "source_urls": [
+     "https://thelec.net/news/articleView.html?idxno=16087"
+    ]
+   },
+   {
+    "text": "The processors are set to handle perception, planning and real-time vehicle control workloads, according to Waymo.",
+    "source_urls": [
+     "https://pokde.net/wheels/waymo-amd-autonomous-partnership"
+    ]
+   },
+   {
+    "text": "Waymo already uses a range of AMD embedded technologies in its autonomous driving computing platform.",
+    "source_urls": [
+     "https://thelec.net/news/articleView.html?idxno=16087"
+    ]
+   },
+   {
+    "text": "Waymo currently operates fully autonomous ride-hailing services in 15 US cities.",
+    "source_urls": [
+     "https://thelec.net/news/articleView.html?idxno=16087"
+    ]
+   },
+   {
+    "text": "The companies plan, through the partnership, to support expansion of Waymo's vehicle fleet and geographic service coverage.",
+    "source_urls": [
+     "https://thelec.net/news/articleView.html?idxno=16087"
+    ]
+   },
+   {
+    "text": "Waymo says its autonomous vehicles have been shown to be statistically up to 20x safer than human drivers in terms of serious crash injuries in the areas where it operates.",
+    "source_urls": [
+     "https://pokde.net/wheels/waymo-amd-autonomous-partnership"
+    ]
+   },
+   {
+    "text": "The companies did not disclose the model numbers of the processors or when they will be installed in vehicles.",
+    "source_urls": [
+     "https://finance.biggo.com/news/2d8f8ef1-ed48-43f7-9acf-61a6eba14f93"
+    ]
+   },
+   {
+    "text": "Salil Raje, AMD senior vice president and general manager of AMD Embedded, said physical AI is transforming how intelligent systems perceive, make decisions and act in the real world.",
+    "source_urls": [
+     "https://thelec.net/news/articleView.html?idxno=16087"
+    ]
+   },
+   {
+    "text": "Waymo is working with Nihon Kotsu and the GO app to prepare for a driverless ride-hailing launch in Tokyo in 2027, according to one report.",
+    "source_urls": [
+     "https://finance.biggo.com/news/2d8f8ef1-ed48-43f7-9acf-61a6eba14f93"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "AMD is a chipmaker that makes processors, including embedded x86 processors used in devices and vehicles. Waymo is an autonomous ride-hailing company whose self-driving vehicles must process sensor data and make driving decisions onboard, within milliseconds. The compute platform is the in-vehicle computer that runs this software.",
+  "sources": [
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "thelec.net",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kY0VIaDNqN2xPZ0ZpZ2k0YkhVei1qNkdBSzM3cHFoOEd1S2ZsWFVJT2ZMSXhuZWEtSlhxdUFDSlhQaFM1Q1dfUldabVlXSlFCVjJvODREUFk4cm1Nb0t0WTZlR01Yb00?oc=5"
+   },
+   {
+    "url": "https://pokde.net/wheels/waymo-amd-autonomous-partnership",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "pokde.net",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HMXVxS2lPdUxfbVNQWnFDVDNtalVPODRGd1E0aUJJLXhza2RFWEQ0c1ZRUjRDdFRyb0RQN2NtX1dmcGN6N1hrVzlGbkhxVkFkc29YQzFYajZBUmIyZDRjeHA5WmRvYXRU?oc=5"
+   },
+   {
+    "url": "https://finance.biggo.com/news/2d8f8ef1-ed48-43f7-9acf-61a6eba14f93",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "finance.biggo.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBTSXMyUGNjejlBcEZsX3hGVlZhWmlrWGtfR2FhLWxWVUd4Z3VVbDd3OG10R2V0UEUxTEoyZTFNSkFidThsTkI5b3ItcEtBTGRFU1RlOHZ5ejN3SVpYWlROdzBMNnVaV001Tl9lem43c1VjbHJPY1E?oc=5"
+   }
+  ],
+  "entities": [
+   "Waymo",
+   "AMD",
+   "Salil Raje",
+   "Satish Jeyachandran",
+   "Nihon Kotsu",
+   "GO"
+  ],
+  "headline": "Waymo signs multiyear deal with AMD for autonomous driving compute",
+  "story_id": "physical_ai-16f10d0a160f",
+  "digest_id": "physical_ai-20261203T0600Z-27065952",
+  "created_at": "2026-12-03T06:03:08.515350Z",
+  "open_questions": [
+   "Which AMD processor models will be used is not disclosed.",
+   "When the AMD processors will be installed in vehicles is not disclosed.",
+   "Whether the AMD processors will be used in Waymo vehicles in Tokyo is not disclosed."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The deal shows AMD chips moving into commercial robotaxi fleets, a role where computing performance and power efficiency matter as Waymo scales to more vehicles and cities. It also gives Waymo a processing platform for growth, according to one source's analysis."
+ },
+ "ai-ca6092c5b6b2": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "The Information reports that OpenAI has held talks with Cowboy Labs about a possible acquisition of the startup.",
+    "source_urls": [
+     "https://theinformation.com/briefings/exclusive-openai-held-talks-buy-ai-agent-startup-cowboy-labs"
+    ]
+   },
+   {
+    "text": "Cowboy Labs runs a marketplace for buying and selling agents made by developers.",
+    "source_urls": [
+     "https://theinformation.com/briefings/exclusive-openai-held-talks-buy-ai-agent-startup-cowboy-labs"
+    ]
+   },
+   {
+    "text": "The report cites people familiar with the discussions as its basis.",
+    "source_urls": [
+     "https://theinformation.com/briefings/exclusive-openai-held-talks-buy-ai-agent-startup-cowboy-labs"
+    ]
+   },
+   {
+    "text": "Cowboy Labs was founded in November 2025.",
+    "source_urls": [
+     "https://theinformation.com/briefings/exclusive-openai-held-talks-buy-ai-agent-startup-cowboy-labs"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "summary",
+  "context": "OpenAI is an AI company known for developing large language models and products such as ChatGPT. Cowboy Labs is a startup that operates a marketplace where developers can buy and sell AI agents, which are software programs that carry out tasks autonomously.",
+  "sources": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQ1JxNi1UbHY5djVxcXBaYUY3R1dKbVFkQXJUODJDM0ktMDU4OG1oeTNjRjdsaTZ3cnNCOXRRNGZmOEJ1b0E0d0pKZG9xcksyNVpCZmRIcEY4cWZLc0pBZmFBdnlzMi1aLXduc3c0QUpqU18zeU9ac2x3UXlSX2ZiRGotN0g1Mmtib3Jma0E0VDN5M2pnN0tHYmp4UHhzSGVEbXBn?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theinformation.com/briefings/exclusive-openai-held-talks-buy-ai-agent-startup-cowboy-labs",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N47D1BU:0-openai-has-held-talks-to-buy-ai-agent-startup-cowboy-labs-the-information",
+    "text": null,
+    "error": "text 186 chars",
+    "match": "title 96, entities 2/2, published 2026-12-02 22:27",
+    "title": "OpenAI has held talks to buy AI agent startup Cowboy Labs - The Information",
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": "free_coverage_search",
+    "listed_url": null
+   },
+   {
+    "url": "https://www.tradingview.com/news/binance_news:22e0d50c7094b:0-openai-in-talks-to-acquire-ai-agent-startup-cowboy-labs",
+    "text": null,
+    "error": "text 76 chars",
+    "match": "title 82, entities 2/2, published 2026-12-02 22:30",
+    "title": "OpenAI in Talks to Acquire AI Agent Startup Cowboy Labs \u2014 TradingView News",
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": "free_coverage_search",
+    "listed_url": null
+   },
+   {
+    "url": "https://theinformation.com/briefings/exclusive-openai-held-talks-buy-ai-agent-startup-cowboy-labs",
+    "text": "Exclusive: OpenAI Has Held Talks To Buy AI Agent Startup Cowboy Labs\nOpenAI has held talks with Cowboy Labs about a possible acquisition of the startup, which runs a marketplace for buying and selling agents made by developers, according to people familiar with the discussions. Cowboy was founded in November 2025 and emerged from stealth last month with $5 ...",
+    "error": null,
+    "match": null,
+    "title": "Exclusive: OpenAI Has Held Talks To Buy AI Agent Startup Cowboy Labs",
+    "outlet": "The Information",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "OpenAI",
+   "Cowboy Labs",
+   "The Information"
+  ],
+  "headline": "OpenAI held talks to acquire agent marketplace Cowboy Labs",
+  "story_id": "ai-ca6092c5b6b2",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "Whether the acquisition talks led to a deal is not stated in the source.",
+   "The source does not say what price or terms were discussed."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The reported talks suggest OpenAI is interested in acquiring agent marketplace infrastructure, which could matter to developers who sell agents and to the wider AI agent market."
+ },
+ "ai-d69368553470": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Anthropic introduced Claude Opus 5.5, the first model in its new Claude 5.5 family.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 performs at the level of Claude Fable 5.1 on most work and costs 40% less to run than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 was tested before release by external evaluators, including Frontier Design and METR.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is the strongest-performing model it has tested to date on its automated behavioral audit.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 succeeded 39 of 40 times at cutting load times across every page of a web app, while Opus 5 made smaller improvements that also altered the app's behavior.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic reports that Opus 5.5 is much less likely than recent models to take hard-to-reverse actions or act outside its given boundaries.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Input and output tokens for Opus 5.5 cost $4 and $20 per million, which Anthropic says is 20% less than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Because Opus 5.5 is comparable to Claude Mythos 5.1 in biology and cybersecurity, Anthropic is deploying it with safeguards similar to those on Claude Fable 5.1.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Claude Sonnet 5.5 and Claude Haiku 5.5 will follow in the coming weeks.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 generates output more than 30% faster than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Anthropic is an AI company that develops the Claude family of large language models. Claude models are offered through apps, subscription plans and an API platform, and are priced per million input and output tokens. Each new model release is typically accompanied by benchmarks and a safety evaluation.",
+  "sources": [
+   {
+    "url": "https://anthropic.com/claude-opus-5-5",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "anthropic.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Anthropic",
+   "Claude Opus 5.5",
+   "Claude Fable 5.1",
+   "Claude Mythos 5.1",
+   "METR",
+   "Frontier Design",
+   "Gray Swan"
+  ],
+  "headline": "Anthropic introduces Claude Opus 5.5",
+  "story_id": "ai-d69368553470",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "When Sonnet 5.5 and Haiku 5.5 will be released beyond the 'coming weeks' timing given.",
+   "When expanded access to the Cyber Verification Program will take effect.",
+   "How the gap between Opus 5.5 and Claude Fable 5.1 holds up in real-world use, which Anthropic says is narrower than benchmarks suggest."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The launch matters to developers and enterprises that build with Claude, since Anthropic claims comparable performance at lower cost and speed. Organizations in biology and cybersecurity are affected by the verification programs and safeguards attached to access."
+ },
+ "physical_ai-13a280eea035": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Embo, a California-based company, emerged from stealth and raised $110 million in seed funding for general-purpose robotic brains.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/2026/12/02/embo-cortex-humanoid-robot-brain-seed-funding"
+    ]
+   },
+   {
+    "text": "Embo introduced Cortex, a 35-billion-parameter humanoid AI model that performed more than 40 foundational tasks in its tests.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/2026/12/02/embo-cortex-humanoid-robot-brain-seed-funding"
+    ]
+   },
+   {
+    "text": "Embo's test results have not been independently verified, according to the source.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/2026/12/02/embo-cortex-humanoid-robot-brain-seed-funding"
+    ]
+   },
+   {
+    "text": "Andreessen Horowitz led Embo's $110 million seed funding round.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/2026/12/02/embo-cortex-humanoid-robot-brain-seed-funding"
+    ]
+   },
+   {
+    "text": "Embo's longer-term goal is deploying robot helpers in homes and factories, with deployment expected to start with more limited, controlled workflows.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/2026/12/02/embo-cortex-humanoid-robot-brain-seed-funding"
+    ]
+   },
+   {
+    "text": "Dyna Robotics, a Bay Area startup, is in talks to raise $300 million at a $3 billion valuation, and the funding round has not closed.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "DCVC is expected to lead Dyna Robotics' funding round, according to reports.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Dyna's robots folded nearly 1,600 napkins a day at Din Tai Fung.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Dyna expects hundreds of its robots to be deployed by the first half of 2027.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Chemistry, an early-stage venture firm founded in 2024, raised $500 million for its second fund, up from $350 million for its first, Fortune reported.",
+    "source_urls": [
+     "https://mlq.ai/news/venture-firm-chemistry-raises-500-million-second-fund-for-physical-ai"
+    ]
+   },
+   {
+    "text": "Chemistry's new fund will back companies in physical AI and robotics, biology and drug discovery, and compute and applied AI.",
+    "source_urls": [
+     "https://mlq.ai/news/venture-firm-chemistry-raises-500-million-second-fund-for-physical-ai"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Physical AI refers to AI systems that control robots or machines acting in the real world. Venture capital firms raise funds from investors and then invest in early-stage startups. A seed round is typically an early funding round used to build a startup's first product and team.",
+  "sources": [
+   {
+    "url": "https://wisevoter.com/world/us/ca/2026/12/02/embo-cortex-humanoid-robot-brain-seed-funding",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "wisevoter.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZE1hZFlQdTFXNjRnQUxwakhlc3JBbVRMYlZEczNJZEhQRV9fNjZDTVI0dG1lLXR2dUxUVlh1QVIwdENZUFRmTTBSRjcyVE1XdWtVdmViT2NCT3l5WUtNOW9OMGFBWFpWQnExMVo2VWpESFEtSFVpYlktMThxWjFXMzNjbW95T25LNEViWTRkUWF2T0hl?oc=5"
+   },
+   {
+    "url": "https://mlq.ai/news/venture-firm-chemistry-raises-500-million-second-fund-for-physical-ai",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "mlq.ai",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYWVMT0t6NUNxd0YzdnVHRFBUT1JQemYycTdxTlc0UjFXcXVmbTlKRi1nYk9NOTdEVEhjaDdqempjWENrWDBPcDRpeEFRc1I2YzFMdlk0ZFV1QkpWYlBCdnNOQ1VRWk9tSVVISUV2aFFNNTduVUFDRlJIX1hNcUV1T3cyWjdBUHZKZVJPUzcwc1hDV3Ra?oc=5"
+   },
+   {
+    "url": "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "wisevoter.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOY01uT3BDV042TnBpWnR1M2JGQlpIZk4tZFZQNzVFeEZYMkdpZEtsc0JPMk10d0NPMWpMc2psaXBSY3NBeEJFbFdzc2ZZWDZ1d0RyVkFoWHVEaVdfOEpyamdRVGpYZGJGbl9tWDNXN0w4dFAtdFFsdTJCRXNPeW1iV2RpaTRncWp3YXBuMmhFN08xRkoxWHZVb0F1alA?oc=5"
+   }
+  ],
+  "entities": [
+   "Dyna Robotics",
+   "Embo",
+   "Chemistry",
+   "Cortex",
+   "DCVC",
+   "Andreessen Horowitz",
+   "Din Tai Fung",
+   "Fortune"
+  ],
+  "headline": "Physical AI funding: Dyna Robotics in talks for $300M, Embo unveils Cortex after $110M seed, Chemistry raises $500M fund",
+  "story_id": "physical_ai-13a280eea035",
+  "digest_id": "physical_ai-20261203T0600Z-27065952",
+  "created_at": "2026-12-03T06:03:08.515350Z",
+  "open_questions": [
+   "Whether Dyna Robotics' $300 million round will close and at what final terms.",
+   "Whether Embo's Cortex test results will be independently verified.",
+   "Whether Dyna's robots will be deployed at the scale it expects by the first half of 2027."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The funding moves show strong investor interest in robots controlled by AI, which could eventually change restaurant, household and factory work. Embo's and Dyna's claims are early and company-reported, so their performance and deployment plans remain to be proven."
+ },
+ "physical_ai-ac2e3578ae78": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Volvo Cars has brought AEON humanoid robots to its manufacturing plant in Ghent, Belgium, to be trained on real industrial tasks.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "The aim is to support employees in repetitive and ergonomically challenging work.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "Ghent is the first Volvo Cars plant to try humanoid robots, ahead of a factory pilot in 2027.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "Volvo Cars' own team is training the robots in close collaboration with the Robotics division of Swedish technology group Hexagon.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "The robots learn through imitation learning, copying how a task is performed.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "The first task is placing components into two fixtures with high precision.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "The robot is 1.65m tall, weighs 60kg, moves on wheels instead of feet, and can carry 10 kilograms.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "A factory pilot in the first half of 2027 will bring more AEON units to Ghent for a wider range of tasks, with real production use aimed for mid-2027.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   },
+   {
+    "text": "Magnus Nilsson, chief manufacturing officer at Volvo Cars, says the aim is for humanoid robots to take on some of the most physically demanding tasks.",
+    "source_urls": [
+     "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Volvo Cars is the Swedish carmaker, and Hexagon is a Swedish technology group whose Robotics division builds the AEON humanoid robot. Imitation learning is a training method in which a robot learns a task by copying a demonstration. Fixed robotic arms have long been used in car factories but cannot easily handle tasks requiring flexibility.",
+  "sources": [
+   {
+    "url": "https://machinery-market.co.uk/news/43984/Hexagon-humanoid-robots-begin-training-at-Volvo-",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "machinery-market.co.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQck5jaGQzcTdrMFM4aHNpQ2k3R184aFRSbkJWYjJJSFBoaDJNX3hCYWN0UnVSZ0ROZVIxb1A3WV9KWmlyWFh6dWdHWTdxRS1aMV9EaUo4c05NSng1SkdzZnFIdVB0dWowU0dDWlZLUkNVcnhfYm9vOW9rNjBWVnpVcFNsOFJQTTA5R1dLNjkzQ1B4YURfbkFzM2pB?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSS1IWk11LTR0VFROc2RNZUVmOW1UWDRfb0JpcmhzVFBpUGtHYmgyS2FDRV9LMGliMWsyMmVGcUQ4NWItSXNQZkdpWU5mMEFWMzZHWGl1bnZGRUNNUEZTRnpsNlM0WmRfdm9BZlhnRkNubVp1d0Y3TDkzZllpbTJWVWlydXFIVzg4UkxjZFlpUGFxWGlINWNnLXdlN0N4NENRMzRJbFd5eW9qVEVZQ0cxeHU3VQ?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Volvo Cars",
+   "Hexagon",
+   "Hexagon Robotics",
+   "AEON",
+   "Magnus Nilsson",
+   "Arnaud Robert",
+   "Ghent"
+  ],
+  "headline": "Hexagon humanoids begin training at Volvo Cars",
+  "story_id": "physical_ai-ac2e3578ae78",
+  "digest_id": "physical_ai-20261203T0600Z-27065952",
+  "created_at": "2026-12-03T06:03:08.515350Z",
+  "open_questions": [
+   "Whether the factory pilot in the first half of 2027 will succeed.",
+   "How many AEON units will arrive in Ghent and what tasks they will take on beyond the first one.",
+   "Whether the robots will be used in real production from mid-2027 as aimed."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The pilot could show whether humanoid robots can take over physically demanding, ergonomically hard work from Volvo Cars' factory employees. It is also a test of humanoid robots in a real car plant, which matters for Volvo and for Hexagon Robotics as a potential supplier."
+ },
+ "ai-89d2c0408381": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "At AWS re:Invent, Amazon Web Services and Anthropic announced that enterprise customers can run Claude in their own data centers for the first time.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "The on-premises Claude offering is available through AWS's AI Factories service and its AI management service, Bedrock.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "AWS and Anthropic are also announcing Claude Managed Agents for Amazon Bedrock, which lets enterprises run agents on Claude within their own AWS infrastructure.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "AI Factories is a fully managed AWS AI system and supporting infrastructure that runs in a customer's own data center, formerly called a private cloud.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "Customers provide the power and data center space, while Amazon provides and manages the rest of the system.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "The systems rely on a new version of Amazon's Nitro hardware, Nitro v7, which isolates workloads so the model provider and AWS cannot access enterprise data.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "Amazon says Nitro v7 is one reason Anthropic allowed Claude to be deployed on-premises for the first time.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time"
+    ]
+   },
+   {
+    "text": "The Information reports that AWS announced customers can now process AI requests from OpenAI and Anthropic models in private data centers.",
+    "source_urls": [
+     "https://theinformation.com/briefings/aws-helps-openai-anthropic-models-run-private-data-centers"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "AWS (Amazon Web Services) is Amazon's cloud computing division, and re:Invent is its annual customer conference. Anthropic is the AI company that makes the Claude models, and OpenAI makes models such as those behind ChatGPT. Running a model 'on-premises' means the company operates it on hardware in its own data center rather than in a provider's cloud.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUxlSDdFMGVqUTk5bVptUnNiRU5LT2JlTFNKaDZwWG5uMEMwcmRjcFpDMVotZVUzS201TWdhQjR0eWZTOGR5YzRRRTdDdE5TTXRHYmJ6Tk1SWDNtdl85NFhIRHpvWHRUUEdqZHktSWxQNmNvV2lsUGZ2aWhNeTVveWU1WTFrOEd1c0dCdk4zQThZVEdYMEVPdGcwd251dDVX?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theinformation.com/briefings/aws-helps-openai-anthropic-models-run-private-data-centers",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theinformation.com/briefings/aws-helps-openai-anthropic-models-run-private-data-centers",
+    "text": "AWS Helps OpenAI and Anthropic Models Run in Private Data Centers\nAmazon Web Services, at its annual re:Invent customer conference, announced that customers can now process AI requests from OpenAI and Anthropic models in private data centers for the first time. This is made possible by a product called AWS AI Factories, a hardware package launched last ...",
+    "error": null,
+    "match": null,
+    "title": "AWS Helps OpenAI and Anthropic Models Run in Private Data Centers",
+    "outlet": "The Information",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Amazon Web Services",
+   "Anthropic",
+   "OpenAI",
+   "Claude",
+   "Bedrock",
+   "AWS AI Factories",
+   "Nitro v7",
+   "Claude Managed Agents for Amazon Bedrock"
+  ],
+  "headline": "AWS lets enterprises run Anthropic's Claude and OpenAI models in their own data centers",
+  "story_id": "ai-89d2c0408381",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "The Information's summary says OpenAI models can run in private data centers, but the full article was not available to confirm the details for OpenAI.",
+   "How the OpenAI offering compares to the Claude offering is not described in the available sources.",
+   "Pricing and availability timelines are not stated in the available sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Regulated and security-sensitive organizations that could not send data to a public cloud may now be able to use Claude inside their own facilities. According to TechCrunch, Anthropic gains access to some of the largest regulated organizations, which is why the partnership matters for enterprise AI adoption."
+ },
+ "ai-7edaf1617415": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Amazon has released an open-weight AI model named Ergo along with a custom chip that can accelerate AI computations.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "Ergo costs $1 per million input tokens and $3 per million output tokens.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "The source says the release signals Amazon's intent to challenge open-weight AI models from Chinese companies.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "Amazon is reportedly demanding that Chinese models sell Trainium chips to outside customers starting late next year.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "OpenAI CEO Sam Altman made a surprise appearance at the day's keynote to announce expanded cooperation with AWS.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "OpenAI's 'GPT-6 Cyber' will be offered on AWS, and 'GPT-6.2 Cyber' will be released soon.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "OpenAI will provide up to $25 million in cloud usage credits so AWS customers can use its security models.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "Amazon sets itself apart from Google, Meta and Nvidia by offering cloud, chips and models as a bundle.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "Some analysts say customers of price-competitive Chinese models would have an incentive to switch to Ergo if regulations on Chinese models materialise.",
+    "source_urls": [
+     "https://tradeflock.com/amazon-unveils-open-weight-model-ergo"
+    ]
+   },
+   {
+    "text": "The Wall Street Journal reports the story under the headline 'Amazon Embraces Open Model Boom'.",
+    "source_urls": [
+     "https://wsj.com/cio-journal/amazon-embraces-open-model-boom-c26f8bdb?mod=rss_Technology"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Open-weight AI models are models whose trained parameters are publicly released, so others can download and run them. AWS is Amazon's cloud computing division. Trainium is Amazon's custom AI chip line, and tokens are the units of text that AI models process and are priced by.",
+  "sources": [
+   {
+    "url": "https://foxbusiness.com/video/6409148379112",
+    "text": null,
+    "error": "text 349 chars",
+    "match": null,
+    "title": null,
+    "outlet": "foxbusiness.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5GNTU4aUtocWQydFUtbXVQVklmS2p1LXNBUHl3WWVhUncycEhFZzNVU0diTzNBTjNUdzJEZUZRdml5eUx6STBkbEtHR1Z5Q0M1OEk1dWhuOWNicE0?oc=5"
+   },
+   {
+    "url": "https://tradeflock.com/amazon-unveils-open-weight-model-ergo",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "tradeflock.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE05OU1xZUgxMFBEbWJtZHhfdVVDdmZRWWZ2bjg1WTQ2UnhyUkxaaW9yelBrZ3BnMXFoRFNacDZxV0s0ODRINWdJeEtLaGhMUXNpc1A5emY1SGh1bjZBUDlxYlZXVmxOeVRxSlJyYlZ3?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWlJkbVpTRV9QZzVuejUtMGx3R192cU93TEVLeV9kWTZMMmZGeklaa0xPWWtUUENEaEN1NHpNS2tLMlRJb1BkNEdySERSSW9aVDNtTEp4bTZlRUVxazd5MzN6QlZ1MThLQkpyTkhqaWJVbzBNUElaQkswS2RKZEdiY0UzSjU?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 429",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://wsj.com/cio-journal/amazon-embraces-open-model-boom-c26f8bdb?mod=rss_Technology",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://wsj.com/cio-journal/amazon-embraces-open-model-boom-c26f8bdb?mod=rss_Technology",
+    "text": "Amazon Embraces Open Model Boom\nPlus, in an age of AI, Warren Buffett was a testament to human intelligence",
+    "error": null,
+    "match": null,
+    "title": "Amazon Embraces Open Model Boom",
+    "outlet": "The Wall Street Journal",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Amazon",
+   "AWS",
+   "Ergo",
+   "OpenAI",
+   "Sam Altman",
+   "Nvidia",
+   "Google",
+   "Meta"
+  ],
+  "headline": "Amazon unveils Ergo, a US-made open-weight AI model",
+  "story_id": "ai-7edaf1617415",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "Whether regulations on Chinese open models will materialise, according to the sources.",
+   "Release timing for GPT-6.2 Cyber beyond it being 'soon'."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The launch positions Amazon as a US-based supplier of open models and chips, competing with Chinese open-weight models and Nvidia's chip dominance. Customers of low-cost Chinese models could be affected if regulations restrict those models, according to some analysts."
+ },
+ "physical_ai-c139644e0de9": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Paris-based Enchanted Tools, maker of the Miroka\u00ef character robots, has been placed in judicial liquidation after failing to close a new funding round.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "The company announced the liquidation in a LinkedIn post on December 2.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "A tender for the sale of the business is open until December 11, 2026.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "Operations will continue until mid-December, and bids to take over the company, its team, technology and Miroka\u00ef robots are due by December 11, 2026.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "According to the company's post, the funding round fell through despite strong commitment from several renowned strategic investors, which the company did not name.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "The company did not say how much it had been trying to raise in the new round.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "Enchanted Tools was founded in Paris in 2021 by J\u00e9r\u00f4me Monceaux, co-founder of Aldebaran, maker of the NAO and Pepper robots.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "The company raised a seed round of about \u20ac15 million in 2022, but in January 2023 Monceaux said it was aiming to raise \u20ac150 million; no later round of that size was announced.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   },
+   {
+    "text": "The company's post says a buyer would get the Miroka\u00ef robots, its AI stack, a software platform, partnerships and customers it says are ready to deploy Miroka\u00ef.",
+    "source_urls": [
+     "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Enchanted Tools is a Paris robotics startup that makes Miroka\u00ef, a two-armed service robot that rolls on a ball instead of walking and is pitched for hospitals, care homes, hotels and shops. The company was founded in 2021 by J\u00e9r\u00f4me Monceaux, who co-founded Aldebaran, the French maker of the NAO and Pepper robots. A French liquidation judiciaire avec maintien de l'activit\u00e9 lets a company keep trading under court supervision so it can be sold as a going concern.",
+  "sources": [
+   {
+    "url": "https://therobotreport.com/enchanted-tools-enters-liquidation-seeks-buyer",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer",
+    "text": null,
+    "error": null,
+    "match": "title 85, entities 1/1, published 2026-12-02 16:14",
+    "title": "Enchanted Tools, Maker of the Miroka\u00ef Robots, Enters Judicial Liquidation and Seeks a Buyer | Humanoids Daily",
+    "outlet": "humanoidsdaily.com",
+    "status": "ok",
+    "found_via": "free_coverage_search",
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Enchanted Tools",
+   "Miroka\u00ef",
+   "J\u00e9r\u00f4me Monceaux",
+   "Aldebaran",
+   "Montpellier Cancer Institute"
+  ],
+  "headline": "Humanoid maker Enchanted Tools enters liquidation and seeks buyer",
+  "story_id": "physical_ai-c139644e0de9",
+  "digest_id": "physical_ai-20261203T0600Z-27065952",
+  "created_at": "2026-12-03T06:03:08.515350Z",
+  "open_questions": [
+   "Who, if anyone, will submit a bid to take over the company by December 11, 2026?",
+   "How much the company had been trying to raise in its failed funding round.",
+   "Which strategic investors had expressed interest in the failed round."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The liquidation puts Enchanted Tools' technology, team and customer relationships up for sale, which affects its employees, partners and hospital and care-home customers. The story also adds to a run of humanoid-adjacent startups that have run out of money before reaching volume production."
+ }
+}

@@ -1,0 +1,1479 @@
+{
+ "ai-ff842852b034": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle strongly supports US government guidance on post-quantum cryptography.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-post-quantum-cryptography"
+    ]
+   },
+   {
+    "text": "The companies urged organisations to accelerate migration to NIST post-quantum cryptography standards as soon as possible.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-post-quantum-cryptography"
+    ]
+   },
+   {
+    "text": "The NSA warned that recent but undisclosed discoveries by leading AI companies could pose a significant threat to encryption systems.",
+    "source_urls": [
+     "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
+    ]
+   },
+   {
+    "text": "The NSA said recent AI advances do not present an immediate and widespread threat to current cryptography.",
+    "source_urls": [
+     "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
+    ]
+   },
+   {
+    "text": "Anthropic said one of its latest AI models had found potential flaws in some sophisticated encryption technology, which it said did not pose a practical threat to today's security systems.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cm9w9xrkqk5no"
+    ]
+   },
+   {
+    "text": "Bitcoin fell nearly 14% at one stage, its biggest daily fall in four years, after the warning.",
+    "source_urls": [
+     "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
+    ]
+   },
+   {
+    "text": "Cloudflare CEO Matthew Prince said the company was briefed on something significant but could not yet give full details.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+     "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
+    ]
+   },
+   {
+    "text": "The NCSC and NSA have not brought forward their end-of-2030 deadlines for adopting post-quantum cryptography.",
+    "source_urls": [
+     "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
+    ]
+   },
+   {
+    "text": "The NCSC's guidance gives organisations until 2031 to complete the most urgent migration steps.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cm9w9xrkqk5no"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Encryption protects data such as bank transfers and messages by scrambling it so only authorised parties can read it. Post-quantum cryptography refers to new encryption methods designed to resist attacks from future quantum computers. NIST is the US National Institute of Standards and Technology, which sets these standards.",
+  "sources": [
+   {
+    "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "anthropic.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bbc.co.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theguardian.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "NSA",
+   "NIST",
+   "Anthropic",
+   "OpenAI",
+   "Apple",
+   "Amazon",
+   "Google",
+   "Microsoft",
+   "Cloudflare",
+   "Oracle",
+   "National Cyber Security Centre"
+  ],
+  "headline": "Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others back US guidance urging rapid move to post-quantum encryption",
+  "story_id": "ai-ff842852b034",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "What the AI-related discoveries are has not been revealed.",
+   "How the discoveries could be used to undermine existing encryption is not yet explained."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The warning suggests AI could speed up breaking existing encryption, affecting organisations that hold sensitive data and anyone relying on secure systems. Cryptocurrencies such as bitcoin, which depend on cryptography, were also hit by the news."
+ },
+ "ai-d1a0ebb81dc9": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Discovery Loop, co-founded by former Google chief scientist Jeff Dean, said it closed a US$1.2-billion seed round.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "The seed round was led by Radical Ventures and Khosla Ventures.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+     "https://seekingalpha.com/news/4679217-former-google-chief-scientist-dean-raises-1_2b-for-new-ai-focused-startup"
+    ]
+   },
+   {
+    "text": "Lightspeed, Kleiner Perkins, Doerr Capital and Alphabet also participated in the round, along with more than 200 individual investors.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop said it has run more than 5,000 automated improvement loops in which AI agents work to improve its models and infrastructure.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop has started sharing early results with a small group of companies, according to CEO Dean in a blog post.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop is a public benefit corporation that aims to build AI that can solve problems in machine learning, science and engineering.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "Dean announced his exit from Google in August to co-found Discovery Loop with Sanjay Ghemawat, Oriol Vinyals and Quoc Le.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "The founding team now has 43 people, the startup said.",
+    "source_urls": [
+     "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round"
+    ]
+   },
+   {
+    "text": "Dean spent 27 years at Google, where he helped build tensor processing units, Gemini models, TensorFlow and Google Brain.",
+    "source_urls": [
+     "https://seekingalpha.com/news/4679217-former-google-chief-scientist-dean-raises-1_2b-for-new-ai-focused-startup"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Discovery Loop is an AI startup co-founded by Jeff Dean, who worked at Google from 1999 and co-founded its Google Brain research team. A seed round is an early funding round, typically the first significant outside investment a startup raises. Venture capital firms such as Radical Ventures and Khosla Ventures invest such money in exchange for equity in young companies.",
+  "sources": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQjVaY3Zadk9LUkYwS244bTBBWlJVM2RqRUZQMkltUXViRUVQYm55LXhlV01JTUNQc0JGNldhOUVzS18zM0hMNXBMOFhGVE1TY25jaFJ6dWZ2bDhIeW5RRzllNWZyd0N5OVNwVnF4WjFpS2VOenNuTENHdFhjaF9XQ3M1N2xCaGE1NFlIS0VCUnk0bFQ3ai04YUFxbkszcWtmTlRYYmlOTmdxS20tSjU4OTExdnBXTEx4WnRZQ3lubVBhd3FSYWdudm1kLUxadGV4TGNJRjVZUWwtNXBGRllMT0pKWFQ?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bnnbloomberg.ca",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5"
+   },
+   {
+    "url": "https://seekingalpha.com/news/4679217-former-google-chief-scientist-dean-raises-1_2b-for-new-ai-focused-startup",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "seekingalpha.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSXhoTVh2T2U2bVp0R3hfdFZLSGdQQ19NanZSZVJqd281b3ZaRlpJZXBkbnVheC01LXVIN0h3cjF4YXJFRU1qVXZGZFJmamhQU0FJcDRRcGtkRXctVW9ubDd2MUxZNTg0UGNzUWVSbFN4cHdTRS12clRPTUZib1h5cnQ1dUF4WFZEQUc0dFdpM2FxQVpXOWFhTk42eHlrVUl2bGxkOGNSUHg5ZlJYS0NoZA?oc=5"
+   }
+  ],
+  "entities": [
+   "Jeff Dean",
+   "Discovery Loop",
+   "Radical Ventures",
+   "Khosla Ventures",
+   "Lightspeed",
+   "Kleiner Perkins",
+   "Doerr Capital",
+   "Alphabet",
+   "Sanjay Ghemawat",
+   "Oriol Vinyals",
+   "Quoc Le",
+   "Google"
+  ],
+  "headline": "Jeff Dean's startup Discovery Loop raises $1.2B seed round",
+  "story_id": "ai-d1a0ebb81dc9",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "The sources do not say which companies received early results or what those results are.",
+   "The sources do not describe the company's products or a timeline for releasing them."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The large seed round signals strong investor confidence in a new AI company led by a prominent former Google researcher. The company's stated aim is AI that can solve problems in machine learning, science and engineering."
+ },
+ "physical_ai-84af54ad4abc": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Motional, a Hyundai Motor Group autonomous driving joint venture, launched a fully driverless commercial robotaxi service in Las Vegas with Uber.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Uber customers can now ride Motional's Ioniq 5 robotaxis without human safety drivers to casinos, entertainment venues and shopping districts across Las Vegas.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Hyundai announced on December 2 that driverless robotaxi operations launched through the Uber app in Las Vegas.",
+    "source_urls": [
+     "https://en.koreadaily.com/hyundai-robotaxi-las-vegas-uber"
+    ]
+   },
+   {
+    "text": "Hyundai said this is the first time Hyundai and Uber offer a public driverless service with no safety driver behind the wheel.",
+    "source_urls": [
+     "https://en.koreadaily.com/hyundai-robotaxi-las-vegas-uber"
+    ]
+   },
+   {
+    "text": "Motional says the Ioniq 5 robotaxi is capable of Level 4 autonomous driving, operating without human intervention under designated conditions.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Motional says the Ioniq 5 robotaxi is among the world's first Level 4-capable vehicles certified under U.S. Federal Motor Vehicle Safety Standards.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Uber customers requesting eligible rides in designated service areas may be matched with a robotaxi at no additional cost, or choose a conventional ride.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Motional and Uber first launched a supervised autonomous vehicle pilot in Las Vegas in 2022 and have run autonomous tests with safety drivers there since.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Motional CEO Laura Major called the support of Hyundai Motor Group and Uber essential to making the service practical and available for everyone.",
+    "source_urls": [
+     "https://koreaherald.com/article/10957596"
+    ]
+   },
+   {
+    "text": "Uber's Andrew Macdonald said autonomous vehicles could be more profitable than human-driven ride-hailing in the long run, but human drivers remain essential in conditions such as severe weather.",
+    "source_urls": [
+     "https://en.koreadaily.com/hyundai-robotaxi-las-vegas-uber"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Motional is an autonomous driving joint venture of Hyundai Motor Group. Uber is a ride-hailing platform that customers book through an app. A robotaxi is a self-driving car used as a taxi, and Level 4 autonomy means the vehicle can drive itself without a human taking over within defined conditions such as a set area.",
+  "sources": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNDk4TjE1TGo3UDN4QmJVVmF5SnN4UkFFd2tybnI3YmF1eUtwVGFDYVBVMkxMQ29kc1o0bTFjUW5kMmxkNVBhTjBMbWJnSUNLemJRYVEycWw3cF83NWJubzQ1ZGl3SkMyclM2VEhlcURQSHFsQ2JrYm84N21najg2bVJSellSQVdfS0x0YWtvY0xWRWRIR1hESDE3WVc3RlFmWkdfVl9XeDdYZWlUN0EyMHByVUNvR0tTUHp5VWxibVJtYk9SektlUGllUThqbmk2Y0tNYUFlVVJhcjZvbWRUVW13?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://koreaherald.com/article/10957596",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "koreaherald.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5"
+   },
+   {
+    "url": "https://en.koreadaily.com/hyundai-robotaxi-las-vegas-uber",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "en.koreadaily.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BdklRcmN5YlVFRTVkTzBrbnM5bVNEWnBGMlJUcUJHbnNrLVBTeVh5bFFTLUs5SzltMTZJVzJVbzJfY3V3akRoVVNHX0JUaGZhLVdxQkZzR1pFSFVHeW1McnU0aDhGaFVMcXc?oc=5"
+   }
+  ],
+  "entities": [
+   "Motional",
+   "Uber",
+   "Hyundai Motor Group",
+   "Laura Major",
+   "Andrew Macdonald",
+   "Waymo",
+   "Zoox",
+   "Tesla"
+  ],
+  "headline": "Motional and Uber launch fully driverless Ioniq 5 robotaxi service in Las Vegas",
+  "story_id": "physical_ai-84af54ad4abc",
+  "digest_id": "physical_ai-20261203T1800Z-7eff18ef",
+  "created_at": "2026-12-03T18:59:31.790927Z",
+  "open_questions": [
+   "Which specific service areas in Las Vegas are covered is not detailed beyond designated areas.",
+   "Whether Tesla's planned entry into the Las Vegas market will proceed is not confirmed."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Riders in Las Vegas can now request rides in driverless Ioniq 5 vehicles through the Uber app, and the launch adds Hyundai to a competitive driverless taxi market that also includes Waymo and Zoox. Drivers of traditional ride-hailing services face growing concern about job losses as robotaxis expand."
+ },
+ "ai-d69368553470": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Anthropic introduced Claude Opus 5.5, the first model in its new Claude 5.5 family.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 performs at the level of Claude Fable 5.1 on most work and costs 40% less to run than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Opus 5.5 was tested before release by external evaluators, including Frontier Design and METR.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is the strongest-performing model it has tested to date on its automated behavioral audit.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says one tester completed a 680,000-line code migration in less than a day.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 succeeded 39 of 40 times at cutting load times across every page of a web app.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Because Opus 5.5 is comparable to Claude Mythos 5.1 in biology and cybersecurity, Anthropic is deploying it with safeguards similar to those on Claude Fable 5.1.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Input and output tokens for Opus 5.5 are priced at $4 and $20 per million, which Anthropic says is 20% less than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Claude Sonnet 5.5 and Claude Haiku 5.5 will follow in the coming weeks.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says the gap between Opus 5.5 and Claude Fable 5.1 is narrower in its own use than benchmark scores suggest.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Anthropic is an AI company that develops the Claude family of large language models. Each new model release is typically compared with earlier and rival models on benchmarks, prices and speed. Models are offered through paid subscription plans and an API priced per million tokens.",
+  "sources": [
+   {
+    "url": "https://anthropic.com/claude-opus-5-5",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "anthropic.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Anthropic",
+   "Claude Opus 5.5",
+   "Claude Fable 5.1",
+   "Claude Mythos 5.1",
+   "METR",
+   "Frontier Design",
+   "Gray Swan"
+  ],
+  "headline": "Anthropic introduces Claude Opus 5.5",
+  "story_id": "ai-d69368553470",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "Whether Claude Sonnet 5.5 and Claude Haiku 5.5 will match Opus 5.5's improvements, which Anthropic says are coming in the weeks ahead.",
+   "Full results of Anthropic's safety evaluation, which the company says are in the Opus 5.5 System Card."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Developers, enterprises and subscribers who use Claude for coding and knowledge work could get similar results at lower cost. Biology and cybersecurity users face restricted access through verification programs."
+ },
+ "ai-3970de638ce6": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Bloomberg reports that Cognition AI has raised more than $3 billion at a $78 billion valuation.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the round was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the round was set to be announced on Thursday.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the valuation includes the money raised.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "summary",
+  "context": "Cognition AI Inc. is an artificial intelligence coding company based in San Francisco. Startups in this field build AI tools that help software developers write and manage code. A valuation is the estimated total worth of a company, typically set by the price investors pay for shares in a funding round.",
+  "sources": [
+   {
+    "url": "https://tradingview.com/news/reuters.com,2026:newsml_FWN47E26C:0-ai-startup-cognition-raises-more-than-3-billion-in-new-78-billion-valuation-bloomberg-news",
+    "text": null,
+    "error": "text 205 chars",
+    "match": null,
+    "title": null,
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5"
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "text": "AI Coding Startup Cognition Valued at $78 Billion in New Round\nCognition AI Inc. has raised more than $3 billion in funding at a $78 billion valuation, propelling the artificial intelligence coding company into the upper ranks of the most valuable startups. The round, set to be announced Thursday, was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners. The valuation includes the money raised. Bloomberg previously reported details of the funding discussions.San Francisco-based Cognition is part of a growing crop o",
+    "error": null,
+    "match": null,
+    "title": "AI Coding Startup Cognition Valued at $78 Billion in New Round",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Cognition AI",
+   "Avenir",
+   "Founders Fund",
+   "General Catalyst",
+   "Khosla Ventures",
+   "Lightspeed Venture Partners"
+  ],
+  "headline": "Cognition raises over $3B at $78B valuation",
+  "story_id": "ai-3970de638ce6",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "The full details of the funding round were not yet confirmed in the available source, which is a publisher summary only."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The round places Cognition among the most valuable startups, according to Bloomberg. It signals strong investor interest in AI coding tools."
+ },
+ "ai-4541b205def5": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Jensen Huang testified before the Senate Banking Committee on Thursday.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says"
+    ]
+   },
+   {
+    "text": "Huang admitted under questioning from Senator John Kennedy that he had a sexual affair with a senior employee at Nvidia.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says"
+    ]
+   },
+   {
+    "text": "Huang said he resigned on November 12 because he violated the company's code of conduct, and that the board did not ask him to leave.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says"
+    ]
+   },
+   {
+    "text": "The board reinstated Huang 11 days after his resignation, which he said followed encouragement from employees, partners and the industry.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says"
+    ]
+   },
+   {
+    "text": "Senator Elizabeth Warren accused Huang of lying to the American people, lawmakers and regulators about chip sales to China.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties"
+    ]
+   },
+   {
+    "text": "Warren said Nvidia sold nearly a million advanced chips to China, including sales to Chinese military companies.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties"
+    ]
+   },
+   {
+    "text": "Warren said Nvidia chips reportedly appeared illegally in a data center project in Shanghai, after Huang said he counted every Megaspeed chip.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties"
+    ]
+   },
+   {
+    "text": "Senator Warnock said Huang should resign for good.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says"
+    ]
+   },
+   {
+    "text": "Axios reports that Huang faced intense bipartisan scrutiny at the hearing.",
+    "source_urls": [
+     "https://axios.com/2026/12/03/jensen-huang-hearing"
+    ]
+   },
+   {
+    "text": "Bloomberg reports that Huang disclosed new details on the extramarital affairs that led to his 11-day ouster from Nvidia.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/nvidia-ceo-says-alice-huang-affair-lasted-till-around-early-2026"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Nvidia is a chipmaker whose graphics processors are central to artificial intelligence development. The Senate Banking Committee is a congressional panel that holds hearings and oversees banking and related policy. Export controls are government rules that limit which advanced technology can be sold to certain countries, such as China.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQUswS1BlVmI1WnY2UnM4ajY2eFhlZEhNRFliZ21veUc1bGpGcUpCSzRvOUdCcHhfb0VTTlhqQjRfUjZka3N6S3o3Rl9PelgydExLZGROQ19UdlhFWjZWcUphMnU1WU41V1hrUDNObjVmOVpMZFFWNjBpaHY3NUwzUXFMYlRkRVVMazVheWhyYnpLdw?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://axios.com/2026/12/03/jensen-huang-hearing",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/nvidia-ceo-says-alice-huang-affair-lasted-till-around-early-2026",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/39746b8b-96cf-46d9-8df5-23f3581522ce?syn-25a6b1a6=1",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://axios.com/2026/12/03/jensen-huang-hearing",
+    "text": "Jensen Huang faces intense bipartisan scrutiny before the Senate Banking Committee; Elizabeth Warren accused him of lying about chips being diverted to China\nNvidia CEO Jensen Huang is facing the wrath of Congress on Thursday in a rare display of bipartisanship on Capitol Hill ...",
+    "error": null,
+    "match": null,
+    "title": "Jensen Huang faces intense bipartisan scrutiny before the Senate Banking Committee; Elizabeth Warren accused him of lying about chips being diverted to China",
+    "outlet": "Axios",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/nvidia-ceo-says-alice-huang-affair-lasted-till-around-early-2026",
+    "text": "Nvidia CEO Says Alice Huang Affair Lasted to About Early \u201926\nNvidia Corp. Chief Executive Officer Jensen Huang, testifying in a US Senate hearing, disclosed new details on the extramarital affairs that led to his 11-day ouster from the chipmaker he co-founded.",
+    "error": null,
+    "match": null,
+    "title": "Nvidia CEO Says Alice Huang Affair Lasted to About Early \u201926",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Jensen Huang",
+   "Nvidia",
+   "Elizabeth Warren",
+   "Megaspeed",
+   "Senate Banking Committee",
+   "John Kennedy",
+   "Warnock",
+   "Alice Huang"
+  ],
+  "headline": "Nvidia CEO Jensen Huang faces bruising Senate Banking hearing over chip smuggling and affair with alleged Chinese spy",
+  "story_id": "ai-4541b205def5",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "Whether Nvidia chips were illegally diverted to China and how far the damage extends, which Warren said the committee will investigate.",
+   "Whether Huang's resignation was voluntary, since sources give his account and it was not previously known.",
+   "The exact status of the senior employee involved in the affair, which Huang said has not changed and others dispute."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The hearing raises questions about whether Nvidia chips reached Chinese military-linked buyers despite US restrictions, and about the influence of Nvidia's leadership on government policy. Warren argued this is a national security and corruption scandal, a claim Huang has not been shown in these sources to accept."
+ },
+ "ai-13c7c10c22c5": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Bloomberg reports that DeepSeek said it may no longer make all of its models open source.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues"
+    ]
+   },
+   {
+    "text": "Bloomberg reports DeepSeek cited safety concerns including cyberattacks.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues"
+    ]
+   },
+   {
+    "text": "Reuters reports that DeepSeek says it may no longer make its top models open source.",
+    "source_urls": [
+     "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03"
+    ]
+   },
+   {
+    "text": "Reuters reports DeepSeek cited safety concerns including cyberattacks, chemical or biological risks, and manipulation.",
+    "source_urls": [
+     "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03"
+    ]
+   },
+   {
+    "text": "Reuters reports that DeepSeek, a Chinese AI startup, set out conditions on Thursday under which it would withhold its most advanced models from public download.",
+    "source_urls": [
+     "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "summary",
+  "context": "DeepSeek is a Chinese AI startup that develops large language models. Open-source release means publishing a model's weights so anyone can download and run it. Companies may choose to restrict such releases for safety or competitive reasons.",
+  "sources": [
+   {
+    "url": "https://tradingview.com/news/reuters.com,2026:newsml_L8N47E1GL:0-china-s-deepseek-sets-limits-on-open-source-models-as-global-ai-safety-fears-mount",
+    "text": null,
+    "error": "text 193 chars",
+    "match": null,
+    "title": null,
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQcXlDRWNMRTJvT0pVdTZCVjl3ZjgxV0lOLUtrZnFhdnNHYlJjZTYtZm1Zc3k1VktSSHFnaFhpMUxFX0pEVjBBS2NpN0ZFbTV1TlEyQVc1M1dqSnNXUkV5SXBxRlI2aG13QUdZbjNLb05wWFN1VE5rXzBIUTd6bXY2YWdkUURYWmZxMXVCcHIxRTdCcUFmM3JhLVhFcXBJSlJYNmtqQ09acDBIQ0N4VVlrUV8wZDhmVUcyNzYyeE8xMEtkT0x0LXNqRkpQLTVPbTVBblZyUF9Ma1NLR2g5UGo1RzVuN1dza1U?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYWZZSlVwSTNxVmNIUHRySEdVY2R6cEJqUXlxZjZJeWpYZUItQXlYaEtxX2Y3X2V3am0yYmdnNXoyVTRWUWRZMEF5ZE0ySks3ZHZ0OGMxWDhPZkV5QUJla09PRTdWUVlDUjJJS3Z1ay1zUlNPYVpJR2xWb1RfZC1MNGxRcmFCRGlUNGNWSkR6d0F3RmhuWkFtMUhTak5xMTd1TXAtLXVDVjZodEZXRE5TR2d3b3ZfSXFaRmxFblBjWDlNdU15QXdKVFo2Vm0?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYlBMWFZvMG5pb1R0RUFWdUhVaUk0dnpjcUZWcFJVeHowNDVPOXUyeU1aSTVoc0V0RWxWMGNXOThQeDlFTUxqSjdyTlc1aW1JTlpBQy13WnNkWkR5OVlHNzZITE9NVXhMd2pfYzZXdXFVQjZyRXoybDdqMnV4SndPdjFxSXJSNVN1V3ZuZzdneU1IZGtUMS1RNHRWTGRjdDNwaVhVVjlXQVBBQVNRVEVLcEc1M0VodlI5RnJSalY2S2xNc2NNQ3lZ?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756?mod=rss_Technology",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues",
+    "text": "DeepSeek May Limit Open-Source Releases Citing Safety Issues\nDeepSeek said it may no longer make all of its models open source, citing safety concerns including cyberattacks.",
+    "error": null,
+    "match": null,
+    "title": "DeepSeek May Limit Open-Source Releases Citing Safety Issues",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03",
+    "text": "DeepSeek says it may no longer make its top models open source, citing safety concerns including cyberattacks, chemical or biological risks, and manipulation\nChinese AI startup DeepSeek on Thursday set out conditions under which it would withhold its most advanced models from public download ...",
+    "error": null,
+    "match": null,
+    "title": "DeepSeek says it may no longer make its top models open source, citing safety concerns including cyberattacks, chemical or biological risks, and manipulation",
+    "outlet": "Reuters",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "DeepSeek"
+  ],
+  "headline": "DeepSeek says it may withhold its most advanced models from open-source release, citing safety risks",
+  "story_id": "ai-13c7c10c22c5",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "Which specific models would be withheld, and under what exact conditions, is not stated in the sources.",
+   "The sources do not say when or whether the restriction will take effect."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "If DeepSeek follows through, its most advanced models would not be freely downloadable, which would limit outside developers and researchers who rely on open models. The sources cite safety risks as the reason."
+ },
+ "physical_ai-13a280eea035": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Dyna Robotics, a Bay Area startup, is in talks to raise $300 million at a $3 billion valuation.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "The funding round has not closed.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "DCVC is expected to lead the round.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Dyna Robotics builds robots and the AI that controls them.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "The company was founded in 2024 by Lindon Gao, York Yang, and Jason Ma.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Dyna's robots folded nearly 1,600 napkins a day at Din Tai Fung.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Din Tai Fung began rolling out Dyna's robots across its restaurants in August 2026.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Dyna expects hundreds of its robots to be deployed by the first half of 2027.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   },
+   {
+    "text": "Robotics and physical AI funding reached a record $97.3 billion globally in 2026, compared with $47.4 billion in all of 2025.",
+    "source_urls": [
+     "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Dyna Robotics is a Bay Area startup that builds stationary arms and wheeled humanoid robots controlled by its own AI software. Physical AI refers to AI systems that control machines acting in the real world. Venture capital firms like DCVC invest in startups in exchange for equity, and a lead investor typically sets the terms of a funding round.",
+  "sources": [
+   {
+    "url": "https://wisevoter.com/world/us/ca/san-francisco/2026/12/02/dyna-robotics-talks-raise-300-million",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "wisevoter.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOY01uT3BDV042TnBpWnR1M2JGQlpIZk4tZFZQNzVFeEZYMkdpZEtsc0JPMk10d0NPMWpMc2psaXBSY3NBeEJFbFdzc2ZZWDZ1d0RyVkFoWHVEaVdfOEpyamdRVGpYZGJGbl9tWDNXN0w4dFAtdFFsdTJCRXNPeW1iV2RpaTRncWp3YXBuMmhFN08xRkoxWHZVb0F1alA?oc=5"
+   }
+  ],
+  "entities": [
+   "Dyna Robotics",
+   "DCVC",
+   "Din Tai Fung",
+   "Lindon Gao",
+   "York Yang",
+   "Jason Ma",
+   "Nvidia",
+   "Amazon"
+  ],
+  "headline": "Dyna Robotics in talks to raise $300 million",
+  "story_id": "physical_ai-13a280eea035",
+  "digest_id": "physical_ai-20261203T1800Z-7eff18ef",
+  "created_at": "2026-12-03T18:59:31.790927Z",
+  "open_questions": [
+   "The final terms of the round have not been disclosed.",
+   "Whether the round will close and at what valuation is not yet known.",
+   "Whether Dyna's planned deployment of hundreds of robots by the first half of 2027 will be met is not yet known."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The reported valuation signals strong investor interest in physical AI, a sector whose funding has grown sharply. For San Francisco and the wider Bay Area, the round signals continued momentum in robotics companies based in the region."
+ },
+ "physical_ai-1d0d31e447a0": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "AMD shares jumped 8% on a Tuesday after Waymo signed a multiyear deal to use AMD's x86 embedded processors in its driverless vehicles.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   },
+   {
+    "text": "AMD and Waymo announced the multiyear partnership on December 1.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   },
+   {
+    "text": "According to the article, AMD's x86 embedded processors will run perception, planning and real-time vehicle control in Waymo's vehicles.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   },
+   {
+    "text": "Neither company disclosed a dollar value or a vehicle count for the deal.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   },
+   {
+    "text": "Salil Raje, who runs AMD's embedded business, said physical AI is redefining how intelligent systems perceive, decide and act in the real world.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   },
+   {
+    "text": "Waymo belongs to Alphabet and runs fully autonomous ride-hailing in 15 U.S. cities.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   },
+   {
+    "text": "AMD shares rose 13% over the past week, with the Waymo deal cited as one of two reasons alongside a large 2027 forecast.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-soars-13-in-a-week-on-waymo-deal-as-cfo-sees-2027-revenue-growing-more-than-80?tlnk=yf-261203-x9gvcvjq"
+    ]
+   },
+   {
+    "text": "AMD's CFO Jean Hu said at a UBS conference that she expects revenue to grow more than 80% in 2027.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-soars-13-in-a-week-on-waymo-deal-as-cfo-sees-2027-revenue-growing-more-than-80?tlnk=yf-261203-x9gvcvjq"
+    ]
+   },
+   {
+    "text": "AMD's embedded segment revenue rose 29% to $1.1 billion in the third quarter.",
+    "source_urls": [
+     "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "AMD is a chipmaker that sells processors for data centers, PCs and embedded systems. Embedded x86 processors are general-purpose chips built into devices like vehicles to run computing tasks on board. Waymo is an autonomous ride-hailing company owned by Alphabet that operates driverless robotaxis.",
+  "sources": [
+   {
+    "url": "https://tikr.com/blog/amd-jumps-8-on-waymo-deal-its-robotaxi-chips-live-in-a-1-1-billion-segment?tlnk=yf-261203-vhmxpww9",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "tikr.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOaU9JSFVMSURDRGF1RVVlZTltZzRjRExhaVN5Um1HSUc2Y3F1VkFNZnlUbXc0bVppX3NnUjNRczZUX3JSWDY5TmZJdHNZSkdneFVxbkpEcWU1SHBpRFBVdHROV2owNnNFQnRYLUowRXFUOXMxbzFSQ1ZmMUdvWnoyWlZJNzFfbmlnR2lON2ozcHZpYk90Vk01eW1tczRUd3UtWW5iUF9fb0daSTlqRWQzT1FxM3A0bXpVZDFYZzlTN2VsTlR1WXgtNmVhTjcyd01tRm01UkdLYkM?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNRjlKN0p6TWxtQjY5QVUxcHJ6MmVrQno1UUlWMTZybHM3NkV2dEcta25vQWxnczVIdFlxNzA1MVpwY1RobDZ5TV9LVFpDOFRMeEo4RzV6Y1p1VmR5ZktkNk5qY1JhQTVIbGc5Qkh5a0ZOaVV2OVJ1bVFfUjZ2RmxyWGwxWTkzb2hYMC1vZzQ2UTIwWlRCQXBEOU9qaDktMXhacUtoODgxRUFKMU9Kd3ZHZjBadTk0aTU0M1ZCZ21RME5jUGpubWp5YzRncVRSaF9NbC1taldwbXRpSndRZjFieQ?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://tikr.com/blog/amd-soars-13-in-a-week-on-waymo-deal-as-cfo-sees-2027-revenue-growing-more-than-80?tlnk=yf-261203-x9gvcvjq",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "tikr.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPSHlodlpTUXhxZnhKNVhDOC1Pckt1SWJaVndEZzl1Qmg5dnM3bzJmV25XLXZ3MGxiVjVySHB4X0p5MVVVRHNMRndqa3VFTkxzS1drX3lRS2hodU5naEFoRmNfRU01S0MyUjhYZjgwaFljUzVPQ2FUNzJaYnJZQU1RVWY3anpCRFpKRUo0QXB5SzMxLXI5ZUhZX2oteGpLaXI4MW1malRxVF9WZlpZWGtFT2JEUWJ6azF4MXNuUnFaNlFtejVxbmZDV2htOGJqUGh2UldtVC1aT0E2SUdURG1remVCVQ?oc=5"
+   }
+  ],
+  "entities": [
+   "Waymo",
+   "AMD",
+   "Alphabet",
+   "Salil Raje",
+   "Jean Hu",
+   "Nvidia",
+   "Intel",
+   "Mobileye"
+  ],
+  "headline": "Waymo picks AMD x86 embedded chips in multiyear deal for autonomous driving compute",
+  "story_id": "physical_ai-1d0d31e447a0",
+  "digest_id": "physical_ai-20261203T1800Z-7eff18ef",
+  "created_at": "2026-12-03T18:59:31.790927Z",
+  "open_questions": [
+   "The dollar value of the Waymo deal was not disclosed.",
+   "The number of vehicles that will use AMD chips was not disclosed.",
+   "Whether AMD's fourth-quarter revenue reaches the roughly $17 billion guidance is not yet known and will be shown in its early-February report."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The deal gives AMD a foothold in autonomous driving and physical AI, a market where Intel's Mobileye also competes. Sources note the deal's financial impact is not yet quantified and the stock move was largely sentiment."
+ },
+ "physical_ai-113bc29b8ac8": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "China's Ministry of Industry and Information Technology (MIIT) proposed mandatory national ethical standards for humanoid robots, released for public consultation.",
+    "source_urls": [
+     "https://finance.biggo.com/news/facdce57-a7d8-491b-b916-f1d41d78b312"
+    ]
+   },
+   {
+    "text": "The draft requires humanoid robots to continuously disclose their identity as robots after startup.",
+    "source_urls": [
+     "https://finance.biggo.com/news/facdce57-a7d8-491b-b916-f1d41d78b312"
+    ]
+   },
+   {
+    "text": "The draft would prohibit robots from deliberately encouraging users to develop emotional dependence on them.",
+    "source_urls": [
+     "https://firstpost.com/tech/no-emotional-attachment-respect-boundaries-china-wants-humanoid-robots-to-stop-users-from-falling-in-love-with-them-14064354.html"
+    ]
+   },
+   {
+    "text": "Users would need to give explicit consent before a robot engages in intimate physical contact.",
+    "source_urls": [
+     "https://firstpost.com/tech/no-emotional-attachment-respect-boundaries-china-wants-humanoid-robots-to-stop-users-from-falling-in-love-with-them-14064354.html"
+    ]
+   },
+   {
+    "text": "Robots would be required to have a one-touch option to switch off their emotional interaction mode.",
+    "source_urls": [
+     "https://firstpost.com/tech/no-emotional-attachment-respect-boundaries-china-wants-humanoid-robots-to-stop-users-from-falling-in-love-with-them-14064354.html"
+    ]
+   },
+   {
+    "text": "The comment period runs from December 3 to 9.",
+    "source_urls": [
+     "https://finance.biggo.com/news/facdce57-a7d8-491b-b916-f1d41d78b312"
+    ]
+   },
+   {
+    "text": "The draft would require manufacturers to obtain informed consent before collecting personal data and to encrypt stored biometric information.",
+    "source_urls": [
+     "https://firstpost.com/tech/no-emotional-attachment-respect-boundaries-china-wants-humanoid-robots-to-stop-users-from-falling-in-love-with-them-14064354.html"
+    ]
+   },
+   {
+    "text": "The Financial Times, citing Xinhua, reports that the consultation will remain open for a week.",
+    "source_urls": [
+     "https://firstpost.com/tech/no-emotional-attachment-respect-boundaries-china-wants-humanoid-robots-to-stop-users-from-falling-in-love-with-them-14064354.html"
+    ]
+   },
+   {
+    "text": "MIIT said the industry has long lacked a unified, rigorous set of ethical standards.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/ckpdwyxg0nn7o"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "MIIT is China's Ministry of Industry and Information Technology, the government body that sets industrial and technology rules. Humanoid robots are machines built to resemble people and perform tasks such as household help, elderly care or childminding. A mandatory national standard is a binding rule that products must meet, unlike a voluntary guideline.",
+  "sources": [
+   {
+    "url": "https://firstpost.com/tech/no-emotional-attachment-respect-boundaries-china-wants-humanoid-robots-to-stop-users-from-falling-in-love-with-them-14064354.html",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "firstpost.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPNUFSY3QtbFhJWWYwSG5DMW41c0hLVF9Ca19oVzJaZTJ5UVVINTJfUjJRRlM4LXVDelZOUDA3bFZ4TnFYaElrOXRQUmtmc0RHYUZUT0FkbmlndXRTVkN2cE5GcmNJRGxIYTFLTk1jR3diYzQtekxtbzlIMy1Xb0NSYXp5b08yX1FvclIyT0w2NHlQeExhajVRUHV6aHpGUFY3OTBlSzhGYlA2TVplMDFKdEJrdXR6LUU3bDZxY0hBc0Frd3JNQm41VEk3N1FJMi1lZDRjaDhKdTQ2UExKWlZUTnVYLUVONHFvYUd3Y1lQWFBoQdIB9wFBVV95cUxPSnVSek1nemJaTWdvS2diaW9nQkdfRVV4dDFJeEE5Y1Z2bUI4eUVMTGtPSVZPbWpYbDktajNFU29OT2JXaVJZTE9keVdWeWFoc1NVM1hKX3JnZ2Fqem1CcFZZZ0pxbVQ0QzZZX2xSaWk0LUh4Nk5rTTBYMWpaazlxWXJQM1kyUEpIY0VYeXllMHVvWVlkMUFGYVpMWE9RQ3JnT3RTbFFjNnJRSHVHby1pNkpob3N4Nm1vQzM4d292aV83NGZMSllJMGh1WDJMWHZyYmhGTm1COWdPUGp3TUF5alJOelhvQTNCeHlOUHpPZWFQRjFFcDFj?oc=5"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/ckpdwyxg0nn7o",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bbc.co.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Bak5RajIydWZydVRUcHlzbUdVRHI2WTI2REFSSnhnT1lWTEhMSlk1QTZ0cW5RSVAxNlZ3SXdHVHBDZ3p5Qkhid1JweXJZVHVwaFU5T0N4VWhQOFVwZUE?oc=5"
+   },
+   {
+    "url": "https://finance.biggo.com/news/facdce57-a7d8-491b-b916-f1d41d78b312",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "finance.biggo.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBLRWduaElPYzhNYktVUjdBLTYzZ1QtMGstNHNUYjFOdFVJeVBaV1ZmR1hXbEpsTEFObjBPcDExd2ZSVl9LNGRaUWRuVkw0TGo3cWoyT3NRdzFnLUpKNWNidDNVSGhpS2ZGb05WeC1oaDREOU1SSHc?oc=5"
+   }
+  ],
+  "entities": [
+   "MIIT",
+   "China",
+   "UBTech",
+   "Xinhua"
+  ],
+  "headline": "China's MIIT proposes mandatory humanoid standards, including limits on emotional dependence",
+  "story_id": "physical_ai-113bc29b8ac8",
+  "digest_id": "physical_ai-20261203T1800Z-7eff18ef",
+  "created_at": "2026-12-03T18:59:31.790927Z",
+  "open_questions": [
+   "The sources do not say when, or whether, the draft will be finalised and take effect.",
+   "The detailed enforcement rules and penalties for non-compliance are not described in the sources.",
+   "Whether free access to essential companionship functions for the elderly will be required is not settled in the sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "If adopted, the rules would require robot makers and operators to change how companionship-style robots are designed, including identity disclosure, consent for physical contact and data handling. Households and vulnerable users such as the elderly and children are the groups the draft most directly aims to protect."
+ },
+ "physical_ai-abdccf07dced": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "XPeng chairman and CEO He Xiaopeng said the company's humanoid robot will be priced above RMB300,000.",
+    "source_urls": [
+     "https://aastocks.com/en/stocks/news/aafn-con/now.1557881/latest-news"
+    ]
+   },
+   {
+    "text": "He Xiaopeng said profit margins on the humanoid robot could potentially be around 50%.",
+    "source_urls": [
+     "https://aastocks.com/en/stocks/news/aafn-con/now.1557881/latest-news"
+    ]
+   },
+   {
+    "text": "He Xiaopeng forecast that profit from the humanoid robot business could surpass the automobile business within three to five years.",
+    "source_urls": [
+     "https://aastocks.com/en/stocks/news/aafn-con/now.1557881/latest-news"
+    ]
+   },
+   {
+    "text": "About 98% of the robots will be supplied to external commercial partners under current production plans.",
+    "source_urls": [
+     "https://aastocks.com/en/stocks/news/aafn-con/now.1557881/latest-news"
+    ]
+   },
+   {
+    "text": "According to Cnevpost, citing a Securities Times report of December 3, the price is roughly 300,000 yuan, or $44,740.",
+    "source_urls": [
+     "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740"
+    ]
+   },
+   {
+    "text": "Xpeng plans to officially launch the Iron humanoid robot in the second quarter of 2027, with hardware mass production starting January 2027.",
+    "source_urls": [
+     "https://wisevoter.com/world/2026/12/03/xpeng-mass-produce-iron-humanoid-robot-2027"
+    ]
+   },
+   {
+    "text": "Commercial service scenarios such as store guides and museum docents are described as more economically viable at the current stage.",
+    "source_urls": [
+     "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740"
+    ]
+   },
+   {
+    "text": "Tactile perception is described as the primary technical challenge for the robot, according to the CEO.",
+    "source_urls": [
+     "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740"
+    ]
+   },
+   {
+    "text": "Wisevoter reports that pricing and final production volumes for the Iron robot remain unannounced.",
+    "source_urls": [
+     "https://wisevoter.com/world/2026/12/03/xpeng-mass-produce-iron-humanoid-robot-2027"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "XPeng is a Chinese electric vehicle maker that is also developing humanoid robots alongside its car business. A humanoid robot is a robot built with a human-like body shape, typically with arms, legs and a head. Chairman and CEO He Xiaopeng leads the company.",
+  "sources": [
+   {
+    "url": "https://aastocks.com/en/stocks/news/aafn-con/now.1557881/latest-news",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "aastocks.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5vU0ZVNFcwT1BWQWNNMnV3VllmanRfWFFNQzdXNjA2VVNSc3VDV3FqQ3hqZjBXaFRIZ0M5T0NhVlZweDBsZzNXeE1OOWptZU8zSGFkM3FZWVRiUW5vYWNyUjlKSk1IeF82UXRNc3dmVEhQVTJrWWR4OVltNEo?oc=5"
+   },
+   {
+    "url": "https://cnevpost.com/2026/12/03/xpeng-humanoid-robot-to-be-priced-over-usd-44740",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "cnevpost.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTFZLSkRrREZaRXc1a2tLdkpET2dxX0xacXFZTWNPel82X0VJYy1xZXplOTZwSG1JaEwwLWszTllkZG1SR0VGQ05wa25helJkaXM3ZTFSSFUzSEpjLVlpZm8yN0NNUG1NbG9ZbUU5OXRZNHQ1NXhQQlRHT29ma2ZOM3F2X0dhOXpH?oc=5"
+   },
+   {
+    "url": "https://wisevoter.com/world/2026/12/03/xpeng-mass-produce-iron-humanoid-robot-2027",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "wisevoter.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSE9TVEEzT1UzYTh2cndjcmJZY3lSZWpaUEVxNDVxWTlOVHplUkdKT1FzVndEbDJ1VWhwa0wyN3FyZDFsTlBza1BBNUsydVQ4Zm05SzQtcFNWLUpPVXpIUDZkNjFZX0RRTFEtTFF4cWNCSUo2Ynp3Umk1YlVCSXBOVlh3TEFWTDJGYXc?oc=5"
+   }
+  ],
+  "entities": [
+   "XPeng",
+   "He Xiaopeng",
+   "Iron",
+   "Chery",
+   "Tesla",
+   "Dogotix"
+  ],
+  "headline": "XPeng CEO prices humanoid robot above $44,000, sees 50% margin",
+  "story_id": "physical_ai-abdccf07dced",
+  "digest_id": "physical_ai-20261203T1800Z-7eff18ef",
+  "created_at": "2026-12-03T18:59:31.790927Z",
+  "open_questions": [
+   "What the final price and production volumes of the Iron robot will be, since pricing remains unannounced according to one source.",
+   "Whether the planned 2027 launch and production timelines will hold.",
+   "What software subscription terms will apply beyond the hardware purchase."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The pricing and margin comments suggest XPeng is moving its humanoid robot from prototype toward commercial sales, aiming to sell hardware plus software subscriptions to business customers. The figures are the CEO's own statements and have not been independently verified."
+ },
+ "ai-2f0d161d3a9f": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "In August, OpenAI said it would cut off Cursor's access to its models starting November 12 because SpaceX had bought the AI coding product.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "When November 12 arrived, OpenAI said it would extend the cut-off date.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "OpenAI later said it had changed its mind altogether and reached a new agreement with SpaceX.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "Under the agreement, OpenAI models remain available in Grok Build, formerly Cursor.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "OpenAI said the agreement will expand access to Astra models to more developers and businesses.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "OpenAI said the agreement puts stronger protections around how its models and their outputs can be used.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "OpenAI and Elon Musk, SpaceX's CEO, spent early 2026 in court against each other.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   },
+   {
+    "text": "SpaceX reportedly spent $60 billion to buy Cursor.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Cursor is an AI coding product that helps developers write software using AI models. OpenAI develops models such as GPT systems and sells access to them to third-party products. Elon Musk co-founded OpenAI, left it, and later sued the company.",
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 401",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "OpenAI",
+   "SpaceX",
+   "Cursor",
+   "Grok Build",
+   "Elon Musk",
+   "Anthropic"
+  ],
+  "headline": "OpenAI reverses plan to cut SpaceX-owned Cursor/Grok Build access to its models",
+  "story_id": "ai-2f0d161d3a9f",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "The source does not say whether the agreement's financial terms were disclosed.",
+   "The source does not give a timeline for the expanded Astra model access."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Developers using Cursor, now Grok Build, keep access to OpenAI models, and OpenAI keeps a popular coding product as a customer while it seeks revenue growth ahead of an IPO, according to the source's analysis."
+ },
+ "ai-42c5b7f68945": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Bloomberg reports that Nscale Plc has pushed its initial public offering until next year.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the pressure on Nscale is to secure financing to meet commitments to data center customers.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances"
+    ]
+   },
+   {
+    "text": "Bloomberg reports that Nscale's data center customers include Anthropic PBC and Microsoft Corp.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "summary",
+  "context": "Nscale is a British neocloud, a company that provides cloud computing infrastructure built on dedicated data centers and GPU hardware for AI workloads. An initial public offering, or IPO, is when a private company first sells shares to the public on a stock exchange.",
+  "sources": [
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances",
+    "text": "Nscale Pushes IPO Plans to 2027, Piling Pressure on Finances\nNscale Plc has pushed its initial public offering until next year, adding pressure on the British neocloud to secure financing to meet commitments to data center customers, including Anthropic PBC and Microsoft Corp.",
+    "error": null,
+    "match": null,
+    "title": "Nscale Pushes IPO Plans to 2027, Piling Pressure on Finances",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Nscale Plc",
+   "Anthropic PBC",
+   "Microsoft Corp."
+  ],
+  "headline": "Nscale delays IPO to 2027 as it needs $30B+ for Anthropic data center",
+  "story_id": "ai-42c5b7f68945",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "The full sources are not available, so the exact reasons for the delay and the size of the financing need are not confirmed.",
+   "Whether Nscale will secure the financing it needs for its commitments is not yet known."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The delay adds financing pressure on Nscale, which must meet commitments to data center customers such as Anthropic and Microsoft. Those customers depend on the capacity Nscale is building."
+ }
+}
