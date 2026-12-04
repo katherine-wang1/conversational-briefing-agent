@@ -1,0 +1,74 @@
+INFO:     Started server process [22465]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52788 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52790 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52798 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52799 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /assets/index-BVR-lpVV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s018.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /icon-192.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52800 - "GET /assets/index-BVR-lpVV.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52800 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52802 - "WebSocket /ws/session/se_01m8ythcz2cdn8c0xcbmh82jat?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52804 - "WebSocket /ws/session/se_01m8yt9jrj53602nfe9gq5kc7h?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52800 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52809 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52809 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52809 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52815 - "GET /assets/index-BVR-lpVV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52816 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52814 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52815 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52815 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s018.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "GET /icon-192.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52815 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52815 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52815 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52815 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s002.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52808 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s000.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52820 - "WebSocket /ws/session/se_01m8ythracg5yba2e8zcpkh1vg?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52808 - "GET /icon.svg HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52823 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s007.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52826 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ynt0qf5qhk1z1wyq39p94j/s008.wav HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52836 - "GET /icon-512.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52841 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52848 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52852 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52855 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52857 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+WARNING:app.speech.openrouter_audio:tts output rejected (attempt 1): transcript 14 words off
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52866 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52878 - "GET /icon-512.png HTTP/1.1" 304 Not Modified

@@ -24,6 +24,7 @@ def memory_summary(memory: MemorySnapshot, limit: int = 25) -> list[dict]:
             "kind": i.kind,
             "weight": round(i.weight, 3),
             "pinned": i.explicit_pin,
+            "source": i.source,  # explicit = the person asked for it; scoring treats it as a strong interest
         }
         for i in ranked
     ]

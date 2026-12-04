@@ -1,0 +1,64 @@
+INFO:     Started server process [18619]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51195 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51197 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51200 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51200 - "GET /workbox-9c191d2f.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51200 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51331 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51331 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51644 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51646 - "GET /vad/silero_vad_v5.onnx HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51644 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s002.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51648 - "WebSocket /ws/session/se_01m8ynd8wg7re9pg138gwqrf5x?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51646 - "GET /vad/ort-wasm-simd-threaded.mjs HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51646 - "GET /vad/ort-wasm-simd-threaded.wasm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51650 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s007.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51654 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s008.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51656 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s013.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51658 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s014.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51660 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s017.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51662 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s018.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51665 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s023.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51667 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s024.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51667 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s029.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51672 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s030.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51674 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ym89zabk90n6earvn4hf58/s034.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51677 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m8ynkxb1k8e543cajthpp6tm: dropped the plan before a lookup: "I'll check the reports once more with a narrower query."
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"

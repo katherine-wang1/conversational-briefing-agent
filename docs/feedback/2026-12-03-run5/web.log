@@ -1,0 +1,52 @@
+INFO:     Started server process [22879]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52933 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52935 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52937 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52937 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52942 - "WebSocket /ws/session/se_01m8ythracg5yba2e8zcpkh1vg?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52937 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52983 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52985 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52982 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52982 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52982 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52982 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52982 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52982 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52982 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53045 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53045 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53047 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53051 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53053 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53050 - "GET /assets/index-BVR-lpVV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53050 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53051 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53051 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53051 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53051 - "GET /icon-192.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53051 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53062 - "GET /assets/dist-CIBWLyqC.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53060 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53060 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s003.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "WebSocket /ws/session/se_01m8yv1tch9x6xw9q6vha6vmhh?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53060 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53067 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s006.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53070 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s010.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53072 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s011.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53074 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53072 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s016.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53077 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s017.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53077 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s021.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53080 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s022.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53082 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53082 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s027.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53085 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8ytwqwmck2dc2sxbwydsp1d/s028.wav HTTP/1.1" 200 OK

@@ -1,0 +1,1328 @@
+[
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "The signatories strongly support U.S. government guidance urging organizations to move to NIST Post-Quantum Cryptography standard algorithms.",
+    "passage_ids": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365"
+    ]
+   },
+   {
+    "text": "The signatories urge organizations to accelerate the migration to post-quantum cryptography as soon as possible.",
+    "passage_ids": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365"
+    ]
+   },
+   {
+    "text": "The signatories are working to support organizations and governments in implementing this change across the internet.",
+    "passage_ids": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470"
+    ]
+   },
+   {
+    "text": "The statement strongly supports U.S. government guidance urging organizations to move to NIST Post-Quantum Cryptography standards.",
+    "passage_ids": [
+     "5bd1befd09e03063d77ca0e1ad7f1907:0-288"
+    ]
+   },
+   {
+    "text": "The guidance urges organizations to accelerate migration to post-quantum cryptography as soon as possible.",
+    "passage_ids": [
+     "5bd1befd09e03063d77ca0e1ad7f1907:0-288"
+    ]
+   },
+   {
+    "text": "The author is working to support organizations and governments in implementing this change across the internet.",
+    "passage_ids": [
+     "5bd1befd09e03063d77ca0e1ad7f1907:289-393"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "NSA urges immediate shift to post-quantum cryptography after AI firms' private warnings; Anthropic, OpenAI, Google, Microsoft and others back the call",
+  "passages": [
+   {
+    "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "kind": null,
+    "text": "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.",
+    "doc_id": "4c2c7dfad467dffbb2ecd4b45340a367",
+    "source": "anthropic.com",
+    "char_end": 365,
+    "char_start": 100,
+    "passage_id": "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "kind": null,
+    "text": "We are working to support organizations and governments in implementing this change across the internet.",
+    "doc_id": "4c2c7dfad467dffbb2ecd4b45340a367",
+    "source": "anthropic.com",
+    "char_end": 470,
+    "char_start": 366,
+    "passage_id": "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+    "kind": null,
+    "text": "We strongly support the guidance issued(opens in a new window) by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.",
+    "doc_id": "5bd1befd09e03063d77ca0e1ad7f1907",
+    "source": "openai.com",
+    "char_end": 288,
+    "char_start": 0,
+    "passage_id": "5bd1befd09e03063d77ca0e1ad7f1907:0-288",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+    "kind": null,
+    "text": "We are working to support organizations and governments in implementing this change across the internet.",
+    "doc_id": "5bd1befd09e03063d77ca0e1ad7f1907",
+    "source": "openai.com",
+    "char_end": 393,
+    "char_start": 289,
+    "passage_id": "5bd1befd09e03063d77ca0e1ad7f1907:289-393",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+    "kind": "note_fact",
+    "text": "The NSA advises national security systems owners, operators and vendors to immediately accelerate the transition to post-quantum cryptography.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nsa.gov",
+    "char_end": 142,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+    "kind": "note_fact",
+    "text": "The NSA says frontier AI companies engaged with the U.S. government to responsibly disclose recent discoveries that impact some cryptographic systems in use.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nsa.gov",
+    "char_end": 157,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+    "kind": "note_fact",
+    "text": "The NSA says adversaries are already collecting encrypted information to decrypt once the capabilities become available.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nsa.gov",
+    "char_end": 120,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "kind": "note_fact",
+    "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement strongly supporting the U.S. government guidance to move to NIST post-quantum standards as soon as possible.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "anthropic.com",
+    "char_end": 208,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516",
+    "kind": "note_fact",
+    "text": "The NSA did not name the AI companies that privately alerted the government, according to Nextgov.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nextgov.com",
+    "char_end": 98,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516",
+    "kind": "note_fact",
+    "text": "Anthropic disclosed that an unreleased version of its Claude model found a theoretical weakness in the math behind quantum-resistant standards, two days before the NSA notice.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nextgov.com",
+    "char_end": 175,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+    "kind": "note_fact",
+    "text": "The NSA urges federal buyers to write its CNSA 2.0 quantum-resistant algorithm set into contracts and verify that vendors can meet those requirements.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nsa.gov",
+    "char_end": 150,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://nextgov.com/cybersecurity/2026/12/nsa-urges-faster-shift-quantum-resistant-encryption-national-security-systems/417516",
+    "kind": "note_fact",
+    "text": "Under an earlier NSA policy, new commercial national security systems must support quantum-resistant algorithms starting in 2027, and older systems must be phased out by 2030.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "nextgov.com",
+    "char_end": 175,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "kind": "note_context",
+    "text": "Post-quantum cryptography refers to encryption algorithms designed to resist attacks from future quantum computers. The NSA is the U.S. agency that secures government national security systems and conducts signals intelligence. NIST is the U.S. agency that sets federal technology and cryptography standards. Organizations running national security systems, and the vendors that supply them, may need to inventory their cryptography and plan costly hardware replacements. Encrypted data collected today could be decrypted later, so delay increases exposure of sensitive information.",
+    "doc_id": "note:ai-3c4954e1b676",
+    "source": "background",
+    "char_end": 582,
+    "char_start": 0,
+    "passage_id": "n:ai-3c4954e1b676:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-3c4954e1b676",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Nvidia general counsel Tim Teter testified that Megaspeed executive Alice Huang asked CEO Jensen Huang for a job.",
+    "passage_ids": [
+     "6c670c3707459d75855e05ff79673bee:0-177"
+    ]
+   },
+   {
+    "text": "The job Alice Huang allegedly sought was in government relations.",
+    "passage_ids": [
+     "6c670c3707459d75855e05ff79673bee:391-542"
+    ]
+   },
+   {
+    "text": "Jensen Huang admitted in testimony to having an extramarital affair with Alice Huang, who is not related to him.",
+    "passage_ids": [
+     "6c670c3707459d75855e05ff79673bee:706-849"
+    ]
+   },
+   {
+    "text": "Meeks said Teter told him Nvidia had no real person in charge of compliance.",
+    "passage_ids": [
+     "6c670c3707459d75855e05ff79673bee:1437-1548"
+    ]
+   },
+   {
+    "text": "Huang testified that Teter was in charge of compliance, while Teter pointed to a group of individuals.",
+    "passage_ids": [
+     "6c670c3707459d75855e05ff79673bee:1549-1687"
+    ]
+   },
+   {
+    "text": "Rep. Mast said Huang displayed willful blindness about Nvidia's advanced semiconductors.",
+    "passage_ids": [
+     "6c670c3707459d75855e05ff79673bee:2849-3000"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Nvidia general counsel Tim Teter's House testimony contradicted CEO Jensen Huang, lawmakers say",
+  "passages": [
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": null,
+    "text": "Nvidia general counsel Tim Teter testified Wednesday that Megaspeed executive Alice Huang asked Nvidia CEO Jensen Huang for a job in his company, said Rep. Gregory Meeks, D-N.Y.",
+    "doc_id": "6c670c3707459d75855e05ff79673bee",
+    "source": "cnbc.com",
+    "char_end": 177,
+    "char_start": 0,
+    "passage_id": "6c670c3707459d75855e05ff79673bee:0-177",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": null,
+    "text": "The job she allegedly sought was in government relations, Teter testified, according to Meeks, the top Democrat on the House Foreign Affairs Committee.",
+    "doc_id": "6c670c3707459d75855e05ff79673bee",
+    "source": "cnbc.com",
+    "char_end": 542,
+    "char_start": 391,
+    "passage_id": "6c670c3707459d75855e05ff79673bee:391-542",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": null,
+    "text": "Huang admitted in Tuesday's testimony he had an extramarital affair with Alice Huang, who is not related to him, Meeks said after that hearing.",
+    "doc_id": "6c670c3707459d75855e05ff79673bee",
+    "source": "cnbc.com",
+    "char_end": 849,
+    "char_start": 706,
+    "passage_id": "6c670c3707459d75855e05ff79673bee:706-849",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": null,
+    "text": "Meeks also said he heard from Teter that Nvidia \"really had no real person in charge in regards to compliance.\"",
+    "doc_id": "6c670c3707459d75855e05ff79673bee",
+    "source": "cnbc.com",
+    "char_end": 1548,
+    "char_start": 1437,
+    "passage_id": "6c670c3707459d75855e05ff79673bee:1437-1548",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": null,
+    "text": "Huang testified Tuesday that Teter \"was really in charge,\" but Teter on Wednesday pointed to a \"group of individuals,\" according to Meeks.",
+    "doc_id": "6c670c3707459d75855e05ff79673bee",
+    "source": "cnbc.com",
+    "char_end": 1687,
+    "char_start": 1549,
+    "passage_id": "6c670c3707459d75855e05ff79673bee:1549-1687",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": null,
+    "text": "Mast on Tuesday said the CEO displayed \"willful blindness\" about Nvidia's advanced semiconductors in his answers to the committees on foreign affairs a",
+    "doc_id": "6c670c3707459d75855e05ff79673bee",
+    "source": "cnbc.com",
+    "char_end": 3000,
+    "char_start": 2849,
+    "passage_id": "6c670c3707459d75855e05ff79673bee:2849-3000",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "Nvidia general counsel Tim Teter testified Wednesday that Megaspeed executive Alice Huang asked Jensen Huang for a job at Nvidia, according to Rep. Gregory Meeks.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 162,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "The job Alice Huang allegedly sought was in government relations, according to Meeks.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 85,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "Meeks said Jensen Huang did not mention that request during his closed-door testimony a day earlier.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 100,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "House Foreign Affairs Chairman Brian Mast said Teter's testimony conflicted with what committee leaders heard from Jensen Huang.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 128,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "Meeks said Teter told lawmakers Nvidia really had no real person in charge of compliance, while Jensen Huang had testified that Teter was really in charge.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 155,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "Mast said the answer 'I don't know' or 'I don't recall' should not have been given by the CEO of the company on a number of points.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 131,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "Mast and Rep. John Moolenaar said Teter was extremely forthright and never appeared evasive or invoked the Fifth Amendment.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 123,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_fact",
+    "text": "Jensen Huang admitted in Tuesday's testimony to an extramarital affair with Alice Huang, who is not related to him, according to Meeks.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "cnbc.com",
+    "char_end": 135,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+    "kind": "note_context",
+    "text": "Nvidia is a chipmaker whose advanced AI chips are central to the global AI race. Its general counsel is its top in-house lawyer, responsible for legal and compliance matters. Congressional committees question executives in closed-door or public hearings to investigate issues like export controls, which restrict sales of advanced chips to certain countries such as China. The testimony raises new national security concerns about Nvidia chips allegedly diverted to China and adds pressure on CEO Jensen Huang, according to the reporting. Lawmakers say more people may be called to speak with congressional investigators.",
+    "doc_id": "note:ai-d071a1a79b94",
+    "source": "background",
+    "char_end": 621,
+    "char_start": 0,
+    "passage_id": "n:ai-d071a1a79b94:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-d071a1a79b94",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Motional is launching a fully driverless robotaxi service in Las Vegas through Uber.",
+    "passage_ids": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168"
+    ]
+   },
+   {
+    "text": "Motional is majority-owned by Hyundai Motor Group.",
+    "passage_ids": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168"
+    ]
+   },
+   {
+    "text": "Amazon-owned Zoox has operated a stand-alone robotaxi service in Las Vegas since August and added its robotaxis to the Uber app last month.",
+    "passage_ids": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022"
+    ]
+   },
+   {
+    "text": "The Nevada Transportation Authority unanimously approved three permits allowing Tesla, Uber, and Waymo to operate commercial robotaxi services in Clark County.",
+    "passage_ids": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679"
+    ]
+   },
+   {
+    "text": "Motional launched fully driverless paid rides on Uber in Las Vegas starting December 2 with about 24 vehicles.",
+    "passage_ids": [
+     "54fb2f097ee32cfcd004408a83670c6a:326-472"
+    ]
+   },
+   {
+    "text": "The service covers the Las Vegas Strip and nearby shopping districts but not highways.",
+    "passage_ids": [
+     "54fb2f097ee32cfcd004408a83670c6a:473-691"
+    ]
+   },
+   {
+    "text": "Riders requesting certain Uber products can be matched with a Motional vehicle at no extra cost and can choose a traditional vehicle instead.",
+    "passage_ids": [
+     "54fb2f097ee32cfcd004408a83670c6a:1260-1508"
+    ]
+   },
+   {
+    "text": "The airport is excluded from Motional's pickup zones for now.",
+    "passage_ids": [
+     "54fb2f097ee32cfcd004408a83670c6a:1538-1732"
+    ]
+   },
+   {
+    "text": "Waymo and Zoox also operate robotaxi services in Las Vegas.",
+    "passage_ids": [
+     "54fb2f097ee32cfcd004408a83670c6a:2660-2850"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Motional launches fully driverless robotaxi service on Uber in Las Vegas",
+  "passages": [
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": null,
+    "text": "Motional, the autonomous vehicle company majority-owned by Hyundai Motor Group, is launching a fully driverless robotaxi service on Wednesday in Las Vegas through Uber.",
+    "doc_id": "8b77985ddf4ea08e1c2143f0a98c6be8",
+    "source": "techcrunch.com",
+    "char_end": 168,
+    "char_start": 0,
+    "passage_id": "8b77985ddf4ea08e1c2143f0a98c6be8:0-168",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": null,
+    "text": "We\u2019re really trying to serve everyday riders,\u201d Major told TechCrunch on the eve of the driverless launch.",
+    "doc_id": "8b77985ddf4ea08e1c2143f0a98c6be8",
+    "source": "techcrunch.com",
+    "char_end": 903,
+    "char_start": 798,
+    "passage_id": "8b77985ddf4ea08e1c2143f0a98c6be8:798-903",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": null,
+    "text": "While the launch delivers on a promise Motional made at the beginning of the year, the work of providing a reliable commercial service is just beginning.",
+    "doc_id": "8b77985ddf4ea08e1c2143f0a98c6be8",
+    "source": "techcrunch.com",
+    "char_end": 1584,
+    "char_start": 1431,
+    "passage_id": "8b77985ddf4ea08e1c2143f0a98c6be8:1431-1584",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": null,
+    "text": "Amazon-owned Zoox has operated a stand-alone service with its own app in Las Vegas since August and, last month, added its robotaxis to the Uber app.",
+    "doc_id": "8b77985ddf4ea08e1c2143f0a98c6be8",
+    "source": "techcrunch.com",
+    "char_end": 2022,
+    "char_start": 1873,
+    "passage_id": "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": null,
+    "text": "The Nevada Transportation Authority unanimously approved three permits that allow Tesla, Uber, and Waymo to operate commercial robotaxi services in Clark County, home to Las Vegas.",
+    "doc_id": "8b77985ddf4ea08e1c2143f0a98c6be8",
+    "source": "techcrunch.com",
+    "char_end": 2679,
+    "char_start": 2499,
+    "passage_id": "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVjVhVkQ3Y01idjJaU09WYVRyTHlXZlJTSzNjV19DbHZ3dDBWUnppTFczZFNhbFBBVlVzbklIZks5N1VLd2dsdVNqeFl6NWtfUVRva2pPbXBOZjg0STNLWEVmanYzME9zZkZzZnVpcW96Q2FsZTQ5VzJhS0tzUmNPTWN6OXNMQ09jY1VPdDdZc1pCQXlSRnZyVGJLR2xYT0ZhNy1PRnhtS3RTbjNwZGxZQldjSkg2NVhoWmI4UzR0cWVReVVMdlA1eE9MR04xN19xUnF5SzkxSXJTNnp2MUd2eF9YeVllUURaSHc?oc=5",
+    "kind": null,
+    "text": "Motional launched fully driverless paid rides on Uber in Las Vegas, Nevada, starting Wednesday, Dec. 2, with a limited fleet of about 24 vehicles.",
+    "doc_id": "54fb2f097ee32cfcd004408a83670c6a",
+    "source": "newscord.org",
+    "char_end": 472,
+    "char_start": 326,
+    "passage_id": "54fb2f097ee32cfcd004408a83670c6a:326-472",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVjVhVkQ3Y01idjJaU09WYVRyTHlXZlJTSzNjV19DbHZ3dDBWUnppTFczZFNhbFBBVlVzbklIZks5N1VLd2dsdVNqeFl6NWtfUVRva2pPbXBOZjg0STNLWEVmanYzME9zZkZzZnVpcW96Q2FsZTQ5VzJhS0tzUmNPTWN6OXNMQ09jY1VPdDdZc1pCQXlSRnZyVGJLR2xYT0ZhNy1PRnhtS3RTbjNwZGxZQldjSkg2NVhoWmI4UzR0cWVReVVMdlA1eE9MR04xN19xUnF5SzkxSXJTNnp2MUd2eF9YeVllUURaSHc?oc=5",
+    "kind": null,
+    "text": "Motional said passengers can request its self-driving Hyundai IONIQ 5 vehicles through Uber, and the service covers the Las Vegas Strip and nearby shopping districts but does not include highways, CEO Laura Major said.",
+    "doc_id": "54fb2f097ee32cfcd004408a83670c6a",
+    "source": "newscord.org",
+    "char_end": 691,
+    "char_start": 473,
+    "passage_id": "54fb2f097ee32cfcd004408a83670c6a:473-691",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVjVhVkQ3Y01idjJaU09WYVRyTHlXZlJTSzNjV19DbHZ3dDBWUnppTFczZFNhbFBBVlVzbklIZks5N1VLd2dsdVNqeFl6NWtfUVRva2pPbXBOZjg0STNLWEVmanYzME9zZkZzZnVpcW96Q2FsZTQ5VzJhS0tzUmNPTWN6OXNMQ09jY1VPdDdZc1pCQXlSRnZyVGJLR2xYT0ZhNy1PRnhtS3RTbjNwZGxZQldjSkg2NVhoWmI4UzR0cWVReVVMdlA1eE9MR04xN19xUnF5SzkxSXJTNnp2MUd2eF9YeVllUURaSHc?oc=5",
+    "kind": null,
+    "text": "Uber riders in the city can be matched with a Motional vehicle at no extra cost when they request UberX, Uber Electric, Uber Comfort, or Uber Comfort Electric within the operational service area, and riders can choose a traditional vehicle instead.",
+    "doc_id": "54fb2f097ee32cfcd004408a83670c6a",
+    "source": "newscord.org",
+    "char_end": 1508,
+    "char_start": 1260,
+    "passage_id": "54fb2f097ee32cfcd004408a83670c6a:1260-1508",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVjVhVkQ3Y01idjJaU09WYVRyTHlXZlJTSzNjV19DbHZ3dDBWUnppTFczZFNhbFBBVlVzbklIZks5N1VLd2dsdVNqeFl6NWtfUVRva2pPbXBOZjg0STNLWEVmanYzME9zZkZzZnVpcW96Q2FsZTQ5VzJhS0tzUmNPTWN6OXNMQ09jY1VPdDdZc1pCQXlSRnZyVGJLR2xYT0ZhNy1PRnhtS3RTbjNwZGxZQldjSkg2NVhoWmI4UzR0cWVReVVMdlA1eE9MR04xN19xUnF5SzkxSXJTNnp2MUd2eF9YeVllUURaSHc?oc=5",
+    "kind": null,
+    "text": "Motional said its driverless IONIQ 5 robotaxis cover pickup zones at Strip casinos, downtown entertainment and dining venues, and a few shopping districts, while the airport is excluded for now.",
+    "doc_id": "54fb2f097ee32cfcd004408a83670c6a",
+    "source": "newscord.org",
+    "char_end": 1732,
+    "char_start": 1538,
+    "passage_id": "54fb2f097ee32cfcd004408a83670c6a:1538-1732",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVjVhVkQ3Y01idjJaU09WYVRyTHlXZlJTSzNjV19DbHZ3dDBWUnppTFczZFNhbFBBVlVzbklIZks5N1VLd2dsdVNqeFl6NWtfUVRva2pPbXBOZjg0STNLWEVmanYzME9zZkZzZnVpcW96Q2FsZTQ5VzJhS0tzUmNPTWN6OXNMQ09jY1VPdDdZc1pCQXlSRnZyVGJLR2xYT0ZhNy1PRnhtS3RTbjNwZGxZQldjSkg2NVhoWmI4UzR0cWVReVVMdlA1eE9MR04xN19xUnF5SzkxSXJTNnp2MUd2eF9YeVllUURaSHc?oc=5",
+    "kind": null,
+    "text": "Waymo introduced its service in Las Vegas in September, while Zoox joined Uber\u2019s platform last month, and Motional\u2019s launch places it in a growing robo-taxi market alongside those operators.",
+    "doc_id": "54fb2f097ee32cfcd004408a83670c6a",
+    "source": "newscord.org",
+    "char_end": 2850,
+    "char_start": 2660,
+    "passage_id": "54fb2f097ee32cfcd004408a83670c6a:2660-2850",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Motional, majority-owned by Hyundai Motor Group, launched a fully driverless robotaxi service through Uber in Las Vegas on Wednesday.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 133,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Starting December 2, Motional's Hyundai Ioniq 5 robotaxis operate with no one at the wheel in Las Vegas.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 104,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://newscord.org/article/motional-launches-fully-driverless-uber-robotaxi-rides-in-las-vegas-with-24-vehi--Story_20261202_Youcannowhailarobota40acd1e0",
+    "kind": "note_fact",
+    "text": "The launch fleet is about 24 vehicles, according to reports.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "newscord.org",
+    "char_end": 60,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Uber riders requesting UberX, Uber Comfort, Uber Electric, or Uber Comfort Electric may be matched with a Motional robotaxi at no additional cost.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 146,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Riders matched with a robotaxi can accept it or choose a human-driven vehicle instead.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 86,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Motional robotaxis serve designated pickup points on the Strip, the Downtown District, and the Town Square shopping center, but do not go to the airport for now.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 161,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Motional CEO Laura Major said the goal is to serve everyday riders without requiring a separate app, waitlist, or designated pickup points.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 139,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_fact",
+    "text": "Motional and Uber had a 2022 ten-year agreement to bring robotaxis to the Uber app, but Motional struggled afterward and paused its commercial plans to change its technology approach.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "techcrunch.com",
+    "char_end": 183,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+    "kind": "note_context",
+    "text": "Motional is an autonomous vehicle company majority-owned by Hyundai Motor Group, formed from a joint venture between Hyundai and Aptiv. Uber is a ride-hailing platform that partners with many autonomous vehicle companies to offer robotaxi rides through its app. A robotaxi is a self-driving car used as a taxi service. Riders in Las Vegas can now be matched through the Uber app with a fully driverless car, with no human at the wheel. Las Vegas becomes the first U.S. city where riders can access two fully driverless partners through Uber, alongside Zoox.",
+    "doc_id": "note:physical_ai-a71847cd2c5f",
+    "source": "background",
+    "char_end": 557,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-a71847cd2c5f:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "physical_ai-a71847cd2c5f",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Discovery Loop closed a seed round raising $1.2 billion.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:469-643"
+    ]
+   },
+   {
+    "text": "The seed round was led by Radical Ventures and Khosla Ventures.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:469-643"
+    ]
+   },
+   {
+    "text": "Discovery Loop's founding team is 43 people.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:1125-1440"
+    ]
+   },
+   {
+    "text": "Discovery Loop has run more than 5,000 automated improvement loops.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:2681-2875"
+    ]
+   },
+   {
+    "text": "Discovery Loop claims to be at least 10x as productive per person as what it has seen elsewhere, based on various metrics.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:2578-2680"
+    ]
+   },
+   {
+    "text": "Discovery Loop is an AI startup led by former Google chief scientist Jeff Dean.",
+    "passage_ids": [
+     "4668a19045596de1bc8f5aa02e991b06:0-97"
+    ]
+   },
+   {
+    "text": "Discovery Loop raised $1.2 billion in a seed round.",
+    "passage_ids": [
+     "4668a19045596de1bc8f5aa02e991b06:0-97"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+  "passages": [
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "We closed our oversubscribed seed round to raise $1.2 billion, led by Radical Ventures and Khosla Ventures, joined by Lightspeed, Kleiner Perkins, Doerr Capital and Alphabet.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 643,
+    "char_start": 469,
+    "passage_id": "603259eee4ef2355884208a2d61facea:469-643",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "Immediately following our launch we had thousands of applications within 24 hours. It was humbling. Before we even had an office, we did more than 400 in-person interviews (mostly over coffee chats at our favorite cafe). Today, our founding team is 43 people, spanning decades of experience and early-career talent.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 1440,
+    "char_start": 1125,
+    "passage_id": "603259eee4ef2355884208a2d61facea:1125-1440",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "Discovery Loop now has run more than 5,000 automated improvement loops, with agents working to improve many different aspects of our models, infrastructure and subproblems for future directions.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 2875,
+    "char_start": 2681,
+    "passage_id": "603259eee4ef2355884208a2d61facea:2681-2875",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "Based on various metrics, we are at least 10x as productive per person as what we have seen elsewhere.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 2680,
+    "char_start": 2578,
+    "passage_id": "603259eee4ef2355884208a2d61facea:2578-2680",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPY0JzdEJZT05PeV9YWUVTOTN1M043YU81YWJMSXFXRTRSY200VnJLc3dFc3ZzYXFYbS1Kbmg1Skp2Zkl0Zm1lWjJ2ZS1GTHZpZFJDbzJjQ3Fvb3N2SlhyeFNuWENhc3hCbnZ0cXpzWUVRa2sxUDJhX3AzWHBNa3hnNXhJeXdFQUM3UWY3SkY3UlctQlJjcnZaaklQbWJpUW05T19QY0dObkE2Nm5GekZjYzNhRkE3YTlFTk9XUGRnV21uMnprZVJUV3FSTmZhQ3g5QmNxa0g5eTQyTlFpRFlDbkNlQ3l1Tm41b2xCX3pVU2lZVE4xb0hBZi1B?oc=5",
+    "kind": null,
+    "text": "Ex-Google chief scientist Jeff Dean's AI startup Discovery Loop raises $1.2 billion in seed round",
+    "doc_id": "4668a19045596de1bc8f5aa02e991b06",
+    "source": "tradingview.com",
+    "char_end": 97,
+    "char_start": 0,
+    "passage_id": "4668a19045596de1bc8f5aa02e991b06:0-97",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPY0JzdEJZT05PeV9YWUVTOTN1M043YU81YWJMSXFXRTRSY200VnJLc3dFc3ZzYXFYbS1Kbmg1Skp2Zkl0Zm1lWjJ2ZS1GTHZpZFJDbzJjQ3Fvb3N2SlhyeFNuWENhc3hCbnZ0cXpzWUVRa2sxUDJhX3AzWHBNa3hnNXhJeXdFQUM3UWY3SkY3UlctQlJjcnZaaklQbWJpUW05T19QY0dObkE2Nm5GekZjYzNhRkE3YTlFTk9XUGRnV21uMnprZVJUV3FSTmZhQ3g5QmNxa0g5eTQyTlFpRFlDbkNlQ3l1Tm41b2xCX3pVU2lZVE4xb0hBZi1B?oc=5",
+    "kind": null,
+    "text": "Read the full articleGet unlimited access to articles from Reuters and every other news source on TradingView.",
+    "doc_id": "4668a19045596de1bc8f5aa02e991b06",
+    "source": "tradingview.com",
+    "char_end": 208,
+    "char_start": 98,
+    "passage_id": "4668a19045596de1bc8f5aa02e991b06:98-208",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Discovery Loop closed an oversubscribed seed round raising $1.2 billion, according to the company's blog.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 105,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The round was led by Radical Ventures and Khosla Ventures, per the company.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 75,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Discovery Loop was founded in August by Jeff Dean with Sanjay, Oriol, and Quoc, according to the company's blog post.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 117,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Discovery Loop is a Public Benefit Corporation whose stated aim is to bring the benefits of science and technology to the world much faster.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 140,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The company says its founding team has grown to 43 people.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 58,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The round includes more than 200 individual investors, including Geoffrey Hinton, Yann LeCun and Vint Cerf, according to the company.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 133,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The company says it has run more than 5,000 automated improvement loops with AI agents working on its models and infrastructure.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 128,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Dean says the company is at least 10x as productive per person as what he has seen elsewhere, based on various metrics.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 119,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_context",
+    "text": "Jeff Dean is a well-known computer scientist who was chief scientist at Google before leaving to start a company. A public benefit corporation is a for-profit company legally required to pursue a stated public benefit goal. A seed round is an early funding round used to build a company's first team and infrastructure. The large seed round and high-profile backers signal major investor confidence in a startup aiming to use AI to speed up scientific and engineering research. The company has said it has shared early results with a small group of outside companies.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "background",
+    "char_end": 567,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-ce8bbd3ba31b",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Cognex completed its $500 million acquisition of RealSense.",
+    "passage_ids": [
+     "1215f2ca4177f4a71b1711fbb195b371:336-548"
+    ]
+   },
+   {
+    "text": "The acquisition was announced in late September 2026 and finalized on December 2.",
+    "passage_ids": [
+     "1215f2ca4177f4a71b1711fbb195b371:549-654"
+    ]
+   },
+   {
+    "text": "Cognex says the acquisition extends its reach into robotic perception for AMRs, humanoids, and quadrupeds.",
+    "passage_ids": [
+     "1215f2ca4177f4a71b1711fbb195b371:655-879"
+    ]
+   },
+   {
+    "text": "Cognex CEO Matt Moschner said Cognex had long admired RealSense, even while it was part of Intel.",
+    "passage_ids": [
+     "1215f2ca4177f4a71b1711fbb195b371:1126-1329"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Cognex completes $500M acquisition of Intel spinout RealSense",
+  "passages": [
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": null,
+    "text": "Cognex Corp. has completed its $500 million acquisition of RealSense, adding a leading provider of depth-sensing cameras and 3D vision technology for robotic perception to its industrial machine vision portfolio.",
+    "doc_id": "1215f2ca4177f4a71b1711fbb195b371",
+    "source": "robotics247.com",
+    "char_end": 548,
+    "char_start": 336,
+    "passage_id": "1215f2ca4177f4a71b1711fbb195b371:336-548",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": null,
+    "text": "The acquisition was initially announced in late September 2026, and the deal was finalized on December 2.",
+    "doc_id": "1215f2ca4177f4a71b1711fbb195b371",
+    "source": "robotics247.com",
+    "char_end": 654,
+    "char_start": 549,
+    "passage_id": "1215f2ca4177f4a71b1711fbb195b371:549-654",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": null,
+    "text": "Cognex said that the move positions the company in the growing robotic perception market, extending its reach beyond traditional machine vision applications into AMRs, humanoids, quadrupeds and other dynamic robotic systems.",
+    "doc_id": "1215f2ca4177f4a71b1711fbb195b371",
+    "source": "robotics247.com",
+    "char_end": 879,
+    "char_start": 655,
+    "passage_id": "1215f2ca4177f4a71b1711fbb195b371:655-879",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": null,
+    "text": "\"We've known the RealSense team and been familiar with the RealSense product for many years,\" Moschner said in an interview with Robotics 24/7. \"We've long admired it, even while they were within Intel.\"",
+    "doc_id": "1215f2ca4177f4a71b1711fbb195b371",
+    "source": "robotics247.com",
+    "char_end": 1329,
+    "char_start": 1126,
+    "passage_id": "1215f2ca4177f4a71b1711fbb195b371:1126-1329",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "Cognex Corp. has completed its $500 million acquisition of RealSense.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 69,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "The acquisition was initially announced in late September 2026, and the deal was finalized on December 2.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 105,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "RealSense is a provider of depth-sensing cameras and 3D vision technology for robotic perception.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 97,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "Cognex said the move positions it in the growing robotic perception market, beyond traditional machine vision applications.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 123,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "Cognex CEO Matt Moschner said Cognex had long admired RealSense even while it was within Intel.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 95,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "Moschner said Cognex estimates the robotic perception market at approximately $600 million today, possibly reaching $1.5-$1.6 billion by 2030.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 142,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "Moschner said Cognex had seriously explored bringing the businesses together about six months before the acquisition.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 117,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://robotics247.com/article/cognex-completes-500m-realsense-acquisition-targets-robotic-perception-growth",
+    "kind": "note_fact",
+    "text": "Moschner said Cognex sees potential to bring its OneVision AI platform to RealSense devices, including D5x-series cameras.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "robotics247.com",
+    "char_end": 122,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another",
+    "kind": "note_context",
+    "text": "Cognex is an industrial machine vision company that makes cameras and software used to guide robots and inspect products in factories. RealSense is a camera and depth-sensing technology business that was spun out of Intel, and its products help robots perceive their surroundings. Robotic perception refers to helping autonomous machines understand and navigate changing environments, as opposed to the more fixed setups of robotic guidance. The deal lets Cognex enter the robotic perception market for mobile and autonomous robots such as AMRs and humanoids, which it previously did not serve. Customers building these systems could see combined hardware and AI offerings from the two companies.",
+    "doc_id": "note:physical_ai-db76708195af",
+    "source": "background",
+    "char_end": 696,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-db76708195af:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "physical_ai-db76708195af",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "AMD and Waymo entered into a long-term strategic partnership announced on Dec. 1.",
+    "passage_ids": [
+     "451fb4183581dbf67872c6ce4ee24d74:97-239"
+    ]
+   },
+   {
+    "text": "AMD x86-based embedded processors will be integrated into Waymo's autonomous driving platform.",
+    "passage_ids": [
+     "451fb4183581dbf67872c6ce4ee24d74:240-517"
+    ]
+   },
+   {
+    "text": "The processors work with Waymo's proprietary software stack to support perception, path planning and real-time vehicle control.",
+    "passage_ids": [
+     "451fb4183581dbf67872c6ce4ee24d74:240-517"
+    ]
+   },
+   {
+    "text": "Waymo currently operates fully autonomous ride-hailing services in 15 US cities.",
+    "passage_ids": [
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121"
+    ]
+   },
+   {
+    "text": "The partnership aims to support expansion of Waymo's vehicle fleet and geographic service coverage.",
+    "passage_ids": [
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121"
+    ]
+   },
+   {
+    "text": "Waymo and AMD announced a multiyear strategic partnership.",
+    "passage_ids": [
+     "eb92289234eb1b6d903a18ab81f617c6:0-358"
+    ]
+   },
+   {
+    "text": "Waymo selected AMD embedded computing technologies, including high-performance x86 processors, for key functions in its autonomous vehicle platform.",
+    "passage_ids": [
+     "eb92289234eb1b6d903a18ab81f617c6:0-358",
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063"
+    ]
+   },
+   {
+    "text": "Waymo says its autonomous vehicles have been shown to be statistically up to 20x safer than human drivers in terms of serious crash injuries in the areas where it operates.",
+    "passage_ids": [
+     "eb92289234eb1b6d903a18ab81f617c6:398-742"
+    ]
+   },
+   {
+    "text": "Waymo currently operates fully autonomous ride-hailing services in 15 cities across the United States.",
+    "passage_ids": [
+     "eb92289234eb1b6d903a18ab81f617c6:1064-1389"
+    ]
+   },
+   {
+    "text": "The AMD chips are set to handle perception, planning, and real-time vehicle control workloads on Waymo's proprietary software stack.",
+    "passage_ids": [
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Waymo signs multiyear deal with AMD for autonomous driving compute",
+  "passages": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kY0VIaDNqN2xPZ0ZpZ2k0YkhVei1qNkdBSzM3cHFoOEd1S2ZsWFVJT2ZMSXhuZWEtSlhxdUFDSlhQaFM1Q1dfUldabVlXSlFCVjJvODREUFk4cm1Nb0t0WTZlR01Yb00?oc=5",
+    "kind": null,
+    "text": "AMD said on Dec. 1 that it had entered into a long-term strategic partnership with Waymo to support its autonomous driving computing platform.",
+    "doc_id": "451fb4183581dbf67872c6ce4ee24d74",
+    "source": "thelec.net",
+    "char_end": 239,
+    "char_start": 97,
+    "passage_id": "451fb4183581dbf67872c6ce4ee24d74:97-239",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kY0VIaDNqN2xPZ0ZpZ2k0YkhVei1qNkdBSzM3cHFoOEd1S2ZsWFVJT2ZMSXhuZWEtSlhxdUFDSlhQaFM1Q1dfUldabVlXSlFCVjJvODREUFk4cm1Nb0t0WTZlR01Yb00?oc=5",
+    "kind": null,
+    "text": "Waymo will integrate AMD\u2019s computing technologies, including x86-based embedded processors, into its autonomous driving platform. The processors will work in conjunction with Waymo\u2019s proprietary software stack to support perception, path planning and real-time vehicle control.",
+    "doc_id": "451fb4183581dbf67872c6ce4ee24d74",
+    "source": "thelec.net",
+    "char_end": 517,
+    "char_start": 240,
+    "passage_id": "451fb4183581dbf67872c6ce4ee24d74:240-517",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kY0VIaDNqN2xPZ0ZpZ2k0YkhVei1qNkdBSzM3cHFoOEd1S2ZsWFVJT2ZMSXhuZWEtSlhxdUFDSlhQaFM1Q1dfUldabVlXSlFCVjJvODREUFk4cm1Nb0t0WTZlR01Yb00?oc=5",
+    "kind": null,
+    "text": "Waymo already uses a range of AMD embedded technologies in its autonomous driving computing platform. The company currently operates fully autonomous ride-hailing services in 15 US cities. Through the partnership, the two companies plan to support the expansion of Waymo\u2019s vehicle fleet and geographic service coverage.",
+    "doc_id": "451fb4183581dbf67872c6ce4ee24d74",
+    "source": "thelec.net",
+    "char_end": 1121,
+    "char_start": 802,
+    "passage_id": "451fb4183581dbf67872c6ce4ee24d74:802-1121",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HMXVxS2lPdUxfbVNQWnFDVDNtalVPODRGd1E0aUJJLXhza2RFWEQ0c1ZRUjRDdFRyb0RQN2NtX1dmcGN6N1hrVzlGbkhxVkFkc29YQzFYajZBUmIyZDRjeHA5WmRvYXRU?oc=5",
+    "kind": null,
+    "text": "Autonomous vehicle company Waymo and chipmaker AMD have announced a multiyear strategic partnership \u2013 under the agreement, Waymo has selected AMD embedded computing technologies, including high-performance x86 processors, to handle key functions across its autonomous vehicle platform as the autonomous ride-hailing service expands to more riders and cities.",
+    "doc_id": "eb92289234eb1b6d903a18ab81f617c6",
+    "source": "pokde.net",
+    "char_end": 358,
+    "char_start": 0,
+    "passage_id": "eb92289234eb1b6d903a18ab81f617c6:0-358",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HMXVxS2lPdUxfbVNQWnFDVDNtalVPODRGd1E0aUJJLXhza2RFWEQ0c1ZRUjRDdFRyb0RQN2NtX1dmcGN6N1hrVzlGbkhxVkFkc29YQzFYajZBUmIyZDRjeHA5WmRvYXRU?oc=5",
+    "kind": null,
+    "text": "Autonomous vehicles must process massive streams of raw sensor data and translate complex road environments into physical actions entirely onboard and within milliseconds. Waymo says its autonomous vehicles have been shown to be statistically up to 20x safer than human drivers in terms of serious crash injuries in the areas where it operates.",
+    "doc_id": "eb92289234eb1b6d903a18ab81f617c6",
+    "source": "pokde.net",
+    "char_end": 742,
+    "char_start": 398,
+    "passage_id": "eb92289234eb1b6d903a18ab81f617c6:398-742",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HMXVxS2lPdUxfbVNQWnFDVDNtalVPODRGd1E0aUJJLXhza2RFWEQ0c1ZRUjRDdFRyb0RQN2NtX1dmcGN6N1hrVzlGbkhxVkFkc29YQzFYajZBUmIyZDRjeHA5WmRvYXRU?oc=5",
+    "kind": null,
+    "text": "Waymo uses a range of AMD embedded technologies, including \u201chigh-performance x86 embedded processor cores,\u201d to support its compute platform as the company scales up its service. These chips are set to handle the perception, planning, and real-time vehicle control workloads running on Waymo\u2019s proprietary software stack.",
+    "doc_id": "eb92289234eb1b6d903a18ab81f617c6",
+    "source": "pokde.net",
+    "char_end": 1063,
+    "char_start": 743,
+    "passage_id": "eb92289234eb1b6d903a18ab81f617c6:743-1063",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HMXVxS2lPdUxfbVNQWnFDVDNtalVPODRGd1E0aUJJLXhza2RFWEQ0c1ZRUjRDdFRyb0RQN2NtX1dmcGN6N1hrVzlGbkhxVkFkc29YQzFYajZBUmIyZDRjeHA5WmRvYXRU?oc=5",
+    "kind": null,
+    "text": "Waymo currently operates fully autonomous ride-hailing services in 15 cities across the United States, with continued expansion underway. \u201cThe company\u2019s compute stack is designed to further advance efficiency and capability as Waymo brings autonomous driving to more riders and cities,\u201d the company wrote in its news release.",
+    "doc_id": "eb92289234eb1b6d903a18ab81f617c6",
+    "source": "pokde.net",
+    "char_end": 1389,
+    "char_start": 1064,
+    "passage_id": "eb92289234eb1b6d903a18ab81f617c6:1064-1389",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "kind": "note_fact",
+    "text": "AMD said on December 1 that it had entered into a long-term strategic partnership with Waymo to support its autonomous driving computing platform.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "thelec.net",
+    "char_end": 146,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "kind": "note_fact",
+    "text": "Waymo will integrate AMD's x86-based embedded processors into its autonomous driving platform, working alongside Waymo's proprietary software stack.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "thelec.net",
+    "char_end": 148,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://pokde.net/wheels/waymo-amd-autonomous-partnership",
+    "kind": "note_fact",
+    "text": "The processors are set to handle perception, planning and real-time vehicle control workloads, according to Waymo.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "pokde.net",
+    "char_end": 114,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "kind": "note_fact",
+    "text": "Waymo already uses a range of AMD embedded technologies in its autonomous driving computing platform.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "thelec.net",
+    "char_end": 101,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "kind": "note_fact",
+    "text": "Waymo currently operates fully autonomous ride-hailing services in 15 US cities.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "thelec.net",
+    "char_end": 80,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "kind": "note_fact",
+    "text": "The companies plan, through the partnership, to support expansion of Waymo's vehicle fleet and geographic service coverage.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "thelec.net",
+    "char_end": 123,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://pokde.net/wheels/waymo-amd-autonomous-partnership",
+    "kind": "note_fact",
+    "text": "Waymo says its autonomous vehicles have been shown to be statistically up to 20x safer than human drivers in terms of serious crash injuries in the areas where it operates.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "pokde.net",
+    "char_end": 172,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://finance.biggo.com/news/2d8f8ef1-ed48-43f7-9acf-61a6eba14f93",
+    "kind": "note_fact",
+    "text": "The companies did not disclose the model numbers of the processors or when they will be installed in vehicles.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "finance.biggo.com",
+    "char_end": 110,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://thelec.net/news/articleView.html?idxno=16087",
+    "kind": "note_context",
+    "text": "AMD is a chipmaker that makes processors, including embedded x86 processors used in devices and vehicles. Waymo is an autonomous ride-hailing company whose self-driving vehicles must process sensor data and make driving decisions onboard, within milliseconds. The compute platform is the in-vehicle computer that runs this software. The deal shows AMD chips moving into commercial robotaxi fleets, a role where computing performance and power efficiency matter as Waymo scales to more vehicles and cities. It also gives Waymo a processing platform for growth, according to one source's analysis.",
+    "doc_id": "note:physical_ai-16f10d0a160f",
+    "source": "background",
+    "char_end": 595,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-16f10d0a160f:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "physical_ai-16f10d0a160f",
+  "reaction_passage_ids": []
+ }
+]

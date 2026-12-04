@@ -14,7 +14,7 @@ selection:
   max_per_entity: 2           # at most two brief stories about one company or person
   reserves: 2                 # backup stories with packs, swapped in for a brief story with thin sources
   min_passages: 2
-  slots: {big_news: 2, for_you: 3, outside_usual: 1}
+  slots: {big_news: 1, for_you: 4, outside_usual: 1}   # was 2/3/1; Kate 2026-12-03: more stories matched to her, fewer "biggest of the day"
   mmr_lambda: 0.7
   min_importance_outside_usual: 50
   carryover_max: 1

@@ -1,0 +1,384 @@
+{
+ "interests": [
+  {
+   "id": "i_d33d3ae42c",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "open-weight models",
+   "subtopic": "open-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2675,
+   "confidence": 0.39999999999999997,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-02 22:22:02.601463-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sja8k2absxh5b4ry6md7vau",
+    "t_01m8sjcwca3fbbpsxhsbq75t9eu",
+    "t_01m8sjdgs94g1y0455dn9prmp2",
+    "t_01m8sjeqzae5s5cxfcw79np36bu",
+    "se_01m8srez7axbgnrvba6daewv7c",
+    "se_01m8x8kqmg3edw24k687q5mhm1",
+    "t_01m8x90xc8z2s9rtp610vyr2eju"
+   ],
+   "created_at": "2026-11-28 10:29:54.230515-08:00",
+   "updated_at": "2026-11-28 10:29:54.230515-08:00"
+  },
+  {
+   "id": "i_e6dc4a7eca",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "AI agents",
+   "subtopic": "agents-and-tools",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.6,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01 13:39:43.796515-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8srez7axbgnrvba6daewv7c",
+    "t_01m8srgnwtg63nfddgnh4ffqfk"
+   ],
+   "created_at": "2026-11-28 10:29:54.230515-08:00",
+   "updated_at": "2026-12-02 21:54:46.260364-08:00"
+  },
+  {
+   "id": "i_8891910bfc",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "agent memory research",
+   "subtopic": "agents-and-tools",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2903846153846154,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-11-28 10:46:42.731312-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8hq7vtteksam37f7b2fysx0",
+    "t_01m8hqa13bg61kgdzdea30e2jfu"
+   ],
+   "created_at": "2026-11-28 10:29:54.230515-08:00",
+   "updated_at": "2026-11-28 10:29:54.230515-08:00"
+  },
+  {
+   "id": "i_c456e7d3e8",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "forward deployed engineering",
+   "subtopic": "other",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.6749999999999999,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-02 22:47:43.690142-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjtfjb4q5d3tpcaat9rnrzu",
+    "se_01m8xa029ms7nd4nefne47gc7q",
+    "t_01m8xaemnmccd9vdmf9s0tpfrvu",
+    "t_01m8xafvrrfdegar5f18m76p7qu"
+   ],
+   "created_at": "2026-12-01 11:57:09.691283-08:00",
+   "updated_at": "2026-12-02 21:54:40.476328-08:00"
+  },
+  {
+   "id": "i_c5dbb62b06",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "Enterprise AI startups",
+   "subtopic": "business-and-funding",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.6,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01 13:37:37.650208-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjt1jm1hawzt7tsznqpnbxu",
+    "se_01m8srez7axbgnrvba6daewv7c"
+   ],
+   "created_at": "2026-12-01 11:57:09.691283-08:00",
+   "updated_at": "2026-12-02 21:54:30.932293-08:00"
+  },
+  {
+   "id": "i_7e0f2efb89",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "AI transformation",
+   "subtopic": "business-and-funding",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.645,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-02 22:22:02.601463-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjtfjb4q5d3tpcaat9rnrzu",
+    "se_01m8x8kqmg3edw24k687q5mhm1",
+    "t_01m8x8wkn4e3f72t8kbqcv7d41u"
+   ],
+   "created_at": "2026-12-01 11:57:09.691283-08:00",
+   "updated_at": "2026-12-02 21:54:50.227753-08:00"
+  },
+  {
+   "id": "i_473e6556a6",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "big AI labs such as Anthropic and OpenAI",
+   "subtopic": "frontier-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.545,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-02 22:22:02.601463-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8srez7axbgnrvba6daewv7c",
+    "se_01m8x8kqmg3edw24k687q5mhm1",
+    "t_01m8x8tm2j949yd2czsd3bbma7u",
+    "t_01m8x8vzr3kk1pmd0chk8s6f17u",
+    "t_01m8x8wkn4e3f72t8kbqcv7d41u"
+   ],
+   "created_at": "2026-12-01 13:37:37.649590-08:00",
+   "updated_at": "2026-12-02 21:54:37.909214-08:00"
+  },
+  {
+   "id": "i_8b0a8ba3ab",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "world models",
+   "subtopic": "simulation-world-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.5,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01 13:38:04.841167-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8srez7axbgnrvba6daewv7c"
+   ],
+   "created_at": "2026-12-01 13:38:04.840478-08:00",
+   "updated_at": "2026-12-01 13:38:04.840478-08:00"
+  },
+  {
+   "id": "i_24936a86c1",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "physical AI",
+   "subtopic": "robotics-business",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.6,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01 13:39:43.796515-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8srez7axbgnrvba6daewv7c",
+    "t_01m8srj6v4wtk1mweykh0wt3mt",
+    "t_01m8srk623y06n3yx79ffw1w9v"
+   ],
+   "created_at": "2026-12-01 13:38:11.805022-08:00",
+   "updated_at": "2026-12-02 21:54:41.426226-08:00"
+  },
+  {
+   "id": "i_91ed2fc849",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "Nvidia governance and congressional testimony",
+   "subtopic": "policy-and-regulation",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.12,
+   "confidence": 0.25,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-02 22:47:43.690142-08:00",
+   "source": "implicit",
+   "evidence": [
+    "se_01m8xa029ms7nd4nefne47gc7q",
+    "t_01m8xa1xtgft2wzchs42e54p2s",
+    "t_01m8xa3r2vnth8ddfxggq20v36"
+   ],
+   "created_at": "2026-12-02 22:47:47.882140-08:00",
+   "updated_at": "2026-12-02 22:47:47.882140-08:00"
+  },
+  {
+   "id": "i_6e37229caf",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "label": "Discovery Loop",
+   "subtopic": "business-and-funding",
+   "entity": "Discovery Loop",
+   "kind": "entity",
+   "weight": 0.375,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-02 22:47:43.690142-08:00",
+   "source": "implicit",
+   "evidence": [
+    "se_01m8xa029ms7nd4nefne47gc7q",
+    "t_01m8xaa692g93q7e3mk6sngbtju",
+    "t_01m8xadapxrsvmf0s93j2jh93v"
+   ],
+   "created_at": "2026-12-02 22:47:47.882140-08:00",
+   "updated_at": "2026-12-02 22:47:47.882140-08:00"
+  }
+ ],
+ "delivery": [
+  {
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "key": "length_s",
+   "value": 240,
+   "confidence": 0.5,
+   "created_at": "2026-11-28 10:29:51.991792-08:00",
+   "updated_at": "2026-12-02 22:47:47.896232-08:00"
+  },
+  {
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "key": "depth",
+   "value": "standard",
+   "confidence": 0.5,
+   "created_at": "2026-11-28 10:29:51.991792-08:00",
+   "updated_at": "2026-12-02 22:47:47.894814-08:00"
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "q_01m8sjs8qdbxv7wtew57h2qsg3",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "session_id": "se_01m8sj0ybc7h7399t5008c2adh",
+   "story_ref": "ai-a8c2eec1a36c",
+   "question": "Sierra: what is the news behind the reported doubling of its valuation to about 30 billion dollars? Confirm the date, investors and round size.",
+   "context": {
+    "turn_id": "t_01m8sjry8ndgppv5mmw0856z5x",
+    "session_id": "se_01m8sj0ybc7h7399t5008c2adh"
+   },
+   "status": "delivered",
+   "answer": {
+    "status": "answered",
+    "passages": [
+     {
+      "url": "https://sierra.ai/blog/series-f-30b",
+      "kind": null,
+      "text": "We\u2019re raising $1.75 billion at a valuation of $30 billion, led by Greenoaks and Lightspeed Venture Partners. It\u2019s especially exciting that all our previous lead investors \u2014 Benchmark, Sequoia, Greenoaks, GV, and Tiger Global \u2014 are doubling down on Sierra.",
+      "doc_id": "95ff370bf7bf1e30f3ce65114504288f",
+      "source": "sierra.ai",
+      "char_end": 255,
+      "char_start": 0,
+      "passage_id": "95ff370bf7bf1e30f3ce65114504288f:0-255",
+      "published_at": "2026-11-23T00:00:00Z"
+     },
+     {
+      "url": "https://sierra.ai/blog/series-f-30b",
+      "kind": null,
+      "text": "We founded Sierra in the belief that AI agents would become the digital front door for every company, deepening their relationships with customers and opening up new growth opportunities. And we\u2019ve become the leader in this space \u2014 reaching over $400M in ARR in just over two and a half years \u2014 for three primary reasons.",
+      "doc_id": "95ff370bf7bf1e30f3ce65114504288f",
+      "source": "sierra.ai",
+      "char_end": 2119,
+      "char_start": 1798,
+      "passage_id": "95ff370bf7bf1e30f3ce65114504288f:1798-2119",
+      "published_at": "2026-11-23T00:00:00Z"
+     }
+    ],
+    "question_id": "q_01m8sjs8qdbxv7wtew57h2qsg3",
+    "researched_at": "2026-12-01T19:54:53.263138Z",
+    "what_was_found": "Sierra's own blog confirms the $1.75 billion Series F at a $30 billion valuation led by Greenoaks and Lightspeed, with the announcement dated November 23 to 24, 2026.",
+    "answer_sentences": [
+     {
+      "text": "Sierra announced it is raising $1.75 billion at a $30 billion valuation, led by Greenoaks and Lightspeed Venture Partners.",
+      "cites": [
+       "95ff370bf7bf1e30f3ce65114504288f:0-255"
+      ]
+     },
+     {
+      "text": "The round is led by Greenoaks and Lightspeed Venture Partners, and the company says its previous lead investors, including Benchmark, Sequoia, GV and Tiger Global, are doubling down.",
+      "cites": [
+       "95ff370bf7bf1e30f3ce65114504288f:0-255"
+      ]
+     },
+     {
+      "text": "Sierra reports more than $400 million in ARR, reached in just over two and a half years.",
+      "cites": [
+       "95ff370bf7bf1e30f3ce65114504288f:1798-2119"
+      ]
+     }
+    ]
+   },
+   "citations": [
+    "95ff370bf7bf1e30f3ce65114504288f:0-255",
+    "95ff370bf7bf1e30f3ce65114504288f:0-255",
+    "95ff370bf7bf1e30f3ce65114504288f:1798-2119"
+   ],
+   "created_at": "2026-12-01 11:54:53.037849-08:00",
+   "answered_at": "2026-12-01 11:55:30.612182-08:00",
+   "expires_at": null
+  },
+  {
+   "id": "q_01m8xadd60291pnfz7b38ph208",
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "run_id": "live",
+   "session_id": "se_01m8xa029ms7nd4nefne47gc7q",
+   "story_ref": "ai-ce8bbd3ba31b",
+   "question": "How will Discovery Loop use its 1.2 billion dollar seed round: is it training models, or mainly running its automated improvement loops?",
+   "context": {
+    "turn_id": "t_01m8xadapxrsvmf0s93j2jh93v",
+    "session_id": "se_01m8xa029ms7nd4nefne47gc7q"
+   },
+   "status": "unanswerable",
+   "answer": {
+    "status": "unanswerable",
+    "passages": [],
+    "question_id": "q_01m8xadd60291pnfz7b38ph208",
+    "researched_at": "2026-12-03T06:45:34.238393Z",
+    "what_was_found": "SiliconAngle reports the funds go to team growth and the goal of an automated model-development engine, and Dean reports over 5,000 improvement loops already run, but no source breaks the $1.2 billion down by training compute versus loops, so the split is not stated.",
+    "answer_sentences": []
+   },
+   "citations": [],
+   "created_at": "2026-12-02 22:45:33.505094-08:00",
+   "answered_at": "2026-12-02 22:45:55.073557-08:00",
+   "expires_at": null
+  }
+ ]
+}

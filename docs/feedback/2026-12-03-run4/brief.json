@@ -1,0 +1,810 @@
+{
+ "id": "br_01m8ynt0qf5qhk1z1wyq39p94j",
+ "local_date": "2026-12-03",
+ "status": "ready",
+ "script": {
+  "arm": "full",
+  "stories": [
+   {
+    "slot": "big_news",
+    "aliases": [
+     "NSA",
+     "Anthropic",
+     "OpenAI",
+     "Apple",
+     "Amazon",
+     "Google",
+     "Microsoft",
+     "Cloudflare",
+     "Oracle",
+     "NIST"
+    ],
+    "why_tag": "big news",
+    "headline": "Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others back US guidance urging rapid move to post-quantum encryption",
+    "story_ref": "ai-ff842852b034"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Jeff Dean",
+     "Discovery Loop"
+    ],
+    "why_tag": "for you",
+    "headline": "Jeff Dean's startup Discovery Loop raises $1.2B seed round",
+    "story_ref": "ai-d1a0ebb81dc9"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Motional",
+     "Uber",
+     "Hyundai"
+    ],
+    "why_tag": "for you",
+    "headline": "Motional and Uber launch fully driverless Ioniq 5 robotaxi service in Las Vegas",
+    "story_ref": "physical_ai-84af54ad4abc"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Anthropic",
+     "Claude Opus 5.5"
+    ],
+    "why_tag": "for you",
+    "headline": "Anthropic introduces Claude Opus 5.5",
+    "story_ref": "ai-d69368553470"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Cognition AI"
+    ],
+    "why_tag": "for you",
+    "headline": "Cognition raises over $3B at $78B valuation",
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "slot": "outside_usual",
+    "aliases": [
+     "Jensen Huang",
+     "Nvidia",
+     "Elizabeth Warren",
+     "Megaspeed",
+     "Senate Banking Committee"
+    ],
+    "why_tag": "outside your usual",
+    "headline": "Nvidia CEO Jensen Huang faces bruising Senate Banking hearing over chip smuggling and affair with alleged Chinese spy",
+    "story_ref": "ai-4541b205def5"
+   }
+  ],
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "brief_id": "br_01m8ynt0qf5qhk1z1wyq39p94j",
+  "sentences": [
+   {
+    "sid": "s000",
+    "kind": "intro",
+    "text": "Good morning.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s001",
+    "kind": "intro",
+    "text": "Six stories this morning, starting with Tech giants back post-quantum encryption push, then Jeff Dean's Discovery Loop seed round and Driverless Uber robotaxis in Las Vegas.",
+    "cites": [
+     "174ece61e48f945acfd0f819050a0a2b:136-353",
+     "8d75332e331fc0b042e3cb1d80694647:0-186",
+     "36c23e22205f5917779675d060123715:0-238"
+    ],
+    "story_ref": null
+   },
+   {
+    "sid": "s002",
+    "kind": "story",
+    "text": "There's more on the encryption warning you heard about last week.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "174ece61e48f945acfd0f819050a0a2b:12-135",
+     "174ece61e48f945acfd0f819050a0a2b:136-353",
+     "174ece61e48f945acfd0f819050a0a2b:354-583",
+     "174ece61e48f945acfd0f819050a0a2b:584-660",
+     "174ece61e48f945acfd0f819050a0a2b:766-899",
+     "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+     "n:ai-ff842852b034:f0",
+     "n:ai-ff842852b034:f1",
+     "n:ai-ff842852b034:f2",
+     "n:ai-ff842852b034:f3",
+     "n:ai-ff842852b034:f4",
+     "n:ai-ff842852b034:f5",
+     "n:ai-ff842852b034:f6",
+     "n:ai-ff842852b034:f7",
+     "n:ai-ff842852b034:ctx"
+    ],
+    "story_ref": "ai-ff842852b034"
+   },
+   {
+    "sid": "s003",
+    "kind": "story",
+    "text": "Eight companies, including Amazon, Apple, Google, Microsoft, OpenAI and Anthropic, have now put out a joint statement backing government guidance to move to the new post-quantum standards as soon as possible.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "174ece61e48f945acfd0f819050a0a2b:12-135",
+     "174ece61e48f945acfd0f819050a0a2b:136-353",
+     "174ece61e48f945acfd0f819050a0a2b:354-583",
+     "174ece61e48f945acfd0f819050a0a2b:584-660",
+     "174ece61e48f945acfd0f819050a0a2b:766-899",
+     "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+     "n:ai-ff842852b034:f0",
+     "n:ai-ff842852b034:f1",
+     "n:ai-ff842852b034:f2",
+     "n:ai-ff842852b034:f3",
+     "n:ai-ff842852b034:f4",
+     "n:ai-ff842852b034:f5",
+     "n:ai-ff842852b034:f6",
+     "n:ai-ff842852b034:f7",
+     "n:ai-ff842852b034:ctx"
+    ],
+    "story_ref": "ai-ff842852b034"
+   },
+   {
+    "sid": "s004",
+    "kind": "story",
+    "text": "The odd part is that nobody has said what was actually discovered.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "174ece61e48f945acfd0f819050a0a2b:12-135",
+     "174ece61e48f945acfd0f819050a0a2b:136-353",
+     "174ece61e48f945acfd0f819050a0a2b:354-583",
+     "174ece61e48f945acfd0f819050a0a2b:584-660",
+     "174ece61e48f945acfd0f819050a0a2b:766-899",
+     "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+     "n:ai-ff842852b034:f0",
+     "n:ai-ff842852b034:f1",
+     "n:ai-ff842852b034:f2",
+     "n:ai-ff842852b034:f3",
+     "n:ai-ff842852b034:f4",
+     "n:ai-ff842852b034:f5",
+     "n:ai-ff842852b034:f6",
+     "n:ai-ff842852b034:f7",
+     "n:ai-ff842852b034:ctx"
+    ],
+    "story_ref": "ai-ff842852b034"
+   },
+   {
+    "sid": "s005",
+    "kind": "story",
+    "text": "The NSA says the findings are not an immediate and widespread threat, and Britain says there is no imminent risk.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "174ece61e48f945acfd0f819050a0a2b:12-135",
+     "174ece61e48f945acfd0f819050a0a2b:136-353",
+     "174ece61e48f945acfd0f819050a0a2b:354-583",
+     "174ece61e48f945acfd0f819050a0a2b:584-660",
+     "174ece61e48f945acfd0f819050a0a2b:766-899",
+     "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+     "n:ai-ff842852b034:f0",
+     "n:ai-ff842852b034:f1",
+     "n:ai-ff842852b034:f2",
+     "n:ai-ff842852b034:f3",
+     "n:ai-ff842852b034:f4",
+     "n:ai-ff842852b034:f5",
+     "n:ai-ff842852b034:f6",
+     "n:ai-ff842852b034:f7",
+     "n:ai-ff842852b034:ctx"
+    ],
+    "story_ref": "ai-ff842852b034"
+   },
+   {
+    "sid": "s006",
+    "kind": "story",
+    "text": "Bitcoin still fell nearly fourteen percent at one stage.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "174ece61e48f945acfd0f819050a0a2b:12-135",
+     "174ece61e48f945acfd0f819050a0a2b:136-353",
+     "174ece61e48f945acfd0f819050a0a2b:354-583",
+     "174ece61e48f945acfd0f819050a0a2b:584-660",
+     "174ece61e48f945acfd0f819050a0a2b:766-899",
+     "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+     "n:ai-ff842852b034:f0",
+     "n:ai-ff842852b034:f1",
+     "n:ai-ff842852b034:f2",
+     "n:ai-ff842852b034:f3",
+     "n:ai-ff842852b034:f4",
+     "n:ai-ff842852b034:f5",
+     "n:ai-ff842852b034:f6",
+     "n:ai-ff842852b034:f7",
+     "n:ai-ff842852b034:ctx"
+    ],
+    "story_ref": "ai-ff842852b034"
+   },
+   {
+    "sid": "s007",
+    "kind": "transition",
+    "text": "Next, a follow-up on Jeff Dean's new startup.",
+    "cites": [],
+    "story_ref": "ai-d1a0ebb81dc9"
+   },
+   {
+    "sid": "s008",
+    "kind": "story",
+    "text": "Discovery Loop has now closed that seed round, a staggering one point two billion dollars, led by Radical Ventures and Khosla Ventures, with Alphabet also taking part.",
+    "cites": [
+     "8d75332e331fc0b042e3cb1d80694647:0-186",
+     "8d75332e331fc0b042e3cb1d80694647:308-449",
+     "8d75332e331fc0b042e3cb1d80694647:450-558",
+     "8d75332e331fc0b042e3cb1d80694647:677-888",
+     "8d75332e331fc0b042e3cb1d80694647:889-943",
+     "acb0b93218687ac17cb696dc1d8590a5:17-149",
+     "acb0b93218687ac17cb696dc1d8590a5:152-302",
+     "acb0b93218687ac17cb696dc1d8590a5:305-419",
+     "009d7d65552430397a6c47ff09a5fa5d:0-174",
+     "009d7d65552430397a6c47ff09a5fa5d:175-308",
+     "009d7d65552430397a6c47ff09a5fa5d:309-367",
+     "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+     "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+     "n:ai-d1a0ebb81dc9:f0",
+     "n:ai-d1a0ebb81dc9:f1",
+     "n:ai-d1a0ebb81dc9:f2",
+     "n:ai-d1a0ebb81dc9:f3",
+     "n:ai-d1a0ebb81dc9:f4",
+     "n:ai-d1a0ebb81dc9:f5",
+     "n:ai-d1a0ebb81dc9:f6",
+     "n:ai-d1a0ebb81dc9:f7",
+     "n:ai-d1a0ebb81dc9:ctx"
+    ],
+    "story_ref": "ai-d1a0ebb81dc9"
+   },
+   {
+    "sid": "s009",
+    "kind": "story",
+    "text": "The new detail is how it's working so far.",
+    "cites": [
+     "8d75332e331fc0b042e3cb1d80694647:0-186",
+     "8d75332e331fc0b042e3cb1d80694647:308-449",
+     "8d75332e331fc0b042e3cb1d80694647:450-558",
+     "8d75332e331fc0b042e3cb1d80694647:677-888",
+     "8d75332e331fc0b042e3cb1d80694647:889-943",
+     "acb0b93218687ac17cb696dc1d8590a5:17-149",
+     "acb0b93218687ac17cb696dc1d8590a5:152-302",
+     "acb0b93218687ac17cb696dc1d8590a5:305-419",
+     "009d7d65552430397a6c47ff09a5fa5d:0-174",
+     "009d7d65552430397a6c47ff09a5fa5d:175-308",
+     "009d7d65552430397a6c47ff09a5fa5d:309-367",
+     "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+     "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+     "n:ai-d1a0ebb81dc9:f0",
+     "n:ai-d1a0ebb81dc9:f1",
+     "n:ai-d1a0ebb81dc9:f2",
+     "n:ai-d1a0ebb81dc9:f3",
+     "n:ai-d1a0ebb81dc9:f4",
+     "n:ai-d1a0ebb81dc9:f5",
+     "n:ai-d1a0ebb81dc9:f6",
+     "n:ai-d1a0ebb81dc9:f7",
+     "n:ai-d1a0ebb81dc9:ctx"
+    ],
+    "story_ref": "ai-d1a0ebb81dc9"
+   },
+   {
+    "sid": "s010",
+    "kind": "story",
+    "text": "The company says it has run more than five thousand automated loops in which AI agents improve its own models and infrastructure, and it has begun sharing early results with a small group of companies.",
+    "cites": [
+     "8d75332e331fc0b042e3cb1d80694647:0-186",
+     "8d75332e331fc0b042e3cb1d80694647:308-449",
+     "8d75332e331fc0b042e3cb1d80694647:450-558",
+     "8d75332e331fc0b042e3cb1d80694647:677-888",
+     "8d75332e331fc0b042e3cb1d80694647:889-943",
+     "acb0b93218687ac17cb696dc1d8590a5:17-149",
+     "acb0b93218687ac17cb696dc1d8590a5:152-302",
+     "acb0b93218687ac17cb696dc1d8590a5:305-419",
+     "009d7d65552430397a6c47ff09a5fa5d:0-174",
+     "009d7d65552430397a6c47ff09a5fa5d:175-308",
+     "009d7d65552430397a6c47ff09a5fa5d:309-367",
+     "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+     "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+     "n:ai-d1a0ebb81dc9:f0",
+     "n:ai-d1a0ebb81dc9:f1",
+     "n:ai-d1a0ebb81dc9:f2",
+     "n:ai-d1a0ebb81dc9:f3",
+     "n:ai-d1a0ebb81dc9:f4",
+     "n:ai-d1a0ebb81dc9:f5",
+     "n:ai-d1a0ebb81dc9:f6",
+     "n:ai-d1a0ebb81dc9:f7",
+     "n:ai-d1a0ebb81dc9:ctx"
+    ],
+    "story_ref": "ai-d1a0ebb81dc9"
+   },
+   {
+    "sid": "s011",
+    "kind": "story",
+    "text": "Dean says the team of forty-three is at least ten times as productive per person as what he's seen elsewhere.",
+    "cites": [
+     "8d75332e331fc0b042e3cb1d80694647:0-186",
+     "8d75332e331fc0b042e3cb1d80694647:308-449",
+     "8d75332e331fc0b042e3cb1d80694647:450-558",
+     "8d75332e331fc0b042e3cb1d80694647:677-888",
+     "8d75332e331fc0b042e3cb1d80694647:889-943",
+     "acb0b93218687ac17cb696dc1d8590a5:17-149",
+     "acb0b93218687ac17cb696dc1d8590a5:152-302",
+     "acb0b93218687ac17cb696dc1d8590a5:305-419",
+     "009d7d65552430397a6c47ff09a5fa5d:0-174",
+     "009d7d65552430397a6c47ff09a5fa5d:175-308",
+     "009d7d65552430397a6c47ff09a5fa5d:309-367",
+     "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+     "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+     "n:ai-d1a0ebb81dc9:f0",
+     "n:ai-d1a0ebb81dc9:f1",
+     "n:ai-d1a0ebb81dc9:f2",
+     "n:ai-d1a0ebb81dc9:f3",
+     "n:ai-d1a0ebb81dc9:f4",
+     "n:ai-d1a0ebb81dc9:f5",
+     "n:ai-d1a0ebb81dc9:f6",
+     "n:ai-d1a0ebb81dc9:f7",
+     "n:ai-d1a0ebb81dc9:ctx"
+    ],
+    "story_ref": "ai-d1a0ebb81dc9"
+   },
+   {
+    "sid": "s012",
+    "kind": "transition",
+    "text": "Now, to Las Vegas, where the robotaxis lost their safety drivers.",
+    "cites": [],
+    "story_ref": "physical_ai-84af54ad4abc"
+   },
+   {
+    "sid": "s013",
+    "kind": "story",
+    "text": "The Motional and Uber robotaxi service in Las Vegas is now fully driverless.",
+    "cites": [
+     "36c23e22205f5917779675d060123715:0-238",
+     "36c23e22205f5917779675d060123715:239-469",
+     "36c23e22205f5917779675d060123715:929-1105",
+     "36c23e22205f5917779675d060123715:1106-1372",
+     "36c23e22205f5917779675d060123715:1373-1579",
+     "36c23e22205f5917779675d060123715:1580-1729",
+     "9df684dad8937264840b0d92700f05ac:148-351",
+     "9df684dad8937264840b0d92700f05ac:651-913",
+     "9df684dad8937264840b0d92700f05ac:352-511",
+     "9df684dad8937264840b0d92700f05ac:1965-2363",
+     "n:physical_ai-84af54ad4abc:f0",
+     "n:physical_ai-84af54ad4abc:f1",
+     "n:physical_ai-84af54ad4abc:f2",
+     "n:physical_ai-84af54ad4abc:f3",
+     "n:physical_ai-84af54ad4abc:f4",
+     "n:physical_ai-84af54ad4abc:f5",
+     "n:physical_ai-84af54ad4abc:f6",
+     "n:physical_ai-84af54ad4abc:f7",
+     "n:physical_ai-84af54ad4abc:ctx"
+    ],
+    "story_ref": "physical_ai-84af54ad4abc"
+   },
+   {
+    "sid": "s014",
+    "kind": "story",
+    "text": "Riders can be matched with an Ioniq 5 with nobody behind the wheel, at no extra cost, or choose a regular ride instead.",
+    "cites": [
+     "36c23e22205f5917779675d060123715:0-238",
+     "36c23e22205f5917779675d060123715:239-469",
+     "36c23e22205f5917779675d060123715:929-1105",
+     "36c23e22205f5917779675d060123715:1106-1372",
+     "36c23e22205f5917779675d060123715:1373-1579",
+     "36c23e22205f5917779675d060123715:1580-1729",
+     "9df684dad8937264840b0d92700f05ac:148-351",
+     "9df684dad8937264840b0d92700f05ac:651-913",
+     "9df684dad8937264840b0d92700f05ac:352-511",
+     "9df684dad8937264840b0d92700f05ac:1965-2363",
+     "n:physical_ai-84af54ad4abc:f0",
+     "n:physical_ai-84af54ad4abc:f1",
+     "n:physical_ai-84af54ad4abc:f2",
+     "n:physical_ai-84af54ad4abc:f3",
+     "n:physical_ai-84af54ad4abc:f4",
+     "n:physical_ai-84af54ad4abc:f5",
+     "n:physical_ai-84af54ad4abc:f6",
+     "n:physical_ai-84af54ad4abc:f7",
+     "n:physical_ai-84af54ad4abc:ctx"
+    ],
+    "story_ref": "physical_ai-84af54ad4abc"
+   },
+   {
+    "sid": "s015",
+    "kind": "story",
+    "text": "It follows a supervised pilot that began in 2022, and it's the first time Hyundai and Uber have offered a public service without a safety driver.",
+    "cites": [
+     "36c23e22205f5917779675d060123715:0-238",
+     "36c23e22205f5917779675d060123715:239-469",
+     "36c23e22205f5917779675d060123715:929-1105",
+     "36c23e22205f5917779675d060123715:1106-1372",
+     "36c23e22205f5917779675d060123715:1373-1579",
+     "36c23e22205f5917779675d060123715:1580-1729",
+     "9df684dad8937264840b0d92700f05ac:148-351",
+     "9df684dad8937264840b0d92700f05ac:651-913",
+     "9df684dad8937264840b0d92700f05ac:352-511",
+     "9df684dad8937264840b0d92700f05ac:1965-2363",
+     "n:physical_ai-84af54ad4abc:f0",
+     "n:physical_ai-84af54ad4abc:f1",
+     "n:physical_ai-84af54ad4abc:f2",
+     "n:physical_ai-84af54ad4abc:f3",
+     "n:physical_ai-84af54ad4abc:f4",
+     "n:physical_ai-84af54ad4abc:f5",
+     "n:physical_ai-84af54ad4abc:f6",
+     "n:physical_ai-84af54ad4abc:f7",
+     "n:physical_ai-84af54ad4abc:ctx"
+    ],
+    "story_ref": "physical_ai-84af54ad4abc"
+   },
+   {
+    "sid": "s016",
+    "kind": "story",
+    "text": "Uber's Andrew Macdonald says autonomy could eventually be more profitable than human drivers, though people will still be needed in severe weather.",
+    "cites": [
+     "36c23e22205f5917779675d060123715:0-238",
+     "36c23e22205f5917779675d060123715:239-469",
+     "36c23e22205f5917779675d060123715:929-1105",
+     "36c23e22205f5917779675d060123715:1106-1372",
+     "36c23e22205f5917779675d060123715:1373-1579",
+     "36c23e22205f5917779675d060123715:1580-1729",
+     "9df684dad8937264840b0d92700f05ac:148-351",
+     "9df684dad8937264840b0d92700f05ac:651-913",
+     "9df684dad8937264840b0d92700f05ac:352-511",
+     "9df684dad8937264840b0d92700f05ac:1965-2363",
+     "n:physical_ai-84af54ad4abc:f0",
+     "n:physical_ai-84af54ad4abc:f1",
+     "n:physical_ai-84af54ad4abc:f2",
+     "n:physical_ai-84af54ad4abc:f3",
+     "n:physical_ai-84af54ad4abc:f4",
+     "n:physical_ai-84af54ad4abc:f5",
+     "n:physical_ai-84af54ad4abc:f6",
+     "n:physical_ai-84af54ad4abc:f7",
+     "n:physical_ai-84af54ad4abc:ctx"
+    ],
+    "story_ref": "physical_ai-84af54ad4abc"
+   },
+   {
+    "sid": "s017",
+    "kind": "transition",
+    "text": "And on the model front, a new release from Anthropic.",
+    "cites": [],
+    "story_ref": "ai-d69368553470"
+   },
+   {
+    "sid": "s018",
+    "kind": "story",
+    "text": "Anthropic has introduced Claude Opus 5.5, the first model in its new Claude 5.5 family.",
+    "cites": [
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:0-177",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:256-490",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:793-916",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:977-1155",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:2452-2621",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:1906-2060",
+     "n:ai-d69368553470:f0",
+     "n:ai-d69368553470:f1",
+     "n:ai-d69368553470:f2",
+     "n:ai-d69368553470:f3",
+     "n:ai-d69368553470:f4",
+     "n:ai-d69368553470:f5",
+     "n:ai-d69368553470:f6",
+     "n:ai-d69368553470:f7",
+     "n:ai-d69368553470:ctx"
+    ],
+    "story_ref": "ai-d69368553470"
+   },
+   {
+    "sid": "s019",
+    "kind": "story",
+    "text": "The company says it matches Claude Fable 5.1 on most work while costing forty percent less to run than Opus 5, with prices of four and twenty dollars per million tokens.",
+    "cites": [
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:0-177",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:256-490",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:793-916",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:977-1155",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:2452-2621",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:1906-2060",
+     "n:ai-d69368553470:f0",
+     "n:ai-d69368553470:f1",
+     "n:ai-d69368553470:f2",
+     "n:ai-d69368553470:f3",
+     "n:ai-d69368553470:f4",
+     "n:ai-d69368553470:f5",
+     "n:ai-d69368553470:f6",
+     "n:ai-d69368553470:f7",
+     "n:ai-d69368553470:ctx"
+    ],
+    "story_ref": "ai-d69368553470"
+   },
+   {
+    "sid": "s020",
+    "kind": "story",
+    "text": "In one test it cut load times across a web app thirty-nine times out of forty, and one tester finished a huge code migration in under a day.",
+    "cites": [
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:0-177",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:256-490",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:793-916",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:977-1155",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:2452-2621",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:1906-2060",
+     "n:ai-d69368553470:f0",
+     "n:ai-d69368553470:f1",
+     "n:ai-d69368553470:f2",
+     "n:ai-d69368553470:f3",
+     "n:ai-d69368553470:f4",
+     "n:ai-d69368553470:f5",
+     "n:ai-d69368553470:f6",
+     "n:ai-d69368553470:f7",
+     "n:ai-d69368553470:ctx"
+    ],
+    "story_ref": "ai-d69368553470"
+   },
+   {
+    "sid": "s021",
+    "kind": "story",
+    "text": "Because it is comparable to Claude Mythos 5.1 in biology and cybersecurity, Anthropic is deploying it with safeguards similar to those on Fable 5.1.",
+    "cites": [
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:0-177",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:256-490",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:793-916",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:977-1155",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:2452-2621",
+     "70dd77e15b4f7f3a5b3f04c0a51dd2a4:1906-2060",
+     "n:ai-d69368553470:f0",
+     "n:ai-d69368553470:f1",
+     "n:ai-d69368553470:f2",
+     "n:ai-d69368553470:f3",
+     "n:ai-d69368553470:f4",
+     "n:ai-d69368553470:f5",
+     "n:ai-d69368553470:f6",
+     "n:ai-d69368553470:f7",
+     "n:ai-d69368553470:ctx"
+    ],
+    "story_ref": "ai-d69368553470"
+   },
+   {
+    "sid": "s022",
+    "kind": "transition",
+    "text": "Next, a big funding round in AI coding.",
+    "cites": [],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s023",
+    "kind": "story",
+    "text": "Cognition, the San Francisco company building AI tools for software developers, has raised more than three billion dollars at a valuation of seventy-eight billion, according to Bloomberg.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s024",
+    "kind": "story",
+    "text": "A valuation is the estimated worth of a company, usually set by what investors pay for shares in a round like this.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s025",
+    "kind": "story",
+    "text": "The round was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed, and was set to be announced Thursday.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s026",
+    "kind": "story",
+    "text": "The valuation includes the new money.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s027",
+    "kind": "story",
+    "text": "Bloomberg says that puts Cognition among the most valuable startups, which is the standing to watch as the company puts the funds to work.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s028",
+    "kind": "transition",
+    "text": "And finally, a rough day on Capitol Hill for Nvidia's chief.",
+    "cites": [],
+    "story_ref": "ai-4541b205def5"
+   },
+   {
+    "sid": "s029",
+    "kind": "story",
+    "text": "Nvidia chief Jensen Huang had a bruising Senate Banking Committee hearing.",
+    "cites": [
+     "991d19fe20c17a4341309969c07e91bf:0-250",
+     "991d19fe20c17a4341309969c07e91bf:480-510",
+     "991d19fe20c17a4341309969c07e91bf:910-1091",
+     "991d19fe20c17a4341309969c07e91bf:1092-1226",
+     "991d19fe20c17a4341309969c07e91bf:1300-1377",
+     "991d19fe20c17a4341309969c07e91bf:1610-1719",
+     "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+     "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+     "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+     "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+     "n:ai-4541b205def5:f0",
+     "n:ai-4541b205def5:f1",
+     "n:ai-4541b205def5:f2",
+     "n:ai-4541b205def5:f3",
+     "n:ai-4541b205def5:f4",
+     "n:ai-4541b205def5:f5",
+     "n:ai-4541b205def5:f6",
+     "n:ai-4541b205def5:f7",
+     "n:ai-4541b205def5:ctx"
+    ],
+    "story_ref": "ai-4541b205def5"
+   },
+   {
+    "sid": "s030",
+    "kind": "story",
+    "text": "He admitted an affair with a senior employee and said he resigned on November twelfth for breaking the code of conduct, not because the board pushed him.",
+    "cites": [
+     "991d19fe20c17a4341309969c07e91bf:0-250",
+     "991d19fe20c17a4341309969c07e91bf:480-510",
+     "991d19fe20c17a4341309969c07e91bf:910-1091",
+     "991d19fe20c17a4341309969c07e91bf:1092-1226",
+     "991d19fe20c17a4341309969c07e91bf:1300-1377",
+     "991d19fe20c17a4341309969c07e91bf:1610-1719",
+     "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+     "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+     "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+     "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+     "n:ai-4541b205def5:f0",
+     "n:ai-4541b205def5:f1",
+     "n:ai-4541b205def5:f2",
+     "n:ai-4541b205def5:f3",
+     "n:ai-4541b205def5:f4",
+     "n:ai-4541b205def5:f5",
+     "n:ai-4541b205def5:f6",
+     "n:ai-4541b205def5:f7",
+     "n:ai-4541b205def5:ctx"
+    ],
+    "story_ref": "ai-4541b205def5"
+   },
+   {
+    "sid": "s031",
+    "kind": "story",
+    "text": "The board reinstated him eleven days later.",
+    "cites": [
+     "991d19fe20c17a4341309969c07e91bf:0-250",
+     "991d19fe20c17a4341309969c07e91bf:480-510",
+     "991d19fe20c17a4341309969c07e91bf:910-1091",
+     "991d19fe20c17a4341309969c07e91bf:1092-1226",
+     "991d19fe20c17a4341309969c07e91bf:1300-1377",
+     "991d19fe20c17a4341309969c07e91bf:1610-1719",
+     "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+     "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+     "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+     "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+     "n:ai-4541b205def5:f0",
+     "n:ai-4541b205def5:f1",
+     "n:ai-4541b205def5:f2",
+     "n:ai-4541b205def5:f3",
+     "n:ai-4541b205def5:f4",
+     "n:ai-4541b205def5:f5",
+     "n:ai-4541b205def5:f6",
+     "n:ai-4541b205def5:f7",
+     "n:ai-4541b205def5:ctx"
+    ],
+    "story_ref": "ai-4541b205def5"
+   },
+   {
+    "sid": "s032",
+    "kind": "story",
+    "text": "Senator Elizabeth Warren focused on national security instead, accusing him of lying about chip sales to China and chip smuggling, and saying Nvidia sold nearly a million advanced chips there, including to military companies.",
+    "cites": [
+     "991d19fe20c17a4341309969c07e91bf:0-250",
+     "991d19fe20c17a4341309969c07e91bf:480-510",
+     "991d19fe20c17a4341309969c07e91bf:910-1091",
+     "991d19fe20c17a4341309969c07e91bf:1092-1226",
+     "991d19fe20c17a4341309969c07e91bf:1300-1377",
+     "991d19fe20c17a4341309969c07e91bf:1610-1719",
+     "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+     "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+     "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+     "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+     "n:ai-4541b205def5:f0",
+     "n:ai-4541b205def5:f1",
+     "n:ai-4541b205def5:f2",
+     "n:ai-4541b205def5:f3",
+     "n:ai-4541b205def5:f4",
+     "n:ai-4541b205def5:f5",
+     "n:ai-4541b205def5:f6",
+     "n:ai-4541b205def5:f7",
+     "n:ai-4541b205def5:ctx"
+    ],
+    "story_ref": "ai-4541b205def5"
+   },
+   {
+    "sid": "s033",
+    "kind": "story",
+    "text": "Senator Warnock said Huang should resign for good.",
+    "cites": [
+     "991d19fe20c17a4341309969c07e91bf:0-250",
+     "991d19fe20c17a4341309969c07e91bf:480-510",
+     "991d19fe20c17a4341309969c07e91bf:910-1091",
+     "991d19fe20c17a4341309969c07e91bf:1092-1226",
+     "991d19fe20c17a4341309969c07e91bf:1300-1377",
+     "991d19fe20c17a4341309969c07e91bf:1610-1719",
+     "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+     "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+     "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+     "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+     "n:ai-4541b205def5:f0",
+     "n:ai-4541b205def5:f1",
+     "n:ai-4541b205def5:f2",
+     "n:ai-4541b205def5:f3",
+     "n:ai-4541b205def5:f4",
+     "n:ai-4541b205def5:f5",
+     "n:ai-4541b205def5:f6",
+     "n:ai-4541b205def5:f7",
+     "n:ai-4541b205def5:ctx"
+    ],
+    "story_ref": "ai-4541b205def5"
+   },
+   {
+    "sid": "s034",
+    "kind": "outro",
+    "text": "That's the brief.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s035",
+    "kind": "outro",
+    "text": "What would you like to dig into?",
+    "cites": [],
+    "story_ref": null
+   }
+  ],
+  "local_date": "2026-12-03",
+  "est_duration_s": 252
+ },
+ "trace_uri": "var/traces/cos/br_01m8ynt0qf5qhk1z1wyq39p94j.json"
+}

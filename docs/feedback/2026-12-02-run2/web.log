@@ -1,0 +1,287 @@
+INFO:     Started server process [10171]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57480 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57482 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /workbox-9c191d2f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /assets/index-DvuLEc-y.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /assets/dist-CIBWLyqC.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57494 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57524 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57524 - "GET /api/history?days=14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57526 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57532 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57532 - "GET /api/memory/interests HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_c5dbb62b06 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_24936a86c1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_24936a86c1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_473e6556a6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_c456e7d3e8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_24936a86c1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_e6dc4a7eca HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_e6dc4a7eca HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "PATCH /api/memory/interests/i_7e0f2efb89 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "DELETE /api/memory/interests/i_f6f9eb58fc HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:57542 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57812 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57812 - "GET /api/history?days=14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58086 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58088 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58086 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58086 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s002.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58090 - "WebSocket /ws/session/se_01m8x8kqmg3edw24k687q5mhm1?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58097 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s007.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58107 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s008.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58107 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s014.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58111 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s015.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58111 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s021.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58117 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s022.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58117 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s027.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58123 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s028.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58123 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s033.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58137 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s034.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58139 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8tw90xpcmzcn9ywtez2nvdy/s039.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58147 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58147 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m8x8tm2j949yd2czsd3bbma7: dropped the plan before a lookup: "I don't have anything on OpenEIS in my sources from today's brief, so I'll run a search for their funding now."
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58176 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58176 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58186 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58186 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58186 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58186 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58186 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58206 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58206 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58217 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58217 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58236 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58236 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58260 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58260 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58278 - "POST /api/feedback HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58294 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59376 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59375 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59382 - "WebSocket /ws/session/se_01m8x9d5y7nex56ckbg726dpek?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59375 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59375 - "GET /assets/dist-DhC8aLkI.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59375 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59375 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59375 - "GET /assets/index-DvuLEc-y.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59376 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59394 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59397 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /icon-192.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59376 - "GET /assets/dist-CIBWLyqC.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59395 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59395 - "GET /vad/silero_vad_v5.onnx HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59376 - "GET /icon-512.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59408 - "WebSocket /ws/session/se_01m8x9dajf8gwv4hwkkxn8awsm?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59395 - "GET /vad/ort-wasm-simd-threaded.mjs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /vad/ort-wasm-simd-threaded.wasm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59395 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59876 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59876 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59877 - "GET /assets/index-DvuLEc-y.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59879 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59876 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59883 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59881 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59877 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9g45gnxq5b01bcyzp4fhj/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /api/history?days=14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59877 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60425 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60486 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60486 - "GET /assets/index-DvuLEc-y.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60492 - "GET /registerSW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60488 - "GET /assets/index-C1OKQh_h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60491 - "GET /assets/rolldown-runtime-COiEfhsA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60494 - "GET /manifest.webmanifest HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60486 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60488 - "GET /icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60486 - "GET /icon-192.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60488 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:60542 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60542 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s000.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60591 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "GET /api/questions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60615 - "GET /assets/dist-CIBWLyqC.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60613 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60615 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s002.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60613 - "GET /vad/silero_vad_v5.onnx HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60617 - "WebSocket /ws/session/se_01m8xa029ms7nd4nefne47gc7q?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60613 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60619 - "GET /vad/ort-wasm-simd-threaded.mjs HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60615 - "GET /vad/ort-wasm-simd-threaded.wasm HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60624 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s006.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60632 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s007.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60637 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s012.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60637 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m8xa1xtgft2wzchs42e54p2s: dropped a meta sentence: 'The "that" most plausibly refers to the post-quantum cryptography term from the NSA story.'
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:60672 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s013.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60675 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s018.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60683 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s019.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60692 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s024.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60698 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s025.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60698 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s029.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60705 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s030.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60707 - "GET /icon-512.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60707 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s035.wav HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m8xafvrrfdegar5f18m76p7q: dropped the plan before a lookup: "I'll check whether Okta has forward deployed engineers and what McKinnon meant by partners."
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:60820 - "POST /api/feedback HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60846 - "POST /api/ratings HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60846 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m8x9rbvr7wf56z298bz31yc5/s000.wav HTTP/1.1" 304 Not Modified

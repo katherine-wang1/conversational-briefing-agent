@@ -1,0 +1,76 @@
+{"ts":"2026-12-03 12:52:33,838","level":"INFO","logger":"app.jobs.worker","msg":"worker <computer>:22880 started (concurrency 4, per-type limits {'newsroom_run': 1}, agents=real)"}
+{"ts":"2026-12-03 12:52:33,941","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:52:35,976","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:52:36,011","level":"INFO","logger":"app.jobs.worker","msg":"job 8516 memory_update done in 2144 ms"}
+{"ts":"2026-12-03 12:54:20,644","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:20,749","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:20,758","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:20,880","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:21,293","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:21,964","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:22,985","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:24,222","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:24,969","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:25,574","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:25,690","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:26,545","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:27,489","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:27,534","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:27,644","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:27,657","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:27,860","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:28,276","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:28,482","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:28,770","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:28,772","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:29,009","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:29,064","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:29,365","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:30,012","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://api.tavily.com/search "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:32,060","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:32,485","level":"INFO","logger":"app.jobs.worker","msg":"job 8530 tts_render done in 12278 ms"}
+{"ts":"2026-12-03 12:54:35,171","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:44,357","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:54:53,360","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:02,184","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:08,389","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.investing.com/news/stock-market-news/exgoogle-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-12-billion-in-seed-round-5062276 "HTTP/1.1 403 Forbidden""}
+{"ts":"2026-12-03 12:55:08,451","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round "HTTP/1.1 301 Moved Permanently""}
+{"ts":"2026-12-03 12:55:08,571","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round "HTTP/1.1 403 Forbidden""}
+{"ts":"2026-12-03 12:55:09,681","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:10,226","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:10,297","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:10,909","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:10,911","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:10,946","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.investing.com/news/economy-news/chinas-deepseek-sets-limits-on-opensource-models-as-global-ai-safety-fears-mount-5064966 "HTTP/1.1 403 Forbidden""}
+{"ts":"2026-12-03 12:55:10,986","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.axios.com/2026/12/02/discovery-loop-google-jeff-dean "HTTP/1.1 403 Forbidden""}
+{"ts":"2026-12-03 12:55:11,351","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:12,442","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.theglobeandmail.com/investing/markets/stocks/UBER/pressreleases/9125349/uber-motional-launch-las-vegas-autonomous-rides-a-new-milestone/ "HTTP/1.1 403 Forbidden""}
+{"ts":"2026-12-03 12:55:12,503","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:12,647","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/ "HTTP/1.1 401 HTTP Forbidden""}
+{"ts":"2026-12-03 12:55:12,699","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues "HTTP/1.1 301 Moved Permanently""}
+{"ts":"2026-12-03 12:55:12,773","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:12,812","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues "HTTP/1.1 403 Forbidden""}
+{"ts":"2026-12-03 12:55:13,034","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03 "HTTP/1.0 301 Moved Permanently""}
+{"ts":"2026-12-03 12:55:13,071","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03 "HTTP/1.1 401 HTTP Forbidden""}
+{"ts":"2026-12-03 12:55:13,142","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756?mod=rss_Technology "HTTP/1.1 301 Found""}
+{"ts":"2026-12-03 12:55:13,203","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://www.wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756 "HTTP/1.1 401 HTTP Forbidden""}
+{"ts":"2026-12-03 12:55:14,007","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:15,204","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:15,343","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:15,826","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:19,510","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:22,685","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:33,949","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:34,175","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:34,563","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:36,096","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:36,611","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:36,614","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:36,850","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:38,528","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:38,946","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:41,629","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:42,839","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-03 12:55:42,854","level":"WARNING","logger":"app.jobs.worker","msg":"job 8021 cos_daily failed (attempt 1/3): update or delete on table "briefs" violates foreign key constraint "source_packs_brief_id_fkey" on table "source_packs"
+DETAIL:  Key is still referenced from table "source_packs"."}
+{"ts":"2026-12-03 12:56:13,606","level":"INFO","logger":"app.jobs.worker","msg":"job 8021 cos_daily done in 9 ms"}

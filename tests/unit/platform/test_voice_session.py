@@ -406,6 +406,10 @@ def test_protocol_rejects_garbage(bad):
         "That's a preference, so I'll note it.",
         'The listener said "sure," which answers my offer.',
         'The "that" here is the MemoraX sweep, so you\'re asking whether anyone independent is backing it.',
+        # live 2026-12-02 (docs/feedback/2026-12-02-run2): asked about story 1 while story 2 played
+        "The listener's interrupt position is on the Nvidia story, but they're asking about cryptography "
+        "and quantum computing, which is the first story.",
+        "I'll answer that directly, in plain language, from what I have without needing a search.",
     ],
 )
 def test_meta_sentences_are_detected(text):  # noqa: ANN001
@@ -433,6 +437,9 @@ def test_meta_sentences_are_detected(text):  # noqa: ANN001
         # unanchored patterns used to cut these (ARCH-1): they carry the answer
         "MemoraX leads the benchmark, so you're asking whether anyone independent backs it, and no one has.",
         "The term most plausibly refers to the 2025 export rule, which bans the sale.",
+        "The listener count for the show doubled this year.",
+        "I'll answer that in your next brief once the filing is public.",
+        "They searched without a warrant, the lawsuit says.",
     ],
 )
 def test_normal_sentences_are_spoken(text):  # noqa: ANN001
@@ -586,12 +593,50 @@ async def test_go_on_resumes_at_the_interrupted_sentence_without_a_model_call():
     assert h.s.awaiting_reply is None
 
 
+async def test_a_longer_remark_ending_in_continue_with_the_brief_resumes_without_a_model_call():
+    # live 2026-12-02 (docs/feedback/2026-12-02-run2): this went to the model, which retold the story first
+    model = ScriptedModel(["Gridline led it [p:p2]. Want me to search for the other investors?"])
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="who led the round?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Oops that's what I meant you can continue with the brief now"))
+    await h.settle()
+    assert len(model.requests) == 1
+    assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.state == "PLAYING_BRIEF"
+
+
+async def test_the_wind_up_before_resuming_the_brief_is_not_said():
+    tts = FakeTTS()
+    model = ScriptedModel([["Back to the Gridline story now.", tool_call("navigate", action="resume_brief")]])
+    h = await _interrupted(model, text_mode=False, tts=tts)
+    await h.s.handle(Utterance(text="sorry, carry on, I pressed that by accident"))
+    await h.settle()
+    assert tts.calls == []
+    assert h.of("resume_brief")[-1].segment_id == "s2"
+
+
 def test_resume_and_reply_matchers():
     from app.agents.voice.context import is_bare_reply, is_resume_command
 
-    for t in ("go on", "Okay, go on.", "continue please", "back to the brief", "let's keep going"):
+    for t in (
+        "go on",
+        "Okay, go on.",
+        "continue please",
+        "back to the brief",
+        "let's keep going",
+        "Oops that's what I meant you can continue with the brief now",
+        "got it thanks, go back to the brief",
+    ):
         assert is_resume_command(t), t
-    for t in ("go on about Nvidia", "continue with the Ergo comparison", "sure", "tell me more"):
+    for t in (
+        "go on about Nvidia",
+        "continue with the Ergo comparison",
+        "sure",
+        "tell me more",
+        "Continue the brief but first what is Megaspeed",
+        "what did the brief say before you go back to the brief",
+        "why did you skip that? go back to the brief",
+    ):
         assert not is_resume_command(t), t
     for t in ("sure", "Sure.", "yes please", "no thanks", "Yeah, go ahead.", "not now"):
         assert is_bare_reply(t), t

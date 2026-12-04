@@ -90,6 +90,9 @@ async def test_stored_set_size_caps_the_rest_but_keeps_the_brief():
 async def test_extra_packs_for_top_non_brief_per_user_finds():
     agent = copy.deepcopy(loader.agent())
     agent["stored_set"] = {"size": 20, "extra_packs": 1}
+    # The fixture has one per-user find; with 4 for-you slots it makes the brief, so keep the old split
+    # to leave it outside (this test is about extra packs, not slots).
+    agent["selection"]["slots"] = {"big_news": 2, "for_you": 3, "outside_usual": 1}
     script, packs, trace, _c, _t = await run(agent_cfg=agent)
     ss = trace.story_set
     rest_finds = [s.story_ref for s in ss.stories if not s.in_brief and s.note_status == "per_user"]
