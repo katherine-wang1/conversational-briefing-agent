@@ -153,7 +153,7 @@ def offer_from_args(args: dict[str, Any], valid_story: Any = None) -> tuple[Offe
         return None, "ask is required: the short question to ask, word for word"
     out: dict[str, Any] = {}
     if action in ("quick_search", "bookmark_question"):
-        q = " ".join(str(args.get("query") or "").split())[:500]
+        q = " ".join(str(args.get("query") or args.get("question") or "").split())[:500]
         if not q:
             return None, f"query is required for {action}"
         out["query" if action == "quick_search" else "question"] = q
