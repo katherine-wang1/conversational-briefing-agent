@@ -140,3 +140,23 @@ async def test_records_regrade_and_table(tmp_path: Path) -> None:
 def test_seventeen_scenarios_cover_the_plan() -> None:
     ids = [s.id for s in t4.scenarios()]
     assert len(ids) == len(set(ids)) == 17
+
+
+def test_summarize_pass_rate_across_runs(tmp_path: Path) -> None:
+    def run(d: str, statuses: dict[str, str]) -> Path:
+        p = tmp_path / d
+        p.mkdir()
+        sc = [{"id": k, "behaviour": f"b {k}", "status": v} for k, v in statuses.items()]
+        (p / "results.json").write_text(json.dumps({"meta": {}, "scenarios": sc}))
+        return p
+
+    r1 = run("r1", {"T4-01": "pass", "T4-02": "fail", "T4-03": "pass"})
+    r2 = run("r2", {"T4-01": "pass", "T4-02": "pass", "T4-03": "precondition_not_met"})
+    r3 = run("r3", {"T4-01": "pass", "T4-02": "fail", "T4-03": "error"})
+    out = tmp_path / "t4_control.md"
+    t4.main(["summarize", "--runs", str(r1), str(r2), str(r3), "--out", str(out)])
+    md = out.read_text()
+    assert "| T4-01 | b T4-01 | pass | pass | pass | 3 | 3 | 1.00 |" in md
+    assert "| T4-02 | b T4-02 | fail | pass | fail | 1 | 3 | 0.33 |" in md
+    assert "| T4-03 | b T4-03 | pass | precondition not met | error | 1 | 1 | 1.00 |" in md
+    assert "| 3 | 3 | 5 / 7 | 0.71 | 2 |" in md

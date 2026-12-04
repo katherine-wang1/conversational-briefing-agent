@@ -6,21 +6,31 @@
 #     2. arms b1_importance_only, b5_naive, full_no_claim_check in parallel (reuse full's digests)
 #     3. story-level judge (faithfulness_story) on full, b5 and no-claim-check briefs
 #     4. checks, then tables into report/tables/ (numbers only, no prose)
-#   T3 spoken answers + T4 conversation control: the hook at the end (eval/voice_eval, separate owner).
+#   T3 spoken answers (eval.voice_eval.t3): both arms on all questions -> eval/runs/final-t3/, graded by
+#     the qa judge -> report/tables/t3_answers.md
+#   T4 conversation control (eval.voice_eval.t4): the 17 scenarios 3 times (the voice model varies run
+#     to run) -> eval/runs/final-t4-r{1,2,3}/, pass rate per scenario across the runs ->
+#     report/tables/t4_control.md
 #
-#   scripts/eval_suite.sh                  # everything
+#   scripts/eval_suite.sh                       # everything
 #   EVAL_TAG=eval-final scripts/eval_suite.sh   # also refuse to run if frozen paths differ from the tag
 #   EVAL_SKIP_VOICE=1 scripts/eval_suite.sh     # T1/T2 only
-#   EVAL_JUDGE_MODEL=openai/gpt-6.1-terra ...   # judge override (default: judge roles in config/models.yaml)
+#   EVAL_DRY_RUN=1 scripts/eval_suite.sh        # print the commands, run nothing, spend nothing
 #
+# Judges: the `judge.faithfulness_story` (T2) and `judge.qa` (T3) roles in config/models.yaml are the one
+# source of truth (set them from eval/analysis/select_judge.py before tagging; models.yaml is frozen).
 # Re-running resumes: an arm whose run finished (eval/runs/<run>/summary.json) is not run again; delete
-# eval/runs/<run>/ to redo it. Judging is cached. Needs OPENROUTER_API_KEY and SEARCH_API_KEY; no Anthropic
-# key is used (all calls go through OpenRouter). Expect ~$12-15 and 1-2 h.
+# eval/runs/<run>/ to redo it. T3 resumes per answer and is regraded only if the judge model changed; a
+# T4 run with results.json is not run again. T2 judging is cached. Needs OPENROUTER_API_KEY and
+# SEARCH_API_KEY; no Anthropic key is used (all calls go through OpenRouter).
+# Expect ~$27 with gpt-6.2-sol as judge (~$22 with gpt-6.1-terra) and 1-2 h: T1/T2 arms ~$16, T2 judge
+# ~$10 (sol) / ~$5.5 (terra), T3 ~$1, T4 ~$0.15.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
 [ -x "$PY" ] || { python3 -m venv .venv && .venv/bin/pip install -q -e ".[dev,newsroom]"; }
-: "${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY}"
+: "${EVAL_DRY_RUN:=}"
+[ -n "$EVAL_DRY_RUN" ] || : "${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY}"
 export PYTHONPATH=.
 RUNS=eval/runs
 TABLES=report/tables
@@ -28,16 +38,23 @@ LABELS=eval/labels/coverage_ai_2026-11-16_2026-11-29.jsonl
 RUN="env -u ANTHROPIC_API_KEY -u CLAUDE_API_KEY $PY"
 M=eval/runner/manifests
 fail() { echo "EVAL SUITE FAILED: $*" >&2; exit 1; }
+exec 3>&2  # dry-run lines go to the original stderr, past any redirect of the step
+x() { if [ -n "$EVAL_DRY_RUN" ]; then echo "   + $*" >&3; else "$@"; fi; }  # run, or print in a dry run
+done_or_dry() { [ -z "$EVAL_DRY_RUN" ] && [ -f "$1" ]; }  # a finished step's output (never in a dry run)
+role_model() {  # the model of a judge role in config/models.yaml (OpenRouter only)
+  $PY -c "from app.config import loader; r = loader.models().for_role('$1')
+assert r.provider == 'openrouter', f'$1 is on {r.provider}, not openrouter'; print(r.model)"
+}
 t0=$(date +%s)
 
 if [ -n "${EVAL_TAG:-}" ]; then
-  scripts/check_freeze.sh "$EVAL_TAG" voice || fail "frozen paths differ from $EVAL_TAG"
+  x scripts/check_freeze.sh "$EVAL_TAG" voice || fail "frozen paths differ from $EVAL_TAG"
 fi
 mkdir -p "$RUNS/logs" "$TABLES"
 
 run_arm() {  # run_arm <manifest-stem> <run_id>
-  if [ -f "$RUNS/$2/summary.json" ]; then echo "   $2: already ran (delete $RUNS/$2/ to redo)"; return 0; fi
-  $RUN -m eval.runner run --manifest "$M/$1.yaml" --agent eval.runner.real:factory \
+  if done_or_dry "$RUNS/$2/summary.json"; then echo "   $2: already ran (delete $RUNS/$2/ to redo)"; return 0; fi
+  x $RUN -m eval.runner run --manifest "$M/$1.yaml" --agent eval.runner.real:factory \
     --sim-client eval.runner.real:sim_client > "$RUNS/logs/$2.log" 2>&1
 }
 
@@ -50,36 +67,68 @@ pids=()
 for a in b1 b5 nocc; do run_arm "final-$a" "final-$a" & pids+=("$!"); done
 rc=0
 for i in 0 1 2; do wait "${pids[$i]}" || { rc=1; echo "   arm ${i} failed"; }; done
-for a in b1 b5 nocc; do [ -f "$RUNS/final-$a/summary.json" ] || echo "   see $RUNS/logs/final-$a.log"; done
+for a in b1 b5 nocc; do [ -n "$EVAL_DRY_RUN" ] || [ -f "$RUNS/final-$a/summary.json" ] || echo "   see $RUNS/logs/final-$a.log"; done
 [ "$rc" = 0 ] || fail "an arm failed (logs in $RUNS/logs/)"
 
-echo "== 3/5 judge: story-level faithfulness (T2 arms)"
-$RUN -m eval.analysis.judge_runs --runs final-full final-b5 final-nocc ${EVAL_JUDGE_MODEL:+--model "$EVAL_JUDGE_MODEL"} \
-  || fail "judging"
+STORY_JUDGE=$(role_model judge.faithfulness_story) || fail "judge.faithfulness_story role"
+echo "== 3/5 judge: story-level faithfulness (T2 arms; $STORY_JUDGE)"
+x $RUN -m eval.analysis.judge_runs --runs final-full final-b5 final-nocc --model "$STORY_JUDGE" || fail "judging"
 
 echo "== 4/5 checks"
-$RUN -m eval.analysis.check_run --run final-full --run final-b5 --run final-nocc --judged || fail "checks (judged arms)"
-$RUN -m eval.analysis.check_run --run final-b1 || fail "checks (b1)"
+x $RUN -m eval.analysis.check_run --run final-full --run final-b5 --run final-nocc --judged || fail "checks (judged arms)"
+x $RUN -m eval.analysis.check_run --run final-b1 || fail "checks (b1)"
 
 echo "== 5/5 tables -> $TABLES/"
-$RUN -m eval.analysis.compare_arms --runs final-full final-b1 final-b5 --ref final-full --labels "$LABELS" \
+x $RUN -m eval.analysis.compare_arms --runs final-full final-b1 final-b5 --ref final-full --labels "$LABELS" \
   --group t1 --out "$TABLES/t1_selection.md" > /dev/null || fail "T1 table"
-$RUN -m eval.analysis.compare_arms --runs final-full final-b5 final-nocc --ref final-full \
+x $RUN -m eval.analysis.compare_arms --runs final-full final-b5 final-nocc --ref final-full \
   --group t2 --out "$TABLES/t2_grounding.md" > /dev/null || fail "T2 table"
-$RUN -m eval.analysis.run_costs --runs final-full final-b1 final-b5 final-nocc --out "$TABLES/cost_t1_t2.md" > /dev/null
+x $RUN -m eval.analysis.run_costs --runs final-full final-b1 final-b5 final-nocc --out "$TABLES/cost_t1_t2.md" > /dev/null
 echo "   T1/T2 done in $(( $(date +%s) - t0 )) s: $TABLES/t1_selection.md, t2_grounding.md, cost_t1_t2.md"
 
-# ---- T3 / T4 HOOK (eval/voice_eval, built separately) -------------------------------------------
-# The voice evaluation provides these entry points; this script only calls them. Expected to write
-# their own tables into $TABLES/ (t3_answers.md, t4_conversation.md) and exit non-zero on failure.
+# ---- T3 / T4 (eval/voice_eval) -------------------------------------------------------------------
+T3=$RUNS/final-t3
+T4_RUNS=(1 2 3)
+t3_table() {
+  { echo "# T3 spoken answers (generated by scripts/eval_suite.sh from $T3; judge $QA_JUDGE)"; echo
+    cat "$T3/summary.md"; echo; echo "Per answer: $T3/results.csv, $T3/graded.jsonl"; } > "$TABLES/t3_answers.md"
+}
+t3_graded_with() {  # the T3 run is already graded by this judge model
+  done_or_dry "$T3/summary.json" && $PY -c "import json, sys
+sys.exit(json.load(open('$T3/summary.json')).get('judge_model') != '$1')"
+}
+t3_check_run() {  # the run finished every answer (no spend-cap stop, no failed rows)
+  $PY -c "import json, sys
+m = json.load(open('$T3/run_meta.json'))
+rows = [json.loads(x) for x in open('$T3/answers.jsonl') if x.strip()]
+ok = {(r['id'], r['arm']) for r in rows if 'failed' not in r}
+bad = sorted({(r['id'], r['arm']) for r in rows if 'failed' in r} - ok)
+if m.get('stopped') or bad:
+    sys.exit(f'stopped: {m.get(\"stopped\")}; failed: {bad}')"
+}
 if [ -n "${EVAL_SKIP_VOICE:-}" ]; then
   echo "== T3/T4 skipped (EVAL_SKIP_VOICE set)"
-elif [ -d eval/voice_eval ]; then
-  echo "== T3 spoken answers (eval.voice_eval.t3)"
-  $RUN -m eval.voice_eval.t3 --out "$TABLES" || fail "T3"
-  echo "== T4 conversation control (eval.voice_eval.t4)"
-  $RUN -m eval.voice_eval.t4 --out "$TABLES" || fail "T4"
 else
-  echo "== T3/T4 not run: eval/voice_eval/ is not in this checkout"
+  QA_JUDGE=$(role_model judge.qa) || fail "judge.qa role"
+  echo "== T3 spoken answers: both arms, all questions -> $T3 (judge $QA_JUDGE)"
+  x $RUN -m eval.voice_eval.t3 run --out "$T3" --spend-cap 3 > "$RUNS/logs/final-t3.log" 2>&1 \
+    || { tail -30 "$RUNS/logs/final-t3.log"; fail "T3 run"; }
+  x t3_check_run || fail "T3 run incomplete (rerun: it resumes and retries failed answers; log $RUNS/logs/final-t3.log)"
+  if t3_graded_with "$QA_JUDGE"; then echo "   T3 already graded with $QA_JUDGE"
+  else x $RUN -m eval.voice_eval.t3 grade --run "$T3" --judge-model "$QA_JUDGE" > "$RUNS/logs/final-t3-grade.log" 2>&1 \
+    || { tail -30 "$RUNS/logs/final-t3-grade.log"; fail "T3 grade"; }
+  fi
+  x t3_table || fail "T3 table"
+  echo "== T4 conversation control: ${#T4_RUNS[@]} runs of the 17 scenarios"
+  t4_dirs=()
+  for i in "${T4_RUNS[@]}"; do
+    d="$RUNS/final-t4-r$i"; t4_dirs+=("$d")
+    if done_or_dry "$d/results.json"; then echo "   run $i: already ran (delete $d/ to redo)"; continue; fi
+    x $RUN -m eval.voice_eval.t4 run --out "$d" --spend-cap 1 > "$RUNS/logs/final-t4-r$i.log" 2>&1 \
+      || { tail -30 "$RUNS/logs/final-t4-r$i.log"; fail "T4 run $i"; }
+  done
+  x $RUN -m eval.voice_eval.t4 summarize --runs "${t4_dirs[@]}" --out "$TABLES/t4_control.md" > /dev/null \
+    || fail "T4 table"
+  echo "   T3/T4 done: $TABLES/t3_answers.md, $TABLES/t4_control.md"
 fi
-echo "EVAL SUITE OK in $(( $(date +%s) - t0 )) s"
+echo "EVAL SUITE OK in $(( $(date +%s) - t0 )) s${EVAL_DRY_RUN:+ (dry run: nothing ran)}"

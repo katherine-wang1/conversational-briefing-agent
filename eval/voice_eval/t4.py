@@ -1,6 +1,8 @@
 """T4 Conversation control (docs/eval-plan.md § T4, tracker F-7).
 
     python -m eval.voice_eval.t4 run --out DIR [--only T4-01,T4-03] [--spend-cap 1]
+    python -m eval.voice_eval.t4 grade --run DIR                      # re-apply the assertions
+    python -m eval.voice_eval.t4 summarize --runs DIR1 DIR2 DIR3 --out FILE.md   # pass rate across runs
     python -m eval.voice_eval.t4 grade --run DIR
 
 Scripted conversations in text mode against the real voice model, on one fixed brief (Kate's Dec 3
@@ -871,6 +873,49 @@ def cmd_grade(args: argparse.Namespace) -> None:
     write_results(out, results_from(records, {s.id: s for s in scenarios()}), meta)
 
 
+def summarize_runs(runs: list[Path]) -> str:
+    """Pass rate per scenario across repeated runs (the voice model varies run to run). A scenario's
+    rate is passes / runs where it was decided (pass or fail); precondition-not-met and errors are
+    counted separately and left out of the rate."""
+    per_run = []
+    for d in runs:
+        data = json.loads((Path(d) / "results.json").read_text())
+        per_run.append({r["id"]: r for r in data["scenarios"]})
+    behaviour = {sid: r["behaviour"] for pr in per_run for sid, r in pr.items()}
+    head = " | ".join(f"run {i}" for i in range(1, len(runs) + 1))
+    lines = [
+        f"| id | behaviour | {head} | pass | decided | pass rate |",
+        "|---|---|" + "---|" * len(runs) + "---|---|---|",
+    ]
+    tot_pass = tot_dec = 0
+    always = 0
+    for sid in sorted(behaviour):
+        sts = [pr.get(sid, {}).get("status", "missing") for pr in per_run]
+        p, dec = sts.count("pass"), sum(s in ("pass", "fail") for s in sts)
+        tot_pass, tot_dec = tot_pass + p, tot_dec + dec
+        always += dec > 0 and p == dec
+        rate = f"{p / dec:.2f}" if dec else "-"
+        cells = " | ".join(s.replace("precondition_not_met", "precondition not met") for s in sts)
+        lines.append(f"| {sid} | {behaviour[sid]} | {cells} | {p} | {dec} | {rate} |")
+    overall = f"{tot_pass / tot_dec:.2f}" if tot_dec else "-"
+    lines += [
+        "",
+        "| runs | scenarios | scenario-runs passed / decided | overall pass rate "
+        "| scenarios passing every run |",
+        "|---|---|---|---|---|",
+        f"| {len(runs)} | {len(behaviour)} | {tot_pass} / {tot_dec} | {overall} | {always} |",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def cmd_summarize(args: argparse.Namespace) -> None:
+    md = summarize_runs([Path(r) for r in args.runs])
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(md)
+    print(md)
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="python -m eval.voice_eval.t4", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -881,9 +926,14 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--spend-cap", type=float, default=1.0)
     g = sub.add_parser("grade", help="re-apply the assertions to a saved run")
     g.add_argument("--run", required=True)
+    s = sub.add_parser("summarize", help="pass rate per scenario across repeated runs")
+    s.add_argument("--runs", nargs="+", required=True)
+    s.add_argument("--out", default="")
     args = ap.parse_args(argv)
     if args.cmd == "run":
         asyncio.run(cmd_run(args))
+    elif args.cmd == "summarize":
+        cmd_summarize(args)
     else:
         cmd_grade(args)
 

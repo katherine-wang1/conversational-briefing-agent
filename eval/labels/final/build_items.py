@@ -68,7 +68,13 @@ def claim_check(trace: dict[str, Any]) -> dict[str, Any]:
 
 
 def p_dict(p: Any, **extra: Any) -> dict[str, Any]:
-    return {"passage_id": p.passage_id, "source": p.source or "", "kind": p.kind or "", "text": p.text, **extra}
+    return {
+        "passage_id": p.passage_id,
+        "source": p.source or "",
+        "kind": p.kind or "",
+        "text": p.text,
+        **extra,
+    }
 
 
 def build_stories(ref: str) -> list[dict[str, Any]]:
@@ -130,7 +136,7 @@ def build_answers(ref: str) -> list[dict[str, Any]]:
         passages: list[dict[str, Any]] = []
         seen: set[str] = set()
 
-        def add(p: Any) -> None:
+        def add(p: Any, seen: set[str] = seen, cites: list[str] = cites, passages: list = passages) -> None:
             if p.passage_id in seen:
                 return
             seen.add(p.passage_id)
@@ -153,13 +159,29 @@ def build_answers(ref: str) -> list[dict[str, Any]]:
         if not story_packs and story_ref in d["notes"]:  # no pack: fall back to the story note
             n = d["notes"][story_ref]
             for i, f in enumerate(n.get("facts", [])):
-                passages.append({"passage_id": f"n:{story_ref}:f{i}", "source": "note", "kind": "note_fact",
-                                 "text": f["text"], "cited": False})
+                passages.append(
+                    {
+                        "passage_id": f"n:{story_ref}:f{i}",
+                        "source": "note",
+                        "kind": "note_fact",
+                        "text": f["text"],
+                        "cited": False,
+                    }
+                )
             if n.get("context"):
-                passages.append({"passage_id": f"n:{story_ref}:ctx", "source": "background",
-                                 "kind": "note_context", "text": n["context"], "cited": False})
+                passages.append(
+                    {
+                        "passage_id": f"n:{story_ref}:ctx",
+                        "source": "background",
+                        "kind": "note_context",
+                        "text": n["context"],
+                        "cited": False,
+                    }
+                )
             note_used = True
-        headline = next((pk.headline for pk in story_packs), d["notes"].get(story_ref, {}).get("headline", ""))
+        headline = next(
+            (pk.headline for pk in story_packs), d["notes"].get(story_ref, {}).get("headline", "")
+        )
         ev_note = (
             "Export records the answer's citations but not its tool calls or search results. Evidence = "
             "passages the answer cited + the full source pack of the story it is about"
@@ -204,7 +226,14 @@ def main() -> None:
         with open(OUT / name, "w") as f:
             for it in batch:
                 f.write(json.dumps(it, ensure_ascii=False) + "\n")
-    print(len(stories), "stories,", sum(len(s["sentences"]) for s in stories), "sentences;", len(answers), "answers")
+    print(
+        len(stories),
+        "stories,",
+        sum(len(s["sentences"]) for s in stories),
+        "sentences;",
+        len(answers),
+        "answers",
+    )
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
     python -m eval.voice_eval.t3 extract                 # exports -> data/t3_questions.jsonl + data/contexts/
     python -m eval.voice_eval.t3 run --out DIR [--limit N] [--ids t3-001,...] [--spend-cap 2]
-    python -m eval.voice_eval.t3 grade --run DIR [--judge-model openai/gpt-6.2-sol] [--no-judge]
+    python -m eval.voice_eval.t3 grade --run DIR [--judge-model M (default: judge.qa role)] [--no-judge]
 
 Arms (both run now, on the same fixed context per question):
 - `voice_full`: the voice session as built: brief, source packs (CORPUS), stored set, story notes via
@@ -63,7 +63,13 @@ from eval.voice_eval.harness import (
 
 ITEMS = DATA / "t3_questions.jsonl"
 ARMS = ("voice_full", "voice_baseline")
-DEFAULT_JUDGE = "openai/gpt-6.2-sol"
+JUDGE_ROLE = "judge.qa"  # the judge model is this role's in config/models.yaml unless --judge-model
+
+
+def default_judge() -> str:
+    return loader.models().for_role(JUDGE_ROLE).model
+
+
 HISTORY_TURNS = 12  # the session keeps the last 12 turns in the prompt (context.TRANSCRIPT_TURNS)
 
 
@@ -171,7 +177,9 @@ async def run_items(args: argparse.Namespace) -> None:
     inner_search = live_search()
     spend = Spend(args.spend_cap)
     answers_path = out / "answers.jsonl"
-    done = {(r["id"], r["arm"]) for r in read_jsonl(answers_path)} if answers_path.exists() else set()
+    # resume: answers already in the file are skipped; failed ones are retried (grade keeps the last row)
+    rows_so_far = read_jsonl(answers_path) if answers_path.exists() else []
+    done = {(r["id"], r["arm"]) for r in rows_so_far if "failed" not in r}
     sem = asyncio.Semaphore(args.concurrency)
     stopped: list[str] = []
     t_start = time.time()
@@ -324,7 +332,7 @@ async def judge_rows(
     *,
     contexts: Path = CONTEXTS,
     evidence_mode: str = "compact",
-    judge_model: str = DEFAULT_JUDGE,
+    judge_model: str = "",
 ) -> None:
     """Adds `judge` ({label, rationale, model}) to each row: the `qa` judge on the answer against the
     evidence that arm had (`evidence`)."""
@@ -434,6 +442,7 @@ def cmd_grade(args: argparse.Namespace) -> None:
     for r in ok:
         r["checks"] = check_answer(r["answer"], r["tool_calls"])
     if not args.no_judge:
+        args.judge_model = args.judge_model or default_judge()
         client = judge_client(args.judge_model, run / "judge_ledger.jsonl")
         asyncio.run(
             judge_rows(
@@ -539,7 +548,7 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--run", required=True)
     g.add_argument("--items", default=str(ITEMS))
     g.add_argument("--contexts", default=str(CONTEXTS))
-    g.add_argument("--judge-model", default=DEFAULT_JUDGE)
+    g.add_argument("--judge-model", default="", help=f"default: the {JUDGE_ROLE} role in config/models.yaml")
     g.add_argument("--evidence", choices=("compact", "full"), default="compact")
     g.add_argument("--no-judge", action="store_true")
     args = ap.parse_args(argv)

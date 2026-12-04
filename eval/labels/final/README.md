@@ -77,10 +77,22 @@ framing). Kate labels each sentence with the same four values and is told to giv
 sentence holds several facts, so agreement (accuracy, κ) is computed per sentence. Claims with no sids
 (`unattributed_claims`) are dropped and counted.
 
-**Answer (`qa`).** Kate's `label` uses the judge's label set exactly. Judge input: `question`,
-`answer`, `supporting_passages` = the item's `passages`, `answerability` = `answerable` if Kate's
+**Answer (`qa`).** Kate's `label` uses the judge's label set exactly. Judge input: `question` (with the
+exchange before it from `context`, rendered as T3 does), `answer`, `supporting_passages` = the item's `passages`, `answerability` = `answerable` if Kate's
 `sources_answer` is `yes`, else `unanswerable`. `answered`/`deflected` is extra (deflected = offered to
 search / look into it / bookmark without giving the answer) for the T3 code check "offered to search
 but didn't" and the error analysis; the judge doesn't output it.
+
+## Choosing the judge (F-9)
+
+Export the db rows of collection `labels` into `labels_kate.jsonl`, one record per line exactly as
+stored (any subset; unlabelled items are skipped), then:
+
+    .venv/bin/python -m eval.analysis.select_judge --dry-run    # n and estimated cost, no calls
+    .venv/bin/python -m eval.analysis.select_judge --out eval/labels/final/judge_selection.md
+
+Story agreement is per sentence over the four labels and collapsed (supported + no_claim vs partial +
+unsupported); answer agreement is the four labels directly. Set the recommended models on
+`judge.faithfulness_story` and `judge.qa` in `config/models.yaml`.
 
 Caveat: labels come from agent versions earlier than the frozen tag; they validate judges, not the agent.
