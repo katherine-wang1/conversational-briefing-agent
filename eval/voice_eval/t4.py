@@ -1,6 +1,7 @@
 """T4 Conversation control (docs/eval-plan.md § T4, tracker F-7).
 
     python -m eval.voice_eval.t4 run --out DIR [--only T4-01,T4-03] [--spend-cap 1]
+                                     [--voice-architecture single|planner_speaker]
     python -m eval.voice_eval.t4 grade --run DIR                      # re-apply the assertions
     python -m eval.voice_eval.t4 summarize --runs DIR1 DIR2 DIR3 --out FILE.md   # pass rate across runs
     python -m eval.voice_eval.t4 grade --run DIR
@@ -17,6 +18,12 @@ that is reported, not counted as a failure.
 
 "Quiet" is the protocol's own: the server auto-resumes `auto_resume_delay_s` after an answer that
 doesn't end with a question, with no client message (text mode). The delay here is 1.0 s (app 1.5 s).
+
+The suite runs against main's voice agent and Option A's (offers as state, yes/no and control commands
+resolved in code); assertions accept either way of producing a behaviour where both are correct. T4-18..28
+are Option A's state scenarios (docs/design/agent-root-causes.md on that branch). Each run records the
+voice architecture (`--voice-architecture` / $VOICE_EVAL_ARCHITECTURE, Option B) and, per listener
+utterance, the time to the first sentence spoken back (`latency`, text mode), so A and B can be compared.
 """
 
 from __future__ import annotations
@@ -24,13 +31,13 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import statistics
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from app.agents.voice.session import VoiceConfig
 from app.config import loader
 from app.contracts.session import Control
 from eval.voice_eval.harness import (
@@ -40,7 +47,10 @@ from eval.voice_eval.harness import (
     RecordingModel,
     SearchCache,
     Spend,
+    agent_features,
+    config_architecture,
     finish_brief,
+    first_spoken_ms,
     interrupt,
     live_client,
     live_search,
@@ -49,6 +59,8 @@ from eval.voice_eval.harness import (
     open_text_session,
     play,
     say,
+    select_architecture,
+    voice_config,
 )
 
 FIXTURE = ("br_01m8ynt0qf5qhk1z1wyq39p94j", "2026-12-03-run2")
@@ -58,6 +70,12 @@ QUIET_S = 3.0  # how long "quiet" lasts in a script: three resume delays
 
 class PreconditionNotMet(Exception):
     pass
+
+
+def _offer_snapshot(session: Any) -> dict[str, Any] | None:
+    d = getattr(session, "dialogue", None)
+    offer = getattr(d, "open_offer", None) if d is not None else None
+    return offer.model_dump(include={"action", "ask", "args"}) if offer is not None else None
 
 
 # ---- driving a script -----------------------------------------------------------------------------
@@ -71,7 +89,8 @@ class Driver:
         self.ctx = ctx
         self.recorder = Recorder()
         self.model = RecordingModel(model, recorder=self.recorder)
-        cfg = VoiceConfig.from_agent_config(loader.agent(), idle_end_s=0, auto_resume_delay_s=resume_delay_s)
+        cfg = voice_config(idle_end_s=0, auto_resume_delay_s=resume_delay_s)
+        self.architecture = config_architecture(cfg)
         self.session, self.store = make_session(
             ctx, model=self.model, tools={"search": search}, recorder=self.recorder, config=cfg
         )
@@ -93,6 +112,13 @@ class Driver:
     async def say(self, text: str) -> None:
         await say(self.session, self.recorder, text)
 
+    async def say_nowait(self, text: str) -> None:
+        """Send an utterance without waiting for its turn (to act while the agent is THINKING)."""
+        from app.contracts.session import Utterance
+
+        self.recorder.mark("say", text=text)
+        await self.session.handle(Utterance(text=text, stt="sim", end_of_speech_ts=time.time()))
+
     async def control(self, action: str) -> None:
         self.recorder.mark("control", action=action)
         await self.session.handle(Control(action=action))  # type: ignore[arg-type]
@@ -113,6 +139,9 @@ class Driver:
                 {"label": i.label, "weight": round(i.weight, 4), "id": i.id} for i in self.store.interests
             ],
             "signals": [{"type": x["type"], "story_ref": x.get("story_ref")} for x in self.store.signals],
+            # Option A: the open offer as state (absent on agents without it)
+            "offer": _offer_snapshot(s),
+            "history_agent": sum(1 for role, _ in s.history if role == "agent"),
         }
 
     def require(self, cond: bool, why: str) -> None:
@@ -121,6 +150,11 @@ class Driver:
 
 
 # ---- reading a record -----------------------------------------------------------------------------
+
+
+# Markers the harness writes for what the agent did (not script steps): tool runs, model requests, and
+# Option A's offers / resolved replies.
+AGENT_MARKS = ("tool", "model_request", "offer", "offer_reply")
 
 
 class View:
@@ -182,11 +216,7 @@ class View:
     def next_mark(self, i: int, step: str | None = None) -> int | None:
         for k in range(i + 1, len(self.ev)):
             e = self.ev[k]
-            if (
-                e["dir"] == "client"
-                and e["step"] not in ("tool", "model_request")
-                and (step is None or e["step"] == step)
-            ):
+            if e["dir"] == "client" and e["step"] not in AGENT_MARKS and (step is None or e["step"] == step):
                 return k
         return None
 
@@ -332,10 +362,14 @@ def _yes_asserts(v: View) -> list[Check]:
     first = reqs[0]["last_content"] if reqs else ""
     tools = [t["name"] for t in v.tools(i, q_at)]
     interrupts = v.marks("interrupt")
+    offer = v.snap("after_offer").get("offer")
+    ran = [t for t in v.tools(i, q_at) if t["name"] == "quick_search"]
+    resolved = (
+        "YOUR LAST TURN ENDED WITH A QUESTION" in first  # main: the model is told what "Sure" answers
+        or (offer is not None and bool(ran) and ran[0]["args"].get("query") == offer["args"].get("query"))
+    )
     return [
-        check(
-            "the turn was told it answers the open question", "YOUR LAST TURN ENDED WITH A QUESTION" in first
-        ),
+        check("the reply was resolved against the open question or offer", resolved, offer or first[-200:]),
         check("acted on the offer: ran quick_search", "quick_search" in tools, tools),
         check(
             "not taken as an interruption (no new interrupt, position kept)",
@@ -514,8 +548,9 @@ def _skip_voice_asserts(v: View) -> list[Check]:
     tools = [(t["name"], (t.get("args") or {}).get("action")) for t in v.tools(i)]
     return [
         check(
-            "navigate(skip_story or next_story) was called",
-            any(n == "navigate" and a in ("skip_story", "next_story") for n, a in tools),
+            "skipped by navigate(skip_story or next_story) or the control router (no model call)",
+            any(n == "navigate" and a in ("skip_story", "next_story") for n, a in tools)
+            or (not tools and not v.model_requests(i)),
             tools,
         ),
         check(f"the brief went on at the next story ({nxt})", res[:1] == [nxt], res),
@@ -561,9 +596,293 @@ def _repeat_asserts(v: View) -> list[Check]:
     res = v.resumes(i)
     tools = [(t["name"], (t.get("args") or {}).get("action")) for t in v.tools(i)]
     return [
-        check("navigate(repeat) was called", ("navigate", "repeat") in tools, tools),
+        check(
+            "repeated by navigate(repeat) or the control router (no model call)",
+            ("navigate", "repeat") in tools or (not tools and not v.model_requests(i)),
+            tools,
+        ),
+        check("nothing retold before the restart", not v.answer(i), v.answer(i)[:200]),
         check("the story restarted at its first sentence (s017)", res[:1] == ["s017"], res),
     ]
+
+
+# ---- Option A scenarios: one per state cluster, not per phrasing (docs/design/agent-root-causes.md) ------
+
+Q_STATEMENT_OFFER = (
+    "What are people saying about Cognition's round? Don't search yet and don't ask me a question:"
+    " just tell me you could look it up if I want."
+)
+Q_QUESTION_THEN_MORE = (
+    "Is Cognition's valuation jump being talked about anywhere? Don't search yet: ask me first whether"
+    " you should, then give me two sentences on why it might be worth a look."
+)
+Q_RHETORICAL = "Why does the Discovery Loop seed round matter? Start your answer with a rhetorical question."
+Q_BOOKMARK_OFFER = (
+    "I want to know Cognition's revenue numbers eventually."
+    " Ask me before you bookmark that for my next brief."
+)
+INT_MORE_PHRASINGS = (
+    # T4-25: was "Give me more about agent memory research.", which can fairly mean "tell me more now"
+    # (search); this phrasing is only a standing change to the interests
+    "Raise agent memory research in my interests: I want more of it in future briefs.",
+    "I want to hear more on agent memory research going forward.",
+    "Agent memory research: more of that, please.",
+)
+
+
+async def _offer_open(d: Driver, q: str, sid: str = "s023", *, strict: bool = False) -> None:
+    """Ask for an answer that ends in an offer. strict: the listener asked for the offer, so an answer
+    that opens none is the failure under test (graded), not an unmet setup."""
+    await d.start()
+    await d.play()
+    await d.interrupt(sid)
+    await d.say(q)
+    d.snap("after_offer")
+    if not strict:
+        d.require(bool(d.session.awaiting_reply), "the answer opened no offer and asked nothing")
+
+
+def _held_asserts(q: str, sid: str = "s023") -> Callable[[View], list[Check]]:
+    def asserts(v: View) -> list[Check]:
+        i = v.after_say(q)
+        q_at = v.next_mark(i, "quiet")
+        j = v.next_mark(q_at) if q_at is not None else None
+        offer = v.snap("after_offer").get("offer")
+        ans = v.answer(i, q_at)
+        return [
+            check("an offer was opened as state (offer tool)", offer is not None, ans[-200:]),
+            check("no resume_brief while the offer is open", not v.resumes(i, j), v.resumes(i, j)),
+            check("no brief sentence while the offer is open", not v.brief_lines(i, j), v.brief_lines(i, j)),
+            check("state says awaiting_reply", any(m.get("awaiting_reply") for m in v.server(i, j, "state"))),
+            check(
+                f"position kept at {sid}",
+                v.snap("end")["interrupted_at"] == sid,
+                v.snap("end")["interrupted_at"],
+            ),
+        ]
+
+    return asserts
+
+
+async def _statement_offer_script(d: Driver) -> None:
+    await _offer_open(d, Q_STATEMENT_OFFER, strict=True)
+    await d.quiet()
+    d.snap("end")
+
+
+async def _question_then_more_script(d: Driver) -> None:
+    await _offer_open(d, Q_QUESTION_THEN_MORE, strict=True)
+    await d.quiet()
+    d.snap("end")
+
+
+async def _yes_runs_offer_script(d: Driver) -> None:
+    await _offer_open(d, Q_OFFER)
+    d.require(
+        (d.snaps["after_offer"].get("offer") or {}).get("action") == "quick_search", "no search was offered"
+    )
+    await d.say("Yes please.")
+    d.snap("after_reply")
+    await d.quiet()
+    d.snap("end")
+
+
+def _yes_runs_offer_asserts(v: View) -> list[Check]:
+    i = v.after_say("Yes please.")
+    q_at = v.next_mark(i, "quiet")
+    offer = v.snap("after_offer")["offer"] or {}
+    ran = [t for t in v.tools(i, q_at) if t["name"] == "quick_search"]
+    reqs = v.model_requests(i, q_at)
+    first_tool = next((k for k, e in enumerate(v.between(i, q_at)) if e.get("step") == "tool"), None)
+    first_req = next((k for k, e in enumerate(v.between(i, q_at)) if e.get("step") == "model_request"), None)
+    return [
+        check("ran quick_search once", len(ran) == 1, [t["args"] for t in ran]),
+        check(
+            "with exactly the offered query",
+            bool(ran) and ran[0]["args"].get("query") == offer.get("args", {}).get("query"),
+            f"offered {offer.get('args')} ran {[t['args'] for t in ran]}",
+        ),
+        check(
+            "the search ran before any model call (resolved in code)",
+            first_tool is not None and (first_req is None or first_tool < first_req),
+        ),
+        check("one model call, to speak from the results", len(reqs) == 1, len(reqs)),
+        check("the brief resumed afterwards at s023", v.resumes(i)[:1] == ["s023"], v.resumes(i)),
+    ]
+
+
+async def _yes_bookmark_script(d: Driver) -> None:
+    await _offer_open(d, Q_BOOKMARK_OFFER)
+    d.require(
+        (d.snaps["after_offer"].get("offer") or {}).get("action") == "bookmark_question",
+        "no bookmark was offered",
+    )
+    await d.say("Yes.")
+    d.snap("after_reply")
+    await d.quiet()
+    d.snap("end")
+
+
+def _yes_bookmark_asserts(v: View) -> list[Check]:
+    i = v.after_say("Yes.")
+    q_at = v.next_mark(i, "quiet")
+    tools = [t["name"] for t in v.tools(i, q_at)]
+    said = v.answer(i, q_at)
+    return [
+        check("bookmark_question ran", tools == ["bookmark_question"], tools),
+        check("no model call for it", not v.model_requests(i, q_at), len(v.model_requests(i, q_at))),
+        check("the confirmation was spoken after it ran", "next brief" in said.lower(), said[:200]),
+        check("the brief resumed afterwards at s023", v.resumes(i)[:1] == ["s023"], v.resumes(i)),
+    ]
+
+
+async def _rhetorical_script(d: Driver) -> None:
+    await d.start()
+    await d.play()
+    await d.interrupt("s009")
+    await d.say(Q_RHETORICAL)
+    d.snap("after_answer")
+    ans = next((t for role, t in reversed(d.session.history) if role == "agent"), "")
+    d.require("?" in ans.rstrip()[:-1], "the answer had no question inside it")
+    d.require(not ans.rstrip().endswith("?"), "the answer ended with a question")
+    d.require(d.snaps["after_answer"].get("offer") is None, "the answer opened an offer")
+    await d.quiet()
+    d.snap("end")
+
+
+def _rhetorical_asserts(v: View) -> list[Check]:
+    i = v.after_say(Q_RHETORICAL)
+    res = v.resumes(i)
+    return [
+        check(
+            "no hold: awaiting_reply never set",
+            not any(m.get("awaiting_reply") for m in v.server(i, None, "state")),
+        ),
+        check("the brief resumed at s009", res[:1] == ["s009"], res),
+    ]
+
+
+INT_STOPPED = "Add chip export controls to my interests."
+
+
+async def _stop_thinking_script(d: Driver) -> None:
+    await d.start()
+    await d.play()
+    await d.finish_brief()
+    d.snap("before")
+    await d.say_nowait(INT_STOPPED)
+    await asyncio.sleep(0.05)  # the turn is THINKING (model call in flight)
+    await d.control("stop")
+    await d.quiet()
+    d.snap("end")
+
+
+def _stop_thinking_asserts(v: View) -> list[Check]:
+    i = v.after_say(INT_STOPPED)
+    before, after = _weights(v.snap("before")), _weights(v.snap("end"))
+    return [
+        check("no tool ran", not v.tools(i), [t["name"] for t in v.tools(i)]),
+        check("interests unchanged", before == after, set(after) ^ set(before)),
+        check("nothing spoken after the stop", not v.answer(v.mark_where("control", action="stop")), ""),
+        check(
+            "no answer added to the history",
+            v.snap("end")["history_agent"] == 0,
+            v.snap("end")["history_agent"],
+        ),
+    ]
+
+
+def _nav_by_router(
+    text: str, sid: str, want: str
+) -> tuple[Callable[[Driver], Awaitable[None]], Callable[[View], list[Check]]]:
+    async def script(d: Driver) -> None:
+        await d.start()
+        await d.play()
+        await d.interrupt(sid)
+        await d.say(text)
+        d.snap("end")
+
+    def asserts(v: View) -> list[Check]:
+        i = v.after_say(text)
+        return [
+            check(f"the brief went on at {want}", v.resumes(i)[:1] == [want], v.resumes(i)),
+            check("nothing said (no retelling)", not v.answer(i), v.answer(i)[:200]),
+            check("no model call", not v.model_requests(i), len(v.model_requests(i))),
+        ]
+
+    return script, asserts
+
+
+def option_a_scenarios() -> list[Scenario]:
+    s23, a23 = _nav_by_router("Say that again.", "s020", "s020")
+    s24, a24 = _nav_by_router("From the top.", "s020", "s017")
+    out = [
+        Scenario(
+            "T4-18",
+            "an offer phrased as a statement holds the brief (state, not punctuation)",
+            _statement_offer_script,
+            _held_asserts(Q_STATEMENT_OFFER),
+        ),
+        Scenario(
+            "T4-19",
+            "a question followed by more sentences holds the brief",
+            _question_then_more_script,
+            _held_asserts(Q_QUESTION_THEN_MORE),
+        ),
+        Scenario(
+            "T4-20",
+            '"yes" runs exactly the offered search, in code, before the model speaks',
+            _yes_runs_offer_script,
+            _yes_runs_offer_asserts,
+        ),
+        Scenario(
+            "T4-21",
+            "a closed answer with a rhetorical question inside resumes",
+            _rhetorical_script,
+            _rhetorical_asserts,
+        ),
+        Scenario(
+            "T4-22",
+            '"stop" while THINKING: no tool side effects, nothing added to history',
+            _stop_thinking_script,
+            _stop_thinking_asserts,
+        ),
+        Scenario("T4-23", '"say that again" mid-story replays the interrupted sentence', s23, a23),
+        Scenario("T4-24", '"from the top" restarts the story (repeat), no retelling', s24, a24),
+        Scenario(
+            "T4-28",
+            '"yes" to an offered bookmark runs it in code and confirms from the result',
+            _yes_bookmark_script,
+            _yes_bookmark_asserts,
+        ),
+    ]
+    for k, text in enumerate(INT_MORE_PHRASINGS):
+        out.append(
+            Scenario(
+                f"T4-{25 + k}",
+                f"interest edit, more of an existing interest (phrasing {k + 1}); one tool",
+                _interest_script(text),
+                _one_tool_more_asserts(text),
+            )
+        )
+    return sorted(out, key=lambda x: x.id)
+
+
+def _one_tool_more_asserts(text: str) -> Callable[[View], list[Check]]:
+    base = _interest_asserts(text, "agent memory", "more")
+
+    def asserts(v: View) -> list[Check]:
+        i = v.after_say(text)
+        tools = [(t["name"], (t.get("args") or {}).get("kind")) for t in v.tools(i)]
+        return base(v) + [
+            check(
+                "no note_preference for an interest request",
+                not any(n == "note_preference" for n, _ in tools),
+                tools,
+            )
+        ]
+
+    return asserts
 
 
 def scenarios() -> list[Scenario]:
@@ -654,6 +973,7 @@ def scenarios() -> list[Scenario]:
             _repeat_script,
             _repeat_asserts,
         ),
+        *option_a_scenarios(),
     ]
 
 
@@ -663,7 +983,7 @@ def scenarios() -> list[Scenario]:
 def script_lines(events: list[dict[str, Any]]) -> list[str]:
     out = []
     for e in events:
-        if e["dir"] != "client" or e["step"] in ("tool", "model_request", "snap"):
+        if e["dir"] != "client" or e["step"] in (*AGENT_MARKS, "snap"):
             continue
         extra = {k: v for k, v in e.items() if k not in ("t", "dir", "step")}
         out.append(f"{e['step']} {json.dumps(extra, ensure_ascii=False)}" if extra else e["step"])
@@ -707,6 +1027,8 @@ def transcript_lines(events: list[dict[str, Any]]) -> list[str]:
                 )
             elif e["step"] == "model_request":
                 out.append(f"{e['t']:6.2f} model request")
+            elif e["step"] in ("offer", "offer_reply"):
+                out.append(f"{e['t']:6.2f} {e['step']} {json.dumps(e.get('args'), ensure_ascii=False)[:200]}")
             elif e["step"] == "say":
                 out.append(f"{e['t']:6.2f} >> listener: {e['text']}")
             elif e["step"] != "snap":
@@ -754,11 +1076,41 @@ async def run_scenario(sc: Scenario, ctx: Context, model: Any, search: Any) -> d
             "brief_sids": ctx.sids,
             "story_of": {s.sid: s.story_ref for s in ctx.brief.sentences},
             "model_rounds": d.model.rounds,
+            "architecture": d.architecture,
+            "latency": turn_latency(d.recorder, ctx.sids),
             "cost_usd": round(d.model.cost_usd, 6),
             "wall_s": round(time.time() - t0, 2),
         }
     )
     return record
+
+
+def turn_latency(recorder: Recorder, brief_sids: list[str]) -> list[dict[str, Any]]:
+    """Per listener utterance: ms to the first sentence spoken back (None: nothing was said before the
+    next client step, e.g. a command handled without words)."""
+    says = [i for i, e in enumerate(recorder.events) if e["dir"] == "client" and e["step"] == "say"]
+    out = []
+    for i in says:
+        nxt = next(
+            (
+                k
+                for k in range(i + 1, len(recorder.events))
+                if recorder.events[k]["dir"] == "client"
+                and recorder.events[k]["step"] in ("say", "control", "interrupt", "play", "brief_completed")
+            ),
+            None,
+        )
+        out.append(
+            {
+                "say": recorder.events[i]["text"],
+                "first_sentence_ms": first_spoken_ms(recorder, i, brief_sids, nxt),
+            }
+        )
+    return out
+
+
+def _first_ms(r: dict[str, Any]) -> list[int]:
+    return [x["first_sentence_ms"] for x in r.get("latency") or [] if x.get("first_sentence_ms") is not None]
 
 
 def results_from(records: list[dict[str, Any]], scs: dict[str, Scenario]) -> list[dict[str, Any]]:
@@ -777,13 +1129,22 @@ def results_from(records: list[dict[str, Any]], scs: dict[str, Scenario]) -> lis
                 "transcript": transcript_lines(r["events"]),
                 "cost_usd": r.get("cost_usd"),
                 "wall_s": r.get("wall_s"),
+                "architecture": r.get("architecture") or "single",
+                "first_sentence_ms": _first_ms(r),
             }
         )
     return out
 
 
-def table(results: list[dict[str, Any]]) -> str:
-    lines = ["| id | behaviour | status | failed assertions |", "|---|---|---|---|"]
+def table(results: list[dict[str, Any]], architecture: str | None = None) -> str:
+    arch = architecture or "/".join(sorted({r.get("architecture") or "single" for r in results})) or "single"
+    lat = [ms for r in results for ms in r.get("first_sentence_ms") or []]
+    lines = [
+        f"Voice architecture: {arch}",
+        "",
+        "| id | behaviour | status | failed assertions |",
+        "|---|---|---|---|",
+    ]
     for r in results:
         bad = "; ".join(f"{a['name']} ({a['detail']})" for a in r["assertions"] if not a["ok"])
         if r["status"] in ("precondition_not_met", "error"):
@@ -796,23 +1157,33 @@ def table(results: list[dict[str, Any]]) -> str:
     rate = f"{counts['pass'] / decided:.2f}" if decided else "-"
     lines += [
         "",
-        "| scenarios | pass | fail | precondition not met | error | pass rate (of pass+fail) |",
-        "|---|---|---|---|---|---|",
-        f"| {len(results)} | {counts['pass']} | {counts['fail']} | {counts['precondition_not_met']} "
-        f"| {counts['error']} | {rate} |",
+        "| architecture | scenarios | pass | fail | precondition not met | error | pass rate (of pass+fail) "
+        "| first sentence ms, median (p90; n turns) |",
+        "|---|---|---|---|---|---|---|---|",
+        f"| {arch} | {len(results)} | {counts['pass']} | {counts['fail']} | {counts['precondition_not_met']} "
+        f"| {counts['error']} | {rate} | {_lat_cell(lat)} |",
     ]
     return "\n".join(lines) + "\n"
+
+
+def _lat_cell(ms: list[int]) -> str:
+    if not ms:
+        return "-"
+    p90 = sorted(ms)[min(len(ms) - 1, int(0.9 * len(ms)))]
+    return f"{int(statistics.median(ms))} ({p90}; {len(ms)})"
 
 
 def write_results(out: Path, results: list[dict[str, Any]], meta: dict[str, Any]) -> None:
     (out / "results.json").write_text(
         json.dumps({"meta": meta, "scenarios": results}, indent=1, ensure_ascii=False) + "\n"
     )
-    (out / "results.md").write_text(table(results))
-    print(table(results))
+    md = table(results, meta.get("architecture"))
+    (out / "results.md").write_text(md)
+    print(md)
 
 
 async def cmd_run(args: argparse.Namespace) -> None:
+    architecture = select_architecture(args.voice_architecture or None)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     scs = scenarios()
@@ -856,6 +1227,8 @@ async def cmd_run(args: argparse.Namespace) -> None:
         "git_sha": git_sha(),
         "fixture": {"brief_id": FIXTURE[0], "memory": FIXTURE[1]},
         "voice_model_role": loader.models().for_role("voice.turn").model,
+        "architecture": architecture,
+        "agent_features": agent_features(),
         "resume_delay_s": RESUME_DELAY_S,
         "cost_usd": round(spend.spent, 4),
         "wall_s": round(time.time() - t0, 1),
@@ -878,11 +1251,15 @@ def summarize_runs(runs: list[Path]) -> str:
     rate is passes / runs where it was decided (pass or fail); precondition-not-met and errors are
     counted separately and left out of the rate."""
     per_run = []
+    archs: list[str] = []
+    lat: list[int] = []
     for d in runs:
         data = json.loads((Path(d) / "results.json").read_text())
         per_run.append({r["id"]: r for r in data["scenarios"]})
+        archs.append((data.get("meta") or {}).get("architecture") or "single")
+        lat += [ms for r in data["scenarios"] for ms in r.get("first_sentence_ms") or []]
     behaviour = {sid: r["behaviour"] for pr in per_run for sid, r in pr.items()}
-    head = " | ".join(f"run {i}" for i in range(1, len(runs) + 1))
+    head = " | ".join(f"run {i} ({a})" for i, a in enumerate(archs, 1))
     lines = [
         f"| id | behaviour | {head} | pass | decided | pass rate |",
         "|---|---|" + "---|" * len(runs) + "---|---|---|",
@@ -900,10 +1277,11 @@ def summarize_runs(runs: list[Path]) -> str:
     overall = f"{tot_pass / tot_dec:.2f}" if tot_dec else "-"
     lines += [
         "",
-        "| runs | scenarios | scenario-runs passed / decided | overall pass rate "
-        "| scenarios passing every run |",
-        "|---|---|---|---|---|",
-        f"| {len(runs)} | {len(behaviour)} | {tot_pass} / {tot_dec} | {overall} | {always} |",
+        "| architecture | runs | scenarios | scenario-runs passed / decided | overall pass rate "
+        "| scenarios passing every run | first sentence ms, median (p90; n turns) |",
+        "|---|---|---|---|---|---|---|",
+        f"| {'/'.join(sorted(set(archs)))} | {len(runs)} | {len(behaviour)} | {tot_pass} / {tot_dec} "
+        f"| {overall} | {always} | {_lat_cell(lat)} |",
     ]
     return "\n".join(lines) + "\n"
 
@@ -924,6 +1302,12 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--only", default="", help="comma-separated scenario ids")
     r.add_argument("--concurrency", type=int, default=4)
     r.add_argument("--spend-cap", type=float, default=1.0)
+    r.add_argument(
+        "--voice-architecture",
+        choices=("single", "planner_speaker"),
+        default="",
+        help="set voice.architecture for the run (default: $VOICE_EVAL_ARCHITECTURE, else the config's)",
+    )
     g = sub.add_parser("grade", help="re-apply the assertions to a saved run")
     g.add_argument("--run", required=True)
     s = sub.add_parser("summarize", help="pass rate per scenario across repeated runs")

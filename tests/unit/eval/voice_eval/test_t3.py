@@ -97,6 +97,10 @@ async def test_both_arms_on_the_same_fixed_context() -> None:
     assert [c["name"] for c in base["tool_calls"]] == ["quick_search"]
     assert "Let me check." in base["answer"]  # the session's own filler before a search
     assert inner.calls == ["Cognition news"]
+    # architecture and time to the first spoken sentence, per answer (A vs B tables)
+    for row in (full, base):
+        assert row["architecture"] == "single"
+        assert isinstance(row["first_sentence_ms"], int) and row["first_sentence_ms"] >= 0
 
 
 async def test_search_cache_is_shared_and_survives_a_timeout(tmp_path: Path) -> None:
@@ -212,6 +216,8 @@ async def test_grade_with_a_fake_judge(tmp_path: Path) -> None:
     assert s["voice_full"]["grounded_rate_of_answers"] == 1.0
     table = t3.summary_table(s)
     assert table.startswith("| metric | voice_baseline | voice_full |")
+    assert "| architecture | single | single |" in table
+    assert "| median_first_sentence_ms | None | None |" in table
 
     # the CLI without a judge: checks, CSV and summary only
     t3.main(["grade", "--run", str(tmp_path), "--no-judge"])

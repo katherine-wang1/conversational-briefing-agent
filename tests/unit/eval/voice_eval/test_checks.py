@@ -42,6 +42,22 @@ def test_offer_without_search_is_flagged_and_with_search_is_not() -> None:
     assert not c2["offered_search_without_call"] and not c2["deflected_with_offer"]
 
 
+def test_an_offer_opened_with_the_offer_tool_is_not_a_deflection() -> None:
+    # Option A: the offer is state (the brief waits; "yes" runs exactly the offered search)
+    a = "I don't have what people think of Cognition. Want me to look that up?"
+    c = check_answer(a, [{"name": "offer", "args": {"action": "quick_search", "query": "Cognition"}}])
+    assert c["offered_search"] and c["offered_via_tool"]
+    assert not c["offered_search_without_call"] and not c["deflected_with_offer"]
+    assert "offer" in c["tools"]
+
+
+def test_interest_claims_are_backed_by_either_interests_tool() -> None:
+    a = "I've added world models to your interests."
+    assert not check_answer(a, [{"name": "update_interests"}])["claimed_action_without_tool"]
+    assert not check_answer(a, [{"name": "note_preference"}])["claimed_action_without_tool"]
+    assert check_answer(a, [{"name": "offer"}])["claimed_action_without_tool"]
+
+
 @pytest.mark.parametrize(
     ("text", "cats"),
     [

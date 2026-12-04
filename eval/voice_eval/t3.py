@@ -2,6 +2,7 @@
 
     python -m eval.voice_eval.t3 extract                 # exports -> data/t3_questions.jsonl + data/contexts/
     python -m eval.voice_eval.t3 run --out DIR [--limit N] [--ids t3-001,...] [--spend-cap 2]
+                                     [--voice-architecture single|planner_speaker]
     python -m eval.voice_eval.t3 grade --run DIR [--judge-model M (default: judge.qa role)] [--no-judge]
 
 Arms (both run now, on the same fixed context per question):
@@ -19,6 +20,11 @@ the exports don't record positions) or finished. Search is live; results are cac
 query and shared by both arms (the arm that runs first alternates by question).
 
 The logged answer in each item is from an older agent version: error analysis only, never an arm.
+
+Each answer row records the voice architecture it ran (`single`, or Option B's `planner_speaker`, set
+with `--voice-architecture` / $VOICE_EVAL_ARCHITECTURE where the agent has the setting) and
+`first_sentence_ms`: time from the question to the first sentence spoken back (text mode, so model and
+tool time only, no TTS), so tables for A and B can be put side by side.
 """
 
 from __future__ import annotations
@@ -27,6 +33,7 @@ import argparse
 import asyncio
 import csv
 import json
+import statistics
 import subprocess
 import sys
 import time
@@ -49,8 +56,11 @@ from eval.voice_eval.harness import (
     SearchCache,
     Spend,
     SpendCapReached,
+    agent_features,
     answer_lines,
+    config_architecture,
     finish_brief,
+    first_spoken_ms,
     interrupt,
     live_client,
     live_search,
@@ -59,6 +69,8 @@ from eval.voice_eval.harness import (
     open_text_session,
     play,
     say,
+    select_architecture,
+    voice_config,
 )
 
 ITEMS = DATA / "t3_questions.jsonl"
@@ -113,9 +125,7 @@ async def run_one(
     full = arm == "voice_full"
     rec_model = RecordingModel(model, hide_tools=() if full else ("get_story",))
     recorder = Recorder()
-    from app.agents.voice.session import VoiceConfig
-
-    cfg = VoiceConfig.from_agent_config(loader.agent(), idle_end_s=0, auto_resume=False, **cfg_overrides)
+    cfg = voice_config(idle_end_s=0, auto_resume=False, **cfg_overrides)
     session, store = make_session(
         ctx,
         model=rec_model,
@@ -159,10 +169,13 @@ async def run_one(
         "cost_usd": round(rec_model.cost_usd, 6),
         "wall_ms": int((time.time() - t0) * 1000),
         "voice_model": next((r["model"] for r in rec_model.rounds if r["model"]), None),
+        "architecture": config_architecture(cfg),
+        "first_sentence_ms": first_spoken_ms(recorder, since, session._sids),
     }
 
 
 async def run_items(args: argparse.Namespace) -> None:
+    architecture = select_architecture(args.voice_architecture or None)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     items = read_jsonl(Path(args.items))
@@ -233,6 +246,8 @@ async def run_items(args: argparse.Namespace) -> None:
         "items": [i["id"] for i in items],
         "arms": arms,
         "voice_model_role": loader.models().for_role("voice.turn").model,
+        "architecture": architecture,
+        "agent_features": agent_features(),
         "search_live_calls": cache.live_calls,
         "cost_usd_voice": round(spend.spent, 4),
         "cost_by_arm": {k: round(v, 4) for k, v in spend.parts.items()},
@@ -371,6 +386,11 @@ async def judge_rows(
     await asyncio.gather(*(one(r) for r in rows))
 
 
+def _median(xs: list[Any]) -> int | None:
+    vals = [x for x in xs if x is not None]
+    return int(statistics.median(vals)) if vals else None
+
+
 def summarize(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for arm in sorted({r["arm"] for r in rows}):
@@ -395,17 +415,21 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             "deflected": status.count("deflected"),
             "empty": status.count("empty"),
             "offered_search_without_call": sum(r["checks"]["offered_search_without_call"] for r in rs),
+            "offered_via_tool": sum(r["checks"].get("offered_via_tool", False) for r in rs),
             "deflected_with_offer": sum(r["checks"]["deflected_with_offer"] for r in rs),
             "claimed_action_without_tool": sum(r["checks"]["claimed_action_without_tool"] for r in rs),
             "quick_search_calls": sum(sum(c["name"] == "quick_search" for c in r["tool_calls"]) for r in rs),
             "get_story_calls": sum(sum(c["name"] == "get_story" for c in r["tool_calls"]) for r in rs),
             "voice_cost_usd": round(sum(r.get("cost_usd", 0) for r in rs), 4),
             "mean_wall_s": round(sum(r.get("wall_ms", 0) for r in rs) / n / 1000, 2) if n else None,
+            "median_first_sentence_ms": _median([r.get("first_sentence_ms") for r in rs]),
+            "architecture": "/".join(sorted({r.get("architecture") or "single" for r in rs})) or None,
         }
     return out
 
 
 SUMMARY_COLS = [
+    "architecture",
     "n",
     "judge_correct_supported",
     "judge_unsupported",
@@ -416,12 +440,14 @@ SUMMARY_COLS = [
     "partial",
     "deflected",
     "offered_search_without_call",
+    "offered_via_tool",
     "deflected_with_offer",
     "claimed_action_without_tool",
     "quick_search_calls",
     "get_story_calls",
     "voice_cost_usd",
     "mean_wall_s",
+    "median_first_sentence_ms",
 ]
 
 
@@ -471,6 +497,8 @@ def cmd_grade(args: argparse.Namespace) -> None:
                 "tools",
                 "cost_usd",
                 "wall_ms",
+                "first_sentence_ms",
+                "architecture",
                 "question",
                 "answer",
                 "judge_rationale",
@@ -492,6 +520,8 @@ def cmd_grade(args: argparse.Namespace) -> None:
                     ";".join(x["name"] for x in r["tool_calls"]),
                     r.get("cost_usd"),
                     r.get("wall_ms"),
+                    r.get("first_sentence_ms"),
+                    r.get("architecture") or "single",
                     r["question"],
                     r["answer"],
                     j.get("rationale", ""),
@@ -544,6 +574,12 @@ def main(argv: list[str] | None = None) -> None:
         "--search-cache", default="", help="reuse a search cache (default: <out>/search_cache.jsonl)"
     )
     r.add_argument("--search-timeout", type=float, default=0.0, help="override quick_search_timeout_s")
+    r.add_argument(
+        "--voice-architecture",
+        choices=("single", "planner_speaker"),
+        default="",
+        help="set voice.architecture for the run (default: $VOICE_EVAL_ARCHITECTURE, else the config's)",
+    )
     g = sub.add_parser("grade", help="code checks + qa judge on a run")
     g.add_argument("--run", required=True)
     g.add_argument("--items", default=str(ITEMS))

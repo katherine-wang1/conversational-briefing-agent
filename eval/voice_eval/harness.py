@@ -9,6 +9,10 @@
 - `CachedSearch`: the live search tool behind a per-question cache shared by both T3 arms, so they see
   the same results for the same query; a call the session times out still completes and is cached.
 - `Recorder`: every server message, timestamped, plus markers for what the script did.
+- Agent feature detection (`agent_features`): the harness runs against main's voice agent and against
+  Option A's (explicit dialogue state: an `offer` tool, yes/no resolved in code); `select_architecture`
+  sets `voice.architecture` for a run (Option B's planner/speaker split) where the agent has it.
+- `first_spoken_ms`: time from the listener's utterance to the first sentence spoken back (text mode).
 
 Adapted from `eval/runner/real.py` on `claude/determined-mendel-wh00ev` (transport, MemorySessionStore,
 tool-logging subclass), without depending on that branch.
@@ -17,7 +21,9 @@ tool-logging subclass), without depending on that branch.
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
+import os
 import time
 from collections.abc import AsyncIterator, Iterable
 from dataclasses import dataclass, field
@@ -184,6 +190,43 @@ class RecordingSession(VoiceSession):
         self._log_tool({"name": call.name, "args": call.arguments, "result": out})
         return out
 
+    async def debug_event(self, kind: str, text: str, **data: Any) -> None:
+        # Option A runs `offer` inside the turn (not through _run_voice_tool) and resolves a bare yes / no
+        # to an open offer in code; both are seen here, through the session's own live-log events. On
+        # main's agent neither event exists and nothing is logged.
+        dialogue = getattr(self, "dialogue", None)
+        if dialogue is not None and kind == "info":
+            if "reply" in data:  # '"yes" = accept to quick_search(...)': before the offer is cleared
+                self._log_offer_event(
+                    {
+                        "name": "offer_reply",
+                        "args": {
+                            "reply": data["reply"],
+                            "offer": _offer_dict(dialogue.open_offer),
+                            "question": getattr(dialogue, "open_question", None),
+                        },
+                        "result": text,
+                    }
+                )
+            elif "offer" in data and getattr(dialogue, "open_offer", None) is not None:  # offer open
+                self._log_offer_event(
+                    {"name": "offer", "args": _offer_dict(dialogue.open_offer), "result": "offer open"}
+                )
+        await super().debug_event(kind, text, **data)
+
+    def _log_offer_event(self, entry: dict[str, Any]) -> None:
+        """Offers and resolved replies go in the turn's tool log; in the T4 event log they are their
+        own markers (`offer`, `offer_reply`), so assertions on the tools a turn ran are unchanged."""
+        self.tool_log.append(entry)
+        if self.recorder is not None:
+            self.recorder.mark(entry["name"], args=entry["args"])
+
+
+def _offer_dict(offer: Any) -> dict[str, Any] | None:
+    if offer is None:
+        return None
+    return {"action": offer.action, "ask": offer.ask, **dict(offer.args or {})}
+
 
 class Recorder:
     """The session's `send`: every server message with its time; `mark()` notes client steps."""
@@ -202,6 +245,95 @@ class Recorder:
     def server(self, since: int = 0, type_: str | None = None) -> list[dict[str, Any]]:
         out = [e["msg"] for e in self.events[since:] if e["dir"] == "server"]
         return [m for m in out if type_ is None or m.get("type") == type_]
+
+
+def first_spoken_ms(
+    recorder: Recorder, since: int, brief_sids: Iterable[str], until: int | None = None
+) -> int | None:
+    """Milliseconds from the client marker at `since` (the listener's utterance) to the first agent
+    sentence that is not a brief sentence (filler included: it is the first thing heard). None when
+    nothing was said before `until`."""
+    sids = set(brief_sids)
+    t0 = recorder.events[since]["t"]
+    for e in recorder.events[since + 1 : until]:
+        m = e.get("msg") if e["dir"] == "server" else None
+        if m and m.get("type") == "transcript" and m.get("role") == "agent" and m.get("turn_id") not in sids:
+            return int(round((e["t"] - t0) * 1000))
+    return None
+
+
+# ---- agent features and architecture ------------------------------------------------------------------
+
+ARCHITECTURES = ("single", "planner_speaker")
+ARCHITECTURE_ENV = "VOICE_EVAL_ARCHITECTURE"
+
+
+def agent_features() -> dict[str, bool]:
+    """What the voice agent under test has (main vs Option A vs Option B), detected from its code."""
+    from app.agents.voice.tools import VOICE_TOOLS
+
+    names = {t.name for t in VOICE_TOOLS}
+    return {
+        "offer_tool": "offer" in names,  # Option A: offers are state, yes/no resolved in code
+        "update_interests": "update_interests" in names,
+        "architecture_setting": supports_architecture(),
+    }
+
+
+def _config_fields(cls: Any) -> set[str]:
+    if dataclasses.is_dataclass(cls):
+        return {f.name for f in dataclasses.fields(cls)}
+    return set(getattr(cls, "model_fields", {}) or {})
+
+
+def supports_architecture() -> bool:
+    """The agent has a `voice.architecture` setting (config/agent.yaml or a VoiceConfig field)."""
+    return "architecture" in (loader.agent().get("voice") or {}) or "architecture" in _config_fields(
+        VoiceConfig
+    )
+
+
+def select_architecture(requested: str | None = None) -> str:
+    """Set `voice.architecture` for this run from `--voice-architecture` (else $VOICE_EVAL_ARCHITECTURE)
+    and return the architecture the run uses. An agent without the setting only runs `single`: asking
+    it for another is an error, not a silent fallback."""
+    req = requested or os.environ.get(ARCHITECTURE_ENV) or None
+    if req is not None and req not in ARCHITECTURES:
+        raise SystemExit(f"voice architecture must be one of {ARCHITECTURES}, got {req!r}")
+    if not supports_architecture():
+        if req in (None, "single"):
+            return "single"
+        raise SystemExit(
+            f"voice architecture {req!r} requested, but this agent has no voice.architecture setting"
+            " (config/agent.yaml voice.architecture / VoiceConfig.architecture): it only runs 'single'."
+            " Run on a branch that has the planner/speaker split."
+        )
+    voice = loader.agent().setdefault("voice", {})  # the cached config dict: the app reads the same one
+    if req is not None:
+        voice["architecture"] = req
+    return str(voice.get("architecture") or "single")
+
+
+def voice_config(**overrides: Any) -> VoiceConfig:
+    """The app's VoiceConfig from config/agent.yaml (with the selected architecture) plus overrides."""
+    cfg = VoiceConfig.from_agent_config(loader.agent(), **overrides)
+    want = (loader.agent().get("voice") or {}).get("architecture")
+    if want and hasattr(cfg, "architecture") and cfg.architecture != want:
+        cfg = (
+            dataclasses.replace(cfg, architecture=want)
+            if dataclasses.is_dataclass(cfg)
+            else cfg.model_copy(update={"architecture": want})
+        )
+    return cfg
+
+
+def config_architecture(cfg: Any) -> str:
+    """The architecture a session with this config runs."""
+    return str(
+        getattr(cfg, "architecture", None)
+        or (loader.agent().get("voice") or {}).get("architecture")
+        or "single"
+    )
 
 
 def make_session(
@@ -225,7 +357,7 @@ def make_session(
             mode="live", now=datetime.now(UTC), run_id=run_id, budget=budget, trace=TraceCtx(run_id=run_id)
         )
 
-    cfg = config or VoiceConfig.from_agent_config(loader.agent(), idle_end_s=0)
+    cfg = config or voice_config(idle_end_s=0)
     session = RecordingSession(
         session_id=session_id,
         user_id=None,

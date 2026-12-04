@@ -110,6 +110,11 @@ the README. Simulated users, ablations, cost and human labels are not required.
   briefs and live search. They're used only in the error analysis, labelled with the date and commit.
 - **Code checks:** offered to search but didn't; claimed an action (saved, bookmarked, updated) with no
   matching tool call.
+  An offer opened with the agent's `offer` tool (Option A: the brief waits, "yes" runs the offered
+  search in code) is not a deflection; it is counted as `offered_via_tool`.
+- **Recorded per answer:** the voice architecture (`--voice-architecture single|planner_speaker`, or
+  `$VOICE_EVAL_ARCHITECTURE`; only on an agent with `voice.architecture`) and the time from the question
+  to the first spoken sentence (text mode), so architectures can be compared side by side.
 
 ### T4 Conversation control
 About 15 scripted conversations in text mode against the real voice model, each checked in code:
@@ -127,6 +132,15 @@ About 15 scripted conversations in text mode against the real voice model, each 
 
 The exact set follows the behaviour on the frozen tag; if Kate changes hold/resume rules, the spec
 changes with it.
+
+T4-18..28 add one scenario per dialogue-state cluster for Option A (explicit dialogue state,
+`docs/design/agent-root-causes.md` on that branch): an offer phrased as a statement or followed by more
+sentences holds; "yes" runs exactly the offered search / bookmark in code; a rhetorical question inside a
+closed answer resumes; "stop" while thinking has no side effects; "say that again" / "from the top" are
+routed without a model call; "more of X" uses one interests tool (three phrasings, each a standing
+interest change). The harness grades main's agent and Option A's (detected from the agent's tools),
+logs `offer` / `offer_reply` events, and records the architecture and per-utterance time to the first
+spoken sentence in each run.
 
 ### Error analysis
 - Sources: failures from T1–T4 on the frozen tag, plus Kate's real sessions (labelled by version).

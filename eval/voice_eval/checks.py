@@ -1,10 +1,12 @@
 """Code checks on one spoken answer and the tools its turn ran (T3; docs/eval-plan.md).
 
 - `offered_search_without_call`: the answer offers to search / look it up, but the turn ran no
-  quick_search ("I can run a search for that if you'd like" instead of searching).
+  quick_search ("I can run a search for that if you'd like" instead of searching) and opened no offer
+  with the `offer` tool. An offer opened as state (Option A: the brief waits for the reply, and "yes"
+  runs exactly the offered action) is not a deflection; `offered_via_tool` records it.
 - `claimed_action_without_tool`: the answer says it did something (saved, bookmarked, added, removed,
   updated, noted, searched) and the turn has no tool call that does it.
-- `deflected_with_offer`: both of the above at once: an offer to search instead of an answer.
+- `deflected_with_offer`: an offer to search (not opened with the tool) instead of an answer.
 - `answer_status`: `answered` (says something substantive), `partial` (substance plus an admission
   that something is missing), `deflected` (only "I don't have that" / offers / a question back), or
   `empty`.
@@ -53,6 +55,8 @@ CLAIMS: dict[str, tuple[re.Pattern[str], frozenset[str]]] = {
             r"|\b(?:to|from|on) your (?:interests|list of interests|interest list)\b",
             re.I,
         ),
+        # main: interest edits may come through note_preference; Option A: update_interests only (its
+        # note_preference is delivery feedback); either backs the claim, so both agents grade alike
         frozenset({"update_interests", "note_preference"}),
     ),
     "noted": (
@@ -114,15 +118,19 @@ def answer_status(answer: str) -> str:
 
 
 def check_answer(answer: str, tool_calls: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    """All code checks for one answer. `tool_calls`: the tools the turn ran ({"name": ...})."""
+    """All code checks for one answer. `tool_calls`: the tools the turn ran ({"name": ...}), with the
+    offers it opened (`offer`, Option A) and a resolved yes / no (`offer_reply`) as entries too."""
+    tool_calls = list(tool_calls)
     names = {c["name"] for c in tool_calls}
     claims = claimed_actions(answer)
     unbacked = [c for c in claims if not (CLAIMS[c][1] & names)]
     offered = offered_search(answer)
+    via_tool = "offer" in names
     status = answer_status(answer)
     return {
         "offered_search": offered,
-        "offered_search_without_call": offered and "quick_search" not in names,
+        "offered_via_tool": via_tool,
+        "offered_search_without_call": offered and "quick_search" not in names and not via_tool,
         "claimed_actions": claims,
         "claimed_action_without_tool": bool(unbacked),
         "unbacked_claims": unbacked,
@@ -130,6 +138,7 @@ def check_answer(answer: str, tool_calls: Iterable[dict[str, Any]]) -> dict[str,
         # the offer stood in for an answer: "I don't have that; I can search if you'd like"
         "deflected_with_offer": offered
         and "quick_search" not in names
+        and not via_tool
         and status in ("partial", "deflected"),
         "tools": sorted(names),
     }
