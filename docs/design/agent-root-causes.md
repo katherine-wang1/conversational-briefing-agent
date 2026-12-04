@@ -323,3 +323,66 @@ what produced the accretion above, because the place where the failure shows up 
 where the cause is (missing state). Suggested addition: when a fix adds a regex or a prompt rule that
 names a phrasing, check first whether a structured state or tool change would remove the whole class,
 and add a T4 scenario for the class, not the phrasing.
+
+## Built: option A (2026-12-04, commits d294f67..8bc0f9f)
+
+**What changed** (one commit per item; types in `app/agents/voice/dialogue.py`, pydantic and independent
+of who produces them, so option B's planner can emit the same `RouteDecision` / `TurnPlan`):
+
+1. **One interests tool.** `update_interests` is the only coverage tool (changes may carry `story_id`,
+   stored as `story_ref` on the signal). `note_preference` keeps `delivery_feedback` and
+   `time_available` only. `edit.py`, `reflect.py` (prompt v3) and the store were migrated.
+2. **Nothing about an action is said before its result.** Speech held before an action, lookup or
+   navigate call is dropped. The tool result tells the model what to confirm; if it says nothing, code
+   speaks the confirmation. A failed action is never confirmed. The early break after record tools is gone.
+3. **The open offer is state.** The `offer` tool (`quick_search | bookmark_question | save_for_later |
+   update_interests | choose`) speaks its `ask` from code, opens `DialogueState.open_offer`, and the brief
+   holds on it. Yes/no is resolved in code: yes runs exactly the offered call, no says "No problem." and
+   resumes. The `?` check remains only as a logged fallback (`question_hold_fallback`, last spoken
+   sentence only) for questions asked without the tool.
+4. **One control router.** `route()` classifies control commands (resume, skip, next, previous, repeat,
+   stop, end), replies to an open offer, and answers. The model's `navigate` and the client's controls
+   use the same `_navigate`. Client changes are additive: it sends every utterance (no local resume
+   list), plays `resume_brief{immediate: true}` at once, and its stop button sends `control: stop`, which
+   cancels a turn in flight (no tool side effects, nothing added to history).
+5. **History keeps `[p:]` markers**; prompt contradictions in table C fixed; voice prompt v18.
+6. **T4-18..T4-28**, one per cluster, in `docs/design/option-a-t4-scenarios.patch` (applies to the
+   harness branch). T4-04/15/17 now accept either the model path or the code router.
+
+**Results** (T4 ×3, same fixture and model as the diagnostic runs; spend for all live runs $0.23):
+
+| | main 4e93ea1 (runs 1–3) | option A (runs 1–3) |
+|---|---|---|
+| T4-01..17 pass / decided | 42/49 (0.86) | **51/51 (1.00)** |
+| T4-01..17 setup not met | 2 | **0** |
+| T4-18..28 pass / decided (strict) | not run | 26/33 (0.79) |
+
+New-scenario failures: **T4-18 0/3**. When the listener asks for a statement-form offer ("just tell me
+you could look it up"), the model says "I could look that up if you'd like" in words, opens no offer, and
+the brief runs over it. A prompt rule naming that phrasing was tried and made no difference over 3 runs,
+so it was not kept. **T4-19 2/3**: one run spoke the tool call as text ("[offer tool call with ...]").
+**T4-25 0/3**: "Give me more about agent memory research" is read as a request for information now (a
+search), which is a fair reading. The scenario phrasing is ambiguous; the two unambiguous phrasings
+pass 6/6.
+
+T3, 5 questions, `voice_full`: 5 answered, 2 judged correct and supported, 1 unsupported, 0 incorrect,
+0 claimed actions without a tool, 3 searches. One "offered search without a call" is a false count:
+`offer` is handled inline and is not in the harness's tool log, so the grader sees only the words.
+
+**Remaining limitations**
+
+- Offers phrased as statements are not captured as state (T4-18). Fixing this means option B (offer as
+  a field of a structured plan) or a classifier, not another phrase rule.
+- Only the last sentence before an action is held. A multi-sentence announcement can still leak its
+  earlier sentences, and narration leaks ("Before I answer, I should check") remain (option B).
+- The `?` fallback hold remains, logged, for questions asked without the tool.
+- "Say that again" after an answer goes to the model; mid-brief it replays the interrupted sentence.
+- The client keeps its stop-word list (it must pause audio before any round trip).
+- Clusters 5 and 6 otherwise unchanged: two resume timers (1.5 s server, 6 s client), heard vs recorded
+  for sentences spoken before an interrupt, and word-count offsets for mid-sentence resume.
+- Latency (first-sentence time) was not measured. Code-resolved yes/no and control commands skip a
+  model call, but answers that end in an offer make one tool round trip.
+
+**Review by ear:** a yes to an offered search (filler, then the answer); the spoken confirmation after
+an interest edit or a bookmark; stop while the agent is thinking; "from the top" and "say that again"
+mid-story; the stop button followed by the resume button.
