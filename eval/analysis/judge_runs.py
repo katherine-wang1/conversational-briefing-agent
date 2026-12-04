@@ -53,6 +53,17 @@ JUDGED_PRE = "judged/faithfulness_story_pre_c8.json"
 C8_EFFECT = "judged/c8_effect.json"
 PER_ARM = 60
 SEED = 20261205
+# USD per judged story, measured in the two-judge calibration (2026-12-04, 30 stories each,
+# eval/labels/final/judge_calibration.md). gemini-4-hydrogen spends ~3.9k output tokens a story
+# (reasoning) and some calls hit the output cap and are retried, so it costs more than sol per story.
+COST_PER_STORY = {"openai/gpt-6.2-sol": 0.0196, "google/gemini-4-hydrogen": 0.0416}
+# The T2 judging plan: `full` (final + pre-C8, paired) and `b5_naive` (final): 3 samples per judge.
+T2_SAMPLES = 3
+
+
+def estimate_judging(models: list[str], per_arm: int = PER_ARM, samples: int = T2_SAMPLES) -> float:
+    """Projected T2 judge spend (USD) for `samples` story samples of `per_arm` per judge model."""
+    return sum(COST_PER_STORY.get(m, max(COST_PER_STORY.values())) * per_arm * samples for m in models)
 
 
 def judge_client(model: str | None = None, ledger_dir: Path | None = None, *, cache: bool = True) -> Any:
@@ -365,7 +376,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="print the sample sizes; no model calls")
     a = ap.parse_args(argv)
     if a.dry_run:
+        models = a.models or [resolved_judge_model(None)]
+        print(
+            f"T2 plan: {T2_SAMPLES} samples x {a.per_arm} stories x {len(models)} judge(s) "
+            f"≈ ${estimate_judging(models, a.per_arm):.2f} ({', '.join(models)})"
+        )
         for r in a.runs:
+            if not (a.runs_dir / r / "traces").exists():
+                print(f"{r}: not run yet")
+                continue
             recs = load_day_records(a.runs_dir, r)
             sample, use_pre, pool = plan(recs, a.per_arm, a.seed)
             calls = len(sample) * (2 if use_pre else 1)

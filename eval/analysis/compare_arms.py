@@ -76,7 +76,10 @@ def run_units(
     labels: list[dict] | None = None,
     beat: str = "ai",
     ledger: Path | None = None,
+    judge_suffix: str = "",
 ) -> dict[str, Units]:
+    """`judge_suffix`: read the T2 judge files of a second judge (`faithfulness_story<suffix>.json`,
+    as `judge_runs.py --models A B` writes them for B, e.g. ".google_gemini-4-hydrogen")."""
     base, _, variant = run_id.partition(":")
     if variant:  # e.g. "final-full:pre_c8": the judged pre-C8 sample of that run, T2 judge metrics only
         recs = load_day_records(runs_dir, base)
@@ -84,7 +87,12 @@ def run_units(
             raise FileNotFoundError(f"no traces for {base} in {runs_dir}")
         uv: dict[str, Units] = defaultdict(dict)
         _grounding_units(
-            uv, runs_dir, base, recs, judged=f"judged/faithfulness_story_{variant}.json", c8=False
+            uv,
+            runs_dir,
+            base,
+            recs,
+            judged=f"judged/faithfulness_story_{variant}{judge_suffix}.json",
+            c8=False,
         )
         return uv
     recs = load_day_records(runs_dir, run_id)
@@ -138,7 +146,7 @@ def run_units(
     for pid, v in lat.per_user_surfaced_share.items():
         if v is not None:
             u["latent_discovery"][(pid, "all")] = v
-    _grounding_units(u, runs_dir, run_id, recs)
+    _grounding_units(u, runs_dir, run_id, recs, judged=f"judged/faithfulness_story{judge_suffix}.json")
     if ledger is not None and ledger.exists():
         # Synthetic users have no UUID, so ledger rows carry the run id but no user: per user-day cost
         # is the run's per-user spend (run_id == this run; shared newsroom rows excluded) / user-days.
@@ -264,10 +272,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--resamples", type=int, default=10_000)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--group", choices=sorted(GROUPS), default="all", help="which metrics (t1, t2, all)")
+    ap.add_argument(
+        "--judge-suffix", default="", help="T2: a second judge's files, e.g. .google_gemini-4-hydrogen"
+    )
     a = ap.parse_args(argv)
     profiles = {p.id: p for p in load_panel()}
     labels = [json.loads(x) for x in a.labels.read_text().splitlines() if x] if a.labels else None
-    units = {r: run_units(r, profiles, runs_dir=a.runs_dir, labels=labels, ledger=a.ledger) for r in a.runs}
+    units = {
+        r: run_units(
+            r, profiles, runs_dir=a.runs_dir, labels=labels, ledger=a.ledger, judge_suffix=a.judge_suffix
+        )
+        for r in a.runs
+    }
     md = compare(a.runs, a.ref, units, a.resamples, GROUPS[a.group])
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

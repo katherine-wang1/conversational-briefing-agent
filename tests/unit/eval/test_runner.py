@@ -32,7 +32,7 @@ def M(**kw) -> RunManifest:
 
 def test_example_manifests_load_and_namespaces_unique():
     ms = [load_manifest(p) for p in sorted(MANIFESTS.glob("*.yaml"))]
-    assert {m.run_id for m in ms} >= {"final-full", "final-b1", "final-b5", "final-nocc", "check-full"}
+    assert {m.run_id for m in ms} >= {"final-full", "final-b1", "final-b5", "check-full"}
     assert check_namespaces(ms) == []
     assert len(next(m for m in ms if m.run_id == "final-full").profiles()) == 5  # sim_kate + 4 test personas
     assert len(next(m for m in ms if m.run_id == "dev-full-s1").profiles()) == 6

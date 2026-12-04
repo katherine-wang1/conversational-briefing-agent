@@ -3,8 +3,11 @@
 #
 #   T1 story selection + T2 grounding:
 #     1. arm full  (final-full: newsroom + story notes over Nov 24-29, then 5 personas x 6 days)
-#     2. arms b1_importance_only, b5_naive, full_no_claim_check in parallel (reuse full's digests)
-#     3. story-level judge (faithfulness_story) on full, b5 and no-claim-check briefs
+#     2. arms b1_importance_only, b5_naive in parallel (reuse full's digests)
+#     3. story-level judge (faithfulness_story) on a stratified sample of stories (persona x day, fixed
+#        seed, EVAL_T2_PER_ARM=60 per arm): full final, full pre-C8 (drafts recorded by the harness;
+#        measures the claim check, paired) and b5 final; with two judges when the two-judge calibration
+#        (eval/analysis/select_judge.py) found their kappa below 0.6
 #     4. checks, then tables into report/tables/ (numbers only, no prose)
 #   T3 spoken answers (eval.voice_eval.t3): both arms on all questions -> eval/runs/final-t3/, graded by
 #     the qa judge -> report/tables/t3_answers.md
@@ -15,16 +18,19 @@
 #   scripts/eval_suite.sh                       # everything
 #   EVAL_TAG=eval-final scripts/eval_suite.sh   # also refuse to run if frozen paths differ from the tag
 #   EVAL_SKIP_VOICE=1 scripts/eval_suite.sh     # T1/T2 only
-#   EVAL_DRY_RUN=1 scripts/eval_suite.sh        # print the commands, run nothing, spend nothing
+#   EVAL_DRY_RUN=1 scripts/eval_suite.sh        # print the commands and the projected cost, spend nothing
+#   EVAL_T2_SECOND_JUDGE= scripts/eval_suite.sh  # T2 with one judge only (the role's)
 #
-# Judges: the `judge.faithfulness_story` (T2) and `judge.qa` (T3) roles in config/models.yaml are the one
-# source of truth (set them from eval/analysis/select_judge.py before tagging; models.yaml is frozen).
+# Judges: the `judge.faithfulness_story` (T2) and `judge.qa` (T3) roles in config/models.yaml
+# (openai/gpt-6.2-sol); T2's second judge is EVAL_T2_SECOND_JUDGE (default google/gemini-4-hydrogen:
+# the 2026-12-04 calibration, eval/labels/final/judge_calibration.md, gave inter-judge kappa 0.40 on
+# story sentences, below 0.6, so T2 is graded by both; T3 answers agreed at kappa 0.70, so one judge).
 # Re-running resumes: an arm whose run finished (eval/runs/<run>/summary.json) is not run again; delete
 # eval/runs/<run>/ to redo it. T3 resumes per answer and is regraded only if the judge model changed; a
 # T4 run with results.json is not run again. T2 judging is cached. Needs OPENROUTER_API_KEY and
 # SEARCH_API_KEY; no Anthropic key is used (all calls go through OpenRouter).
-# Expect ~$27 with gpt-6.2-sol as judge (~$22 with gpt-6.1-terra) and 1-2 h: T1/T2 arms ~$16, T2 judge
-# ~$10 (sol) / ~$5.5 (terra), T3 ~$1, T4 ~$0.15.
+# Expect ~$25 and 1-2 h: T1/T2 arms ~$12.7 (full $3.6 + newsroom $0.65, b1 $3.0, b5 $5.4), T2 judges
+# ~$11 (3 samples x 60 stories: sol $3.5 + gemini $7.5; ~$3.5 with one judge), T3 ~$1, T4 ~$0.15.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
@@ -46,6 +52,8 @@ role_model() {  # the model of a judge role in config/models.yaml (OpenRouter on
 assert r.provider == 'openrouter', f'$1 is on {r.provider}, not openrouter'; print(r.model)"
 }
 t0=$(date +%s)
+T2_PER_ARM="${EVAL_T2_PER_ARM:-60}"
+T2_SECOND_JUDGE="${EVAL_T2_SECOND_JUDGE-google/gemini-4-hydrogen}"
 
 if [ -n "${EVAL_TAG:-}" ]; then
   x scripts/check_freeze.sh "$EVAL_TAG" voice || fail "frozen paths differ from $EVAL_TAG"
@@ -62,28 +70,35 @@ run_arm() {  # run_arm <manifest-stem> <run_id>
 echo "== 1/5 arm full (newsroom + notes for Nov 24-29, then 5 personas x 6 days)"
 run_arm final-full final-full || { tail -30 "$RUNS/logs/final-full.log"; fail "final-full"; }
 
-echo "== 2/5 arms b1, b5, no-claim-check (in parallel)"
+echo "== 2/5 arms b1, b5 (in parallel)"
 pids=()
-for a in b1 b5 nocc; do run_arm "final-$a" "final-$a" & pids+=("$!"); done
+for a in b1 b5; do run_arm "final-$a" "final-$a" & pids+=("$!"); done
 rc=0
-for i in 0 1 2; do wait "${pids[$i]}" || { rc=1; echo "   arm ${i} failed"; }; done
-for a in b1 b5 nocc; do [ -n "$EVAL_DRY_RUN" ] || [ -f "$RUNS/final-$a/summary.json" ] || echo "   see $RUNS/logs/final-$a.log"; done
+for i in 0 1; do wait "${pids[$i]}" || { rc=1; echo "   arm ${i} failed"; }; done
+for a in b1 b5; do [ -n "$EVAL_DRY_RUN" ] || [ -f "$RUNS/final-$a/summary.json" ] || echo "   see $RUNS/logs/final-$a.log"; done
 [ "$rc" = 0 ] || fail "an arm failed (logs in $RUNS/logs/)"
 
 STORY_JUDGE=$(role_model judge.faithfulness_story) || fail "judge.faithfulness_story role"
-echo "== 3/5 judge: story-level faithfulness (T2 arms; $STORY_JUDGE)"
-x $RUN -m eval.analysis.judge_runs --runs final-full final-b5 final-nocc --model "$STORY_JUDGE" || fail "judging"
+T2_JUDGES=("$STORY_JUDGE"); [ -z "$T2_SECOND_JUDGE" ] || T2_JUDGES+=("$T2_SECOND_JUDGE")
+echo "== 3/5 judge: story-level faithfulness on $T2_PER_ARM sampled stories per arm (${T2_JUDGES[*]})"
+x $RUN -m eval.analysis.judge_runs --runs final-full final-b5 --models "${T2_JUDGES[@]}" --per-arm "$T2_PER_ARM" \
+  || fail "judging"
 
 echo "== 4/5 checks"
-x $RUN -m eval.analysis.check_run --run final-full --run final-b5 --run final-nocc --judged || fail "checks (judged arms)"
+x $RUN -m eval.analysis.check_run --run final-full --run final-b5 --judged || fail "checks (judged arms)"
 x $RUN -m eval.analysis.check_run --run final-b1 || fail "checks (b1)"
 
 echo "== 5/5 tables -> $TABLES/"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-b1 final-b5 --ref final-full --labels "$LABELS" \
   --group t1 --out "$TABLES/t1_selection.md" > /dev/null || fail "T1 table"
-x $RUN -m eval.analysis.compare_arms --runs final-full final-b5 final-nocc --ref final-full \
+x $RUN -m eval.analysis.compare_arms --runs final-full final-full:pre_c8 final-b5 --ref final-full \
   --group t2 --out "$TABLES/t2_grounding.md" > /dev/null || fail "T2 table"
-x $RUN -m eval.analysis.run_costs --runs final-full final-b1 final-b5 final-nocc --out "$TABLES/cost_t1_t2.md" > /dev/null
+if [ -n "$T2_SECOND_JUDGE" ]; then
+  x $RUN -m eval.analysis.compare_arms --runs final-full final-full:pre_c8 final-b5 --ref final-full \
+    --group t2 --judge-suffix ".${T2_SECOND_JUDGE//\//_}" --out "$TABLES/t2_grounding_judge2.md" > /dev/null \
+    || fail "T2 table (second judge)"
+fi
+x $RUN -m eval.analysis.run_costs --runs final-full final-b1 final-b5 --out "$TABLES/cost_t1_t2.md" > /dev/null
 echo "   T1/T2 done in $(( $(date +%s) - t0 )) s: $TABLES/t1_selection.md, t2_grounding.md, cost_t1_t2.md"
 
 # ---- T3 / T4 (eval/voice_eval) -------------------------------------------------------------------
@@ -130,5 +145,11 @@ else
   x $RUN -m eval.voice_eval.t4 summarize --runs "${t4_dirs[@]}" --out "$TABLES/t4_control.md" > /dev/null \
     || fail "T4 table"
   echo "   T3/T4 done: $TABLES/t3_answers.md, $TABLES/t4_control.md"
+fi
+if [ -n "$EVAL_DRY_RUN" ]; then
+  $PY -c "from eval.analysis.judge_runs import estimate_judging
+j = estimate_judging([m for m in '${T2_JUDGES[*]:-}'.split() if m], $T2_PER_ARM)
+arms, t3, t4 = 12.7, 1.0, 0.15
+print(f'   projected: arms \${arms:.1f} + T2 judges \${j:.1f} + T3 \${t3:.1f} + T4 \${t4:.2f} = \${arms + j + t3 + t4:.1f}')"
 fi
 echo "EVAL SUITE OK in $(( $(date +%s) - t0 )) s${EVAL_DRY_RUN:+ (dry run: nothing ran)}"

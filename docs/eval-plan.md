@@ -28,8 +28,8 @@ the README. Simulated users, ablations, cost and human labels are not required.
 | Task | Comparison | Metric | Graded by | n |
 |---|---|---|---|---|
 | **T1 Story selection** | `full` vs `b1_importance_only` vs `b5_naive` | relevance to the persona's hidden interests; share of hindsight-important stories (importance recall); topic diversity | code | 5 personas × 6 days × 3 arms = 90 briefs |
-| **T2 Grounding** | `full` vs `b5_naive`; `full` vs `full` with `claim_check: false` (same days) | unsupported / partial claims per story; stories repaired or dropped by C8 | story-level judge (`faithfulness_story`), validated on Kate's labels | ~180 stories |
-| **T3 Spoken answers** | current voice agent vs a brief-plus-search baseline, both run now on the same fixed context | answer grounded in its sources; answered vs deflected ("I can search…" without searching); claimed an action with no tool call | judge (`qa`, validated on Kate's labels) + code | ~35 of Kate's real questions |
+| **T2 Grounding** | `full` vs `b5_naive`; `full` before vs after its claim check C8 (same runs, paired) | unsupported / partial claims per story; stories repaired or dropped by C8 | story-level judge (`faithfulness_story`), two judges (inter-judge κ reported) | 60 sampled stories per arm × 3 (full final, full pre-C8, b5) |
+| **T3 Spoken answers** | current voice agent vs a brief-plus-search baseline, both run now on the same fixed context | answer grounded in its sources; answered vs deflected ("I can search…" without searching); claimed an action with no tool call | judge (`qa`, agreement with a second judge reported) + code | ~35 of Kate's real questions |
 | **T4 Conversation control** | a written spec of correct behaviour (pass/fail) | pass rate per behaviour | code on session events | ~15 scripted conversations, real voice model |
 | **Error analysis** | — | failures sorted into `docs/failure-taxonomy.md`, with counts | Claude sorts; Kate reviews and picks 2–3 worked examples | everything above + Kate's real sessions |
 
@@ -43,17 +43,38 @@ the README. Simulated users, ablations, cost and human labels are not required.
   the stored set evolve as in use, but its metrics aren't headline results.
 - **Metrics:** relevance (code, `eval/graders/selection.py`); importance recall against coverage labels
   (`eval/tasks/coverage_labels.py`, ≥ 2 domains within 48 h); topic diversity.
+- **Importance labels validated by Kate:** 50 stories from the T1 days, stratified by outlet count, labelled
+  blind yes / no / unsure ("one of the day's important AI stories?"); `eval/analysis/importance_agreement.py`
+  reports accuracy, κ and confusion against the coverage labels for k = 1..4, which justifies k = 2.
 - **Caveat for the report:** if a persona's onboarding text restates its hidden weights, relevance
   partly measures onboarding extraction.
 
 ### T2 Grounding
-- **Arms:** `full`, `b5_naive`, and `full_no_claim_check` (`claim_check: false`, same days and personas),
-  so the claim check's effect is measured directly (traces don't keep the full pre-repair draft).
+- **Arms:** `full` and `b5_naive`. The claim check's effect is measured inside the `full` runs: the harness
+  (`eval/runner/real.py`) wraps the C8 entry point the pipeline calls (`settle_stories`, no `app/`
+  change) and keeps every story's pre-C8 draft and source pack in the day record (`cos.c8_pre`). T2 judges
+  each sampled story slot before C8 and as spoken (the same story repaired or kept, the reserve that
+  replaced a dropped one, or nothing), so the comparison is paired on the same passages. The
+  `full_no_claim_check` arm is dropped (it cost a fourth arm, ~$3, and compared different drafts).
+- **Sample:** a stratified random sample per arm (persona × day, fixed seed, `--per-arm 60`): `full`
+  final, `full` pre-C8 (the same 60 slots) and `b5_naive` final, of ~180 stories per arm. Rates with
+  bootstrap CIs over stories (`judge_runs.py`) and cluster-bootstrap CIs over users (`compare_arms.py`,
+  `final-full:pre_c8` as its own row); paired C8 effect by C8 status in `judged/c8_effect.json`.
 - **Judge:** story-level `faithfulness_story` (the narrative brief's sentences can't be judged alone).
-- **Judge model:** a different model family from the agent. The writer and repair are Sonnet 5.5 and the
-  claim check is Haiku 5.5, so no Anthropic judge. Candidates `openai/gpt-6.2-sol` and
-  `openai/gpt-6.1-terra` (OpenRouter); pick the cheaper one whose agreement with Kate's labels is about
-  as good as the best (report accuracy and κ).
+- **Judge models, validated by two independent judges, not human labels:** `openai/gpt-6.2-sol` and
+  `google/gemini-4-hydrogen` (OpenRouter, structured output), different families from each other and
+  from the agent (writer and repair Sonnet 5.5, claim check Haiku 5.5; Anthropic and Tinker judges are
+  refused). `eval/analysis/select_judge.py` grades Kate's 30 export stories and 15 answers with both
+  and reports agreement. Rule: collapsed κ ≥ 0.6 → the cheaper judge grades everything and κ is
+  reported; otherwise both grade and both are reported.
+- **Calibration result (2026-12-04, `eval/labels/final/judge_calibration.md`):** story sentences
+  (n = 140) agree 0.76, κ 0.42 (4 labels) / 0.40 (supported vs not): sol flags far more sentences
+  partial (28% vs 13%; stories with any not-supported sentence 67% vs 43%). Below 0.6, so **T2 is graded
+  by both judges and both are reported** (`t2_grounding.md`, `t2_grounding_judge2.md`). Answers (n = 13;
+  gemini failed 2) agree 0.85, κ 0.76 / 0.70 → **T3 uses one judge, sol** (cheaper per item: gemini
+  reasons at length and cost 2.1× sol per story despite its lower list price). The 34 disagreeing
+  sentences and both rationales are in `eval/labels/final/judge_disagreements.md`; Kate may adjudicate
+  a handful (optional).
 
 ### T3 Spoken answers
 - **Questions:** Kate's real questions from the session exports in `docs/feedback/` (the run folders of
@@ -99,22 +120,27 @@ voice edits instead), prompt injection, follow-up research, ablations `a1`–`a3
 voice latency arms (real latency is quoted from Kate's live logs, descriptively), multiple seeds,
 model bake-off, the Aug–Oct Wayback replay, energy and physical-AI beats.
 
-## Human labels (Kate, ~40 min)
+## Human labels (Kate, ~25 min)
 
 | Batch | Items | Used for | Time |
 |---|---|---|---|
-| L-story | 30 brief stories with their source passages, from Kate's Dec 2–3 exports: label each sentence supported / partial / unsupported | choosing and validating the T2 judge | ~25 min |
-| L-answer | 15 voice answers with the sources they had: grounded / partly / not; answered vs deflected | validating the T3 judge | ~10 min |
+| L-importance | 50 stories from the T1 days (Nov 24–29), stratified by outlet count, shown blind: "one of the day's important AI stories?" yes / no / unsure | validating the T1 importance labels and choosing k | ~15 min |
+| Judge disagreements (optional) | a handful of the 34 sentences the two T2 judges disagree on | a human read on which judge is stricter than warranted | ~5 min |
 | Examples | 2–3 worked examples from the sorted failures | error analysis | ~5 min |
 
-Labels come from a slightly earlier agent version than the frozen tag. They validate the judge, not
-the agent, so this is fine; say so in the report. Labelling page: see the tracker.
+Kate does not hand-label grounding: the T2/T3 judges are validated by agreement between two independent
+judges (T2 above). The L-story / L-answer batch and its page stay as the judges' calibration set and an
+optional human path (`select_judge.py` compares with `labels_kate.jsonl` if it exists).
+Importance page: claude.ai artifact "Importance labels"
+(https://claude.ai/artifact/GPWt7n4ShiCkFHqH2HuGUo, private to Kate; `eval/labels/final/README.md`).
 
 ## Statistics
 
 - T1: 30 paired user-days per arm; paired cluster bootstrap over personas (`eval/analysis/compare_arms.py`).
   A gap against `b5_naive` should show; a small gap against `b1` may not. Say so.
-- T2: per-story rates with bootstrap CIs; paired across arms on the same days.
+- T2: per-story rates on 60 sampled stories per arm with bootstrap CIs; pre- vs post-C8 paired on the
+  same story slots; `full` vs `b5` paired on the same user-days. 60 stories give a CI of about ±0.12 on
+  a share near 0.4 (e.g. stories with any unsupported claim); state the sample sizes in the report.
 - T3, T4: descriptive at n ≈ 35 and 15.
 
 ## Reproducibility
@@ -125,14 +151,19 @@ the agent, so this is fine; say so in the report. Labelling page: see the tracke
 
 ## Cost (OpenRouter)
 
+From the 2026-12-04 quick check and judge calibration (per user-day: full $0.12, b1 $0.10, b5 $0.18;
+per judged story: sol $0.020, gemini $0.042).
+
 | Item | Estimate |
 |---|---|
-| Newsroom + notes, AI beat, 6 days (shared by arms) | ~$1 |
-| T1/T2 briefs: `full`, `b1`, `b5`, `full_no_claim_check` | ~$9 |
-| Judges (T2 stories, T3 answers) | ~$3 |
-| T3 replay, T4 scripts | ~$1.5 |
-| Trial runs, quick checks, judge selection | ~$3 |
-| **Total** | **~$17** |
+| Newsroom + notes, AI beat, 6 days (shared by arms) | ~$0.7 |
+| T1/T2 briefs: `full`, `b1`, `b5` (30 user-days each) | ~$12 |
+| T2 judges: 3 samples × 60 stories × 2 judges (sol $3.5, gemini $7.5) | ~$11 |
+| T3 replay + `qa` judge, T4 scripts | ~$1.2 |
+| **Final suite (`scripts/eval_suite.sh`)** | **~$25** |
+| Spent so far: quick checks, judge calibration (2026-12-04: $2.05) | ~$3 |
+
+With one T2 judge the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cuts the T2 judges to ~$7.3.
 
 ## Freeze
 
@@ -141,7 +172,7 @@ the agent, so this is fine; say so in the report. Labelling page: see the tracke
   `eval/runner/real.py`, `eval/runner/replay_tools.py`, `eval/sim`. Not frozen: `web/`, docs,
   `eval/graders`, `eval/analysis` (changing a grader means regrading, never rerunning the agent).
 - If something must change after the tag: fix, tag `eval-final.1`, rerun every arm it touches.
-- Until then, `scripts/eval_check.sh` (~$1, ~10 min) confirms the harness still runs on the current
+- Until then, `scripts/eval_check.sh` (~$0.55, ~5 min; also checks the pre-C8 capture) confirms the harness still runs on the current
   agent after a change. Tell Claude about changes to the agent's entry points (newsroom run, per-user
   pipeline, voice session) or to hold/resume behaviour.
 
@@ -150,16 +181,19 @@ the agent, so this is fine; say so in the report. Labelling page: see the tracke
 | ID | Task | Owner | Status |
 |---|---|---|---|
 | F-1 | This plan | Claude | done |
-| F-2 | Labelling batch (L-story, L-answer) and labelling page | Claude | doing |
+| F-2 | Labelling batch (L-story, L-answer) and labelling page | Claude | done (now the judges' calibration set) |
+| F-2b | Importance batch (L-importance), page, `importance_agreement.py` | Claude | done (`eval/labels/final/README.md`) |
 | F-3 | Bring the eval tooling from `claude/determined-mendel-wh00ev` onto current `main`; resolve conflicts (`specs.py`, `from_run.py`, `models.yaml`) | Claude | done (`eval/runner/real.py`: held briefs, story-level C8 in traces) |
 | F-4 | Judges: story-level faithfulness wired into grading; OpenAI judge candidates; judge selection script | Claude | done (`eval/analysis/judge_runs.py`, `select_judge.py`) |
-| F-5 | `full_no_claim_check` arm; T1/T2 manifests (5 personas × Nov 24–29) | Claude | done (`config/experiments/full_no_claim_check.yaml`, `eval/runner/manifests/final-*.yaml`) |
+| F-5 | T1/T2 manifests (5 personas × Nov 24–29) | Claude | done (`eval/runner/manifests/final-*.yaml`; the `full_no_claim_check` arm was dropped for the pre-C8 capture, F-13) |
+| F-13 | Pre-C8 capture in the harness; T2 on a stratified 60-story sample per arm | Claude | done (`eval/runner/real.py`, `eval/analysis/judge_runs.py`); live one-day check of the capture still to run |
 | F-6 | T3 question replay (`voice_full` vs `voice_baseline`) from the exports, plus code checks | Claude | open |
 | F-7 | T4 scripted conversation suite | Claude | open |
 | F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | done (`docs/smoke/2026-12-04/eval_check/results.md`) |
-| K-1 | Label L-story and L-answer (~35 min) | Kate | open |
+| K-1 | Label L-importance (~15 min); optionally adjudicate a few judge disagreements | Kate | open |
 | K-2 | Last agent change, merge, tag `eval-final` (Sat Dec 5 evening) | Kate | open |
-| F-9 | Choose the judge from Kate's labels | Claude | after K-1 |
+| F-9 | Two-judge calibration (sol + gemini-4-hydrogen) | Claude | done: T2 both judges (κ 0.40), T3 sol (κ 0.70) |
+| F-9b | Importance agreement and k from Kate's labels | Claude | after K-1 |
 | F-10 | Full suite on `eval-final`, grading, tables and figures | Claude | after K-2 |
 | F-11 | Error analysis first pass | Claude | after F-10 |
 | K-3 | Pick 2–3 worked examples (~5 min) | Kate | after F-11 |

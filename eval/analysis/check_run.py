@@ -39,7 +39,7 @@ def check(
     expected = len(man.get("users") or []) * man["window"]["days"]
     if expected and len(recs) != expected:
         problems.append(f"{run_id}: {len(recs)} day records, expected {expected}")
-    n_st = n_sent = n_turns = held = 0
+    n_st = n_sent = n_turns = held = n_pre = 0
     statuses: dict[str, int] = {}
     for (pid, day), rec in sorted(recs.items()):
         tag = f"{run_id} {pid} {day}"
@@ -60,6 +60,14 @@ def check(
         if checks_claims:
             if not c8 or not c8.get("checked"):
                 problems.append(f"{tag}: no story-level claim check (C8) record")
+            pre = (rec.cos or {}).get("c8_pre") or {}
+            pre_st = pre.get("stories") or {}
+            if not pre_st:  # recorded by the harness (eval/runner/real.py install_c8_capture)
+                problems.append(f"{tag}: no pre-C8 drafts (cos.c8_pre) for the T2 pre/post comparison")
+            elif not all(v.get("sentences") and v.get("pack") for v in pre_st.values()):
+                problems.append(f"{tag}: pre-C8 draft without sentences or source pack")
+            else:
+                n_pre += len(pre_st)
         for st in ((c8 or {}).get("stories") or {}).values():
             statuses[st.get("status", "?")] = statuses.get(st.get("status", "?"), 0) + 1
         n_turns += len(rec.session.turns)
@@ -72,7 +80,8 @@ def check(
             problems.append(f"{tag}: no memory snapshot")
     info.append(
         f"{run_id}: {len(recs)} user-day(s), {n_st} stories, {n_sent} sentences, {n_turns} session turns, "
-        f"{held} held answer(s); C8 statuses {statuses or '-'}; wall {summ.get('wall_s')} s"
+        f"{held} held answer(s); C8 statuses {statuses or '-'}; pre-C8 drafts {n_pre}; "
+        f"wall {summ.get('wall_s')} s"
     )
     if judged:
         jp = d / "judged" / "faithfulness_story.json"
@@ -83,8 +92,10 @@ def check(
             if not j.get("per_story") or not j.get("claims"):
                 problems.append(f"{run_id}: the story-level judge returned no stories/claims")
             else:
+                if checks_claims and not (d / "judged" / "faithfulness_story_pre_c8.json").exists():
+                    problems.append(f"{run_id}: pre-C8 sample not judged")
                 info.append(
-                    f"{run_id}: judge {j.get('judge_model')}: {len(j['per_story'])} stories, "
+                    f"{run_id}: judge {j.get('judge_model')}: {len(j['per_story'])} sampled stories, "
                     f"{j['claims']} claims, "
                     f"supported {j['supported']}, partial {j['partial']}, unsupported {j['unsupported']}"
                 )

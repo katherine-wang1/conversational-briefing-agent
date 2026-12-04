@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Quick check of the evaluation harness on the current agent (docs/eval-plan.md § Freeze; ~$0.45, ~5 min).
+# Quick check of the evaluation harness on the current agent (docs/eval-plan.md § Freeze; ~$0.55, ~5 min).
 # One persona (sim_kate) x one collected day (2026-11-27) x arm `full`: newsroom + story notes, onboarding,
-# the brief with its story-level claim check (C8), a simulated spoken session, the memory update; then the
-# story-level judge (faithfulness_story) on the brief's stories and the T1/T2 tables for that one run;
+# the brief with its story-level claim check (C8) and the harness's record of the pre-C8 drafts
+# (cos.c8_pre), a simulated spoken session, the memory update; then the story-level judge
+# (faithfulness_story) on the brief's stories, final and pre-C8 (check_run fails if either is missing),
+# and the T1/T2 tables for that one run;
 # then T3 on 2 of Kate's questions (both arms, qa judge) and one T4 run of the 17 scenarios.
 # Fails loudly (non-zero exit, PROBLEM lines) if any step breaks or comes back empty.
 #
@@ -34,7 +36,7 @@ x $RUN -m eval.runner run --manifest eval/runner/manifests/check-full.yaml --run
   --agent eval.runner.real:factory --sim-client eval.runner.real:sim_client > "$OUT/run.log" 2>&1 \
   || { tail -40 "$OUT/run.log"; fail "the run failed (log: $OUT/run.log)"; }
 
-echo "== 2/5 judge: story-level faithfulness on the brief's stories"
+echo "== 2/5 judge: story-level faithfulness on the brief's stories, final and pre-C8"
 x $RUN -m eval.analysis.judge_runs --runs check-full --runs-dir "$OUT" || fail "the judge failed"
 
 echo "== 3/5 checks"
