@@ -26,6 +26,9 @@ from app.contracts.common import BudgetExceeded, TokenBudget
 from app.contracts.llm import ModelClient
 from app.contracts.memory import MemoryProposal, MemorySnapshot, ProposalOp
 
+# Explicit interest signals (more_like, keep_posted, less_like, stop_covering) are written only as the audit
+# rows of changes already applied through update_interests (payload.applied: skipped below). Unapplied ones
+# come from sessions recorded before note_preference lost those kinds; they are still mapped here.
 SIGNAL_OP = {
     "more_like": ("reinforce", "explicit"),
     "keep_posted": ("add", "explicit"),

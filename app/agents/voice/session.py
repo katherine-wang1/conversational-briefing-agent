@@ -994,7 +994,7 @@ class VoiceSession:
                 secs = _seconds(value)
                 if secs:
                     await self.store.update_session(time_available_s=secs)
-            await self._signal(kind, story_ref=story, explicit=True, turn_id=turn_id, value=value)
+            await self._signal(kind, explicit=True, turn_id=turn_id, value=value)
             return "noted"
         if call.name == "update_interests":
             return await self._update_interests(a.get("changes"), turn_id)
@@ -1033,6 +1033,13 @@ class VoiceSession:
             if not label and not c.get("interest_id"):
                 return "<tool_error>each change needs a label (or an interest_id)</tool_error>"
             kind = c.get("kind") if c.get("kind") in ("topic", "entity", "keep_posted") else "topic"
+            story = self._valid_story(c.get("story_id"))
+            if c.get("story_id") and story is None:
+                bad = str(c.get("story_id"))[:40]
+                return (
+                    f"<tool_error>unknown story_id {bad!r}: use one from the brief or stored list"
+                    "</tool_error>"
+                )
             changes.append(
                 InterestChange(
                     op=c["op"],
@@ -1040,6 +1047,7 @@ class VoiceSession:
                     interest_id=str(c["interest_id"])[:80] if c.get("interest_id") else None,
                     kind=kind,
                     subtopic=str(c["subtopic"])[:80] if c.get("subtopic") else None,
+                    story_ref=story,
                 )
             )
         try:

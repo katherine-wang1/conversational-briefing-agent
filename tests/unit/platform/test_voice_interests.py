@@ -174,3 +174,54 @@ def test_prompt_reads_interest_requests_by_intent():
         'never as a priority level the list doesn\'t state ("at high priority")',
     ):
         assert rule in text, rule
+
+
+# ---- one tool per state change (Option A, docs/design/agent-root-causes.md cluster 3) -------------------
+
+
+def test_note_preference_is_delivery_only():
+    from app.agents.voice.tools import PREFERENCE_KINDS
+
+    spec = next(t for t in VOICE_TOOLS if t.name == "note_preference")
+    assert spec.parameters["properties"]["kind"]["enum"] == PREFERENCE_KINDS
+    assert PREFERENCE_KINDS == ["delivery_feedback", "time_available"]
+    assert "story_id" not in spec.parameters["properties"]
+    item = next(t for t in VOICE_TOOLS if t.name == "update_interests").parameters["properties"]["changes"]
+    assert "story_id" in item["items"]["properties"]
+
+
+async def test_old_interest_kinds_on_note_preference_are_rejected():
+    model = ScriptedModel([[tool_call("note_preference", kind="more_like", value="chips")], "Okay."])
+    h = harness(model)
+    await open_floor(h)
+    await h.s.handle(Utterance(text="more like this"))
+    await h.settle()
+    tool_msg = next(m for m in model.requests[1].messages if m.role == "tool")
+    assert tool_msg.content.startswith("<tool_error>kind must be one of")
+    assert not h.store.signals
+
+
+async def test_a_story_reaction_is_an_interests_change_with_the_story_as_provenance():
+    model = ScriptedModel(
+        [[tool_call("update_interests", changes=[{"op": "more", "label": "batteries", "story_id": "st1"}])]]
+    )
+    h = harness(model)
+    await open_floor(h)
+    await h.s.handle(Utterance(text="more like this one"))
+    await h.settle()
+    sig = [s for s in h.store.signals if s["payload"].get("applied")]
+    got = [(s["type"], s["interest_hint"], s["story_ref"]) for s in sig]
+    assert got == [("more_like", "batteries", "st1")]
+    assert any(i.label == "batteries" for i in h.store.interests)
+
+
+async def test_a_story_reaction_with_a_foreign_story_id_changes_nothing():
+    model = ScriptedModel(
+        [[tool_call("update_interests", changes=[{"op": "more", "label": "x", "story_id": "nope"}])], "Okay."]
+    )
+    h = harness(model)
+    await open_floor(h)
+    await h.s.handle(Utterance(text="more like this"))
+    await h.settle()
+    assert h.store.interests == INTERESTS
+    assert not h.store.signals

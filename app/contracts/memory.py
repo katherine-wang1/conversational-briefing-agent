@@ -113,6 +113,8 @@ class InterestChange(BaseModel):
     entity: str | None = Field(default=None, max_length=200)
     before: float | None = None
     after: float | None = None
+    # Additive: the story the request reacted to ("more like this"), kept on the audit signal.
+    story_ref: str | None = Field(default=None, max_length=200)
 
 
 class MemorySnapshot(Strict):
