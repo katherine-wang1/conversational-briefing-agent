@@ -1,0 +1,86 @@
+# Human labels: L-story and L-answer (Kate)
+
+Batches that validate the two LLM judges (`docs/eval-plan.md` § Human labels):
+
+| File | Items | Unit Kate labels | Judge it validates |
+|---|---|---|---|
+| `items_story.jsonl` | 30 stories (140 sentences) | each sentence | `faithfulness_story` (T2) |
+| `items_answer.jsonl` | 15 voice answers | each answer | `qa` (T3) |
+
+Labelling page: claude.ai artifact "Grounding labels" (slug `e5bd1f34-a83f-49e0-b7dd-911426e0cccd`,
+https://claude.ai/artifact/VNQiyWuVdx2Rbrjte9QhdE, private to Kate).
+
+Rebuild: `python -m eval.labels.final.build_items` (reads the exports with `git show
+origin/claude/friendly-bardeen-go9x26:docs/feedback/...`; no model calls; fixed shuffle seed).
+
+## How the items were built
+
+**Stories.** The five distinct narrative briefs (`cos.write_brief_narrative` in `cos_trace.json`) of
+Dec 2–3: `2026-12-02-run1`, `2026-12-02-run2`, `2026-12-03-run1`, `2026-12-03-run4`, `2026-12-03-run5`
+(`2026-12-03-run2`/`-run3` export the same brief as `-run4`). Each has 6 stories, so all 30 stories, all
+positions 1–6, are used. Each item is exactly the judge's input, built with
+`eval.graders.judges.specs.story_faithfulness_inputs(brief, packs)`: the story's spoken `story`
+sentences in order (intro/transition/outro and follow-up answers excluded) and that story's pack
+passages, which include the story note's facts (`kind: note_fact`) and background paragraph
+(`kind: note_context`). Every story has passages. Five stories were *repaired* by the cos claim check
+(`_hidden.claim_check_status`, flags in `_hidden.claim_check_flagged`, which refer to the pre-repair
+draft) and so are the likely imperfect ones; two were *lengthened*. `_hidden` is never shown to Kate.
+
+**Answers.** 15 agent answers from `conversation.json`, hand-picked in `build_items.py` (`ANSWERS`):
+substantive questions only, spread over 2026-12-01-run2 (3), 12-02-run1 (2), 12-02-run2 (3),
+12-03-run1 (1), 12-03-run4 (6); duplicates across cumulative exports removed (01-run2 contains the
+2026-12-01 session; 03-run4 contains 03-run2/-run3). Item = question, the previous user/agent turn
+(`context`), the answer, and evidence.
+
+**Answer evidence (what the answer saw).** The export records each answer's `citations` but not its
+tool calls, `get_story` results or search results. So evidence = the passages the answer cited
+(resolved in that run's `source_packs.json`; a bare doc id cites all of that doc's passages; flagged
+`cited: true`) plus the full source pack of the story the answer is about (`story_ref`, assigned by hand),
+which already contains that story's note facts and background. Every chosen story had a pack.
+Answers built mainly on live search were avoided; where an answer still says "Let me check",
+`evidence_note` says its search results are missing. Stated per item in `evidence_note`.
+
+## Schema
+
+`items_story.jsonl`: `item_id` (`story:<run>:<story_ref>`), `judge_item_id` (`<brief_id>:<story_ref>`,
+the id the judge code uses), `run`, `brief_id`, `local_date`, `story_ref`, `story_position`, `headline`
+(not shown on the page), `sentences` `[{sid, text}]`, `passages` `[{passage_id, source, kind, text}]`,
+`_hidden`, `display_order`.
+
+`items_answer.jsonl`: `item_id` (`answer:<run>:t<turn>`), `run`, `brief_id`, `turn_index` (agent
+turn in `conversation.json`), `question_turn_index`, `story_ref`, `headline`, `context`, `question`,
+`answer`, `answer_citations`, `passages` `[{passage_id, source, kind, text, cited}]`, `evidence_note`,
+`display_order`.
+
+The page shows stories 1–30 then answers 31–45 in `display_order` (seeded shuffle), with passages
+numbered P1… in file order. No judge or claim-check output is shown.
+
+## Where the labels are stored
+
+Artifact database of the page above, collection `labels`, one document per item:
+
+- `labels/s01` … `labels/s30` (story with `display_order` 1…30):
+  `{item_id, kind: "story", sentences: {<sid>: "supported"|"partial"|"unsupported"|"no_claim"}, note, updated_at}`
+- `labels/a01` … `labels/a15` (answer with `display_order` 1…15):
+  `{item_id, kind: "answer", label: "correct_supported"|"incorrect"|"unsupported"|"abstained",
+  answered: "answered"|"deflected", sources_answer: "yes"|"no", note, updated_at}`
+
+Read with `db_list(slug, collection="labels")`. Join on `item_id`. Backup: the page's "Download labels
+(JSON)" gives `{exported_at, labels: [{key, ...same fields}]}`.
+
+## Mapping to judge output
+
+**Story (`faithfulness_story`).** The judge outputs claims, each with `sids` and a label in
+{supported, partial, unsupported}. Per sentence, judge label = the worst label (unsupported > partial >
+supported) over claims whose `sids` include it; a sentence in no claim = `no_claim` (the judge skips
+framing). Kate labels each sentence with the same four values and is told to give the worst when a
+sentence holds several facts, so agreement (accuracy, κ) is computed per sentence. Claims with no sids
+(`unattributed_claims`) are dropped and counted.
+
+**Answer (`qa`).** Kate's `label` uses the judge's label set exactly. Judge input: `question`,
+`answer`, `supporting_passages` = the item's `passages`, `answerability` = `answerable` if Kate's
+`sources_answer` is `yes`, else `unanswerable`. `answered`/`deflected` is extra (deflected = offered to
+search / look into it / bookmark without giving the answer) for the T3 code check "offered to search
+but didn't" and the error analysis; the judge doesn't output it.
+
+Caveat: labels come from agent versions earlier than the frozen tag; they validate judges, not the agent.
