@@ -655,6 +655,32 @@ async def test_a_longer_remark_ending_in_continue_with_the_brief_resumes_without
     assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.state == "PLAYING_BRIEF"
 
 
+async def test_history_keeps_the_citation_markers_the_listener_never_hears():
+    """Option A item 5: the model's own earlier answers keep their [p:...] markers, so it keeps citing."""
+    model = ScriptedModel(["Gridline led it [p:p2]. It was a surprise.", "Two more firms joined [p:p1]."])
+    h = await _interrupted(model, auto_resume=False)
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="who else?"))
+    await h.settle()
+    prior = [m.content for m in model.requests[1].messages if m.role == "assistant"]
+    assert prior == ["Gridline led it [p:p2]. It was a surprise."]
+    said = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
+    assert said[0] == "Gridline led it."  # what is shown and spoken has none
+
+
+def test_prompt_contradictions_from_the_root_cause_doc_are_gone():
+    from app.agents.voice.context import voice_prompt
+
+    text, version = voice_prompt()
+    assert int(version) >= 18
+    assert 'Say "my sources" or "the reports I have"' not in text  # vs "never talk about your material"
+    assert "shall I go\n  back to the brief" not in text and "shall I go back to the brief" not in text
+    assert "except the [p:...] citation\nmarkers" in text  # "spoken word for word" vs the markers
+    assert "or offer to look into it" not in text  # one offers policy
+    assert "Then say one short acknowledgement" not in text  # actions are confirmed after the result
+
+
 async def test_control_commands_are_routed_in_code_with_no_model_call():
     """Option A item 4: one server-side router for voice and typed input."""
     model = ScriptedModel([])

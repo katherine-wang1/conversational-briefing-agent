@@ -577,6 +577,9 @@ class VoiceSession:
         self.history.append(("user", text))
 
         spoken: list[str] = []
+        # The same sentences with their [p:...] markers: the history the model sees next turn keeps
+        # its citations (it copied uncited history before: 0 of 49 sentences cited, root-cause doc).
+        spoken_cited: list[str] = []
         citations: list[str] = []
         nav: list[tuple[str, str | None]] = []
         timings: dict[str, Any] = {}
@@ -665,6 +668,7 @@ class VoiceSession:
                 await self.set_state("SPEAKING_ANSWER")
             n_sent += 1
             spoken.append(clean)
+            spoken_cited.append(_with_cites(clean, cites))
             citations.extend(c for c in cites if c not in citations)
             sources = self.citations.resolve_many(cites)
             await self.send(
@@ -925,7 +929,7 @@ class VoiceSession:
                 )
             answer = " ".join(spoken)
             if answer:
-                self.history.append(("agent", answer))
+                self.history.append(("agent", " ".join(spoken_cited)))
                 self._answer_last = True
             # Fallback only (the state is the open offer): an answer whose last sentence asks the listener
             # something but opened no offer still holds the brief, so a question is never talked over.
@@ -1327,6 +1331,16 @@ def _change_text(c: InterestChange) -> str:
         "unpin": "unpinned",
     }[c.op]
     return f"{verb} {c.label}"
+
+
+def _with_cites(sentence: str, cites: list[str]) -> str:
+    """'Gridline led it.' + ['p2'] -> 'Gridline led it [p:p2].' (the form the prompt asks for)."""
+    if not cites:
+        return sentence
+    marks = " ".join(f"[p:{c}]" for c in cites)
+    body = sentence.rstrip()
+    end = len(body.rstrip(".!?\"'”’)"))
+    return f"{body[:end]} {marks}{body[end:]}"
 
 
 def _asks(sentence: str) -> bool:
