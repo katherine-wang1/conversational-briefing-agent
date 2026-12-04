@@ -98,6 +98,35 @@ grades everything; else both. Result 2026-12-04 ($2.05): story sentences κ 0.40
 both; answers κ 0.70 → T3 by sol. If `labels_kate.jsonl` exists (the page's db rows), each judge is also
 compared with Kate's labels (story agreement per sentence, four labels and collapsed; answers four labels).
 
+### Rubric v2 and the rerun (2026-12-04)
+
+`judge_disagreement_analysis.md` sorts the 34 v1 story disagreements by cause (14 a claim charged to a
+neighbouring sentence, 12 faithful paraphrase flagged as partial, 8 cases the v1 rubric didn't cover; none
+from truncation), fixes the rubric (`faithfulness_story` v2, the agent's C8 standard, invented examples
+only) and reruns it. Story sentences: agreement 0.76 → 0.89, κ (collapsed) 0.40 → 0.36 (few flags left,
+all "sol flags, gemini doesn't"); still both judges for T2, gemini-4-hydrogen (effort medium) as the
+headline, sol as the strict reading. Files:
+
+| File | What |
+|---|---|
+| `judge_calibration_v2.{md,json,jsonl}`, `_v2_claims.jsonl`, `judge_disagreements_v2.md` | prompt v2, both judges, all 30 stories (gemini at reasoning effort low) |
+| `judge_calibration_v2b.*`, `judge_disagreements_v2b.md`, `judge_calibration_v2b_story_ids.txt` | gemini at effort medium on 23 stories (the 15 with a v2 disagreement + a seeded half of the rest); sol's v2 verdicts reused |
+| `judge_reference_claude.jsonl` | every sentence any judge flagged (52), Claude's adjudicated label, cause, ambiguity, each run's label (not human gold) |
+
+    # v2 rerun as done (stories only; ~$1.2 for both judges; --dry-run first)
+    .venv/bin/python -m eval.analysis.select_judge --only story --ledger-dir eval/runs/select_judge_v2 \
+        --out eval/labels/final/judge_calibration_v2.md --disagreements eval/labels/final/judge_disagreements_v2.md
+    # one judge on a subset, the other's verdicts reused from a saved run (no spend for it)
+    .venv/bin/python -m eval.analysis.select_judge --only story \
+        --story-ids eval/labels/final/judge_calibration_v2b_story_ids.txt \
+        --reuse openai/gpt-6.2-sol=eval/labels/final/judge_calibration_v2.jsonl \
+        --reasoning-effort google/gemini-4-hydrogen=medium --ledger-dir eval/runs/select_judge_v2b \
+        --out eval/labels/final/judge_calibration_v2b.md --disagreements eval/labels/final/judge_disagreements_v2b.md
+
+`--reuse` with both judges regenerates a report from saved verdicts for free. Each run now also writes
+`<out>_claims.jsonl` (every judge's raw claims with their sids), so a disagreement can be traced to the
+claim behind it. Kate may adjudicate the 15 v2 disagreements in `judge_disagreements_v2.md` (~15 min).
+
 # L-importance: story importance (Kate, ~15 min)
 
 Kate does not hand-label grounding (the T2/T3 judges are validated by two independent judges, see

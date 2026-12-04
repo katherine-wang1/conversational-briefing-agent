@@ -143,7 +143,7 @@ def test_untrusted_wrapper_cannot_be_closed_from_passage_or_sentence():
 
 def test_prompt_role_version_and_untrusted_rule():
     spec = specs.ALL_JUDGES["faithfulness_story"]
-    assert spec.role == "judge.faithfulness_story" and spec.prompt.version == "1"
+    assert spec.role == "judge.faithfulness_story" and spec.prompt.version == "2"
     assert "untrusted_source" in spec.prompt.system
     assert specs.ALL_JUDGES["faithfulness"].role == "judge.faithfulness"  # sentence judge unchanged
 
@@ -210,7 +210,7 @@ async def test_run_judge_story_roundtrip_and_rate():
     client = FakeModelClient({"judge.faithfulness_story": _claims_for})
     items = specs.story_faithfulness_inputs(b, packs)
     results = [await run_judge(client, specs.FAITHFULNESS_STORY, x, item_id=iid) for iid, x in items]
-    assert results[0].judge == "faithfulness_story" and results[0].prompt_version == "1"
+    assert results[0].judge == "faithfulness_story" and results[0].prompt_version == "2"
     req = client.requests[0]
     assert req.role == "judge.faithfulness_story" and req.temperature == 0.0
     assert "judge-v1:faithfulness_story" in req.cache_namespace

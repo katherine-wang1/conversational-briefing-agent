@@ -53,10 +53,11 @@ JUDGED_PRE = "judged/faithfulness_story_pre_c8.json"
 C8_EFFECT = "judged/c8_effect.json"
 PER_ARM = 60
 SEED = 20261205
-# USD per judged story, measured in the two-judge calibration (2026-12-04, 30 stories each,
-# eval/labels/final/judge_calibration.md). gemini-4-hydrogen spends ~3.9k output tokens a story
-# (reasoning) and some calls hit the output cap and are retried, so it costs more than sol per story.
-COST_PER_STORY = {"openai/gpt-6.2-sol": 0.0196, "google/gemini-4-hydrogen": 0.0416}
+# USD per judged story with prompt faithfulness_story v2, measured 2026-12-04
+# (eval/labels/final/judge_calibration_v2.md, 30 stories, sol; judge_calibration_v2b.md, 23 stories,
+# gemini-4-hydrogen at reasoning effort medium, JUDGE_PARAMS). With v1 and gemini's default effort the
+# figures were sol 0.0196 and gemini 0.0416 (~4.9k output tokens a story, 5 of 30 calls hit the cap).
+COST_PER_STORY = {"openai/gpt-6.2-sol": 0.0173, "google/gemini-4-hydrogen": 0.0308}
 # The T2 judging plan: `full` (final + pre-C8, paired) and `b5_naive` (final): 3 samples per judge.
 T2_SAMPLES = 3
 
@@ -66,9 +67,25 @@ def estimate_judging(models: list[str], per_arm: int = PER_ARM, samples: int = T
     return sum(COST_PER_STORY.get(m, max(COST_PER_STORY.values())) * per_arm * samples for m in models)
 
 
-def judge_client(model: str | None = None, ledger_dir: Path | None = None, *, cache: bool = True) -> Any:
+# Extra request fields per judge model bound by name (OpenRouter `reasoning`). gemini-4-hydrogen at its
+# default effort wrote ~4.9k output tokens a story and 5 of 30 story calls (and 5 of 15 answer calls, 2
+# of them failed) hit the output cap in the first calibration (2026-12-04). At medium effort: no call
+# near the cap (max 4.4k of 6k) and it agrees 0.98 with low effort, but catches two rule-covered errors
+# low missed (eval/labels/final/judge_disagreement_analysis.md). Judge-only setting: changing it means
+# regrading.
+JUDGE_PARAMS: dict[str, dict[str, Any]] = {"google/gemini-4-hydrogen": {"reasoning": {"effort": "medium"}}}
+
+
+def judge_client(
+    model: str | None = None,
+    ledger_dir: Path | None = None,
+    *,
+    cache: bool = True,
+    params: dict[str, Any] | None = None,
+) -> Any:
     """The judge's ModelClient: the router (role from config/models.yaml), or bound to `model` on
-    OpenRouter. Calls go to `<ledger_dir>/judge_ledger.jsonl` and an on-disk call cache."""
+    OpenRouter (with `params`, default `JUDGE_PARAMS[model]`). Calls go to `<ledger_dir>/judge_ledger.jsonl`
+    and an on-disk call cache."""
     from app.config.loader import ModelRole
     from app.llm.cache import CallCache
     from app.llm.factory import get_client
@@ -81,7 +98,14 @@ def judge_client(model: str | None = None, ledger_dir: Path | None = None, *, ca
         raise SystemExit("OPENROUTER_API_KEY not set")
     router.cache = CallCache(str(RUNS_DIR / "judge_cache.sqlite")) if cache else None
     if model:
-        return BoundModelClient(router, ModelRole(provider="openrouter", model=model))
+        return BoundModelClient(
+            router,
+            ModelRole(
+                provider="openrouter",
+                model=model,
+                params=JUDGE_PARAMS.get(model, {}) if params is None else params,
+            ),
+        )
     return router
 
 

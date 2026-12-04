@@ -1,0 +1,88 @@
+{
+ "calibration": {
+  "judges": [
+   "openai/gpt-6.2-sol",
+   "google/gemini-4-hydrogen"
+  ],
+  "story_items": 30,
+  "story4": {
+   "n": 140,
+   "accuracy": 0.8928571428571429,
+   "kappa": 0.4476591267753801
+  },
+  "story2": {
+   "n": 140,
+   "accuracy": 0.8928571428571429,
+   "kappa": 0.3636363636363622
+  },
+  "answer4": {
+   "n": 0,
+   "accuracy": null,
+   "kappa": null
+  },
+  "answer2": {
+   "n": 0,
+   "accuracy": null,
+   "kappa": null
+  },
+  "confusion_story": {
+   "no_claim -> no_claim": 2,
+   "partial -> partial": 5,
+   "partial -> supported": 15,
+   "supported -> supported": 118
+  },
+  "confusion_answer": {}
+ },
+ "recommendation": {
+  "story": {
+   "kappa": 0.3636363636363622,
+   "ok": false,
+   "use": [
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-hydrogen"
+   ]
+  },
+  "answer": {
+   "kappa": null,
+   "ok": false,
+   "use": [
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-hydrogen"
+   ]
+  }
+ },
+ "rates": {
+  "openai/gpt-6.2-sol": {
+   "sentences": 140,
+   "sentence_share": {
+    "no_claim": 0.014285714285714285,
+    "supported": 0.8428571428571429,
+    "partial": 0.14285714285714285,
+    "unsupported": 0.0
+   },
+   "stories": 30,
+   "story_any_not_supported": 0.6333333333333333,
+   "story_any_unsupported": 0.0,
+   "answers": 0,
+   "answer_share": {}
+  },
+  "google/gemini-4-hydrogen": {
+   "sentences": 140,
+   "sentence_share": {
+    "no_claim": 0.014285714285714285,
+    "supported": 0.95,
+    "partial": 0.03571428571428571,
+    "unsupported": 0.0
+   },
+   "stories": 30,
+   "story_any_not_supported": 0.16666666666666666,
+   "story_any_unsupported": 0.0,
+   "answers": 0,
+   "answer_share": {}
+  }
+ },
+ "cost_usd": {
+  "openai/gpt-6.2-sol": 0.5192302,
+  "google/gemini-4-hydrogen": 0.6979665
+ }
+}

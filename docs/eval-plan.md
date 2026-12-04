@@ -69,12 +69,33 @@ the README. Simulated users, ablations, cost and human labels are not required.
   reported; otherwise both grade and both are reported.
 - **Calibration result (2026-12-04, `eval/labels/final/judge_calibration.md`):** story sentences
   (n = 140) agree 0.76, κ 0.42 (4 labels) / 0.40 (supported vs not): sol flags far more sentences
-  partial (28% vs 13%; stories with any not-supported sentence 67% vs 43%). Below 0.6, so **T2 is graded
-  by both judges and both are reported** (`t2_grounding.md`, `t2_grounding_judge2.md`). Answers (n = 13;
-  gemini failed 2) agree 0.85, κ 0.76 / 0.70 → **T3 uses one judge, sol** (cheaper per item: gemini
-  reasons at length and cost 2.1× sol per story despite its lower list price). The 34 disagreeing
-  sentences and both rationales are in `eval/labels/final/judge_disagreements.md`; Kate may adjudicate
-  a handful (optional).
+  partial (28% vs 13%). Answers (n = 13; gemini failed 2) agree 0.85, κ 0.76 / 0.70 → **T3 uses one
+  judge, sol.**
+- **Cause and rubric fix (`eval/labels/final/judge_disagreement_analysis.md`):** the 34 story
+  disagreements were the v1 rubric, not the models: 14 a claim charged to a neighbouring sentence (the
+  rubric told judges to list the sentence that names "it"), 12 faithful paraphrase flagged under "must
+  match exactly" (stricter than C8's own standard), 8 classes the rubric didn't cover (interpretation,
+  news found only in background, attribution to the outlet's voice, listener framing, severity). None
+  came from truncation (gemini hit its output cap on 5 of 30 stories at default reasoning effort, all
+  repaired by the retry; now run at effort medium, `JUDGE_PARAMS` in `eval/analysis/judge_runs.py`).
+  Prompt `faithfulness_story` **v2** states the C8 standard: sids name only the sentence that states the
+  fact; meaning-preserving paraphrase is supported; what changes the meaning is listed; interpretation,
+  background-only news (partial) and listener framing (no claim) have rules; generic examples only.
+- **Rerun with v2** (`judge_calibration_v2.md`, `_v2b.md`; $1.93): agreement 0.76 → 0.89 and flag rates
+  halved (sol 34% → 14% of sentences, gemini 15% → 4%), but κ (collapsed) 0.40 → 0.36 on all 30 stories
+  (0.43 on a 23-story subset with gemini at effort medium): with ~6% of sentences flagged, κ rests on ~15
+  sentences, all "sol flags, gemini doesn't". Of those 15, 11 are sol reading wording strictly, 4 are
+  gemini misses (2 recovered at medium effort), ~6 are genuinely ambiguous. Still below 0.6, so **T2 is
+  graded by both judges** (`t2_grounding.md`, `t2_grounding_judge2.md`). **Headline: gemini-4-hydrogen
+  (v2, effort medium)**: no false flags against Claude's adjudicated reference (κ 0.70 low / 0.85 medium
+  vs sol 0.58; `judge_reference_claude.jsonl`, not human gold) and it applies C8's paraphrase standard;
+  **sol is reported alongside as the strict reading** (it misses nothing but half its flags are wording
+  nits). The true story rate lies between the two (reference 30% of stories with any unsupported
+  sentence; gemini 17–26%, sol 63–78%). `config/models.yaml` (frozen) keeps sol in the role and the
+  suite passes gemini as second judge; both are graded, only the report's headline changes.
+- **Kate (optional, ~15 min):** adjudicate the 15 v2 disagreements in
+  `eval/labels/final/judge_disagreements_v2.md` (~1 min each; the 6 ambiguous ones alone ~6 min). Her
+  calls confirm or overturn the headline choice.
 
 ### T3 Spoken answers
 - **Questions:** Kate's real questions from the session exports in `docs/feedback/` (the run folders of
@@ -125,7 +146,7 @@ model bake-off, the Aug–Oct Wayback replay, energy and physical-AI beats.
 | Batch | Items | Used for | Time |
 |---|---|---|---|
 | L-importance | 50 stories from the T1 days (Nov 24–29), stratified by outlet count, shown blind: "one of the day's important AI stories?" yes / no / unsure | validating the T1 importance labels and choosing k | ~15 min |
-| Judge disagreements (optional) | a handful of the 34 sentences the two T2 judges disagree on | a human read on which judge is stricter than warranted | ~5 min |
+| Judge disagreements (optional) | the 15 sentences the two T2 judges still disagree on with prompt v2 (`judge_disagreements_v2.md`) | confirms which judge is the T2 headline | ~15 min |
 | Examples | 2–3 worked examples from the sorted failures | error analysis | ~5 min |
 
 Kate does not hand-label grounding: the T2/T3 judges are validated by agreement between two independent
@@ -152,18 +173,18 @@ Importance page: claude.ai artifact "Importance labels"
 ## Cost (OpenRouter)
 
 From the 2026-12-04 quick check and judge calibration (per user-day: full $0.12, b1 $0.10, b5 $0.18;
-per judged story: sol $0.020, gemini $0.042).
+per judged story with prompt v2: sol $0.017, gemini $0.031 at effort medium).
 
 | Item | Estimate |
 |---|---|
 | Newsroom + notes, AI beat, 6 days (shared by arms) | ~$0.7 |
 | T1/T2 briefs: `full`, `b1`, `b5` (30 user-days each) | ~$12 |
-| T2 judges: 3 samples × 60 stories × 2 judges (sol $3.5, gemini $7.5) | ~$11 |
+| T2 judges: 3 samples × 60 stories × 2 judges (sol $3.1, gemini $5.5) | ~$8.7 |
 | T3 replay + `qa` judge, T4 scripts | ~$1.2 |
-| **Final suite (`scripts/eval_suite.sh`)** | **~$25** |
-| Spent so far: quick checks, judge calibration (2026-12-04: $2.05) | ~$3 |
+| **Final suite (`scripts/eval_suite.sh`)** | **~$23** |
+| Spent so far: quick checks, judge calibration (2026-12-04: $2.05), rubric v2 rerun ($1.93) | ~$5 |
 
-With one T2 judge the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cuts the T2 judges to ~$7.3.
+With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cuts the T2 judges to ~$5.8.
 
 ## Freeze
 
@@ -190,9 +211,10 @@ With one T2 judge the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cuts the T2 judges t
 | F-6 | T3 question replay (`voice_full` vs `voice_baseline`) from the exports, plus code checks | Claude | open |
 | F-7 | T4 scripted conversation suite | Claude | open |
 | F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | done (`docs/smoke/2026-12-04/eval_check/results.md`) |
-| K-1 | Label L-importance (~15 min); optionally adjudicate a few judge disagreements | Kate | open |
+| K-1 | Label L-importance (~15 min); optionally adjudicate the 15 v2 judge disagreements (~15 min) | Kate | open |
 | K-2 | Last agent change, merge, tag `eval-final` (Sat Dec 5 evening) | Kate | open |
 | F-9 | Two-judge calibration (sol + gemini-4-hydrogen) | Claude | done: T2 both judges (κ 0.40), T3 sol (κ 0.70) |
+| F-9c | T2 judge disagreements: causes, rubric v2, rerun | Claude | done: agreement 0.89, κ 0.36; both judges, gemini headline (`judge_disagreement_analysis.md`) |
 | F-9b | Importance agreement and k from Kate's labels | Claude | after K-1 |
 | F-10 | Full suite on `eval-final`, grading, tables and figures | Claude | after K-2 |
 | F-11 | Error analysis first pass | Claude | after F-10 |

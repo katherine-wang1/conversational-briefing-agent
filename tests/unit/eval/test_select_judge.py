@@ -284,3 +284,33 @@ def test_refuses_agent_family_and_tinker_judges():
         with pytest.raises(SystemExit):
             assert_not_agent_family(m)
     assert_not_agent_family("google/gemini-4-hydrogen")
+
+
+async def test_reuse_saved_verdicts_and_story_only_report(tmp_path):
+    """--reuse: a judge's verdicts reload from an earlier .jsonl (+ _claims.jsonl, prorated cost)."""
+    import json
+
+    stories, answers, _ = _load()
+    a = await sj.run_judge_model(_judge(True), "openai/a", stories, answers)
+    assert set(a.claims) == set(stories)
+    path = tmp_path / "cal.jsonl"
+    rows = [
+        {"model": a.model, "item_id": i, "sid": sid, "label": v[0], "rationale": v[1]}
+        for i, s in a.sentences.items()
+        for sid, v in s.items()
+    ] + [{"model": a.model, "item_id": i, "label": v[0], "rationale": v[1]} for i, v in a.answers.items()]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (tmp_path / "cal_claims.jsonl").write_text(
+        "".join(json.dumps({"model": a.model, "item_id": i, "claims": c}) + "\n" for i, c in a.claims.items())
+    )
+    n = len(a.sentences) + len(a.answers)
+    meta = {"rates": {a.model: {"stories": len(a.sentences), "answers": len(a.answers)}}}
+    (tmp_path / "cal.json").write_text(json.dumps({**meta, "cost_usd": {a.model: 0.1 * n}}))
+    rows_s = {r["item_id"]: r for r in STORY_ITEMS}
+    back = sj.load_run(path, a.model, rows_s, {})
+    assert back.sentences == a.sentences and back.answers == {} and set(back.claims) == set(a.sentences)
+    assert abs(back.cost_usd - 0.1 * len(a.sentences)) < 1e-9
+    b = await sj.run_judge_model(_judge(False), "google/b", stories, {})
+    cal = sj.inter_judge(back, b)
+    rep = sj.report_calibration([back, b], cal, sj.recommend_calibration(cal, [back, b]), "x.md")
+    assert "T3 answer judge (`judge.qa`): not judged in this run" in rep and "`x.md`" in rep

@@ -23,14 +23,15 @@
 #
 # Judges: the `judge.faithfulness_story` (T2) and `judge.qa` (T3) roles in config/models.yaml
 # (openai/gpt-6.2-sol); T2's second judge is EVAL_T2_SECOND_JUDGE (default google/gemini-4-hydrogen:
-# the 2026-12-04 calibration, eval/labels/final/judge_calibration.md, gave inter-judge kappa 0.40 on
-# story sentences, below 0.6, so T2 is graded by both; T3 answers agreed at kappa 0.70, so one judge).
+# the 2026-12-04 calibration gave inter-judge kappa 0.40 on story sentences, 0.36 after the rubric fix
+# (faithfulness_story v2; agreement 0.76 -> 0.89, few flags left), below 0.6, so T2 is graded by both;
+# see eval/labels/final/judge_disagreement_analysis.md. T3 answers agreed at kappa 0.70, so one judge).
 # Re-running resumes: an arm whose run finished (eval/runs/<run>/summary.json) is not run again; delete
 # eval/runs/<run>/ to redo it. T3 resumes per answer and is regraded only if the judge model changed; a
 # T4 run with results.json is not run again. T2 judging is cached. Needs OPENROUTER_API_KEY and
 # SEARCH_API_KEY; no Anthropic key is used (all calls go through OpenRouter).
-# Expect ~$25 and 1-2 h: T1/T2 arms ~$12.7 (full $3.6 + newsroom $0.65, b1 $3.0, b5 $5.4), T2 judges
-# ~$11 (3 samples x 60 stories: sol $3.5 + gemini $7.5; ~$3.5 with one judge), T3 ~$1, T4 ~$0.15.
+# Expect ~$23 and 1-2 h: T1/T2 arms ~$12.7 (full $3.6 + newsroom $0.65, b1 $3.0, b5 $5.4), T2 judges
+# ~$8.7 (3 samples x 60 stories: sol $3.1 + gemini $5.5; ~$3.1 with one judge), T3 ~$1, T4 ~$0.15.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
