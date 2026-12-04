@@ -937,12 +937,27 @@ class VoiceSession:
                         head = plan_task.result() or PlannerDecision(intent="unparsed", answer=AnswerPlan())
                     timings["plan_head_ms"] = int((time.time() - p0) * 1000)
                     await self.debug_event("info", f"plan: {head.describe()}"[:300], turn_id=turn_id)
-                    if spec is not None and head.acts:
+                    if head.offer:
+                        offer, err = offer_from_args(head.offer, self._valid_story)
+                        if offer is None:
+                            await self.debug_event("error", f"planner offer rejected: {err}"[:300])
+                        else:
+                            offered = offer.model_copy(update={"turn_id": turn_id})
+                    # The speculative speaker's words are kept when nothing runs before the answer: an
+                    # answer-only turn, or an answer followed by an offer (asked by code after it; the
+                    # speaker's own offer or closing question is not said). Not for a choice: the plan
+                    # may want only the question asked.
+                    keep = (
+                        head.control is None
+                        and not head.actions
+                        and (offered is None or offered.action != "choose")
+                    )
+                    if spec is not None and not keep:
                         spec[0].cancel()
                         spec = None
                     timings["speculative"] = spec is not None
                     if spec is not None:
-                        # answer-only: the speaker is already talking; the rest of the plan is only logged
+                        # the speaker is already talking; the rest of the plan is only logged
                         await say_from_speaker(spec[1])
                         return
                     if head.control is not None:
@@ -958,12 +973,6 @@ class VoiceSession:
                         outcomes = await run_calls(calls, [])
                         for line in merge_confirmations(outcomes):
                             await speak(line)
-                    if head.offer:
-                        offer, err = offer_from_args(head.offer, self._valid_story)
-                        if offer is None:
-                            await self.debug_event("error", f"planner offer rejected: {err}"[:300])
-                        else:
-                            offered = offer.model_copy(update={"turn_id": turn_id})
                     full = await plan_task
                     timings["plan_ms"] = int((time.time() - p0) * 1000)
                     decision = head.model_copy(

@@ -15,7 +15,9 @@ holds that state as data, and the decisions a turn makes as typed values:
 - `TurnPlan`: what a turn does before (or instead of) the model: actions to run, words to say.
 
 The types do not depend on who produces them: in Option A the voice model produces them through tool
-calls and the router through the listener's words; a later planner (Option B) can produce the same.
+calls and the router through the listener's words. In Option B (`voice.architecture: planner_speaker`,
+`planner.py`) a planner model produces a `PlannerDecision` (control, actions, offer, answer plan) as
+JSON, and code runs it.
 """
 
 from __future__ import annotations

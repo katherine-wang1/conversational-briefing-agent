@@ -180,7 +180,6 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
         {
             "voice.plan": [plan(intent="offer", offer=offer, answer=ANSWER)],
             "voice.speak": [
-                "speculative, discarded.",
                 "Gridline led the round [p:p2]. I could look up the reactions if you want.",
                 "Analysts liked it, Acme Daily says.",
             ],
@@ -195,10 +194,7 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
         "query": "Acme round reactions"
     }
     assert h.resumes() == [] and h.s.state == "OPEN_FLOOR"  # held on the offer
-    assert (
-        'AFTER YOU, THE SESSION SAYS: "Want me to look that up?"'
-        in h.reqs("voice.speak")[1].messages[-1].content
-    )
+    assert len(h.reqs("voice.speak")) == 1  # nothing ran before the answer: the speculative words were kept
     n_plan = len(h.reqs("voice.plan"))
     h.out.clear()
     await h.say("Yes please.")
@@ -207,6 +203,28 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
     assert h.said() == ["Let me check.", "Analysts liked it, Acme Daily says."]
     assert "so it has been done" in h.reqs("voice.speak")[-1].messages[-1].content
     assert h.resumes() == ["s2"]
+
+
+async def test_offer_without_speculation_tells_the_speaker_what_the_session_asks():
+    offer = {"action": "quick_search", "ask": "Want me to look that up?", "query": "Acme round reactions"}
+    h = Harness(
+        {"voice.plan": [plan(offer=offer, answer=ANSWER)], "voice.speak": ["Gridline led the round [p:p2]."]},
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("what are people saying? ask me before you search")
+    assert h.said() == ["Gridline led the round.", "Want me to look that up?"]
+    tail = h.reqs("voice.speak")[0].messages[-1].content
+    assert 'AFTER YOU, THE SESSION SAYS: "Want me to look that up?"' in tail
+
+
+async def test_a_choice_cancels_the_speculative_speaker():
+    choose = {"action": "choose", "ask": "The battery story or the eval one?"}
+    h = Harness({"voice.plan": [plan(offer=choose)], "voice.speak": ["The battery story says [p:p1]."]})
+    await h.start()
+    await h.say("tell me about that one")
+    assert h.said() == ["The battery story or the eval one?"]
+    assert h.s.dialogue.open_offer.action == "choose"
 
 
 async def test_speaker_question_and_tool_text_are_not_said():
