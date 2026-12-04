@@ -15,6 +15,7 @@ hindsight leakage:
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -73,8 +74,11 @@ class SearchCache:
         self.mem: dict[str, list[dict]] = {}
         if path.exists():
             for line in path.read_text().splitlines():
-                if line:
-                    r = json.loads(line)
+                try:
+                    r = json.loads(line) if line else None
+                except json.JSONDecodeError:  # a line torn by a concurrent writer: skip it
+                    continue
+                if r:
                     self.mem[r["key"]] = r["hits"]
 
     @staticmethod
@@ -92,8 +96,13 @@ class SearchCache:
         rows = [h.model_dump(mode="json") for h in hits]
         self.mem[key] = rows
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a") as f:
-            f.write(json.dumps({"key": key, "hits": rows}) + "\n")
+        # One write() on an O_APPEND descriptor, so arms running in parallel processes don't interleave.
+        data = (json.dumps({"key": key, "hits": rows}) + "\n").encode()
+        fd = os.open(self.path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+        try:
+            os.write(fd, data)
+        finally:
+            os.close(fd)
 
 
 class DateCappedSearch(_Wrapped):

@@ -1,0 +1,4 @@
+id: full_no_claim_check
+extends: full
+description: Full agent without the story-level claim check and repair (C8); measures C8's effect on grounding (docs/eval-plan.md T2).
+flags: {claim_check: false}

@@ -475,7 +475,8 @@ def _candidates(trace: Any) -> list[Candidate]:
 def _client(ledger_name: str) -> Any:
     from app.llm.factory import get_client
 
-    ledger = RUNS_DIR / ledger_name
+    # EVAL_LEDGER_DIR: a separate ledger for one invocation (scripts/eval_check.sh); default eval/runs/.
+    ledger = Path(os.environ.get("EVAL_LEDGER_DIR") or RUNS_DIR) / ledger_name
     ledger.parent.mkdir(parents=True, exist_ok=True)
     c = get_client(ledger_path=str(ledger))
     if c is None:
@@ -484,7 +485,10 @@ def _client(ledger_name: str) -> Any:
 
 
 def factory() -> RealAgent:
-    return RealAgent(_client("agent_ledger.jsonl"))
+    # EVAL_RUNS_DIR: set it to the runner's --runs-dir when that isn't eval/runs/, so story notes and the
+    # search cache live next to that run's digests.
+    runs_dir = Path(os.environ.get("EVAL_RUNS_DIR") or RUNS_DIR)
+    return RealAgent(_client("agent_ledger.jsonl"), runs_dir=runs_dir)
 
 
 def sim_client() -> Any:

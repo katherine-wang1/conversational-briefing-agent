@@ -1,0 +1,18 @@
+# Final evaluation, arm `full` (docs/eval-plan.md T1/T2). Run from the `eval-final` tag with
+# scripts/eval_suite.sh, which runs this manifest first: it builds the shared newsroom digests and story
+# notes (`final-full-digests`) that the other three arms reuse.
+# Days: AI beat, collected Nov 24-29 (hindsight coverage labels exist for them).
+# Personas: sim_kate + the 4 test profiles with the best AI-beat coverage of their hidden interests on
+# these days and distinct main interests (sim_t10 safety, sim_t01 research, sim_t03 products, sim_t05
+# policy); see docs/smoke/2026-12-04/eval_check/results.md.
+run_id: final-full
+experiment: full
+seed: 1
+window: {start: 2026-11-24, days: 6, slice: test}
+users: [sim_kate, sim_t01, sim_t03, sim_t05, sim_t10]
+panel_split: all
+beats: [ai]
+concurrency: 5
+newsroom_hour_utc: 14
+brief_time_utc: "15:00"
+reuse: {}
