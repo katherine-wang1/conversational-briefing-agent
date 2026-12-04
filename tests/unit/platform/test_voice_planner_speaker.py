@@ -201,7 +201,7 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
     assert search.queries == ["Acme round reactions"]
     assert len(h.reqs("voice.plan")) == n_plan  # resolved in code: no planner call
     assert h.said() == ["Let me check.", "Analysts liked it, Acme Daily says."]
-    assert "so it has been done" in h.reqs("voice.speak")[-1].messages[-1].content
+    assert "so it was run" in h.reqs("voice.speak")[-1].messages[-1].content
     assert h.resumes() == ["s2"]
 
 
