@@ -71,6 +71,9 @@ class JudgeSpec(Generic[I, O]):  # noqa: UP046
     input_model: type[I]
     output_model: type[O]
     render: Callable[[I], dict[str, str]]  # input -> template variables
+    # Output cap. Story-level judges list every claim of a paragraph, and reasoning models spend part of
+    # the cap thinking: 1024 truncated every story in the 2026-12-04 quick check.
+    max_output_tokens: int = 1024
 
     def __post_init__(self) -> None:
         bad = FORBIDDEN_INPUT_FIELDS & set(self.input_model.model_fields)
@@ -117,6 +120,7 @@ async def run_judge(  # noqa: UP047
         trace=TraceCtx(run_id="judge", role=spec.role, step=spec.name),
         cache_namespace=f"{cache_namespace}:{spec.name}:{spec.prompt.sha}",
         temperature=0.0,
+        max_output_tokens=spec.max_output_tokens,
     )
     return JudgeResult[spec.output_model](  # type: ignore[name-defined]
         judge=spec.name,
