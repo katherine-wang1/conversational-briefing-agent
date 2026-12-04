@@ -210,6 +210,161 @@ class DialogueState(BaseModel):
 
 
 # ---- routing the listener's words --------------------------------------------------------------------
+#
+# One router, on the server, for every control command said or typed; the web client sends the words and
+# plays what the server decides. Commands are short: a command phrase plus filler words only, so a
+# question that merely contains one ("go on about Nvidia", "why did they skip it?") goes to the model.
+
+NavAction = Literal["resume_brief", "skip_story", "next_story", "previous_story", "repeat", "end_session"]
+NAV_ACTIONS: list[str] = list(NavAction.__args__)
+ControlAction = Literal[
+    "resume_brief", "skip_story", "next_story", "previous_story", "repeat", "end_session", "stop"
+]
+
+_FILLER = frozenset(
+    (
+        "ok okay so um uh oh please yeah yes now let's lets just then and well can you could we the alright"
+        " right hey i i'd want to like would for a me"
+    ).split()
+)
+_COMMANDS: dict[str, tuple[str, ...]] = {
+    "stop": ("stop", "pause", "stop talking", "stop it", "pause it", "pause the brief", "hold on", "hang on"),
+    "resume_brief": (
+        "go on",
+        "continue",
+        "keep going",
+        "carry on",
+        "resume",
+        "back to the brief",
+        "back to it",
+        "go back to the brief",
+        "continue the brief",
+        "resume the brief",
+        "play the brief",
+        # "say that again" while the brief was speaking: replay the sentence it stopped in (resume starts
+        # at that sentence's beginning). After an answer it goes to the model, which repeats its answer.
+        "say that again",
+        "repeat that",
+        "come again",
+    ),
+    "skip_story": (
+        "skip",
+        "skip it",
+        "skip this",
+        "skip that",
+        "skip this one",
+        "skip this story",
+        "skip the story",
+        "skip ahead",
+        "next",
+        "next story",
+        "next one",
+        "move on",
+        "the next story",
+        "go to the next story",
+    ),
+    "previous_story": (
+        "previous story",
+        "the previous story",
+        "previous one",
+        "the previous one",
+        "go back a story",
+        "back a story",
+        "the last story",
+        "go back to the last story",
+        "go back to the previous story",
+    ),
+    "repeat": (
+        "start this story again",
+        "start the story again",
+        "start it again",
+        "start again",
+        "start over",
+        "from the top",
+        "start from the top",
+        "from the beginning",
+        "repeat this story",
+        "repeat the story",
+        "replay this story",
+        "replay the story",
+        "play this story again",
+        "play the story again",
+        "play it again",
+        "back to the start of this story",
+        "go back to the start of this story",
+        "back to the start of the story",
+    ),
+    "end_session": (
+        "end the session",
+        "end session",
+        "end the brief",
+        "goodbye",
+        "bye",
+        "bye bye",
+        "that's all",
+        "that's all for today",
+        "that's it for today",
+        "i'm done",
+        "i'm done for today",
+        "we're done",
+    ),
+}
+_AFTER_ANSWER_TO_MODEL = frozenset({"say that again", "repeat that", "come again"})
+_MAX_COMMAND_WORDS = 9
+
+
+def _norm(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z' ]+", " ", text.lower().replace("’", "'")).split())
+
+
+# A longer utterance that ends by asking for the brief back ("oops, that's what I meant, you can continue
+# with the brief now", live 2026-12-02). Only at the end, so "continue the brief, but first what's X?" is
+# still a question for the model.
+_RESUME_TAIL = re.compile(
+    r"\b(?:continue|go on|carry on|keep going) with the brief|\b(?:continue|resume|play) the brief"
+    r"|\bgo back to the brief|\bback to the brief"
+)
+_RESUME_END = frozenset("now please then thanks thank you okay ok".split())
+_QUESTION_START = frozenset("what who why how when where which whats is are does do did can could".split())
+
+
+def command_action(text: str, *, after_answer: bool = False) -> ControlAction | None:
+    """The control command this utterance is, or None. `after_answer`: the last thing the listener heard
+    was an answer, not the brief ("say that again" then means the answer, which only the model has)."""
+    t = _norm(text)
+    if not t:
+        return None
+    words = t.split()
+    padded = f" {t} "
+    found: set[str] = set()
+    if len(words) <= _MAX_COMMAND_WORDS:
+        for action, phrases in _COMMANDS.items():
+            hit = [p for p in phrases if f" {p} " in padded]
+            if after_answer and action == "resume_brief":
+                hit = [p for p in hit if p not in _AFTER_ANSWER_TO_MODEL]
+            if not hit:
+                continue
+            allowed = _FILLER | {w for p in hit for w in p.split()}
+            if all(w in allowed for w in words):
+                found.add(action)
+    if len(found) == 1:
+        return found.pop()  # type: ignore[return-value]
+    if found:
+        return None  # two commands in one breath ("stop, no, go on"): let the model sort it out
+    # A longer remark that ends by asking for the brief back.
+    if "?" in text or len(words) > 16 or words[0] in _QUESTION_START:
+        return None
+    while words and words[-1] in _RESUME_END:
+        words.pop()
+    tail = " ".join(words[-6:])
+    if any(m.end() == len(tail) for m in _RESUME_TAIL.finditer(tail)):
+        return "resume_brief"
+    return None
+
+
+def is_resume_command(text: str) -> bool:
+    return command_action(text) == "resume_brief"
+
 
 ReplyKind = Literal["accept", "decline"]
 
@@ -245,6 +400,15 @@ class ReplyDecision(BaseModel):
     offer: Offer | None = None  # None: a reply to the fallback question
 
 
+class ControlDecision(BaseModel):
+    """A control command, handled in code with no model call."""
+
+    type: Literal["control"] = "control"
+    action: ControlAction
+    story_id: str | None = None
+    source: Literal["router", "model", "client"] = "router"
+
+
 class AnswerDecision(BaseModel):
     """Anything else: the answer model takes the turn (told about any open offer)."""
 
@@ -253,11 +417,18 @@ class AnswerDecision(BaseModel):
     open_question: str | None = None
 
 
-RouteDecision = Annotated[ReplyDecision | AnswerDecision, Field(discriminator="type")]
+RouteDecision = Annotated[ControlDecision | ReplyDecision | AnswerDecision, Field(discriminator="type")]
 
 
-def route(text: str, state: DialogueState) -> ReplyDecision | AnswerDecision:
-    """Decide in code what the listener's utterance is, before any model call."""
+def route(
+    text: str, state: DialogueState, *, after_answer: bool = False
+) -> ControlDecision | ReplyDecision | AnswerDecision:
+    """Decide in code what the listener's utterance is, before any model call: a control command, a bare
+    reply to what is open, or something for the answer model. Control commands come first ("go on"
+    while an offer is open closes the offer and resumes)."""
+    action = command_action(text, after_answer=after_answer)
+    if action is not None:
+        return ControlDecision(action=action)
     kind = reply_kind(text)
     if kind and (state.open_offer is not None or state.open_question):
         return ReplyDecision(kind=kind, offer=state.open_offer)

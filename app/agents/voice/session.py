@@ -41,7 +41,6 @@ from app.agents.newsroom.note_store import NoteStore
 from app.agents.voice.citations import CitationIndex
 from app.agents.voice.context import (
     is_meta_sentence,
-    is_resume_command,
     note_cite_id,
     position_line,
     prefix_messages,
@@ -56,6 +55,8 @@ from app.agents.voice.dialogue import (
     ACTION_TOOLS,
     ActionOutcome,
     AnswerDecision,
+    ControlAction,
+    ControlDecision,
     DialogueState,
     Offer,
     ReplyDecision,
@@ -210,6 +211,8 @@ class VoiceSession:
         self.brief_completed = False
         # What the conversation is waiting for (open offer, fallback question, stopped): holds the brief.
         self.dialogue = DialogueState()
+        # The last thing the listener heard was an answer, not the brief ("say that again" means it).
+        self._answer_last = False
         self.furthest_idx = -1
         self.history: list[tuple[str, str]] = []
         self.turn_seq = 0
@@ -437,22 +440,29 @@ class VoiceSession:
             await self._play_from(start or (self._sids[0] if self._sids else None))
         elif msg.action == "resume":
             await self._cancel_tasks()
-            await self._resume()
+            await self._resume(immediate=True)
         elif msg.action in ("skip", "next"):
             await self._cancel_tasks()
+            self.dialogue.clear()
             await self._skip_story()
+        elif msg.action == "stop":
+            # The client stopped playback itself (stop control, "stop", headphones pause, a sheet opened):
+            # end any turn in flight and hold until the listener resumes.
+            await self._stop()
 
     # ---- brief playback -------------------------------------------------------------------------------
 
-    async def _play_from(self, sid: str | None, *, announce: bool = False) -> None:
+    async def _play_from(self, sid: str | None, *, announce: bool = False, immediate: bool = False) -> None:
         if sid is None or sid not in self._sids:
             self.brief_completed = True
             await self.set_state("OPEN_FLOOR")
             return
         self.interrupted_at = None
+        self._answer_last = False
+        self.dialogue.clear()
         self._note_position(sid, 0)
         if announce:
-            await self.send(ResumeBrief(segment_id=sid))
+            await self.send(ResumeBrief(segment_id=sid, immediate=immediate))
         await self.set_state("PLAYING_BRIEF")
         if self.text_mode and self.brief:
             for s in self.brief.sentences[self._sids.index(sid) :]:
@@ -461,13 +471,13 @@ class VoiceSession:
                     TranscriptMsg(role="agent", text=text, turn_id=s.sid, citations=s.cites or cites)
                 )
 
-    async def _resume(self) -> None:
+    async def _resume(self, *, immediate: bool = False) -> None:
         self.dialogue.clear()
         sid = (self.interrupted_at or self.position or {}).get("segment_id")
         if sid is None or self.brief_completed:
             await self.set_state("OPEN_FLOOR")
             return
-        await self._play_from(sid, announce=True)
+        await self._play_from(sid, announce=True, immediate=immediate)
 
     async def _skip_story(self) -> None:
         sid = self._current_sid()
@@ -481,7 +491,7 @@ class VoiceSession:
                 if s.story_ref and s.story_ref != story:
                     nxt = s.sid
                     break
-        await self._play_from(nxt, announce=True)
+        await self._play_from(nxt, announce=True, immediate=True)
 
     # ---- turns ------------------------------------------------------------------------------------------
 
@@ -503,14 +513,13 @@ class VoiceSession:
         if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
             self.interrupted_at = dict(self.position)  # implicit interrupt (barge-in)
         await self._cancel_tasks()
-        if is_resume_command(text) and self.interrupted_at and not self.brief_completed:
-            # "Go on" / "back to the brief": resume at the interrupted sentence, no model call (VO-11).
-            self.dialogue.clear()
-            await self.debug_event("info", f'"{text}" taken as resume', resume=True)
-            self.history.append(("user", text))
-            await self._resume()
-            return
-        decision = route(text, self.dialogue)
+        decision = route(text, self.dialogue, after_answer=self._answer_last)
+        if isinstance(decision, ControlDecision):
+            # A control command ("go on", "skip this one", "start this story again", "stop"): done in code,
+            # no model call (VO-11; one router for voice and typed input, Option A item 4).
+            if await self._control(decision.action, None, text=text):
+                return
+            decision = route("", self.dialogue)  # not possible here (e.g. nothing to resume): the model
         plan: TurnPlan | None = None
         note = ""
         asked = ""
@@ -917,6 +926,7 @@ class VoiceSession:
             answer = " ".join(spoken)
             if answer:
                 self.history.append(("agent", answer))
+                self._answer_last = True
             # Fallback only (the state is the open offer): an answer whose last sentence asks the listener
             # something but opened no offer still holds the brief, so a question is never talked over.
             if (
@@ -962,29 +972,7 @@ class VoiceSession:
 
     async def _after_turn(self, nav: list[tuple[str, str | None]]) -> None:
         for action, story in nav:
-            if action == "end_session":
-                await self.end("natural" if self.brief_completed else "cut_short")
-                return
-            if action == "resume_brief":
-                await self._resume()
-                return
-            if action in ("skip_story", "next_story"):
-                if story and self.brief:
-                    first = next((s.sid for s in self.brief.sentences if s.story_ref == story), None)
-                    self.interrupted_at = (
-                        {"segment_id": first, "offset_ms": 0} if first else self.interrupted_at
-                    )
-                await self._skip_story() if action == "skip_story" else await self._next_story(story)
-                return
-            if action == "repeat":
-                sid = self._current_sid()
-                story_ref = story or self._story_of(sid)
-                first = (
-                    next((s.sid for s in self.brief.sentences if s.story_ref == story_ref), sid)
-                    if self.brief
-                    else sid
-                )
-                await self._play_from(first, announce=True)
+            if await self._navigate(action, story):  # type: ignore[arg-type]
                 return
         if self.interrupted_at and not self.brief_completed:
             if self.dialogue.hold_reason is not None:
@@ -1005,11 +993,101 @@ class VoiceSession:
         else:
             await self.set_state("OPEN_FLOOR")
 
+    async def _control(self, action: ControlAction, story: str | None, *, text: str | None = None) -> bool:
+        """Run a control command decided by the router. False when it can't apply here (nothing to resume,
+        no brief): the utterance then goes to the model."""
+        if action != "stop" and action != "end_session" and not self._can_navigate(action):
+            return False
+        await self.debug_event(
+            "info", f'"{text}" taken as {action}' if text else f"control {action}", control=action
+        )
+        if text is not None:
+            turn_id = new_id("t")
+            self.history.append(("user", text))
+            await self.store.add_turn(
+                {
+                    "id": turn_id + "u",
+                    "seq": self._next_seq(),
+                    "role": "user",
+                    "text": text,
+                    "action": f"control:{action}",
+                    "story_ref": self._story_of(self._current_sid()),
+                    "playback_pos": self.interrupted_at,
+                }
+            )
+            await self.send(TranscriptMsg(role="user", text=text, turn_id=turn_id + "u"))
+        if action == "stop":
+            await self._stop()
+            return True
+        return await self._navigate(action, story)
+
+    def _can_navigate(self, action: str) -> bool:
+        if not self.brief or self.brief_completed:
+            return False
+        if action == "resume_brief":
+            return self.interrupted_at is not None
+        return self._current_sid() is not None
+
+    async def _stop(self) -> None:
+        """The listener stopped: cancel what's running, keep the position, resume only when asked."""
+        await self._cancel_tasks()
+        if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
+            self.interrupted_at = dict(self.position)
+            await self.store.update_session(position=self.interrupted_at)
+        self.dialogue.clear()
+        self.dialogue.stopped = True
+        await self.set_state("OPEN_FLOOR")
+
+    async def _navigate(self, action: str, story: str | None) -> bool:
+        """Brief navigation, whoever decided it (the router, the model's navigate call, a client control).
+        The listener asked for it: the client plays it at once (`resume_brief.immediate`)."""
+        self.dialogue.clear()
+        if action == "end_session":
+            await self.end("natural" if self.brief_completed else "cut_short")
+            return True
+        if action == "resume_brief":
+            await self._resume(immediate=True)
+            return True
+        if action in ("skip_story", "next_story"):
+            if story and self.brief:
+                first = next((s.sid for s in self.brief.sentences if s.story_ref == story), None)
+                self.interrupted_at = {"segment_id": first, "offset_ms": 0} if first else self.interrupted_at
+            await self._skip_story() if action == "skip_story" else await self._next_story(story)
+            return True
+        if action == "previous_story":
+            await self._previous_story()
+            return True
+        if action == "repeat":
+            sid = self._current_sid()
+            story_ref = story or self._story_of(sid)
+            first = (
+                next((s.sid for s in self.brief.sentences if s.story_ref == story_ref), sid)
+                if self.brief
+                else sid
+            )
+            await self._play_from(first, announce=True, immediate=True)
+            return True
+        return False
+
+    async def _previous_story(self) -> None:
+        sid = self._current_sid()
+        story = self._story_of(sid)
+        if not self.brief or sid not in self._sids:
+            await self._resume(immediate=True)
+            return
+        refs: list[str] = []
+        for x in self.brief.sentences[: self._sids.index(sid)]:
+            if x.story_ref and x.story_ref != story and x.story_ref not in refs:
+                refs.append(x.story_ref)
+        target = refs[-1] if refs else story
+        first = next((x.sid for x in self.brief.sentences if x.story_ref == target), sid)
+        await self._play_from(first, announce=True, immediate=True)
+
     async def _next_story(self, story: str | None) -> None:
         if story and self.brief:
             first = next((s.sid for s in self.brief.sentences if s.story_ref == story), None)
             if first:
-                await self._play_from(first, announce=True)
+                await self._play_from(first, announce=True, immediate=True)
                 return
         await self._skip_story()
 

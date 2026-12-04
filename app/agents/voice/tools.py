@@ -5,7 +5,7 @@ weights, or browse."""
 
 from __future__ import annotations
 
-from app.agents.voice.dialogue import OFFER_ACTIONS
+from app.agents.voice.dialogue import NAV_ACTIONS, OFFER_ACTIONS
 from app.config import loader
 from app.contracts.tools import ToolSpec
 
@@ -14,7 +14,6 @@ from app.contracts.tools import ToolSpec
 # (Option A, docs/design/agent-root-causes.md, cluster 3). The old more_like / less_like / stop_covering /
 # keep_posted kinds made the same change a second way.
 PREFERENCE_KINDS = ["delivery_feedback", "time_available"]
-NAV_ACTIONS = ["resume_brief", "skip_story", "next_story", "repeat", "end_session"]
 INTEREST_OPS = ["add", "remove", "more", "less", "pin", "unpin"]
 MAX_INTEREST_CHANGES = 10
 
@@ -146,7 +145,15 @@ VOICE_TOOLS: list[ToolSpec] = [
     ),
     ToolSpec(
         name="navigate",
-        description="Control the brief: resume it, skip or move to the next story, repeat, or end.",
+        description=(
+            "Control the brief. The brief itself speaks: say nothing before or after this call, and never"
+            " retell or sum up a story yourself. Actions: resume_brief = go back to the brief at the"
+            " start of the sentence where it stopped; skip_story = drop the rest of the current story"
+            " (or story_id) and go on with the next one; next_story = play story_id (or the next story)"
+            " from its start; previous_story = play the story before the current one from its start;"
+            ' repeat = play the current story (or story_id) again from its first sentence ("start this'
+            ' story again", "from the top"); end_session = end the session.'
+        ),
         parameters={
             "type": "object",
             "properties": {"action": {"type": "string", "enum": NAV_ACTIONS}, "story_id": _story},

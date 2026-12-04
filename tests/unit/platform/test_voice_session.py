@@ -328,7 +328,7 @@ async def test_navigation_skip_and_end_and_not_reached():
     await h.s.handle(Control(action="skip"))
     assert h.of("resume_brief")[-1].segment_id == "s3"
     await h.s.handle(Interrupt(segment_id="s3", offset_ms=10))
-    await h.s.handle(Utterance(text="stop"))
+    await h.s.handle(Utterance(text="we are finished here, thanks"))
     await h.settle()
     assert h.s.state == "ENDED" and h.store.session["end_reason"] == "cut_short"
     types = [(s["type"], s["story_ref"]) for s in h.store.signals]
@@ -653,6 +653,69 @@ async def test_a_longer_remark_ending_in_continue_with_the_brief_resumes_without
     await h.settle()
     assert len(model.requests) == 1
     assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.state == "PLAYING_BRIEF"
+
+
+async def test_control_commands_are_routed_in_code_with_no_model_call():
+    """Option A item 4: one server-side router for voice and typed input."""
+    model = ScriptedModel([])
+    h = await _interrupted(model)  # stopped in st1 at s2
+    await h.s.handle(Utterance(text="Can you start this story again from the top?"))
+    await h.settle()
+    rb = h.of("resume_brief")[-1]
+    assert (rb.segment_id, rb.immediate) == ("s1", True) and h.s.state == "PLAYING_BRIEF"
+    await h.s.handle(Interrupt(segment_id="s2", offset_ms=0))
+    await h.s.handle(Utterance(text="Skip this one."))
+    await h.settle()
+    assert h.of("resume_brief")[-1].segment_id == "s3"
+    assert ("skip", "st1") in [(s["type"], s["story_ref"]) for s in h.store.signals]
+    await h.s.handle(Interrupt(segment_id="s3", offset_ms=0))
+    await h.s.handle(Utterance(text="previous story"))
+    await h.settle()
+    assert h.of("resume_brief")[-1].segment_id == "s1"
+    assert model.requests == []
+    users = [m.text for m in h.of("transcript") if m.role == "user"]
+    assert users[-1] == "previous story"  # the client's pending line is answered
+    assert [t["action"] for t in h.store.turns if t["role"] == "user"][-1] == "control:previous_story"
+
+
+async def test_stop_holds_until_resumed_and_cancels_a_turn_in_flight():
+    model = ScriptedModel(["A long answer. " * 40, "x"], chunk=2, delay_s=0.002)
+    h = await _interrupted(model)
+    await h.s.handle(Utterance(text="tell me more"))
+    await asyncio.sleep(0.01)
+    await h.s.handle(Control(action="stop"))  # the client's stop control / "stop" said / headphones
+    await h.settle()
+    assert h.s.dialogue.hold_reason == "stopped" and h.of("state")[-1].awaiting_reply is True
+    agent = [t for t in h.store.turns if t["role"] == "agent"]
+    assert agent and agent[-1]["action"] == "interrupted"
+    await asyncio.sleep(0.05)
+    assert h.of("resume_brief") == []  # nothing resumes by itself
+    await h.s.handle(Utterance(text="stop"))  # typed or said: the same hold
+    assert h.s.dialogue.hold_reason == "stopped"
+    await h.s.handle(Control(action="resume"))
+    assert h.of("resume_brief")[-1].segment_id == "s2" and h.s.dialogue.hold_reason is None
+
+
+async def test_say_that_again_after_an_answer_goes_to_the_model():
+    model = ScriptedModel(["Gridline led it [p:p2].", "Gridline Ventures led the round [p:p2]."])
+    h = await _interrupted(model, auto_resume=False)
+    await h.s.handle(Utterance(text="who led it?"))
+    await h.settle()
+    await h.s.handle(Utterance(text="Say that again."))
+    await h.settle()
+    assert len(model.requests) == 2
+
+
+async def test_the_model_navigate_call_plays_at_once():
+    model = ScriptedModel([tool_call("navigate", action="previous_story")])
+    h = Harness(model)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Control(action="play"))
+    await h.s.handle(Interrupt(segment_id="s3", offset_ms=0))
+    await h.s.handle(Utterance(text="hmm can we hear the battery one once more"))
+    await h.settle()
+    rb = h.of("resume_brief")[-1]
+    assert (rb.segment_id, rb.immediate) == ("s1", True)
 
 
 async def test_the_wind_up_before_resuming_the_brief_is_not_said():

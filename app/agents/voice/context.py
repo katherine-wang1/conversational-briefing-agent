@@ -15,6 +15,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from app.agents.voice.dialogue import command_action, reply_kind
 from app.contracts.brief import BriefScript, SourcePack
 from app.contracts.llm import Message
 from app.contracts.notes import StoredStory, StoryNote, UserStorySet
@@ -201,68 +202,14 @@ def position_line(brief: BriefScript | None, segment_id: str | None, completed: 
     )
 
 
-_FILLER = frozenset(
-    "ok okay so um uh please yeah yes now let's lets just then and well can you we the alright right".split()
-)
-_RESUME = (
-    "go on",
-    "continue",
-    "keep going",
-    "carry on",
-    "resume",
-    "back to the brief",
-    "back to it",
-    "go back to the brief",
-    "continue the brief",
-    "resume the brief",
-    "play the brief",
-)
-_REPLY = re.compile(
-    r"^(?:(?:um|uh|oh|well|hmm),?\s+)?(?:yes|yeah|yep|yup|sure|ok|okay|alright|please|no|nope|nah|no thanks|"
-    r"no thank you|go ahead|do it|sounds good|yes please|sure thing|definitely|not now|not really|"
-    r"of course|why not|i guess|maybe later|that's okay|that's ok|that's fine)(?:,?\s+(?:please|thanks|"
-    r"thank you|go ahead|do it|sure))*[.!?]*$",
-    re.IGNORECASE,
-)
-
-
-def _norm(text: str) -> str:
-    return " ".join(re.sub(r"[^a-z' ]+", " ", text.lower()).split())
-
-
-# A longer utterance that ends by asking for the brief back ("oops, that's what I meant, you can continue
-# with the brief now", live 2026-12-02). Only at the end, so "continue the brief, but first what's X?" is
-# still a question for the model.
-_RESUME_TAIL = re.compile(
-    r"\b(?:continue|go on|carry on|keep going) with the brief|\b(?:continue|resume|play) the brief"
-    r"|\bgo back to the brief|\bback to the brief"
-)
-_RESUME_END = frozenset("now please then thanks thank you okay ok".split())
-_QUESTION_START = frozenset("what who why how when where which whats is are does do did can could".split())
-
-
 def is_resume_command(text: str) -> bool:
-    """ "Go on", "continue", "back to the brief" (with fillers), or a longer remark that ends by asking
-    for the brief back: resume the paused brief now, without a model call (VO-11)."""
-    t = _norm(text)
-    if not t:
-        return False
-    words = t.split()
-    if len(words) <= 7:
-        for phrase in _RESUME:
-            if f" {phrase} " in f" {t} " and all(w in _FILLER or w in phrase.split() for w in words):
-                return True
-    if "?" in text or len(words) > 16 or words[0] in _QUESTION_START:
-        return False
-    while words and words[-1] in _RESUME_END:
-        words.pop()
-    tail = " ".join(words[-6:])
-    return any(m.end() == len(tail) for m in _RESUME_TAIL.finditer(tail))
+    """Compatibility: the control router (`dialogue.command_action`) owns the phrase lists now."""
+    return command_action(text) == "resume_brief"
 
 
 def is_bare_reply(text: str) -> bool:
-    """ "Yes", "sure", "no thanks": a reply to the agent's last question, never a new question (VO-11)."""
-    return bool(_REPLY.match(text.strip()))
+    """Compatibility: a bare yes / no (`dialogue.reply_kind`)."""
+    return reply_kind(text) is not None
 
 
 def turn_messages(

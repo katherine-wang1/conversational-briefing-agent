@@ -57,8 +57,11 @@ const FILLER = new Set([
   "moment", "minute", "wait", "go", "on", "and",
 ]);
 
-/** True when a final transcript is only a stop/pause command ("stop", "Pause.", "okay, stop it
- * please"), not a question that happens to contain the word ("why did they stop the launch?"). */
+/** True when a final transcript is only a stop/pause command. Kept on the client because stopping must
+ * silence the audio at once; the server is told (`control: stop`) and its router knows the same words.
+ * Every other command ("go on", "skip this one") is decided by the server's router.
+ * Matches "stop", "Pause.", "okay, stop it please"; not a question that happens to contain the word
+ * ("why did they stop the launch?"). */
 export function isStopCommand(text: string): boolean {
   const words = text
     .toLowerCase()
@@ -72,21 +75,4 @@ export function isStopCommand(text: string): boolean {
     else if (!FILLER.has(w)) return false;
   }
   return command;
-}
-
-// "Go on", "continue", "back to the brief": resume the paused brief now (VO-11). Mirrors
-// `is_resume_command` in app/agents/voice/context.py.
-const RESUME = [
-  "go on", "continue", "keep going", "carry on", "resume", "back to the brief", "back to it",
-  "go back to the brief", "continue the brief", "resume the brief", "play the brief",
-];
-const RESUME_FILLER = new Set(
-  "ok okay so um uh please yeah yes now let's lets just then and well can you we the alright right".split(" "),
-);
-
-export function isResumeCommand(text: string): boolean {
-  const t = text.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean);
-  if (t.length === 0 || t.length > 7) return false;
-  const joined = ` ${t.join(" ")} `;
-  return RESUME.some((p) => joined.includes(` ${p} `) && t.every((w) => RESUME_FILLER.has(w) || p.split(" ").includes(w)));
 }
