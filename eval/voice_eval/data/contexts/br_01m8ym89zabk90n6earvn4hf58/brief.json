@@ -1,0 +1,707 @@
+{
+ "id": "br_01m8ym89zabk90n6earvn4hf58",
+ "script": {
+  "arm": "full",
+  "stories": [
+   {
+    "slot": "big_news",
+    "aliases": [
+     "Jeff Dean",
+     "Discovery Loop",
+     "Radical"
+    ],
+    "why_tag": "big news",
+    "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "slot": "big_news",
+    "aliases": [
+     "Jensen Huang",
+     "Nvidia",
+     "Senate Banking Committee",
+     "Megaspeed",
+     "JD Vance"
+    ],
+    "why_tag": "big news",
+    "headline": "Huang admits chip diversion to China in 12-hour closed testimony ahead of public Senate Banking hearing",
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Todd McKinnon",
+     "Okta"
+    ],
+    "why_tag": "for you",
+    "headline": "Okta CEO Todd McKinnon: AI-Focused Partners Can Become The ‘Forward-Deployed Engineers For The World’",
+    "story_ref": "u:3e434e6c717c"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Discovery Loop",
+     "Jeff Dean",
+     "Radical Ventures",
+     "Khosla Ventures"
+    ],
+    "why_tag": "for you",
+    "headline": "Discovery Loop — Ex-Google Legend Jeff Dean Secures $1.2B Seed Funding",
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Xpeng",
+     "IRON"
+    ],
+    "why_tag": "for you",
+    "headline": "Xpeng unveils humanoid robot, plans 2027 mass production and sales; reportedly drops LiDAR for vision only",
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "slot": "outside_usual",
+    "aliases": [
+     "Vistra",
+     "Diamondback Energy",
+     "Helix Digital Infrastructure"
+    ],
+    "why_tag": "outside your usual",
+    "headline": "Vistra, Diamondback and Helix form JV for $2.3B, 486MW Texas data center power project",
+    "story_ref": "energy-2a9f11ff7749"
+   }
+  ],
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "brief_id": "br_01m8ym89zabk90n6earvn4hf58",
+  "sentences": [
+   {
+    "sid": "s000",
+    "kind": "intro",
+    "text": "Good morning.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s001",
+    "kind": "intro",
+    "text": "Six stories this morning, among them Jeff Dean's startup raises a huge seed round, Okta's partner deals surge on AI demand, and More on what Discovery Loop is building.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:1454-1722",
+     "6b5529cb253db924d8def1ac48503bc0:636-934"
+    ],
+    "story_ref": null
+   },
+   {
+    "sid": "s002",
+    "kind": "story",
+    "text": "Discovery Loop, the AI startup founded by former Google chief scientist Jeff Dean, has closed a seed round of one point two billion dollars.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s003",
+    "kind": "story",
+    "text": "Radical Ventures and Khosla Ventures led it, with Alphabet among the investors.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s004",
+    "kind": "story",
+    "text": "The company says it was founded in August and now has a founding team of forty-three people.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s005",
+    "kind": "story",
+    "text": "It also says it has run more than five thousand automated improvement loops, where AI agents work on its own models and infrastructure.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s006",
+    "kind": "story",
+    "text": "Dean claims that makes the team at least ten times as productive per person as anything he has seen elsewhere.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s007",
+    "kind": "transition",
+    "text": "Next, to Washington, where Nvidia's chief faced hours of questions from lawmakers.",
+    "cites": [],
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "sid": "s008",
+    "kind": "story",
+    "text": "Nvidia chief Jensen Huang was questioned for nearly twelve hours behind closed doors by US lawmakers, and Republicans say he was evasive.",
+    "cites": [
+     "a188269fffe6bd54fcc85480f0cf1be8:12-167",
+     "a188269fffe6bd54fcc85480f0cf1be8:168-353",
+     "a188269fffe6bd54fcc85480f0cf1be8:354-561",
+     "a188269fffe6bd54fcc85480f0cf1be8:1654-1785",
+     "a188269fffe6bd54fcc85480f0cf1be8:1970-2038",
+     "a188269fffe6bd54fcc85480f0cf1be8:2040-2391",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2049-2218",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2441-2585",
+     "n:ai-936a0c72b9a9:f0",
+     "n:ai-936a0c72b9a9:f1",
+     "n:ai-936a0c72b9a9:f2",
+     "n:ai-936a0c72b9a9:f3",
+     "n:ai-936a0c72b9a9:f4",
+     "n:ai-936a0c72b9a9:f5",
+     "n:ai-936a0c72b9a9:f6",
+     "n:ai-936a0c72b9a9:f7",
+     "n:ai-936a0c72b9a9:ctx"
+    ],
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "sid": "s009",
+    "kind": "story",
+    "text": "Congressman Brian Mast described a wilful blindness, and said the most common answers were I don't recall and I don't know.",
+    "cites": [
+     "a188269fffe6bd54fcc85480f0cf1be8:12-167",
+     "a188269fffe6bd54fcc85480f0cf1be8:168-353",
+     "a188269fffe6bd54fcc85480f0cf1be8:354-561",
+     "a188269fffe6bd54fcc85480f0cf1be8:1654-1785",
+     "a188269fffe6bd54fcc85480f0cf1be8:1970-2038",
+     "a188269fffe6bd54fcc85480f0cf1be8:2040-2391",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2049-2218",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2441-2585",
+     "n:ai-936a0c72b9a9:f0",
+     "n:ai-936a0c72b9a9:f1",
+     "n:ai-936a0c72b9a9:f2",
+     "n:ai-936a0c72b9a9:f3",
+     "n:ai-936a0c72b9a9:f4",
+     "n:ai-936a0c72b9a9:f5",
+     "n:ai-936a0c72b9a9:f6",
+     "n:ai-936a0c72b9a9:f7",
+     "n:ai-936a0c72b9a9:ctx"
+    ],
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "sid": "s010",
+    "kind": "story",
+    "text": "Huang said he did not believe he gave sensitive Nvidia information to Alice Huang, a woman suspected of working for Chinese intelligence, with whom he had an affair.",
+    "cites": [
+     "a188269fffe6bd54fcc85480f0cf1be8:12-167",
+     "a188269fffe6bd54fcc85480f0cf1be8:168-353",
+     "a188269fffe6bd54fcc85480f0cf1be8:354-561",
+     "a188269fffe6bd54fcc85480f0cf1be8:1654-1785",
+     "a188269fffe6bd54fcc85480f0cf1be8:1970-2038",
+     "a188269fffe6bd54fcc85480f0cf1be8:2040-2391",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2049-2218",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2441-2585",
+     "n:ai-936a0c72b9a9:f0",
+     "n:ai-936a0c72b9a9:f1",
+     "n:ai-936a0c72b9a9:f2",
+     "n:ai-936a0c72b9a9:f3",
+     "n:ai-936a0c72b9a9:f4",
+     "n:ai-936a0c72b9a9:f5",
+     "n:ai-936a0c72b9a9:f6",
+     "n:ai-936a0c72b9a9:f7",
+     "n:ai-936a0c72b9a9:ctx"
+    ],
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "sid": "s011",
+    "kind": "story",
+    "text": "Lawmakers also said Nvidia's top lawyer contradicted him.",
+    "cites": [
+     "a188269fffe6bd54fcc85480f0cf1be8:12-167",
+     "a188269fffe6bd54fcc85480f0cf1be8:168-353",
+     "a188269fffe6bd54fcc85480f0cf1be8:354-561",
+     "a188269fffe6bd54fcc85480f0cf1be8:1654-1785",
+     "a188269fffe6bd54fcc85480f0cf1be8:1970-2038",
+     "a188269fffe6bd54fcc85480f0cf1be8:2040-2391",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2049-2218",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2441-2585",
+     "n:ai-936a0c72b9a9:f0",
+     "n:ai-936a0c72b9a9:f1",
+     "n:ai-936a0c72b9a9:f2",
+     "n:ai-936a0c72b9a9:f3",
+     "n:ai-936a0c72b9a9:f4",
+     "n:ai-936a0c72b9a9:f5",
+     "n:ai-936a0c72b9a9:f6",
+     "n:ai-936a0c72b9a9:f7",
+     "n:ai-936a0c72b9a9:ctx"
+    ],
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "sid": "s012",
+    "kind": "story",
+    "text": "Next comes a public, livestreamed Senate hearing, where Democrats and Republicans can press him live.",
+    "cites": [
+     "a188269fffe6bd54fcc85480f0cf1be8:12-167",
+     "a188269fffe6bd54fcc85480f0cf1be8:168-353",
+     "a188269fffe6bd54fcc85480f0cf1be8:354-561",
+     "a188269fffe6bd54fcc85480f0cf1be8:1654-1785",
+     "a188269fffe6bd54fcc85480f0cf1be8:1970-2038",
+     "a188269fffe6bd54fcc85480f0cf1be8:2040-2391",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2049-2218",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:2441-2585",
+     "n:ai-936a0c72b9a9:f0",
+     "n:ai-936a0c72b9a9:f1",
+     "n:ai-936a0c72b9a9:f2",
+     "n:ai-936a0c72b9a9:f3",
+     "n:ai-936a0c72b9a9:f4",
+     "n:ai-936a0c72b9a9:f5",
+     "n:ai-936a0c72b9a9:f6",
+     "n:ai-936a0c72b9a9:f7",
+     "n:ai-936a0c72b9a9:ctx"
+    ],
+    "story_ref": "ai-936a0c72b9a9"
+   },
+   {
+    "sid": "s013",
+    "kind": "transition",
+    "text": "Now, to the security software firm Okta and its partners.",
+    "cites": [],
+    "story_ref": "u:3e434e6c717c"
+   },
+   {
+    "sid": "s014",
+    "kind": "story",
+    "text": "Okta's chief executive, Todd McKinnon, told CRN that surging demand for expertise in the real-world deployment of advanced AI points to a massive services opportunity for the channel, particularly in foundational areas like identity.",
+    "cites": [
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:296-595",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:1454-1722",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:2524-2893"
+    ],
+    "story_ref": "u:3e434e6c717c"
+   },
+   {
+    "sid": "s015",
+    "kind": "story",
+    "text": "The numbers back him up: annual recurring revenue from partner deals jumped one hundred thirty percent in the quarter ended October thirty-first, and partners were involved in all twenty of Okta's largest deals.",
+    "cites": [
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:296-595",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:1454-1722",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:2524-2893"
+    ],
+    "story_ref": "u:3e434e6c717c"
+   },
+   {
+    "sid": "s016",
+    "kind": "story",
+    "text": "He also noted that Palo Alto Networks and CrowdStrike have sought breadth in cybersecurity through major acquisitions.",
+    "cites": [
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:296-595",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:1454-1722",
+     "465b2b71f1108d0ee22b0f76e7e7ba2d:2524-2893"
+    ],
+    "story_ref": "u:3e434e6c717c"
+   },
+   {
+    "sid": "s017",
+    "kind": "transition",
+    "text": "Back to Discovery Loop, with a bit more on what it is trying to build.",
+    "cites": [],
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "sid": "s018",
+    "kind": "story",
+    "text": "More on Discovery Loop, which launched as a public benefit corporation and wants to use AI to automate the research cycle, where scientists repeat hypothesis, experiment and evaluation again and again.",
+    "cites": [
+     "6b5529cb253db924d8def1ac48503bc0:0-205",
+     "6b5529cb253db924d8def1ac48503bc0:206-471",
+     "6b5529cb253db924d8def1ac48503bc0:636-934",
+     "6b5529cb253db924d8def1ac48503bc0:1207-1635",
+     "6b5529cb253db924d8def1ac48503bc0:2382-2548"
+    ],
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "sid": "s019",
+    "kind": "story",
+    "text": "It raised its seed round just four months after starting.",
+    "cites": [
+     "6b5529cb253db924d8def1ac48503bc0:0-205",
+     "6b5529cb253db924d8def1ac48503bc0:206-471",
+     "6b5529cb253db924d8def1ac48503bc0:636-934",
+     "6b5529cb253db924d8def1ac48503bc0:1207-1635",
+     "6b5529cb253db924d8def1ac48503bc0:2382-2548"
+    ],
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "sid": "s020",
+    "kind": "story",
+    "text": "Dean says AI agents autonomously improved models and infrastructure across more than five thousand experiments, and that output per employee rose more than tenfold.",
+    "cites": [
+     "6b5529cb253db924d8def1ac48503bc0:0-205",
+     "6b5529cb253db924d8def1ac48503bc0:206-471",
+     "6b5529cb253db924d8def1ac48503bc0:636-934",
+     "6b5529cb253db924d8def1ac48503bc0:1207-1635",
+     "6b5529cb253db924d8def1ac48503bc0:2382-2548"
+    ],
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "sid": "s021",
+    "kind": "story",
+    "text": "He also says early results are being shared with a few interested companies.",
+    "cites": [
+     "6b5529cb253db924d8def1ac48503bc0:0-205",
+     "6b5529cb253db924d8def1ac48503bc0:206-471",
+     "6b5529cb253db924d8def1ac48503bc0:636-934",
+     "6b5529cb253db924d8def1ac48503bc0:1207-1635",
+     "6b5529cb253db924d8def1ac48503bc0:2382-2548"
+    ],
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "sid": "s022",
+    "kind": "story",
+    "text": "His exit from Google was felt in the market, with Alphabet shares falling four percent the following day.",
+    "cites": [
+     "6b5529cb253db924d8def1ac48503bc0:0-205",
+     "6b5529cb253db924d8def1ac48503bc0:206-471",
+     "6b5529cb253db924d8def1ac48503bc0:636-934",
+     "6b5529cb253db924d8def1ac48503bc0:1207-1635",
+     "6b5529cb253db924d8def1ac48503bc0:2382-2548"
+    ],
+    "story_ref": "u:4a42bda69f11"
+   },
+   {
+    "sid": "s023",
+    "kind": "transition",
+    "text": "Now, a story about how a humanoid robot sees.",
+    "cites": [],
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "sid": "s024",
+    "kind": "story",
+    "text": "Xpeng's humanoid robot, called IRON, reportedly does not use LiDAR and relies on cameras alone, much like the company's driver-assistance technology.",
+    "cites": [
+     "64a462a0a9e205ead52ba5d06291ccae:87-279",
+     "64a462a0a9e205ead52ba5d06291ccae:280-380",
+     "64a462a0a9e205ead52ba5d06291ccae:381-522",
+     "64a462a0a9e205ead52ba5d06291ccae:523-622",
+     "n:physical_ai-3f9c0a70a633:f0",
+     "n:physical_ai-3f9c0a70a633:f1",
+     "n:physical_ai-3f9c0a70a633:f2",
+     "n:physical_ai-3f9c0a70a633:f3",
+     "n:physical_ai-3f9c0a70a633:f4",
+     "n:physical_ai-3f9c0a70a633:ctx"
+    ],
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "sid": "s025",
+    "kind": "story",
+    "text": "That's according to a 21st Century Business Herald report citing sources.",
+    "cites": [
+     "64a462a0a9e205ead52ba5d06291ccae:87-279",
+     "64a462a0a9e205ead52ba5d06291ccae:280-380",
+     "64a462a0a9e205ead52ba5d06291ccae:381-522",
+     "64a462a0a9e205ead52ba5d06291ccae:523-622",
+     "n:physical_ai-3f9c0a70a633:f0",
+     "n:physical_ai-3f9c0a70a633:f1",
+     "n:physical_ai-3f9c0a70a633:f2",
+     "n:physical_ai-3f9c0a70a633:f3",
+     "n:physical_ai-3f9c0a70a633:f4",
+     "n:physical_ai-3f9c0a70a633:ctx"
+    ],
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "sid": "s026",
+    "kind": "story",
+    "text": "The robot first used depth cameras for crossing obstacles, but dropped them in the second half of this year because ordinary cameras are cheaper.",
+    "cites": [
+     "64a462a0a9e205ead52ba5d06291ccae:87-279",
+     "64a462a0a9e205ead52ba5d06291ccae:280-380",
+     "64a462a0a9e205ead52ba5d06291ccae:381-522",
+     "64a462a0a9e205ead52ba5d06291ccae:523-622",
+     "n:physical_ai-3f9c0a70a633:f0",
+     "n:physical_ai-3f9c0a70a633:f1",
+     "n:physical_ai-3f9c0a70a633:f2",
+     "n:physical_ai-3f9c0a70a633:f3",
+     "n:physical_ai-3f9c0a70a633:f4",
+     "n:physical_ai-3f9c0a70a633:ctx"
+    ],
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "sid": "s027",
+    "kind": "story",
+    "text": "The sources also say going vision only lets the model scale faster.",
+    "cites": [
+     "64a462a0a9e205ead52ba5d06291ccae:87-279",
+     "64a462a0a9e205ead52ba5d06291ccae:280-380",
+     "64a462a0a9e205ead52ba5d06291ccae:381-522",
+     "64a462a0a9e205ead52ba5d06291ccae:523-622",
+     "n:physical_ai-3f9c0a70a633:f0",
+     "n:physical_ai-3f9c0a70a633:f1",
+     "n:physical_ai-3f9c0a70a633:f2",
+     "n:physical_ai-3f9c0a70a633:f3",
+     "n:physical_ai-3f9c0a70a633:f4",
+     "n:physical_ai-3f9c0a70a633:ctx"
+    ],
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "sid": "s028",
+    "kind": "story",
+    "text": "If that holds, it points to cheaper robots built on the same approach as Xpeng's cars.",
+    "cites": [
+     "64a462a0a9e205ead52ba5d06291ccae:87-279",
+     "64a462a0a9e205ead52ba5d06291ccae:280-380",
+     "64a462a0a9e205ead52ba5d06291ccae:381-522",
+     "64a462a0a9e205ead52ba5d06291ccae:523-622",
+     "n:physical_ai-3f9c0a70a633:f0",
+     "n:physical_ai-3f9c0a70a633:f1",
+     "n:physical_ai-3f9c0a70a633:f2",
+     "n:physical_ai-3f9c0a70a633:f3",
+     "n:physical_ai-3f9c0a70a633:f4",
+     "n:physical_ai-3f9c0a70a633:ctx"
+    ],
+    "story_ref": "physical_ai-3f9c0a70a633"
+   },
+   {
+    "sid": "s029",
+    "kind": "transition",
+    "text": "And finally, a power deal in West Texas for an AI data center.",
+    "cites": [],
+    "story_ref": "energy-2a9f11ff7749"
+   },
+   {
+    "sid": "s030",
+    "kind": "story",
+    "text": "Vistra, Diamondback Energy and Helix Digital Infrastructure have formed a joint venture to power a data center campus near Midland, Texas.",
+    "cites": [
+     "2dd5279e4a7d8812a636c146eea66f70:15-353",
+     "2dd5279e4a7d8812a636c146eea66f70:509-605",
+     "2dd5279e4a7d8812a636c146eea66f70:606-759",
+     "2dd5279e4a7d8812a636c146eea66f70:760-967",
+     "2dd5279e4a7d8812a636c146eea66f70:1305-1532",
+     "2dd5279e4a7d8812a636c146eea66f70:1533-1758",
+     "a964841aaa57fc11eb8fd76b86916859:42-177",
+     "a964841aaa57fc11eb8fd76b86916859:178-348",
+     "a964841aaa57fc11eb8fd76b86916859:349-548",
+     "a964841aaa57fc11eb8fd76b86916859:563-690",
+     "a964841aaa57fc11eb8fd76b86916859:691-847",
+     "a964841aaa57fc11eb8fd76b86916859:848-1025",
+     "n:energy-2a9f11ff7749:f0",
+     "n:energy-2a9f11ff7749:f1",
+     "n:energy-2a9f11ff7749:f2",
+     "n:energy-2a9f11ff7749:f3",
+     "n:energy-2a9f11ff7749:f4",
+     "n:energy-2a9f11ff7749:f5",
+     "n:energy-2a9f11ff7749:f6",
+     "n:energy-2a9f11ff7749:f7",
+     "n:energy-2a9f11ff7749:ctx"
+    ],
+    "story_ref": "energy-2a9f11ff7749"
+   },
+   {
+    "sid": "s031",
+    "kind": "story",
+    "text": "A leading frontier AI lab has signed power agreements for the first phase, a four hundred eighty-six megawatt project costing about two point three billion dollars.",
+    "cites": [
+     "2dd5279e4a7d8812a636c146eea66f70:15-353",
+     "2dd5279e4a7d8812a636c146eea66f70:509-605",
+     "2dd5279e4a7d8812a636c146eea66f70:606-759",
+     "2dd5279e4a7d8812a636c146eea66f70:760-967",
+     "2dd5279e4a7d8812a636c146eea66f70:1305-1532",
+     "2dd5279e4a7d8812a636c146eea66f70:1533-1758",
+     "a964841aaa57fc11eb8fd76b86916859:42-177",
+     "a964841aaa57fc11eb8fd76b86916859:178-348",
+     "a964841aaa57fc11eb8fd76b86916859:349-548",
+     "a964841aaa57fc11eb8fd76b86916859:563-690",
+     "a964841aaa57fc11eb8fd76b86916859:691-847",
+     "a964841aaa57fc11eb8fd76b86916859:848-1025",
+     "n:energy-2a9f11ff7749:f0",
+     "n:energy-2a9f11ff7749:f1",
+     "n:energy-2a9f11ff7749:f2",
+     "n:energy-2a9f11ff7749:f3",
+     "n:energy-2a9f11ff7749:f4",
+     "n:energy-2a9f11ff7749:f5",
+     "n:energy-2a9f11ff7749:f6",
+     "n:energy-2a9f11ff7749:f7",
+     "n:energy-2a9f11ff7749:ctx"
+    ],
+    "story_ref": "energy-2a9f11ff7749"
+   },
+   {
+    "sid": "s032",
+    "kind": "story",
+    "text": "Vistra will run it under a fifteen-year contract, with natural gas supplied by Diamondback, which also provides land and recycled water.",
+    "cites": [
+     "2dd5279e4a7d8812a636c146eea66f70:15-353",
+     "2dd5279e4a7d8812a636c146eea66f70:509-605",
+     "2dd5279e4a7d8812a636c146eea66f70:606-759",
+     "2dd5279e4a7d8812a636c146eea66f70:760-967",
+     "2dd5279e4a7d8812a636c146eea66f70:1305-1532",
+     "2dd5279e4a7d8812a636c146eea66f70:1533-1758",
+     "a964841aaa57fc11eb8fd76b86916859:42-177",
+     "a964841aaa57fc11eb8fd76b86916859:178-348",
+     "a964841aaa57fc11eb8fd76b86916859:349-548",
+     "a964841aaa57fc11eb8fd76b86916859:563-690",
+     "a964841aaa57fc11eb8fd76b86916859:691-847",
+     "a964841aaa57fc11eb8fd76b86916859:848-1025",
+     "n:energy-2a9f11ff7749:f0",
+     "n:energy-2a9f11ff7749:f1",
+     "n:energy-2a9f11ff7749:f2",
+     "n:energy-2a9f11ff7749:f3",
+     "n:energy-2a9f11ff7749:f4",
+     "n:energy-2a9f11ff7749:f5",
+     "n:energy-2a9f11ff7749:f6",
+     "n:energy-2a9f11ff7749:f7",
+     "n:energy-2a9f11ff7749:ctx"
+    ],
+    "story_ref": "energy-2a9f11ff7749"
+   },
+   {
+    "sid": "s033",
+    "kind": "story",
+    "text": "It is meant as a bridge until a grid connection of up to eight hundred megawatts, which could arrive as early as twenty twenty-nine.",
+    "cites": [
+     "2dd5279e4a7d8812a636c146eea66f70:15-353",
+     "2dd5279e4a7d8812a636c146eea66f70:509-605",
+     "2dd5279e4a7d8812a636c146eea66f70:606-759",
+     "2dd5279e4a7d8812a636c146eea66f70:760-967",
+     "2dd5279e4a7d8812a636c146eea66f70:1305-1532",
+     "2dd5279e4a7d8812a636c146eea66f70:1533-1758",
+     "a964841aaa57fc11eb8fd76b86916859:42-177",
+     "a964841aaa57fc11eb8fd76b86916859:178-348",
+     "a964841aaa57fc11eb8fd76b86916859:349-548",
+     "a964841aaa57fc11eb8fd76b86916859:563-690",
+     "a964841aaa57fc11eb8fd76b86916859:691-847",
+     "a964841aaa57fc11eb8fd76b86916859:848-1025",
+     "n:energy-2a9f11ff7749:f0",
+     "n:energy-2a9f11ff7749:f1",
+     "n:energy-2a9f11ff7749:f2",
+     "n:energy-2a9f11ff7749:f3",
+     "n:energy-2a9f11ff7749:f4",
+     "n:energy-2a9f11ff7749:f5",
+     "n:energy-2a9f11ff7749:f6",
+     "n:energy-2a9f11ff7749:f7",
+     "n:energy-2a9f11ff7749:ctx"
+    ],
+    "story_ref": "energy-2a9f11ff7749"
+   },
+   {
+    "sid": "s034",
+    "kind": "outro",
+    "text": "That's the brief.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s035",
+    "kind": "outro",
+    "text": "What would you like to dig into?",
+    "cites": [],
+    "story_ref": null
+   }
+  ],
+  "local_date": "2026-12-03",
+  "est_duration_s": 258
+ }
+}

@@ -1,0 +1,811 @@
+{
+ "id": "br_01m8x9rbvr7wf56z298bz31yc5",
+ "script": {
+  "arm": "full",
+  "stories": [
+   {
+    "slot": "big_news",
+    "aliases": [
+     "NSA",
+     "Anthropic",
+     "OpenAI",
+     "Google",
+     "Microsoft",
+     "Amazon",
+     "Apple",
+     "Cloudflare",
+     "Oracle",
+     "NIST"
+    ],
+    "why_tag": "big news",
+    "headline": "NSA urges immediate shift to post-quantum cryptography after AI firms' private warnings; Anthropic, OpenAI, Google, Microsoft and others back the call",
+    "story_ref": "ai-3c4954e1b676"
+   },
+   {
+    "slot": "big_news",
+    "aliases": [
+     "Nvidia",
+     "Jensen Huang",
+     "Tim Teter",
+     "Alice Huang",
+     "Megaspeed",
+     "Brian Mast",
+     "John Moolenaar"
+    ],
+    "why_tag": "big news",
+    "headline": "Nvidia general counsel Tim Teter's House testimony contradicted CEO Jensen Huang, lawmakers say",
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Motional",
+     "Uber",
+     "Hyundai Motor Group",
+     "Las Vegas"
+    ],
+    "why_tag": "for you",
+    "headline": "Motional launches fully driverless robotaxi service on Uber in Las Vegas",
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Jeff Dean",
+     "Discovery Loop",
+     "Radical"
+    ],
+    "why_tag": "for you",
+    "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Cognex",
+     "RealSense",
+     "Intel"
+    ],
+    "why_tag": "for you",
+    "headline": "Cognex completes $500M acquisition of Intel spinout RealSense",
+    "story_ref": "physical_ai-db76708195af"
+   },
+   {
+    "slot": "outside_usual",
+    "aliases": [
+     "Waymo",
+     "AMD"
+    ],
+    "why_tag": "outside your usual",
+    "headline": "Waymo signs multiyear deal with AMD for autonomous driving compute",
+    "story_ref": "physical_ai-16f10d0a160f"
+   }
+  ],
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "brief_id": "br_01m8x9rbvr7wf56z298bz31yc5",
+  "sentences": [
+   {
+    "sid": "s000",
+    "kind": "intro",
+    "text": "Good morning.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s001",
+    "kind": "intro",
+    "text": "Six stories this morning, starting with The NSA's quantum encryption warning, then Nvidia's top lawyer before Congress and Motional's driverless robotaxis arrive on Uber in Las Vegas.",
+    "cites": [
+     "n:ai-3c4954e1b676:f0",
+     "n:ai-d071a1a79b94:f0",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168"
+    ],
+    "story_ref": null
+   },
+   {
+    "sid": "s002",
+    "kind": "story",
+    "text": "The National Security Agency is telling owners and vendors of national security systems to speed up their move to post-quantum cryptography, meaning encryption built to withstand future quantum computers.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "5bd1befd09e03063d77ca0e1ad7f1907:0-288",
+     "5bd1befd09e03063d77ca0e1ad7f1907:289-393",
+     "n:ai-3c4954e1b676:f0",
+     "n:ai-3c4954e1b676:f1",
+     "n:ai-3c4954e1b676:f2",
+     "n:ai-3c4954e1b676:f3",
+     "n:ai-3c4954e1b676:f4",
+     "n:ai-3c4954e1b676:f5",
+     "n:ai-3c4954e1b676:f6",
+     "n:ai-3c4954e1b676:f7",
+     "n:ai-3c4954e1b676:ctx"
+    ],
+    "story_ref": "ai-3c4954e1b676"
+   },
+   {
+    "sid": "s003",
+    "kind": "story",
+    "text": "The agency says frontier AI companies privately disclosed recent discoveries affecting some cryptographic systems, and that adversaries are already collecting encrypted data to unlock later.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "5bd1befd09e03063d77ca0e1ad7f1907:0-288",
+     "5bd1befd09e03063d77ca0e1ad7f1907:289-393",
+     "n:ai-3c4954e1b676:f0",
+     "n:ai-3c4954e1b676:f1",
+     "n:ai-3c4954e1b676:f2",
+     "n:ai-3c4954e1b676:f3",
+     "n:ai-3c4954e1b676:f4",
+     "n:ai-3c4954e1b676:f5",
+     "n:ai-3c4954e1b676:f6",
+     "n:ai-3c4954e1b676:f7",
+     "n:ai-3c4954e1b676:ctx"
+    ],
+    "story_ref": "ai-3c4954e1b676"
+   },
+   {
+    "sid": "s004",
+    "kind": "story",
+    "text": "Nextgov reports Anthropic disclosed that an unreleased Claude model found a theoretical weakness in the math behind quantum-resistant standards.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "5bd1befd09e03063d77ca0e1ad7f1907:0-288",
+     "5bd1befd09e03063d77ca0e1ad7f1907:289-393",
+     "n:ai-3c4954e1b676:f0",
+     "n:ai-3c4954e1b676:f1",
+     "n:ai-3c4954e1b676:f2",
+     "n:ai-3c4954e1b676:f3",
+     "n:ai-3c4954e1b676:f4",
+     "n:ai-3c4954e1b676:f5",
+     "n:ai-3c4954e1b676:f6",
+     "n:ai-3c4954e1b676:f7",
+     "n:ai-3c4954e1b676:ctx"
+    ],
+    "story_ref": "ai-3c4954e1b676"
+   },
+   {
+    "sid": "s005",
+    "kind": "story",
+    "text": "Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others have now backed the guidance, which raises the question of how fast costly upgrades can happen.",
+    "cites": [
+     "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+     "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+     "5bd1befd09e03063d77ca0e1ad7f1907:0-288",
+     "5bd1befd09e03063d77ca0e1ad7f1907:289-393",
+     "n:ai-3c4954e1b676:f0",
+     "n:ai-3c4954e1b676:f1",
+     "n:ai-3c4954e1b676:f2",
+     "n:ai-3c4954e1b676:f3",
+     "n:ai-3c4954e1b676:f4",
+     "n:ai-3c4954e1b676:f5",
+     "n:ai-3c4954e1b676:f6",
+     "n:ai-3c4954e1b676:f7",
+     "n:ai-3c4954e1b676:ctx"
+    ],
+    "story_ref": "ai-3c4954e1b676"
+   },
+   {
+    "sid": "s006",
+    "kind": "transition",
+    "text": "Next, to Washington, where Nvidia's top lawyer sat before House committees.",
+    "cites": [],
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "sid": "s007",
+    "kind": "story",
+    "text": "Nvidia's general counsel, Tim Teter, gave testimony that lawmakers say conflicts with what CEO Jensen Huang told them a day earlier.",
+    "cites": [
+     "6c670c3707459d75855e05ff79673bee:0-177",
+     "6c670c3707459d75855e05ff79673bee:391-542",
+     "6c670c3707459d75855e05ff79673bee:706-849",
+     "6c670c3707459d75855e05ff79673bee:1437-1548",
+     "6c670c3707459d75855e05ff79673bee:1549-1687",
+     "6c670c3707459d75855e05ff79673bee:2849-3000",
+     "n:ai-d071a1a79b94:f0",
+     "n:ai-d071a1a79b94:f1",
+     "n:ai-d071a1a79b94:f2",
+     "n:ai-d071a1a79b94:f3",
+     "n:ai-d071a1a79b94:f4",
+     "n:ai-d071a1a79b94:f5",
+     "n:ai-d071a1a79b94:f6",
+     "n:ai-d071a1a79b94:f7",
+     "n:ai-d071a1a79b94:ctx"
+    ],
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "sid": "s008",
+    "kind": "story",
+    "text": "According to Representative Gregory Meeks, Teter said a Megaspeed executive, Alice Huang, asked Jensen Huang for a government relations job, something Huang did not mention.",
+    "cites": [
+     "6c670c3707459d75855e05ff79673bee:0-177",
+     "6c670c3707459d75855e05ff79673bee:391-542",
+     "6c670c3707459d75855e05ff79673bee:706-849",
+     "6c670c3707459d75855e05ff79673bee:1437-1548",
+     "6c670c3707459d75855e05ff79673bee:1549-1687",
+     "6c670c3707459d75855e05ff79673bee:2849-3000",
+     "n:ai-d071a1a79b94:f0",
+     "n:ai-d071a1a79b94:f1",
+     "n:ai-d071a1a79b94:f2",
+     "n:ai-d071a1a79b94:f3",
+     "n:ai-d071a1a79b94:f4",
+     "n:ai-d071a1a79b94:f5",
+     "n:ai-d071a1a79b94:f6",
+     "n:ai-d071a1a79b94:f7",
+     "n:ai-d071a1a79b94:ctx"
+    ],
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "sid": "s009",
+    "kind": "story",
+    "text": "Meeks also said Huang admitted an affair with her.",
+    "cites": [
+     "6c670c3707459d75855e05ff79673bee:0-177",
+     "6c670c3707459d75855e05ff79673bee:391-542",
+     "6c670c3707459d75855e05ff79673bee:706-849",
+     "6c670c3707459d75855e05ff79673bee:1437-1548",
+     "6c670c3707459d75855e05ff79673bee:1549-1687",
+     "6c670c3707459d75855e05ff79673bee:2849-3000",
+     "n:ai-d071a1a79b94:f0",
+     "n:ai-d071a1a79b94:f1",
+     "n:ai-d071a1a79b94:f2",
+     "n:ai-d071a1a79b94:f3",
+     "n:ai-d071a1a79b94:f4",
+     "n:ai-d071a1a79b94:f5",
+     "n:ai-d071a1a79b94:f6",
+     "n:ai-d071a1a79b94:f7",
+     "n:ai-d071a1a79b94:ctx"
+    ],
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "sid": "s010",
+    "kind": "story",
+    "text": "Meeks said Teter described no real person in charge of compliance, while Huang had said Teter was in charge.",
+    "cites": [
+     "6c670c3707459d75855e05ff79673bee:0-177",
+     "6c670c3707459d75855e05ff79673bee:391-542",
+     "6c670c3707459d75855e05ff79673bee:706-849",
+     "6c670c3707459d75855e05ff79673bee:1437-1548",
+     "6c670c3707459d75855e05ff79673bee:1549-1687",
+     "6c670c3707459d75855e05ff79673bee:2849-3000",
+     "n:ai-d071a1a79b94:f0",
+     "n:ai-d071a1a79b94:f1",
+     "n:ai-d071a1a79b94:f2",
+     "n:ai-d071a1a79b94:f3",
+     "n:ai-d071a1a79b94:f4",
+     "n:ai-d071a1a79b94:f5",
+     "n:ai-d071a1a79b94:f6",
+     "n:ai-d071a1a79b94:f7",
+     "n:ai-d071a1a79b94:ctx"
+    ],
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "sid": "s011",
+    "kind": "story",
+    "text": "Chairman Brian Mast said Huang's answers showed willful blindness, and lawmakers say more people may be called.",
+    "cites": [
+     "6c670c3707459d75855e05ff79673bee:0-177",
+     "6c670c3707459d75855e05ff79673bee:391-542",
+     "6c670c3707459d75855e05ff79673bee:706-849",
+     "6c670c3707459d75855e05ff79673bee:1437-1548",
+     "6c670c3707459d75855e05ff79673bee:1549-1687",
+     "6c670c3707459d75855e05ff79673bee:2849-3000",
+     "n:ai-d071a1a79b94:f0",
+     "n:ai-d071a1a79b94:f1",
+     "n:ai-d071a1a79b94:f2",
+     "n:ai-d071a1a79b94:f3",
+     "n:ai-d071a1a79b94:f4",
+     "n:ai-d071a1a79b94:f5",
+     "n:ai-d071a1a79b94:f6",
+     "n:ai-d071a1a79b94:f7",
+     "n:ai-d071a1a79b94:ctx"
+    ],
+    "story_ref": "ai-d071a1a79b94"
+   },
+   {
+    "sid": "s012",
+    "kind": "transition",
+    "text": "Now, to Las Vegas, where a new kind of Uber ride has arrived.",
+    "cites": [],
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "sid": "s013",
+    "kind": "story",
+    "text": "Motional, majority-owned by Hyundai, has launched fully driverless rides on Uber in Las Vegas, with about twenty-four Ioniq 5 vehicles and no one at the wheel.",
+    "cites": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:798-903",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1431-1584",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679",
+     "54fb2f097ee32cfcd004408a83670c6a:326-472",
+     "54fb2f097ee32cfcd004408a83670c6a:473-691",
+     "54fb2f097ee32cfcd004408a83670c6a:1260-1508",
+     "54fb2f097ee32cfcd004408a83670c6a:1538-1732",
+     "54fb2f097ee32cfcd004408a83670c6a:2660-2850",
+     "n:physical_ai-a71847cd2c5f:f0",
+     "n:physical_ai-a71847cd2c5f:f1",
+     "n:physical_ai-a71847cd2c5f:f2",
+     "n:physical_ai-a71847cd2c5f:f3",
+     "n:physical_ai-a71847cd2c5f:f4",
+     "n:physical_ai-a71847cd2c5f:f5",
+     "n:physical_ai-a71847cd2c5f:f6",
+     "n:physical_ai-a71847cd2c5f:f7",
+     "n:physical_ai-a71847cd2c5f:ctx"
+    ],
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "sid": "s014",
+    "kind": "story",
+    "text": "Riders who request certain Uber products may be matched with one at no extra cost, and can choose a human-driven car instead.",
+    "cites": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:798-903",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1431-1584",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679",
+     "54fb2f097ee32cfcd004408a83670c6a:326-472",
+     "54fb2f097ee32cfcd004408a83670c6a:473-691",
+     "54fb2f097ee32cfcd004408a83670c6a:1260-1508",
+     "54fb2f097ee32cfcd004408a83670c6a:1538-1732",
+     "54fb2f097ee32cfcd004408a83670c6a:2660-2850",
+     "n:physical_ai-a71847cd2c5f:f0",
+     "n:physical_ai-a71847cd2c5f:f1",
+     "n:physical_ai-a71847cd2c5f:f2",
+     "n:physical_ai-a71847cd2c5f:f3",
+     "n:physical_ai-a71847cd2c5f:f4",
+     "n:physical_ai-a71847cd2c5f:f5",
+     "n:physical_ai-a71847cd2c5f:f6",
+     "n:physical_ai-a71847cd2c5f:f7",
+     "n:physical_ai-a71847cd2c5f:ctx"
+    ],
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "sid": "s015",
+    "kind": "story",
+    "text": "It covers the Strip, downtown and a shopping district, but not the airport for now.",
+    "cites": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:798-903",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1431-1584",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679",
+     "54fb2f097ee32cfcd004408a83670c6a:326-472",
+     "54fb2f097ee32cfcd004408a83670c6a:473-691",
+     "54fb2f097ee32cfcd004408a83670c6a:1260-1508",
+     "54fb2f097ee32cfcd004408a83670c6a:1538-1732",
+     "54fb2f097ee32cfcd004408a83670c6a:2660-2850",
+     "n:physical_ai-a71847cd2c5f:f0",
+     "n:physical_ai-a71847cd2c5f:f1",
+     "n:physical_ai-a71847cd2c5f:f2",
+     "n:physical_ai-a71847cd2c5f:f3",
+     "n:physical_ai-a71847cd2c5f:f4",
+     "n:physical_ai-a71847cd2c5f:f5",
+     "n:physical_ai-a71847cd2c5f:f6",
+     "n:physical_ai-a71847cd2c5f:f7",
+     "n:physical_ai-a71847cd2c5f:ctx"
+    ],
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "sid": "s016",
+    "kind": "story",
+    "text": "The launch follows a stall, after Motional paused its commercial plans to change its technology approach.",
+    "cites": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:798-903",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1431-1584",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679",
+     "54fb2f097ee32cfcd004408a83670c6a:326-472",
+     "54fb2f097ee32cfcd004408a83670c6a:473-691",
+     "54fb2f097ee32cfcd004408a83670c6a:1260-1508",
+     "54fb2f097ee32cfcd004408a83670c6a:1538-1732",
+     "54fb2f097ee32cfcd004408a83670c6a:2660-2850",
+     "n:physical_ai-a71847cd2c5f:f0",
+     "n:physical_ai-a71847cd2c5f:f1",
+     "n:physical_ai-a71847cd2c5f:f2",
+     "n:physical_ai-a71847cd2c5f:f3",
+     "n:physical_ai-a71847cd2c5f:f4",
+     "n:physical_ai-a71847cd2c5f:f5",
+     "n:physical_ai-a71847cd2c5f:f6",
+     "n:physical_ai-a71847cd2c5f:f7",
+     "n:physical_ai-a71847cd2c5f:ctx"
+    ],
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "sid": "s017",
+    "kind": "story",
+    "text": "It joins a growing market in Las Vegas, where Zoox is already on the Uber app and Waymo also operates.",
+    "cites": [
+     "8b77985ddf4ea08e1c2143f0a98c6be8:0-168",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:798-903",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1431-1584",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:1873-2022",
+     "8b77985ddf4ea08e1c2143f0a98c6be8:2499-2679",
+     "54fb2f097ee32cfcd004408a83670c6a:326-472",
+     "54fb2f097ee32cfcd004408a83670c6a:473-691",
+     "54fb2f097ee32cfcd004408a83670c6a:1260-1508",
+     "54fb2f097ee32cfcd004408a83670c6a:1538-1732",
+     "54fb2f097ee32cfcd004408a83670c6a:2660-2850",
+     "n:physical_ai-a71847cd2c5f:f0",
+     "n:physical_ai-a71847cd2c5f:f1",
+     "n:physical_ai-a71847cd2c5f:f2",
+     "n:physical_ai-a71847cd2c5f:f3",
+     "n:physical_ai-a71847cd2c5f:f4",
+     "n:physical_ai-a71847cd2c5f:f5",
+     "n:physical_ai-a71847cd2c5f:f6",
+     "n:physical_ai-a71847cd2c5f:f7",
+     "n:physical_ai-a71847cd2c5f:ctx"
+    ],
+    "story_ref": "physical_ai-a71847cd2c5f"
+   },
+   {
+    "sid": "s018",
+    "kind": "transition",
+    "text": "Turning to startups, a very large first funding round.",
+    "cites": [],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s019",
+    "kind": "story",
+    "text": "Discovery Loop, the startup from former Google chief scientist Jeff Dean, has closed a seed round of one point two billion dollars.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1125-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:2578-2680",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s020",
+    "kind": "story",
+    "text": "Radical Ventures and Khosla Ventures led it, and more than two hundred individuals joined, including Geoffrey Hinton and Yann LeCun.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1125-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:2578-2680",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s021",
+    "kind": "story",
+    "text": "The company, founded in August as a public benefit corporation, wants to use AI to speed up science and engineering.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1125-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:2578-2680",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s022",
+    "kind": "story",
+    "text": "It says it has run over five thousand automated improvement loops, with agents working on its own models and infrastructure.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1125-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:2578-2680",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s023",
+    "kind": "story",
+    "text": "Dean claims the team of forty-three is at least ten times as productive per person as anything he has seen elsewhere.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1125-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "603259eee4ef2355884208a2d61facea:2578-2680",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "4668a19045596de1bc8f5aa02e991b06:98-208",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s024",
+    "kind": "transition",
+    "text": "Next, a deal in robot vision.",
+    "cites": [],
+    "story_ref": "physical_ai-db76708195af"
+   },
+   {
+    "sid": "s025",
+    "kind": "story",
+    "text": "Cognex has completed its five hundred million dollar acquisition of RealSense, the depth-sensing camera business spun out of Intel.",
+    "cites": [
+     "1215f2ca4177f4a71b1711fbb195b371:336-548",
+     "1215f2ca4177f4a71b1711fbb195b371:549-654",
+     "1215f2ca4177f4a71b1711fbb195b371:655-879",
+     "1215f2ca4177f4a71b1711fbb195b371:1126-1329",
+     "n:physical_ai-db76708195af:f0",
+     "n:physical_ai-db76708195af:f1",
+     "n:physical_ai-db76708195af:f2",
+     "n:physical_ai-db76708195af:f3",
+     "n:physical_ai-db76708195af:f4",
+     "n:physical_ai-db76708195af:f5",
+     "n:physical_ai-db76708195af:f6",
+     "n:physical_ai-db76708195af:f7",
+     "n:physical_ai-db76708195af:ctx"
+    ],
+    "story_ref": "physical_ai-db76708195af"
+   },
+   {
+    "sid": "s026",
+    "kind": "story",
+    "text": "Cognex makes machine vision for factories, and this takes it into robotic perception, helping mobile machines like humanoids and autonomous mobile robots understand changing surroundings.",
+    "cites": [
+     "1215f2ca4177f4a71b1711fbb195b371:336-548",
+     "1215f2ca4177f4a71b1711fbb195b371:549-654",
+     "1215f2ca4177f4a71b1711fbb195b371:655-879",
+     "1215f2ca4177f4a71b1711fbb195b371:1126-1329",
+     "n:physical_ai-db76708195af:f0",
+     "n:physical_ai-db76708195af:f1",
+     "n:physical_ai-db76708195af:f2",
+     "n:physical_ai-db76708195af:f3",
+     "n:physical_ai-db76708195af:f4",
+     "n:physical_ai-db76708195af:f5",
+     "n:physical_ai-db76708195af:f6",
+     "n:physical_ai-db76708195af:f7",
+     "n:physical_ai-db76708195af:ctx"
+    ],
+    "story_ref": "physical_ai-db76708195af"
+   },
+   {
+    "sid": "s027",
+    "kind": "story",
+    "text": "CEO Matt Moschner says Cognex estimates that market at about six hundred million dollars today, possibly reaching one and a half billion by 2030.",
+    "cites": [
+     "1215f2ca4177f4a71b1711fbb195b371:336-548",
+     "1215f2ca4177f4a71b1711fbb195b371:549-654",
+     "1215f2ca4177f4a71b1711fbb195b371:655-879",
+     "1215f2ca4177f4a71b1711fbb195b371:1126-1329",
+     "n:physical_ai-db76708195af:f0",
+     "n:physical_ai-db76708195af:f1",
+     "n:physical_ai-db76708195af:f2",
+     "n:physical_ai-db76708195af:f3",
+     "n:physical_ai-db76708195af:f4",
+     "n:physical_ai-db76708195af:f5",
+     "n:physical_ai-db76708195af:f6",
+     "n:physical_ai-db76708195af:f7",
+     "n:physical_ai-db76708195af:ctx"
+    ],
+    "story_ref": "physical_ai-db76708195af"
+   },
+   {
+    "sid": "s028",
+    "kind": "story",
+    "text": "He also sees a chance to bring Cognex's OneVision AI platform to RealSense cameras.",
+    "cites": [
+     "1215f2ca4177f4a71b1711fbb195b371:336-548",
+     "1215f2ca4177f4a71b1711fbb195b371:549-654",
+     "1215f2ca4177f4a71b1711fbb195b371:655-879",
+     "1215f2ca4177f4a71b1711fbb195b371:1126-1329",
+     "n:physical_ai-db76708195af:f0",
+     "n:physical_ai-db76708195af:f1",
+     "n:physical_ai-db76708195af:f2",
+     "n:physical_ai-db76708195af:f3",
+     "n:physical_ai-db76708195af:f4",
+     "n:physical_ai-db76708195af:f5",
+     "n:physical_ai-db76708195af:f6",
+     "n:physical_ai-db76708195af:f7",
+     "n:physical_ai-db76708195af:ctx"
+    ],
+    "story_ref": "physical_ai-db76708195af"
+   },
+   {
+    "sid": "s029",
+    "kind": "transition",
+    "text": "And finally, a chip deal for self-driving cars.",
+    "cites": [],
+    "story_ref": "physical_ai-16f10d0a160f"
+   },
+   {
+    "sid": "s030",
+    "kind": "story",
+    "text": "Waymo has signed a multiyear partnership with AMD for the computing inside its self-driving cars.",
+    "cites": [
+     "451fb4183581dbf67872c6ce4ee24d74:97-239",
+     "451fb4183581dbf67872c6ce4ee24d74:240-517",
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121",
+     "eb92289234eb1b6d903a18ab81f617c6:0-358",
+     "eb92289234eb1b6d903a18ab81f617c6:398-742",
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063",
+     "eb92289234eb1b6d903a18ab81f617c6:1064-1389",
+     "n:physical_ai-16f10d0a160f:f0",
+     "n:physical_ai-16f10d0a160f:f1",
+     "n:physical_ai-16f10d0a160f:f2",
+     "n:physical_ai-16f10d0a160f:f3",
+     "n:physical_ai-16f10d0a160f:f4",
+     "n:physical_ai-16f10d0a160f:f5",
+     "n:physical_ai-16f10d0a160f:f6",
+     "n:physical_ai-16f10d0a160f:f7",
+     "n:physical_ai-16f10d0a160f:ctx"
+    ],
+    "story_ref": "physical_ai-16f10d0a160f"
+   },
+   {
+    "sid": "s031",
+    "kind": "story",
+    "text": "Waymo is a ride-hailing company whose vehicles must process sensor data and make driving decisions onboard, within milliseconds.",
+    "cites": [
+     "451fb4183581dbf67872c6ce4ee24d74:97-239",
+     "451fb4183581dbf67872c6ce4ee24d74:240-517",
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121",
+     "eb92289234eb1b6d903a18ab81f617c6:0-358",
+     "eb92289234eb1b6d903a18ab81f617c6:398-742",
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063",
+     "eb92289234eb1b6d903a18ab81f617c6:1064-1389",
+     "n:physical_ai-16f10d0a160f:f0",
+     "n:physical_ai-16f10d0a160f:f1",
+     "n:physical_ai-16f10d0a160f:f2",
+     "n:physical_ai-16f10d0a160f:f3",
+     "n:physical_ai-16f10d0a160f:f4",
+     "n:physical_ai-16f10d0a160f:f5",
+     "n:physical_ai-16f10d0a160f:f6",
+     "n:physical_ai-16f10d0a160f:f7",
+     "n:physical_ai-16f10d0a160f:ctx"
+    ],
+    "story_ref": "physical_ai-16f10d0a160f"
+   },
+   {
+    "sid": "s032",
+    "kind": "story",
+    "text": "It will integrate AMD's x86 embedded processors, which will handle perception, planning and real-time vehicle control.",
+    "cites": [
+     "451fb4183581dbf67872c6ce4ee24d74:97-239",
+     "451fb4183581dbf67872c6ce4ee24d74:240-517",
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121",
+     "eb92289234eb1b6d903a18ab81f617c6:0-358",
+     "eb92289234eb1b6d903a18ab81f617c6:398-742",
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063",
+     "eb92289234eb1b6d903a18ab81f617c6:1064-1389",
+     "n:physical_ai-16f10d0a160f:f0",
+     "n:physical_ai-16f10d0a160f:f1",
+     "n:physical_ai-16f10d0a160f:f2",
+     "n:physical_ai-16f10d0a160f:f3",
+     "n:physical_ai-16f10d0a160f:f4",
+     "n:physical_ai-16f10d0a160f:f5",
+     "n:physical_ai-16f10d0a160f:f6",
+     "n:physical_ai-16f10d0a160f:f7",
+     "n:physical_ai-16f10d0a160f:ctx"
+    ],
+    "story_ref": "physical_ai-16f10d0a160f"
+   },
+   {
+    "sid": "s033",
+    "kind": "story",
+    "text": "It already uses a range of AMD embedded technology, and the deal aims to support a bigger fleet and more cities, beyond the fifteen it serves now.",
+    "cites": [
+     "451fb4183581dbf67872c6ce4ee24d74:97-239",
+     "451fb4183581dbf67872c6ce4ee24d74:240-517",
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121",
+     "eb92289234eb1b6d903a18ab81f617c6:0-358",
+     "eb92289234eb1b6d903a18ab81f617c6:398-742",
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063",
+     "eb92289234eb1b6d903a18ab81f617c6:1064-1389",
+     "n:physical_ai-16f10d0a160f:f0",
+     "n:physical_ai-16f10d0a160f:f1",
+     "n:physical_ai-16f10d0a160f:f2",
+     "n:physical_ai-16f10d0a160f:f3",
+     "n:physical_ai-16f10d0a160f:f4",
+     "n:physical_ai-16f10d0a160f:f5",
+     "n:physical_ai-16f10d0a160f:f6",
+     "n:physical_ai-16f10d0a160f:f7",
+     "n:physical_ai-16f10d0a160f:ctx"
+    ],
+    "story_ref": "physical_ai-16f10d0a160f"
+   },
+   {
+    "sid": "s034",
+    "kind": "story",
+    "text": "The companies did not disclose the processor models or when they will be installed in vehicles.",
+    "cites": [
+     "451fb4183581dbf67872c6ce4ee24d74:97-239",
+     "451fb4183581dbf67872c6ce4ee24d74:240-517",
+     "451fb4183581dbf67872c6ce4ee24d74:802-1121",
+     "eb92289234eb1b6d903a18ab81f617c6:0-358",
+     "eb92289234eb1b6d903a18ab81f617c6:398-742",
+     "eb92289234eb1b6d903a18ab81f617c6:743-1063",
+     "eb92289234eb1b6d903a18ab81f617c6:1064-1389",
+     "n:physical_ai-16f10d0a160f:f0",
+     "n:physical_ai-16f10d0a160f:f1",
+     "n:physical_ai-16f10d0a160f:f2",
+     "n:physical_ai-16f10d0a160f:f3",
+     "n:physical_ai-16f10d0a160f:f4",
+     "n:physical_ai-16f10d0a160f:f5",
+     "n:physical_ai-16f10d0a160f:f6",
+     "n:physical_ai-16f10d0a160f:f7",
+     "n:physical_ai-16f10d0a160f:ctx"
+    ],
+    "story_ref": "physical_ai-16f10d0a160f"
+   },
+   {
+    "sid": "s035",
+    "kind": "outro",
+    "text": "That's the brief.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s036",
+    "kind": "outro",
+    "text": "What would you like to dig into?",
+    "cites": [],
+    "story_ref": null
+   }
+  ],
+  "local_date": "2026-12-02",
+  "est_duration_s": 260
+ }
+}
