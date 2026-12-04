@@ -37,6 +37,7 @@ from app.agents.memory.reflect import update_memory_after_session
 from app.agents.newsroom import run_newsroom
 from app.agents.newsroom.note_store import InMemoryNoteStore
 from app.agents.newsroom.notes import write_story_notes
+from app.agents.voice.context import is_resume_command
 from app.agents.voice.session import VoiceConfig, VoiceSession
 from app.agents.voice.store import MemorySessionStore
 from app.config import loader
@@ -249,7 +250,7 @@ class RealAgent:
             note_store=self._note_store(ctx, local_date, [d.beat for d in digests]),
         )
         u.last_trace = trace
-        return DailyBrief(brief=script, packs=packs, candidates=_candidates(trace))
+        return DailyBrief(brief=script, packs=packs, candidates=_candidates(trace), cos=trace_summary(trace))
 
     async def open_session(self, user_id: str, daily: DailyBrief, ctx: RunContext):  # noqa: ANN201
         u = self.users[user_id]
@@ -390,7 +391,11 @@ class _TurnTrackingTransport:
             self._mark = None
 
     async def send(self, msg: ClientMessage) -> None:
-        if getattr(msg, "type", None) == "utterance":
+        if getattr(msg, "type", None) == "utterance" and self._resumes(msg.text):
+            # "Go on." on a paused brief resumes it without a model call (VO-11): no agent turn, so no
+            # tool slot either (tools_by_turn stays aligned with the store's agent turns).
+            self._close()
+        elif getattr(msg, "type", None) == "utterance":
             self._close()
             self._mark = len(self.log.calls)
             # In text mode the server sends the whole brief (from the play point) as agent transcript
@@ -401,8 +406,44 @@ class _TurnTrackingTransport:
             self._close()
         await self.inner.send(msg)
 
+    def _resumes(self, text: str) -> bool:
+        """Whether the session will take this utterance as a resume command (same test as
+        `VoiceSession._on_utterance`)."""
+        s = self.inner.session
+        return bool(s is not None and is_resume_command(text) and s.interrupted_at and not s.brief_completed)
+
     async def recv(self, timeout_s: float | None = None) -> ServerMessage | None:
         return await self.inner.recv(timeout_s)
+
+
+def trace_summary(trace: Any) -> dict[str, Any]:
+    """The parts of the cos_daily trace the graders need and the brief doesn't keep (T2: the
+    story-level claim check; T1: slot targets). Empty for the naive arm (no C5-C8).
+
+    - `c8`: `settle_stories`' record (app/agents/cos/story_check.py): `checked`, per-story `stories`
+      {status: kept | kept_unchecked | repaired | lengthened | dropped, flagged, teaser_ok}, `repaired`,
+      `lengthened`, `dropped_stories`, `unchecked`, `replaced` (dropped ref -> reserve), `dropped_text`;
+    - `c8_spoken`: notes from assembling the spoken script; `c6_swaps`: thin stories swapped for reserves;
+    - `c5`: slot targets and the selected stories with their slots."""
+    out: dict[str, Any] = {}
+    for e in getattr(trace, "events", []):
+        d = e.detail or {}
+        if e.step == "C8" and "checked" in d:
+            out["c8"] = d
+        elif e.step == "C8" and "spoken" in d:
+            out["c8_spoken"] = d["spoken"]
+        elif e.step == "C6" and "swapped_for_reserves" in d:
+            out["c6_swaps"] = d["swapped_for_reserves"]
+        elif e.step == "C5" and e.kind == "code" and "slot_targets" in d:
+            out["c5"] = {
+                "k": d.get("k"),
+                "slot_targets": d.get("slot_targets"),
+                "selected": [
+                    {"story_ref": x.get("story_ref"), "slot": x.get("slot"), "rank": x.get("rank")}
+                    for x in d.get("selected", [])
+                ],
+            }
+    return json.loads(json.dumps(out, default=str))
 
 
 def _candidates(trace: Any) -> list[Candidate]:

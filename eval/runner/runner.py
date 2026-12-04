@@ -133,7 +133,7 @@ class Runner:
             rec = self._source_record(src, profile.id, d)
             if rec is None:
                 raise FileNotFoundError(f"briefs_from={src}: no brief for {profile.id} {d}")
-            daily = DailyBrief(brief=rec.brief, packs=rec.packs, candidates=rec.candidates)
+            daily = DailyBrief(brief=rec.brief, packs=rec.packs, candidates=rec.candidates, cos=rec.cos)
             reused["brief"] = src
         else:
             if src := self.m.reuse.reuse_scores_from:
@@ -181,6 +181,7 @@ class Runner:
             snapshot=snapshot,
             followups=followups,
             reused=reused,
+            cos=daily.cos,
         )
 
     async def run(self) -> dict[str, Any]:

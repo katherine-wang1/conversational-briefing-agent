@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import random
+import re
 from pathlib import Path
 from typing import Literal, Protocol
 
@@ -41,9 +42,12 @@ from eval.sim.profile import SimProfile
 
 PROMPTS = Path(__file__).resolve().parent / "prompts"
 
-ActionName = Literal["interrupt", "ask", "say_pref", "save", "skip", "end", "let_play"]
+# `reply`: answer the question the agent's last turn ended with ("Yes, please."); the brief is held until
+# the listener answers or says "go on" (VO-11). Spoken, but not a question of the listener's own.
+ActionName = Literal["interrupt", "ask", "say_pref", "save", "skip", "end", "let_play", "reply"]
 QUESTION_ACTIONS = {"interrupt", "ask"}
-SPEAKING_ACTIONS = {"interrupt", "ask", "say_pref", "save"}
+SPEAKING_ACTIONS = {"interrupt", "ask", "say_pref", "save", "reply"}
+RESUME_UTTERANCE = "Go on."  # what the listener says to leave a held brief (a resume command, no model call)
 MAX_PREFS = 2  # preference statements per session
 TERMINAL_STATES = {"OPEN_FLOOR", "LISTENING", "PLAYING_BRIEF", "ENDED", "READY"}
 
@@ -129,6 +133,10 @@ class SessionLog(BaseModel):
     questions: list[QuestionRecord] = []
     stories: list[StoryOutcome] = []
     latent_leaks_blocked: int = 0
+    # Agent answers that ended with a question to the listener (the brief held, VO-11), and how often the
+    # simulator left one by saying "Go on." (the rest were answered with `reply`, or the session ended).
+    held_by_agent_question: int = 0
+    voice_resumes: int = 0
     invalid_actions: int = 0
     model_calls: int = 0
     prompt_sha: str = ""
@@ -140,6 +148,7 @@ class AgentReply(BaseModel):
     bookmark_id: str | None = None
     resumed: bool = False
     ended: bool = False
+    awaiting_reply: bool = False  # the answer asked the listener something; the brief is held
 
 
 # ---- helpers -----------------------------------------------------------------------------------
@@ -321,7 +330,8 @@ class Simulator:
                     log.end_reason = "cut_short"
                     break
                 resume_from = k - 1  # resume from the start of the interrupted sentence (TDD §12.1)
-                await transport.send(Control(action="resume"))
+                if cont != "resumed":  # not already resumed by voice ("Go on." after a held answer)
+                    await transport.send(Control(action="resume"))
             for s in sents[resume_from:]:
                 if not await self._play(transport, s, story_ref, outcomes):
                     ended = True
@@ -397,23 +407,43 @@ class Simulator:
         phase: str,
         out: StoryOutcome | None,
     ) -> str:
-        """Say something, get the reply, then run the follow-up loop. Returns 'resume' or 'end'."""
+        """Say something, get the reply, then run the follow-up loop. Returns 'resume', 'resumed' (the
+        brief was already resumed by voice: "Go on." after a held answer) or 'end'.
+
+        When the agent's answer ends with a question to the listener, the session holds the brief
+        (VO-11): the simulator may answer it (`reply`) or let the brief go on, which it does by saying
+        "Go on." (as a listener would) rather than with a resume control."""
         current: SimAction | None = act
         cur_phase = phase
         while current is not None and current.action in SPEAKING_ACTIONS:
-            await self._utter(transport, current, story_ref, segment, cur_phase, out)
+            reply = await self._utter(transport, current, story_ref, segment, cur_phase, out)
             if self._remaining() <= 0:
                 return "end"
             cur_phase = "followup" if phase != "open_floor" else "open_floor"
             allowed = [a for a in ("ask", "say_pref", "let_play", "end") if self._allow(a)]
             if phase == "open_floor":
                 allowed = [a for a in allowed if a != "let_play"] + ["let_play"]
+            asked = _last_question(reply.text) if reply.awaiting_reply else None
+            if asked:
+                self._log.held_by_agent_question += 1
+                allowed = ["reply", *allowed]
             current = await self._decide(
-                phase="followup", story_ref=story_ref, segment=segment, allowed=allowed
+                phase="followup", story_ref=story_ref, segment=segment, allowed=allowed, asked=asked
             )
             if current.action == "end":
                 return "end"
+            if asked and current.action == "let_play" and phase != "open_floor":
+                await self._resume_by_voice(transport)
+                return "resumed"
         return "resume"
+
+    async def _resume_by_voice(self, transport: SessionTransport) -> None:
+        """Leave a held brief the way a listener would: say "Go on." (the session resumes without a
+        model call, so this is not a turn of its own in the logs)."""
+        self._log.voice_resumes += 1
+        self._clock += self.p.behavior.think_s + self._dur(RESUME_UTTERANCE)
+        self._conv.append(f"YOU: {RESUME_UTTERANCE}")
+        await transport.send(Utterance(text=RESUME_UTTERANCE, stt="sim"))
 
     async def _utter(
         self,
@@ -423,10 +453,11 @@ class Simulator:
         segment: str | None,
         phase: str,
         out: StoryOutcome | None,
-    ) -> None:
+    ) -> AgentReply:
         text = act.text.strip() or {
             "save": "Save that one for later.",
             "say_pref": "More like this, please.",
+            "reply": "Yes, please.",
         }.get(act.action, "Can you tell me more about that?")
         self._clock += self.p.behavior.think_s + self._dur(text)
         self._log.turns.append(
@@ -479,6 +510,7 @@ class Simulator:
             q.citations = reply.citations
             q.bookmarked = reply.bookmark_id is not None
             q.bookmark_id = reply.bookmark_id
+        return reply
 
     async def _exchange(self, transport: SessionTransport) -> AgentReply:
         reply = AgentReply()
@@ -500,17 +532,30 @@ class Simulator:
                     reply.ended = True
                     break
                 if texts and msg.state in TERMINAL_STATES:
+                    reply.awaiting_reply = bool(getattr(msg, "awaiting_reply", False))
                     break
         reply.text = " ".join(texts)
         return reply
 
     async def _decide(
-        self, *, phase: str, story_ref: str | None, segment: str | None, allowed: list[str]
+        self,
+        *,
+        phase: str,
+        story_ref: str | None,
+        segment: str | None,
+        allowed: list[str],
+        asked: str | None = None,
     ) -> SimAction:
         if self._remaining() <= 0:
             return SimAction(action="end")
         b = self.p.behavior
         guidance = []
+        if asked:
+            guidance.append(
+                f'The assistant ended by asking you: "{asked}" The brief is paused until you answer. '
+                'Answer it in a few words with reply (for example "Yes, please." or "No, thanks."), '
+                "or choose let_play to tell it to go on with the brief."
+            )
         explicit_now = self.rng.random() < b.explicitness
         if not explicit_now:
             allowed = [a for a in allowed if a != "say_pref"] or ["let_play"]
@@ -592,7 +637,9 @@ class Simulator:
         if act is None:
             act = SimAction(action="let_play" if "let_play" in allowed else "end")
         if act.action not in allowed:
-            if act.action in QUESTION_ACTIONS and ({"interrupt", "ask"} & set(allowed)):
+            if act.action == "reply" and "ask" in allowed:
+                act = act.model_copy(update={"action": "ask"})
+            elif act.action in QUESTION_ACTIONS and ({"interrupt", "ask"} & set(allowed)):
                 act = act.model_copy(update={"action": next(a for a in ("interrupt", "ask") if a in allowed)})
             else:
                 self._log.invalid_actions += 1
@@ -629,6 +676,14 @@ class Simulator:
         )
         refs = {s.story_ref for s in brief.stories}
         return {r.story_ref: r.rating for r in out.ratings if r.story_ref in refs}
+
+
+def _last_question(text: str) -> str | None:
+    """The question the agent's answer ended with (the last of its last two sentences that ends in
+    "?", as the session decides), or the whole answer if no sentence does."""
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x.strip()]
+    q = next((x for x in reversed(sents[-2:]) if x.endswith("?")), None)
+    return q or (text.strip() or None)
 
 
 def _group(sentences: list[BriefSentence]) -> list[tuple[str | None, list[BriefSentence]]]:
