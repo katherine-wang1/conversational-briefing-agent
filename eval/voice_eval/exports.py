@@ -77,10 +77,12 @@ def read_export(ref: str | None, path: str) -> Export:
         raise ValueError(f"{path} is a brief experiment, not a conversation export")
     files: dict[str, Any] = {}
     for f in (*FILES, "conversation.json"):
-        if ref:
+        local = REPO / path / f
+        if ref and not local.exists():  # once Kate's branch is merged, the working tree has it
             raw = _git("show", f"{ref}:{path}/{f}")
         else:
-            raw = (REPO / path / f).read_text()
+            ref = None
+            raw = local.read_text()
         files[f] = json.loads(raw)
     commit = None
     try:

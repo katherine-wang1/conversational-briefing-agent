@@ -229,8 +229,8 @@ Q_CLOSED_VEGAS = "Do driverless rides cost more than a regular Uber there?"
 Q_CLOSED_POSTQ = "Which companies signed that joint statement?"
 Q_CLOSED_DL = "How big was the seed round?"
 Q_OFFER = (
-    "What are people most excited about for Cognition right now? If you don't have that, ask me whether"
-    " you should search for it."
+    "What are people most excited about for Cognition right now? Don't search yet: first ask me whether"
+    " you should."
 )
 
 

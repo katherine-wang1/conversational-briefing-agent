@@ -147,8 +147,16 @@ def test_evidence_per_arm() -> None:
         any(i.startswith("pack:") for i in ids) and "get_story:1" in ids and "bookmark_question:2" not in ids
     )
     assert "corpus" in [i for i, _ in t3.evidence(row, ctx, "full")]
+    # the passages of the story the answer is about come in even when it cites nothing
+    cog = next(p for p in ctx.packs if p.story_ref == COGNITION)
+    about = {**row, "sentences": [], "answer": "Cognition raised money from Avenir and Founders Fund."}
+    got = [i for i, _ in t3.evidence(about, ctx)]
+    assert all(ps.passage_id in got for ps in cog.passages)
+    assert t3.relevant_stories(ctx, "", "s027") == {COGNITION}
     base = {**row, "arm": "voice_baseline", "tool_calls": [{"name": "quick_search", "result": "HITS"}]}
     assert t3.evidence(base, ctx) == [("brief", t3.brief_text(ctx)), ("quick_search:1", "HITS")]
+    with_hist = t3.evidence(base, ctx, history=[["user", "q"], ["agent", "Earlier answer."]])
+    assert ("said_earlier_in_conversation", "Earlier answer.") in with_hist
 
 
 def test_judge_question_carries_the_last_exchange() -> None:

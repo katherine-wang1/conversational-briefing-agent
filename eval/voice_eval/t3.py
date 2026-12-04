@@ -34,7 +34,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from app.agents.voice.context import render_corpus, render_stored
+from app.agents.voice.context import PASSAGE_CHARS, render_corpus, render_stored
 from app.config import loader
 from app.speech.sentence_splitter import strip_citations
 from eval.voice_eval import exports as X
@@ -242,14 +242,41 @@ def brief_text(ctx: Context) -> str:
     return "\n".join(strip_citations(s.text)[0] for s in ctx.brief.sentences)
 
 
-def evidence(row: dict[str, Any], ctx: Context, mode: str = "compact") -> list[tuple[str, str]]:
+def relevant_stories(ctx: Context, answer: str, position: str | None = None) -> set[str]:
+    """Brief stories an answer is about: the one the brief stopped in, and any with at least two of
+    its distinctive words (see exports) in the answer."""
+    out: set[str] = set()
+    if position:
+        ref = next((s.story_ref for s in ctx.brief.sentences if s.sid == position), None)
+        if ref:
+            out.add(ref)
+    words = X._words(answer)
+    for ref, ws in X._story_vocab(ctx.brief).items():
+        if len(words & ws) >= 2:
+            out.add(ref)
+    return out
+
+
+def evidence(
+    row: dict[str, Any],
+    ctx: Context,
+    mode: str = "compact",
+    history: list[list[str]] | None = None,
+    position: str | None = None,
+) -> list[tuple[str, str]]:
     """What the arm had for this answer, as (id, text) passages for the judge.
 
-    Both arms: the brief's text, and every tool result of the turn (quick_search results; for the full
-    arm also get_story notes). The full arm also had the CORPUS and the STORED STORIES list: `full`
-    mode passes the CORPUS exactly as the model saw it; `compact` (default) passes each pack's fact
-    lines plus the full text of every passage the answer cited, and the stored-story list."""
+    Both arms: the brief's text, what the assistant already said earlier in the conversation (replayed
+    from the log: the arm saw it as its own earlier turns), and every tool result of the turn
+    (quick_search results; for the full arm also get_story notes). The full arm also had the CORPUS
+    and the STORED STORIES list: `full` mode passes the CORPUS exactly as the model saw it; `compact`
+    (default) passes every pack's fact lines, the passages (as the model saw them) of the packs the
+    answer is about (`relevant_stories`) and of any passage it cited, and the stored-story list. Live
+    answers rarely carry [p:] markers, so cited passages alone would under-credit the full arm."""
     ev: list[tuple[str, str]] = [("brief", brief_text(ctx))]
+    said = [t for r, t in (history or [])[-HISTORY_TURNS:] if r == "agent"]
+    if said:
+        ev.append(("said_earlier_in_conversation", "\n".join(said)))
     if row["arm"] == "voice_full":
         if mode == "full":
             ev.append(("corpus", render_corpus(ctx.packs)))
@@ -258,10 +285,11 @@ def evidence(row: dict[str, Any], ctx: Context, mode: str = "compact") -> list[t
                 facts = "\n".join(f"- {f.text} [{', '.join(f.passage_ids)}]" for f in p.facts)
                 ev.append((f"pack:{p.story_ref}", f"{p.headline}\n{facts}"))
             cited = {c.removeprefix("p:") for s in row.get("sentences", []) for c in s.get("citations", [])}
+            about = relevant_stories(ctx, row.get("answer", ""), position)
             for p in ctx.packs:
                 for ps in p.passages:
-                    if ps.passage_id in cited:
-                        ev.append((ps.passage_id, f"({ps.source or ps.url}) {ps.text}"))
+                    if ps.passage_id in cited or p.story_ref in about:
+                        ev.append((ps.passage_id, f"({ps.source or ps.url}) {ps.text[:PASSAGE_CHARS]}"))
         stored = render_stored(ctx.story_set)
         if stored:
             ev.append(("stored_stories", stored))
@@ -314,7 +342,9 @@ async def judge_rows(
         x = QAInput(
             question=judge_question(item),
             answer=row["answer"],
-            supporting_passages=evidence(row, ctx, evidence_mode),
+            supporting_passages=evidence(
+                row, ctx, evidence_mode, item.get("history"), (item.get("position") or {}).get("segment_id")
+            ),
             answerability="answerable",
         )
         async with sem:

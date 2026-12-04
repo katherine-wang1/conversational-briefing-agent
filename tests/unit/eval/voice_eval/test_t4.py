@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from app.agents.voice.context import is_resume_command
 from app.agents.voice.fake_model import ScriptedModel, tool_call
 from eval.voice_eval import t4
 from eval.voice_eval.harness import load_context
@@ -89,7 +90,11 @@ async def test_longer_remark_resume_via_navigate() -> None:
     _, g2 = await _run(
         "T4-08", [OFFER, ["Sure, back to Cognition.", tool_call("navigate", action="resume_brief")]]
     )
-    assert _failed(g2) == ["said nothing before resuming (no retelling)"]
+    if is_resume_command(t4.LONG_RESUME):
+        # Kate's Dec 3 change: a remark ending in "continue with the brief" resumes without a model call
+        assert g2["status"] == "pass", _failed(g2)
+    else:
+        assert _failed(g2) == ["said nothing before resuming (no retelling)"]
 
 
 async def test_keep_going_before_the_auto_resume() -> None:
