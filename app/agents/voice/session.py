@@ -53,6 +53,7 @@ from app.agents.voice.context import (
     turn_messages,
     voice_prompt,
 )
+from app.agents.voice.dialogue import ACTION_TOOLS, ActionOutcome, confirmation, merge_confirmations
 from app.agents.voice.store import SessionStore
 from app.agents.voice.tools import (
     INTEREST_OPS,
@@ -94,14 +95,14 @@ log = logging.getLogger(__name__)
 Send = Callable[[Any], Awaitable[None]]
 
 
-# Tools that only record something and return nothing the answer needs.
-RECORD_TOOLS = frozenset(
-    {"session_feedback", "note_preference", "save_for_later", "bookmark_question", "update_interests"}
-)
+# Tools that record or change something and return nothing the answer needs (actions).
+RECORD_TOOLS = ACTION_TOOLS
 # Tools that fetch something for the answer. The sentence the model says right before calling one is
 # its plan ("Let me look that up."), not an answer: it is held and discarded (ARCH-1); the session
 # says its own filler while a search runs.
 LOOKUP_TOOLS = frozenset({"quick_search", "get_story"})
+# Nothing the model says right before (or after, in the same round) one of these is spoken.
+SILENT_BEFORE = LOOKUP_TOOLS | ACTION_TOOLS | {"navigate"}
 
 
 @dataclass
@@ -209,6 +210,7 @@ class VoiceSession:
         # Live log ("under the hood"): off until the client sends debug_subscribe.
         self.debug = False
         self._debug_cost = 0.0
+        self._last_applied: list[InterestChange] = []  # the last update_interests call's applied changes
 
     # ---- plumbing -----------------------------------------------------------------------------------
 
@@ -641,18 +643,16 @@ class VoiceSession:
                         said.append(r)
 
         async def discard_preamble(held: list[str], tool_calls: list[ToolCall]) -> None:
-            """Drop the held sentence(s) when the next event is a lookup call (they were its plan) or a
-            return to the brief (a wind-up like "Back to the Nvidia story now." before the brief itself
-            says it, live 2026-12-02)."""
+            """Drop the held sentence(s) when the next event is a tool call that acts or looks up: a lookup's
+            plan ("Let me look that up."), an action's announcement ("Noted, I'll weight it higher.": an
+            action is confirmed only after its result, from the result), or a wind-up before a navigation
+            ("Back to the Nvidia story now." before the brief itself says it, live 2026-12-02)."""
             names = [c.name for c in tool_calls]
-            to_brief = any(
-                c.name == "navigate" and c.arguments.get("action") == "resume_brief" for c in tool_calls
-            )
-            if not held or not (to_brief or any(n in LOOKUP_TOOLS for n in names)):
+            if not held or not any(n in SILENT_BEFORE for n in names):
                 return
             for h in held:
                 log.info("voice turn %s: dropped the plan before %s: %r", turn_id, ", ".join(names), h[:200])
-                note = f"not said (plan before {', '.join(names)}): {h[:200]}"
+                note = f"not said (said before {', '.join(names)} ran): {h[:200]}"
                 await self.debug_event("drop", note, turn_id=turn_id)
             held.clear()
 
@@ -670,6 +670,8 @@ class VoiceSession:
         budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
         searches = 0
         filler_said = False
+        pending_confirm: list[str] = []  # confirmations of this turn's actions, said if the model doesn't
+        said_before_next = 0
         try:
             for round_no in range(self.cfg.max_tool_rounds):
                 req = ChatRequest(
@@ -683,7 +685,6 @@ class VoiceSession:
                 )
                 splitter = SentenceSplitter()
                 round_said: list[str] = []  # what was actually said this round (the model's history)
-                said_before = n_sent
                 calls: list[ToolCall] = []
                 rt0 = time.time()
                 first_ms: int | None = None
@@ -691,6 +692,10 @@ class VoiceSession:
                 # part of the answer and is said; a lookup tool call means it was the plan for that call
                 # ("Let me look that up.") and is dropped. Costs only the gap to the next token.
                 held: list[str] = []
+                # Text streamed after a tool call in the same round: said only once the round is known
+                # not to act (an action's "Done, I've added it." would otherwise be said before it ran).
+                after_call: list[str] = []
+                streamed_call = False
                 async for ev in self.model.stream(req):
                     if first_ms is None and ev.type in ("text_delta", "tool_call"):
                         first_ms = int((time.time() - rt0) * 1000)
@@ -698,12 +703,19 @@ class VoiceSession:
                         await self._debug_model(ev.response, round_no, first_ms)
                     if ev.type == "text_delta" and ev.text:
                         for s in splitter.feed(ev.text):
+                            if calls:
+                                after_call.append(s)
+                                continue
                             await release(held, round_said)
                             held.append(s)
                     elif ev.type == "tool_call" and ev.tool_call:
-                        await take_rest(held, round_said, splitter)
+                        if calls:
+                            after_call.extend(r for r in splitter.flush() if r.strip())
+                        else:
+                            await take_rest(held, round_said, splitter)
                         await discard_preamble(held, [ev.tool_call])
                         calls.append(ev.tool_call)
+                        streamed_call = True
                     elif ev.type == "done" and ev.response:
                         if "ttft_ms" not in timings:
                             timings["model_latency_ms"] = ev.response.latency_ms
@@ -712,15 +724,27 @@ class VoiceSession:
                                 calls.append(c)
                     elif ev.type == "error":
                         raise RuntimeError(ev.error or "model error")
-                await take_rest(held, round_said, splitter)
+                if streamed_call:
+                    after_call.extend(r for r in splitter.flush() if r.strip())
+                else:
+                    await take_rest(held, round_said, splitter)
                 await discard_preamble(held, calls)
                 await release(held, round_said)
+                if after_call:
+                    if any(c.name in SILENT_BEFORE for c in calls):
+                        for a in after_call:
+                            await self.debug_event("drop", f"not said (after {calls[0].name}): {a[:200]}")
+                    else:
+                        for a in after_call:
+                            if await speak(a):
+                                round_said.append(a)
                 await flush_audio()  # the round's audio goes out before any tool runs
                 if not calls:
                     break
                 lead = True  # a tool call is a pause: the next sentence is voiced alone again
                 messages.append(Message(role="assistant", content=" ".join(round_said), tool_calls=calls))
                 tool_failed = False
+                outcomes: list[ActionOutcome] = []
                 for call in calls:
                     sid_arg = self._valid_story(
                         call.arguments.get("story_id") or call.arguments.get("story_ref")
@@ -743,16 +767,36 @@ class VoiceSession:
                                 await speak(self.cfg.filler, alone=True)
                             result = await self._quick_search(str(call.arguments.get("query", "")), budget)
                     else:
+                        self._last_applied = []
                         result = await self._run_voice_tool(call, turn_id, nav)
-                    tool_failed = tool_failed or result.startswith("<tool_error>")
+                    failed = result.startswith("<tool_error>")
+                    tool_failed = tool_failed or failed
+                    if call.name in ACTION_TOOLS:
+                        conf = None if failed else confirmation(call.name, call.arguments, self._last_applied)
+                        outcomes.append(
+                            ActionOutcome(
+                                name=call.name,
+                                args=call.arguments,
+                                ok=not failed,
+                                result=result,
+                                confirmation=conf,
+                            )
+                        )
+                        if conf:
+                            result += (
+                                f'\nDone. Tell the listener in one short sentence, for example: "{conf}"'
+                                " Then answer anything else they asked."
+                            )
                     messages.append(Message(role="tool", tool_call_id=call.id, content=result))
                 if nav:
                     break
-                # Already spoke this round and only recorded something (feedback, a preference, a
-                # bookmark): the turn is done. Another round would say the acknowledgement again
-                # (live 2026-11-30: "Got it, I've noted that." twice).
-                if n_sent > said_before and not tool_failed and all(c.name in RECORD_TOOLS for c in calls):
-                    break
+                # The next round speaks after the results: it confirms what was done and answers anything
+                # else they asked. If it says nothing, the confirmations derived from the results are said.
+                pending_confirm = merge_confirmations(outcomes) or pending_confirm
+                said_before_next = n_sent
+            if pending_confirm and n_sent == said_before_next:
+                for line in pending_confirm:
+                    await speak(line)
         except asyncio.CancelledError:
             aborted = True
             raise
@@ -978,7 +1022,7 @@ class VoiceSession:
             )
             await self._signal("bookmark", story_ref=story, explicit=True, turn_id=turn_id, question_id=qid)
             await self.send(BookmarkCreated(question_id=qid))
-            return "bookmarked; tell the listener you'll follow up in the next brief"
+            return "bookmarked; it will be researched before the next brief"
         if call.name == "save_for_later":
             if story is None:
                 return "<tool_error>story_id is required</tool_error>"
@@ -1013,7 +1057,7 @@ class VoiceSession:
                 story_ref=story,
                 turn_id=turn_id,
             )
-            return "feedback saved; acknowledge it in one short sentence, then carry on"
+            return "feedback saved"
         if call.name == "navigate":
             action = a.get("action")
             if action not in NAV_ACTIONS:
@@ -1057,6 +1101,7 @@ class VoiceSession:
             await self.debug_event("error", "update_interests failed")
             return "<tool_error>couldn't save that change right now; tell the listener</tool_error>"
         self.interests = list(interests)
+        self._last_applied = list(applied)
         done = "; ".join(_change_text(a) for a in applied) or "nothing (no matching interest)"
         await self.debug_event(
             "memory",
@@ -1065,10 +1110,7 @@ class VoiceSession:
             turn_id=turn_id,
             changes=[a.model_dump(include={"op", "interest_id", "label", "after"}) for a in applied],
         )
-        return (
-            f"applied: {done}. The listener's interests are now: {render_interests(self.interests)}."
-            " Confirm in one sentence what changed."
-        )
+        return f"applied: {done}. The listener's interests are now: {render_interests(self.interests)}."
 
     # ---- end ----------------------------------------------------------------------------------------------
 

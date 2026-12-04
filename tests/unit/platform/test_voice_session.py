@@ -239,14 +239,14 @@ async def test_session_feedback_tool_stores_feedback_and_logs_it():
     assert h.store.feedback[1]["topic"] == "app" and h.store.feedback[1]["story_ref"] is None
 
 
-async def test_acknowledged_with_the_record_call_ends_the_turn():
+async def test_an_acknowledgement_is_said_once_and_only_after_the_record_call():
     """Live 2026-11-30: the model said the acknowledgement in the same round as session_feedback, then
-    said it again after the tool result. A round that spoke and only recorded something ends the turn;
-    a round whose record call failed still gets a follow-up round."""
+    said it again after the tool result. Now the one before the call is never said (Option A item 2):
+    the round after the result says it, once."""
     model = ScriptedModel(
         [
             ["Got it, I've noted that.", tool_call("session_feedback", text="the voice is a bit fast")],
-            "Got it, I've noted that.",  # must not be used
+            "Got it, I've noted that.",
         ]
     )
     h = Harness(model)
@@ -255,7 +255,7 @@ async def test_acknowledged_with_the_record_call_ends_the_turn():
     await h.s.handle(Interrupt(segment_id="s1", offset_ms=0))
     await h.s.handle(Utterance(text="the voice is a bit fast"))
     await h.settle()
-    assert len(model.requests) == 1
+    assert len(model.requests) == 2
     answer = [m.text for m in h.of("transcript") if m.role == "agent" and not m.turn_id.startswith("s")]
     assert answer == ["Got it, I've noted that."]
     assert [f["text"] for f in h.store.feedback] == ["the voice is a bit fast"]
@@ -482,15 +482,65 @@ async def test_the_same_sentence_without_a_lookup_is_said():
     assert tts.calls[0] == PLANS[0]
 
 
-async def test_an_acknowledgement_before_a_record_tool_is_said():
+async def test_an_announcement_before_an_action_is_not_said_and_the_result_is_confirmed():
+    """Option A item 2: nothing about an action is spoken before its result is back. The announcement
+    before update_interests is dropped; the next round speaks after the result."""
     tts = FakeTTS()
     ack = "Got it, I'll keep you posted on Ergo."
-    model = ScriptedModel([[ack, tool_call("update_interests", edits=[])]])
+    model = ScriptedModel(
+        [
+            [
+                ack,
+                tool_call(
+                    "update_interests", changes=[{"op": "add", "label": "Ergo", "kind": "keep_posted"}]
+                ),
+            ],
+            "Done, I'll keep you posted on Ergo.",
+        ]
+    )
     h = Harness(model, text_mode=False, tts=tts)
     await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
     await h.s.handle(Utterance(text="keep me posted on Ergo"))
     await h.settle()
-    assert tts.calls[0] == ack
+    assert tts.calls == ["Done, I'll keep you posted on Ergo."]
+    tool_msg = next(m for m in model.requests[1].messages if m.role == "tool")
+    assert "applied: added Ergo" in tool_msg.content and "I'll keep you posted on Ergo" in tool_msg.content
+
+
+async def test_text_after_an_action_call_in_the_same_round_is_not_said_before_it_runs():
+    model = ScriptedModel(
+        [
+            [
+                tool_call("save_for_later", story_id="st1"),
+                "Saved it for you.",
+            ],
+            "",
+        ]
+    )
+    h = Harness(model)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="save this"))
+    await h.settle()
+    said = [m.text for m in h.of("transcript") if m.role == "agent"]
+    # the model's own "Saved it" came before the result: dropped; it said nothing after, so the
+    # confirmation derived from the result is said
+    assert said == ["I've saved that story for later."]
+    assert h.store.saved == ["st1"]
+
+
+async def test_a_failed_action_is_never_confirmed():
+    model = ScriptedModel(
+        [
+            ["Saved.", tool_call("save_for_later", story_id="someone-elses-story")],
+            "",
+        ]
+    )
+    h = Harness(model)
+    await h.s.handle(ClientHello(session_id="sess1", client=h.mode))
+    await h.s.handle(Utterance(text="save this"))
+    await h.settle()
+    said = [m.text for m in h.of("transcript") if m.role == "agent"]
+    assert said == [] and h.store.saved == []
 
 
 async def test_tts_gets_the_previous_sentence_as_context():
