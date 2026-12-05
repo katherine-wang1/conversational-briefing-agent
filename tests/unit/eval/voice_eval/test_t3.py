@@ -231,3 +231,141 @@ def test_judge_must_not_be_anthropic(tmp_path: Path) -> None:
 
     with pytest.raises(SystemExit):
         t3.judge_client("anthropic/claude-sonnet-5.5", tmp_path / "l.jsonl")
+
+
+async def test_baseline_refuses_get_story_at_the_session() -> None:
+    # Option B's planner has no tool list to hide get_story from: the session itself refuses it
+    item = _item()
+    ctx = load_context(item["context_id"], item["memory_id"])
+    model = ScriptedModel(
+        [tool_call("get_story", story_ref=COGNITION), "Cognition showed an agent command center."]
+    )
+    row = await t3.run_one(
+        item,
+        ctx,
+        "voice_baseline",
+        model=model,
+        search=CachedSearch(FakeSearch(), SearchCache(), item["id"]),
+        cfg_overrides={},
+    )
+    assert [c["name"] for c in row["refused_calls"]] == ["get_story"]
+    assert "not available" in row["refused_calls"][0]["result"]
+    assert "get_story" not in [c["name"] for c in row["tool_calls"]]
+    assert row["offer_state"]["available"] in (True, False)
+    assert set(row) >= {"first_sentence_ms", "first_content_ms", "models_by_role"}
+
+
+def test_mcnemar_exact() -> None:
+    assert t3.mcnemar_exact(0, 0) == 1.0
+    assert t3.mcnemar_exact(3, 3) == 1.0
+    assert abs(t3.mcnemar_exact(0, 6) - 2 / 64) < 1e-12
+    assert abs(t3.mcnemar_exact(1, 5) - 2 * 7 / 64) < 1e-12
+
+
+def test_compare_two_graded_runs(tmp_path: Path) -> None:
+    def row(iid: str, label: str, ms: int, arch: str) -> dict[str, Any]:
+        return {
+            "id": iid,
+            "arm": "voice_full",
+            "question": "q",
+            "answer": "a",
+            "tool_calls": [{"name": "quick_search"}],
+            "refused_calls": [],
+            "architecture": arch,
+            "models_by_role": {"voice.turn": "m"}
+            if arch == "single"
+            else {"voice.plan": "p", "voice.speak": "s"},
+            "first_sentence_ms": ms,
+            "first_content_ms": ms + 100,
+            "cost_usd": 0.01,
+            "checks": t3.check_answer("Sure. It raised money.", []),
+            "judge": {"label": label},
+        }
+
+    labels_a = ["correct_supported"] * 5 + ["unsupported"]
+    labels_b = ["correct_supported"] * 2 + ["unsupported"] * 4
+    for name, labels, arch in (("A", labels_a, "single"), ("B", labels_b, "planner_speaker")):
+        d = tmp_path / name
+        d.mkdir()
+        rows = [row(f"t3-{i:03d}", lab, 1000 + i, arch) for i, lab in enumerate(labels)]
+        (d / "graded.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        (d / "run_meta.json").write_text(json.dumps({"search_cache": str(tmp_path / "cache.jsonl")}))
+        (d / "summary.json").write_text(json.dumps({"judge_model": "j"}))
+    md, data = t3.compare_runs(tmp_path / "A", tmp_path / "B")
+    assert data["paired"] == 6 and data["same_search_cache"]
+    assert data["correct_supported"] == {"both": 2, "a_only": 3, "b_only": 0, "neither": 1}
+    assert abs(data["mcnemar_exact_p"] - 0.25) < 1e-12
+    assert "| correct_supported | 5 | 2 |" in md
+    assert "| architecture | single | planner_speaker |" in md
+    assert "| first non-filler ms, median / p90 |" in md
+    t3.main(
+        ["compare", "--a", str(tmp_path / "A"), "--b", str(tmp_path / "B"), "--out", str(tmp_path / "c.md")]
+    )
+    assert json.loads((tmp_path / "c.json").read_text())["paired"] == 6
+
+
+def _plan(**kw: Any) -> str:
+    d = {"intent": "question", "control": None, "actions": [], "offer": None, "answer": None, **kw}
+    return json.dumps(d)
+
+
+async def test_planner_speaker_baseline_refusal_and_offer_state(monkeypatch: Any) -> None:
+    """Option B: the planner plans get_story (it has no tool list to hide it from): the baseline session
+    refuses it; the open offer is read from the session's state; role models are recorded."""
+    import pytest
+
+    from app.agents.voice import fake_model
+    from eval.voice_eval import harness
+
+    if not harness.supports_architecture() or not hasattr(fake_model, "RoleScriptedModel"):
+        pytest.skip("agent without the planner_speaker architecture")
+    monkeypatch.setenv(harness.AGENT_ARCHITECTURE_ENV, "planner_speaker")
+    item = _item()
+    ctx = load_context(item["context_id"], item["memory_id"])
+    offer = {
+        "action": "quick_search",
+        "ask": "Want me to look up the reactions?",
+        "query": "Cognition reactions",
+    }
+    answer = {"story_id": COGNITION, "say": "what was shown", "cite": [], "length": "short"}
+    model = fake_model.RoleScriptedModel(
+        {
+            "voice.plan": [
+                _plan(
+                    actions=[{"tool": "get_story", "args": {"story_ref": COGNITION}}],
+                    offer=offer,
+                    answer=answer,
+                )
+            ],
+            "voice.speak": [
+                "Cognition showed an agent command center.",
+                "Cognition showed an agent command center.",
+            ],
+        }
+    )
+    search = CachedSearch(FakeSearch(), SearchCache(), item["id"])
+    row = await t3.run_one(item, ctx, "voice_baseline", model=model, search=search, cfg_overrides={})
+    assert row["architecture"] == "planner_speaker"
+    assert [c["name"] for c in row["refused_calls"]] == ["get_story"]
+    assert "get_story" not in [c["name"] for c in row["tool_calls"]]
+    assert row["offer_state"]["available"]
+    assert row["offer_state"]["open_offer"]["action"] == "quick_search"
+    c = t3.check_answer(row["answer"], row["tool_calls"], row["offer_state"])
+    assert c["offer_check"] == "state" and c["offered_via_state"] and not c["offered_search_without_call"]
+    assert "voice.plan" in row["models_by_role"]
+    full = await t3.run_one(
+        item,
+        ctx,
+        "voice_full",
+        model=fake_model.RoleScriptedModel(
+            {
+                "voice.plan": [
+                    _plan(actions=[{"tool": "get_story", "args": {"story_ref": COGNITION}}], answer=answer)
+                ],
+                "voice.speak": ["x", "Bloomberg reports Cognition raised money."],
+            }
+        ),
+        search=search,
+        cfg_overrides={},
+    )
+    assert [c["name"] for c in full["tool_calls"]] == ["get_story"] and not full["refused_calls"]

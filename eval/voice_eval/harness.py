@@ -12,7 +12,11 @@
 - Agent feature detection (`agent_features`): the harness runs against main's voice agent and against
   Option A's (explicit dialogue state: an `offer` tool, yes/no resolved in code); `select_architecture`
   sets `voice.architecture` for a run (Option B's planner/speaker split) where the agent has it.
-- `first_spoken_ms`: time from the listener's utterance to the first sentence spoken back (text mode).
+- `first_spoken_ms`: time from the listener's utterance to the first sentence spoken back (text mode);
+  `spoken_latency` also gives the time to the first non-filler sentence (`is_filler`).
+- `blocked_tools` (T3 baseline): tools the session refuses to run, whichever architecture asked for them
+  (the agent has no session-level tool switch; Option B's planner has no tool list to hide them from).
+- `offer_state`: the session's structured open offer (Option A/B `dialogue.open_offer`) after a turn.
 
 Adapted from `eval/runner/real.py` on `claude/determined-mendel-wh00ev` (transport, MemorySessionStore,
 tool-logging subclass), without depending on that branch.
@@ -24,6 +28,8 @@ import asyncio
 import dataclasses
 import json
 import os
+import re
+import statistics
 import time
 from collections.abc import AsyncIterator, Iterable
 from dataclasses import dataclass, field
@@ -113,10 +119,11 @@ class RecordingModel:
             )
         return req
 
-    def _note(self, resp: ChatResponse | None, error: str | None = None) -> None:
+    def _note(self, resp: ChatResponse | None, error: str | None = None, role: str | None = None) -> None:
         u = resp.usage if resp else None
         self.rounds.append(
             {
+                "role": role,
                 "model": resp.model if resp else None,
                 "tool_calls": [
                     {"name": c.name, "args": c.arguments} for c in (resp.tool_calls if resp else [])
@@ -134,7 +141,7 @@ class RecordingModel:
         req = self._filter(req)
         self.requests.append(req)
         resp = await self.inner.chat(req)
-        self._note(resp)
+        self._note(resp, role=req.role)
         return resp
 
     async def stream(self, req: ChatRequest) -> AsyncIterator[StreamEvent]:
@@ -144,17 +151,25 @@ class RecordingModel:
         async for ev in self.inner.stream(req):
             if ev.type == "done":
                 done = True
-                self._note(ev.response)
+                self._note(ev.response, role=req.role)
             elif ev.type == "error":
                 done = True
-                self._note(None, ev.error)
+                self._note(None, ev.error, role=req.role)
             yield ev
-        if not done:  # fakes may end a stream without a done event
-            self._note(None)
+        if not done:  # fakes may end a stream without a done event (or the stream was cancelled)
+            self._note(None, role=req.role)
 
     @property
     def cost_usd(self) -> float:
         return sum(r["cost_usd"] for r in self.rounds)
+
+    def models_by_role(self) -> dict[str, str]:
+        """The model each role's requests were actually served by (voice.turn; voice.plan, voice.speak)."""
+        out: dict[str, str] = {}
+        for r in self.rounds:
+            if r.get("model") and r.get("role"):
+                out.setdefault(str(r["role"]), str(r["model"]))
+        return out
 
 
 # ---- session ----------------------------------------------------------------------------------------
@@ -166,6 +181,10 @@ class RecordingSession(VoiceSession):
 
     tool_log: list[dict[str, Any]]
     recorder: Recorder | None = None  # T4: each tool run is also a marker in the event log
+    # T3 baseline: tools this session refuses (a tool error back to the model / planner), on either
+    # architecture; each refused call is in `refused_calls`, not in `tool_log` (it ran nothing)
+    blocked_tools: frozenset[str] = frozenset()
+    refused_calls: list[dict[str, Any]]
 
     def _log_tool(self, entry: dict[str, Any]) -> None:
         self.tool_log.append(entry)
@@ -186,6 +205,12 @@ class RecordingSession(VoiceSession):
         return out
 
     async def _run_voice_tool(self, call, turn_id, nav):  # noqa: ANN001, ANN202
+        if call.name in self.blocked_tools:
+            out = f"<tool_error>{call.name} is not available in this session</tool_error>"
+            self.refused_calls.append({"name": call.name, "args": call.arguments, "result": out})
+            if self.recorder is not None:
+                self.recorder.mark("tool_refused", name=call.name, args=call.arguments)
+            return out
         out = await super()._run_voice_tool(call, turn_id, nav)
         self._log_tool({"name": call.name, "args": call.arguments, "result": out})
         return out
@@ -228,6 +253,23 @@ def _offer_dict(offer: Any) -> dict[str, Any] | None:
     return {"action": offer.action, "ask": offer.ask, **dict(offer.args or {})}
 
 
+def offer_state(session: Any) -> dict[str, Any]:
+    """The session's structured offer state after a turn: `available` (the agent has `dialogue`, Option
+    A / B), `open_offer` ({action, ask, args} or None) and the open fallback question. Main's agent has
+    no such state: `available` is False and offer checks fall back to the answer's words."""
+    d = getattr(session, "dialogue", None)
+    if d is None or not hasattr(d, "open_offer"):
+        return {"available": False, "open_offer": None, "open_question": None}
+    o = d.open_offer
+    return {
+        "available": True,
+        "open_offer": None
+        if o is None
+        else {"action": o.action, "ask": o.ask, "args": dict(getattr(o, "args", None) or {})},
+        "open_question": getattr(d, "open_question", None),
+    }
+
+
 class Recorder:
     """The session's `send`: every server message with its time; `mark()` notes client steps."""
 
@@ -247,25 +289,86 @@ class Recorder:
         return [m for m in out if type_ is None or m.get("type") == type_]
 
 
-def first_spoken_ms(
-    recorder: Recorder, since: int, brief_sids: Iterable[str], until: int | None = None
-) -> int | None:
+# Filler: a sentence that only acknowledges or stalls. Rule: at most FILLER_MAX_WORDS words, and every
+# comma/dash-separated part is one of FILLER_PHRASES (case and punctuation ignored), or the sentence is the
+# session's configured filler (VoiceConfig.filler, "Let me check."). "Sure, let me check." is filler;
+# "Sure, Anthropic raised $5 billion." is not (a part is not a filler phrase).
+FILLER_MAX_WORDS = 6
+FILLER_PHRASES = frozenset(
+    {
+        "sure", "okay", "ok", "alright", "all right", "right", "yes", "yeah", "yep", "of course",
+        "certainly", "absolutely", "got it", "good question", "great question", "hmm", "um", "so", "well",
+        "let me check", "let me see", "let me look", "let me look that up", "let me look it up",
+        "let me look into that", "let me look into it", "let me find out", "let me find that",
+        "let me check that", "let me check on that", "let me search", "let me search for that",
+        "one moment", "one sec", "one second", "just a moment", "just a sec", "just a second",
+        "give me a moment", "give me a sec", "give me a second", "checking", "looking that up",
+        "looking into it", "looking into that", "on it", "bear with me", "hang on", "hold on",
+        "i'll check", "i'll look", "i'll look that up", "i'll check that", "let's see",
+    }
+)  # fmt: skip
+
+
+def is_filler(sentence: str, configured: str | None = None) -> bool:
+    """True for a short acknowledgement or stall ("Sure.", "Let me check.", "Okay, one moment.")."""
+    norm = " ".join(re.sub(r"[^\w'\s,;:\u2014-]", " ", sentence.lower()).split())
+    if configured and norm == " ".join(re.sub(r"[^\w'\s]", " ", configured.lower()).split()):
+        return True
+    if not norm or len(re.findall(r"[\w']+", norm)) > FILLER_MAX_WORDS:
+        return False
+    parts = [p.strip() for p in re.split(r"[,;:\u2014]|\s-\s", norm) if p.strip()]
+    return bool(parts) and all(p in FILLER_PHRASES for p in parts)
+
+
+def spoken_latency(
+    recorder: Recorder,
+    since: int,
+    brief_sids: Iterable[str],
+    until: int | None = None,
+    filler: str | None = None,
+) -> dict[str, int | None]:
     """Milliseconds from the client marker at `since` (the listener's utterance) to the first agent
-    sentence that is not a brief sentence (filler included: it is the first thing heard). None when
-    nothing was said before `until`."""
+    sentence that is not a brief sentence (`first_sentence_ms`: filler included, it is the first thing
+    heard) and to the first such sentence that is not filler (`first_content_ms`, `is_filler`). None when
+    nothing (no non-filler sentence) was said before `until`."""
     sids = set(brief_sids)
     t0 = recorder.events[since]["t"]
+    first = content = None
     for e in recorder.events[since + 1 : until]:
         m = e.get("msg") if e["dir"] == "server" else None
         if m and m.get("type") == "transcript" and m.get("role") == "agent" and m.get("turn_id") not in sids:
-            return int(round((e["t"] - t0) * 1000))
-    return None
+            ms = int(round((e["t"] - t0) * 1000))
+            if first is None:
+                first = ms
+            if not is_filler(str(m.get("text") or ""), filler):
+                content = ms
+                break
+    return {"first_sentence_ms": first, "first_content_ms": content}
+
+
+def first_spoken_ms(
+    recorder: Recorder, since: int, brief_sids: Iterable[str], until: int | None = None
+) -> int | None:
+    """Milliseconds to the first spoken sentence, filler included (see `spoken_latency`)."""
+    return spoken_latency(recorder, since, brief_sids, until)["first_sentence_ms"]
+
+
+def pct(xs: Iterable[Any], q: float) -> int | None:
+    """The q-quantile (nearest rank) of the non-None values; q=0.5 is the median."""
+    vals = sorted(x for x in xs if x is not None)
+    if not vals:
+        return None
+    if q == 0.5:
+        return int(statistics.median(vals))
+    return int(vals[min(len(vals) - 1, int(q * len(vals)))])
 
 
 # ---- agent features and architecture ------------------------------------------------------------------
 
 ARCHITECTURES = ("single", "planner_speaker")
 ARCHITECTURE_ENV = "VOICE_EVAL_ARCHITECTURE"
+AGENT_ARCHITECTURE_ENV = "VOICE_ARCHITECTURE"  # the agent's own override (VoiceConfig.from_agent_config)
+VOICE_ROLES = ("voice.turn", "voice.plan", "voice.speak")
 
 
 def agent_features() -> dict[str, bool]:
@@ -294,10 +397,12 @@ def supports_architecture() -> bool:
 
 
 def select_architecture(requested: str | None = None) -> str:
-    """Set `voice.architecture` for this run from `--voice-architecture` (else $VOICE_EVAL_ARCHITECTURE)
-    and return the architecture the run uses. An agent without the setting only runs `single`: asking
-    it for another is an error, not a silent fallback."""
-    req = requested or os.environ.get(ARCHITECTURE_ENV) or None
+    """Set the voice architecture for this run and return it. Order: `--voice-architecture`, else
+    $VOICE_EVAL_ARCHITECTURE, else the agent's own $VOICE_ARCHITECTURE, else config/agent.yaml. The choice
+    is written where the agent reads it: $VOICE_ARCHITECTURE (which the agent's VoiceConfig prefers) and
+    the cached `voice.architecture` config value. An agent without the setting only runs `single`:
+    asking it for another is an error, not a silent fallback."""
+    req = requested or os.environ.get(ARCHITECTURE_ENV) or os.environ.get(AGENT_ARCHITECTURE_ENV) or None
     if req is not None and req not in ARCHITECTURES:
         raise SystemExit(f"voice architecture must be one of {ARCHITECTURES}, got {req!r}")
     if not supports_architecture():
@@ -309,15 +414,26 @@ def select_architecture(requested: str | None = None) -> str:
             " Run on a branch that has the planner/speaker split."
         )
     voice = loader.agent().setdefault("voice", {})  # the cached config dict: the app reads the same one
-    if req is not None:
-        voice["architecture"] = req
-    return str(voice.get("architecture") or "single")
+    arch = str(req or voice.get("architecture") or "single")
+    voice["architecture"] = arch
+    os.environ[AGENT_ARCHITECTURE_ENV] = arch
+    return arch
+
+
+def role_models() -> dict[str, str]:
+    """The configured model of each voice role the agent has (config/models.yaml; TBD -> dev_default)."""
+    m = loader.models()
+    return {r: m.for_role(r).model for r in VOICE_ROLES if r in (getattr(m, "roles", None) or {})}
 
 
 def voice_config(**overrides: Any) -> VoiceConfig:
     """The app's VoiceConfig from config/agent.yaml (with the selected architecture) plus overrides."""
     cfg = VoiceConfig.from_agent_config(loader.agent(), **overrides)
-    want = (loader.agent().get("voice") or {}).get("architecture")
+    want = (
+        os.environ.get(AGENT_ARCHITECTURE_ENV) or (loader.agent().get("voice") or {}).get("architecture")
+        if supports_architecture()
+        else None
+    )
     if want and hasattr(cfg, "architecture") and cfg.architecture != want:
         cfg = (
             dataclasses.replace(cfg, architecture=want)
@@ -346,9 +462,11 @@ def make_session(
     config: VoiceConfig | None = None,
     session_id: str = "eval-session",
     run_id: str = "voice-eval",
+    blocked_tools: Iterable[str] = (),
 ) -> tuple[RecordingSession, MemorySessionStore]:
     """A text-mode session over `ctx`. `with_sources=False` (T3 baseline): no source packs, no stored
-    set and no story notes; the brief, memory and open questions are the same."""
+    set and no story notes; the brief, memory and open questions are the same. `blocked_tools`: tools
+    the session refuses to run (a tool error), whichever model or planner asked for them."""
     store = MemorySessionStore(session_id)
     store.interests = list(ctx.interests)
 
@@ -376,6 +494,8 @@ def make_session(
         interests=list(ctx.interests),
     )
     session.tool_log = []
+    session.refused_calls = []
+    session.blocked_tools = frozenset(blocked_tools)
     return session, store
 
 

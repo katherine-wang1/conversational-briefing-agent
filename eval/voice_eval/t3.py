@@ -4,12 +4,16 @@
     python -m eval.voice_eval.t3 run --out DIR [--limit N] [--ids t3-001,...] [--spend-cap 2]
                                      [--voice-architecture single|planner_speaker]
     python -m eval.voice_eval.t3 grade --run DIR [--judge-model M (default: judge.qa role)] [--no-judge]
+    python -m eval.voice_eval.t3 compare --a DIR_A --b DIR_B [--arm voice_full] [--out FILE.md]
 
 Arms (both run now, on the same fixed context per question):
 - `voice_full`: the voice session as built: brief, source packs (CORPUS), stored set, story notes via
   `get_story`, quick search, the record tools.
 - `voice_baseline`: the same `VoiceSession` class, voice model, prompt and tools, with no source packs,
-  no stored set and no story notes, and `get_story` hidden from the model. It has the brief's text,
+  no stored set and no story notes, and `get_story` blocked at the session: hidden from the voice
+  model's tool list (single) and refused by the session's tool executor on both architectures (Option B's
+  planner has no tool list; a planned get_story gets a tool error). Refused calls are recorded per answer
+  (`refused_calls`) and counted in the summary. It has the brief's text,
   the listener's memory and open questions, quick search and the record tools (bookmark, interests,
   navigate...), so the action checks compare like with like. Only the sources differ.
 
@@ -24,7 +28,13 @@ The logged answer in each item is from an older agent version: error analysis on
 Each answer row records the voice architecture it ran (`single`, or Option B's `planner_speaker`, set
 with `--voice-architecture` / $VOICE_EVAL_ARCHITECTURE where the agent has the setting) and
 `first_sentence_ms`: time from the question to the first sentence spoken back (text mode, so model and
-tool time only, no TTS), so tables for A and B can be put side by side.
+tool time only, no TTS) and `first_content_ms`: time to the first sentence that is not filler
+(`harness.is_filler`: at most 6 words, all acknowledgement / stall phrases such as "Sure.", "Let me
+check."; or the session's configured filler). The summary gives the median and p90 of both per arm.
+Offer checks read the session's open offer (`dialogue.open_offer`) where the agent has it, else the
+answer's words (`checks.offer_check` says which). `compare` puts two runs (A = single, B =
+planner_speaker; same questions, same search cache) side by side with a paired test on
+correct_supported (exact McNemar).
 """
 
 from __future__ import annotations
@@ -33,7 +43,7 @@ import argparse
 import asyncio
 import csv
 import json
-import statistics
+import math
 import subprocess
 import sys
 import time
@@ -60,16 +70,19 @@ from eval.voice_eval.harness import (
     answer_lines,
     config_architecture,
     finish_brief,
-    first_spoken_ms,
     interrupt,
     live_client,
     live_search,
     load_context,
     make_session,
+    offer_state,
     open_text_session,
+    pct,
     play,
+    role_models,
     say,
     select_architecture,
+    spoken_latency,
     voice_config,
 )
 
@@ -134,6 +147,7 @@ async def run_one(
         with_sources=full,
         config=cfg,
         session_id=f"{item['id']}-{arm}",
+        blocked_tools=() if full else ("get_story",),
     )
     t0 = time.time()
     await open_text_session(session, recorder)
@@ -150,6 +164,8 @@ async def run_one(
     answer = " ".join(m["text"] for m in lines)
     errors = [m for m in recorder.server(since, "error")]
     resumed = [m["segment_id"] for m in recorder.server(since, "resume_brief")]
+    offers = offer_state(session)
+    latency = spoken_latency(recorder, since, session._sids, filler=getattr(cfg, "filler", None))
     await session.end("natural")
     return {
         "id": item["id"],
@@ -159,6 +175,8 @@ async def run_one(
         "answer": answer,
         "sentences": [{"text": m["text"], "citations": m.get("citations", [])} for m in lines],
         "tool_calls": session.tool_log,
+        "refused_calls": session.refused_calls,
+        "offer_state": offers,
         "model_rounds": rec_model.rounds,
         "resumed_brief_at": resumed,
         "bookmarks": store.questions,
@@ -169,8 +187,9 @@ async def run_one(
         "cost_usd": round(rec_model.cost_usd, 6),
         "wall_ms": int((time.time() - t0) * 1000),
         "voice_model": next((r["model"] for r in rec_model.rounds if r["model"]), None),
+        "models_by_role": rec_model.models_by_role(),
         "architecture": config_architecture(cfg),
-        "first_sentence_ms": first_spoken_ms(recorder, since, session._sids),
+        **latency,
     }
 
 
@@ -186,7 +205,8 @@ async def run_items(args: argparse.Namespace) -> None:
         items = items[: args.limit]
     arms = args.arms.split(",")
     model = live_client(out / "ledger.jsonl")
-    cache = SearchCache(Path(args.search_cache) if args.search_cache else out / "search_cache.jsonl")
+    cache_path = Path(args.search_cache) if args.search_cache else out / "search_cache.jsonl"
+    cache = SearchCache(cache_path)
     inner_search = live_search()
     spend = Spend(args.spend_cap)
     answers_path = out / "answers.jsonl"
@@ -247,7 +267,10 @@ async def run_items(args: argparse.Namespace) -> None:
         "arms": arms,
         "voice_model_role": loader.models().for_role("voice.turn").model,
         "architecture": architecture,
+        "role_models": role_models(),
+        "models_by_role_used": _models_used(read_jsonl(answers_path) if answers_path.exists() else []),
         "agent_features": agent_features(),
+        "search_cache": str(cache_path.resolve()),
         "search_live_calls": cache.live_calls,
         "cost_usd_voice": round(spend.spent, 4),
         "cost_by_arm": {k: round(v, 4) for k, v in spend.parts.items()},
@@ -256,6 +279,15 @@ async def run_items(args: argparse.Namespace) -> None:
     }
     (out / "run_meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     print(json.dumps(meta, indent=1))
+
+
+def _models_used(rows: list[dict[str, Any]]) -> dict[str, list[str]]:
+    """role -> the models that served it across the rows (voice.turn; voice.plan / voice.speak on B)."""
+    out: dict[str, set[str]] = {}
+    for r in rows:
+        for role, m in (r.get("models_by_role") or {}).items():
+            out.setdefault(role, set()).add(m)
+    return {k: sorted(v) for k, v in sorted(out.items())}
 
 
 # ---- grade --------------------------------------------------------------------------------------------
@@ -386,11 +418,6 @@ async def judge_rows(
     await asyncio.gather(*(one(r) for r in rows))
 
 
-def _median(xs: list[Any]) -> int | None:
-    vals = [x for x in xs if x is not None]
-    return int(statistics.median(vals)) if vals else None
-
-
 def summarize(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for arm in sorted({r["arm"] for r in rows}):
@@ -420,16 +447,23 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             "claimed_action_without_tool": sum(r["checks"]["claimed_action_without_tool"] for r in rs),
             "quick_search_calls": sum(sum(c["name"] == "quick_search" for c in r["tool_calls"]) for r in rs),
             "get_story_calls": sum(sum(c["name"] == "get_story" for c in r["tool_calls"]) for r in rs),
+            "refused_calls": sum(len(r.get("refused_calls") or []) for r in rs),
+            "offer_check": "/".join(sorted({r["checks"].get("offer_check", "words") for r in rs})) or None,
             "voice_cost_usd": round(sum(r.get("cost_usd", 0) for r in rs), 4),
             "mean_wall_s": round(sum(r.get("wall_ms", 0) for r in rs) / n / 1000, 2) if n else None,
-            "median_first_sentence_ms": _median([r.get("first_sentence_ms") for r in rs]),
+            "median_first_sentence_ms": pct([r.get("first_sentence_ms") for r in rs], 0.5),
+            "p90_first_sentence_ms": pct([r.get("first_sentence_ms") for r in rs], 0.9),
+            "median_first_content_ms": pct([r.get("first_content_ms") for r in rs], 0.5),
+            "p90_first_content_ms": pct([r.get("first_content_ms") for r in rs], 0.9),
             "architecture": "/".join(sorted({r.get("architecture") or "single" for r in rs})) or None,
+            "models": "; ".join(f"{k}={'/'.join(v)}" for k, v in _models_used(rs).items()) or None,
         }
     return out
 
 
 SUMMARY_COLS = [
     "architecture",
+    "models",
     "n",
     "judge_correct_supported",
     "judge_unsupported",
@@ -445,9 +479,14 @@ SUMMARY_COLS = [
     "claimed_action_without_tool",
     "quick_search_calls",
     "get_story_calls",
+    "refused_calls",
+    "offer_check",
     "voice_cost_usd",
     "mean_wall_s",
     "median_first_sentence_ms",
+    "p90_first_sentence_ms",
+    "median_first_content_ms",
+    "p90_first_content_ms",
 ]
 
 
@@ -466,7 +505,7 @@ def cmd_grade(args: argparse.Namespace) -> None:
     items = {i["id"]: i for i in read_jsonl(Path(args.items))}
     ok = [r for r in rows if "failed" not in r]
     for r in ok:
-        r["checks"] = check_answer(r["answer"], r["tool_calls"])
+        r["checks"] = check_answer(r["answer"], r["tool_calls"], r.get("offer_state"))
     if not args.no_judge:
         args.judge_model = args.judge_model or default_judge()
         client = judge_client(args.judge_model, run / "judge_ledger.jsonl")
@@ -498,7 +537,11 @@ def cmd_grade(args: argparse.Namespace) -> None:
                 "cost_usd",
                 "wall_ms",
                 "first_sentence_ms",
+                "first_content_ms",
                 "architecture",
+                "offer_check",
+                "open_offer",
+                "refused",
                 "question",
                 "answer",
                 "judge_rationale",
@@ -521,7 +564,11 @@ def cmd_grade(args: argparse.Namespace) -> None:
                     r.get("cost_usd"),
                     r.get("wall_ms"),
                     r.get("first_sentence_ms"),
+                    r.get("first_content_ms"),
                     r.get("architecture") or "single",
+                    c.get("offer_check"),
+                    c.get("open_offer_action") or "",
+                    ";".join(x["name"] for x in r.get("refused_calls") or []),
                     r["question"],
                     r["answer"],
                     j.get("rationale", ""),
@@ -553,6 +600,156 @@ def _ledger_cost(p: Path) -> float:
     return round(
         sum(json.loads(x).get("cost_usd") or 0.0 for x in p.read_text().splitlines() if x.strip()), 4
     )
+
+
+# ---- compare (A vs B) ------------------------------------------------------------------------------
+
+
+def mcnemar_exact(a_only: int, b_only: int) -> float:
+    """Two-sided exact McNemar test (a sign test on the discordant pairs): p-value under H0 that a
+    discordant pair is equally likely to favour either run."""
+    n = a_only + b_only
+    if n == 0:
+        return 1.0
+    k = min(a_only, b_only)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
+    return min(1.0, 2 * tail)
+
+
+def _graded(run: Path) -> list[dict[str, Any]]:
+    p = run / "graded.jsonl"
+    if not p.exists():
+        raise SystemExit(f"{p} missing: run `t3 grade --run {run}` first")
+    rows = list({(r["id"], r["arm"]): r for r in read_jsonl(p)}.values())
+    return [r for r in rows if "failed" not in r]
+
+
+def _json(p: Path) -> dict[str, Any]:
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def compare_runs(run_a: Path, run_b: Path, arm: str = "voice_full") -> tuple[str, dict[str, Any]]:
+    """A-vs-B table for two graded T3 runs on the same questions: judge labels, code checks and latency
+    per run, and a paired test on correct_supported over the questions both answered."""
+    runs = {"A": run_a, "B": run_b}
+    rows = {k: _graded(v) for k, v in runs.items()}
+    meta = {k: _json(v / "run_meta.json") for k, v in runs.items()}
+    summ = {k: _json(v / "summary.json") for k, v in runs.items()}
+    arms = ARMS if arm == "all" else (arm,)
+    keyed = {k: {(r["id"], r["arm"]): r for r in rs if r["arm"] in arms} for k, rs in rows.items()}
+    keys = sorted(set(keyed["A"]) & set(keyed["B"]))
+    only = {k: sorted(set(keyed[k]) - set(keys)) for k in keyed}
+    paired = {k: [keyed[k][x] for x in keys] for k in keyed}
+
+    def label(r: dict[str, Any]) -> str | None:
+        return (r.get("judge") or {}).get("label")
+
+    def col(rs: list[dict[str, Any]]) -> dict[str, Any]:
+        labels = [label(r) for r in rs]
+        chk = [r["checks"] for r in rs]
+        status = [c["answer_status"] for c in chk]
+        return {
+            "architecture": "/".join(sorted({r.get("architecture") or "single" for r in rs})) or "-",
+            "models": "; ".join(f"{k}={'/'.join(v)}" for k, v in _models_used(rs).items()) or "-",
+            "n": len(rs),
+            "correct_supported": labels.count("correct_supported"),
+            "unsupported": labels.count("unsupported"),
+            "incorrect": labels.count("incorrect"),
+            "abstained": labels.count("abstained"),
+            "not judged": sum(x is None for x in labels),
+            "answered / partial / deflected / empty": " / ".join(
+                str(status.count(s)) for s in ("answered", "partial", "deflected", "empty")
+            ),
+            "offered search without a call": sum(c["offered_search_without_call"] for c in chk),
+            "deflected with offer": sum(c["deflected_with_offer"] for c in chk),
+            "offer opened as state / tool": sum(c.get("offered_via_tool", False) for c in chk),
+            "claimed action without tool": sum(c["claimed_action_without_tool"] for c in chk),
+            "offer check": "/".join(sorted({c.get("offer_check", "words") for c in chk})) or "-",
+            "quick_search calls": sum(sum(c["name"] == "quick_search" for c in r["tool_calls"]) for r in rs),
+            "get_story calls": sum(sum(c["name"] == "get_story" for c in r["tool_calls"]) for r in rs),
+            "refused (blocked) calls": sum(len(r.get("refused_calls") or []) for r in rs),
+            "first sentence ms, median / p90": _ms_pair([r.get("first_sentence_ms") for r in rs]),
+            "first non-filler ms, median / p90": _ms_pair([r.get("first_content_ms") for r in rs]),
+            "voice cost USD": round(sum(r.get("cost_usd", 0) for r in rs), 4),
+        }
+
+    cols = {k: col(v) for k, v in paired.items()}
+    # the paired test uses the answers both runs' judges labelled (a failed judge call is left out)
+    judged = [
+        (label(ra) == "correct_supported", label(rb) == "correct_supported")
+        for ra, rb in zip(paired["A"], paired["B"], strict=True)
+        if label(ra) is not None and label(rb) is not None
+    ]
+    both = sum(a and b for a, b in judged)
+    a_only = sum(a and not b for a, b in judged)
+    b_only = sum(b and not a for a, b in judged)
+    neither = len(judged) - both - a_only - b_only
+    p = mcnemar_exact(a_only, b_only)
+    caches = {k: meta[k].get("search_cache") for k in runs}
+    same_cache = caches["A"] is not None and caches["A"] == caches["B"]
+    judges = {k: (summ[k].get("judge_model") or "-") for k in runs}
+    left_out = f"; only in A: {len(only['A'])}, only in B: {len(only['B'])} (left out)"
+    cache_note = "shared" if same_cache else "NOT the same file"
+    lines = [
+        f"# T3 A vs B ({'both arms' if arm == 'all' else arm})",
+        "",
+        f"- A: `{run_a}` ({cols['A']['architecture']}), B: `{run_b}` ({cols['B']['architecture']})",
+        f"- paired answers: {len(keys)}" + (left_out if any(only.values()) else ""),
+        f"- judge: A {judges['A']}, B {judges['B']}"
+        + ("" if judges["A"] == judges["B"] else " (DIFFERENT judges: labels not comparable)"),
+        f"- search cache: {cache_note} (A {caches['A']}, B {caches['B']})",
+        "",
+        "| metric | A | B |",
+        "|---|---|---|",
+    ]
+    for m in cols["A"]:
+        lines.append(f"| {m} | {cols['A'][m]} | {cols['B'][m]} |")
+    lines += [
+        "",
+        f"Paired on correct_supported (judge label), {len(judged)} answers judged in both runs"
+        f" ({len(keys) - len(judged)} left out: a judge call failed):",
+        "",
+        "| both | A only | B only | neither | exact McNemar p (two-sided) |",
+        "|---|---|---|---|---|",
+        f"| {both} | {a_only} | {b_only} | {neither} | {p:.3g} |",
+        "",
+        "| id | arm | A label | B label | A first non-filler ms | B first non-filler ms "
+        "| A tools | B tools |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for k, ra, rb in zip(keys, paired["A"], paired["B"], strict=True):
+        lines.append(
+            f"| {k[0]} | {k[1]} | {label(ra)} | {label(rb)} | {ra.get('first_content_ms')} "
+            f"| {rb.get('first_content_ms')} | {';'.join(c['name'] for c in ra['tool_calls'])} "
+            f"| {';'.join(c['name'] for c in rb['tool_calls'])} |"
+        )
+    data = {
+        "runs": {k: str(v) for k, v in runs.items()},
+        "arm": arm,
+        "paired": len(keys),
+        "paired_judged": len(judged),
+        "columns": cols,
+        "correct_supported": {"both": both, "a_only": a_only, "b_only": b_only, "neither": neither},
+        "mcnemar_exact_p": p,
+        "same_search_cache": same_cache,
+        "judges": judges,
+    }
+    return "\n".join(lines) + "\n", data
+
+
+def _ms_pair(xs: list[Any]) -> str:
+    med, p90 = pct(xs, 0.5), pct(xs, 0.9)
+    return "-" if med is None else f"{med} / {p90}"
+
+
+def cmd_compare(args: argparse.Namespace) -> None:
+    md, data = compare_runs(Path(args.a), Path(args.b), args.arm)
+    if args.out:
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(md)
+        out.with_suffix(".json").write_text(json.dumps(data, indent=1) + "\n")
+    print(md)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -587,11 +784,18 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--judge-model", default="", help=f"default: the {JUDGE_ROLE} role in config/models.yaml")
     g.add_argument("--evidence", choices=("compact", "full"), default="compact")
     g.add_argument("--no-judge", action="store_true")
+    c = sub.add_parser("compare", help="A vs B table for two graded runs (same questions, same search cache)")
+    c.add_argument("--a", required=True, help="graded run of architecture A (single)")
+    c.add_argument("--b", required=True, help="graded run of architecture B (planner_speaker)")
+    c.add_argument("--arm", default="voice_full", choices=(*ARMS, "all"))
+    c.add_argument("--out", default="", help="write the table here (and the numbers to .json)")
     args = ap.parse_args(argv)
     if args.cmd == "extract":
         cmd_extract(args)
     elif args.cmd == "run":
         asyncio.run(run_items(args))
+    elif args.cmd == "compare":
+        cmd_compare(args)
     else:
         cmd_grade(args)
 

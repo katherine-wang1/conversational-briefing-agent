@@ -105,16 +105,33 @@ the README. Simulated users, ablations, cost and human labels are not required.
 - **Arms, both run now on the frozen tag:**
   - `voice_full`: the voice agent as built (packs, stored set, `get_story`, quick search).
   - `voice_baseline`: same voice model, the brief's text plus plain search only; no packs, stored set
-    or `get_story`.
+    or `get_story`. `get_story` is blocked at the session on both architectures: hidden from the voice
+    model's tool list (single) and refused by the session's tool executor (a tool error; Option B's
+    planner has no tool list to hide it from). The agent has no session-level tool switch, so the
+    harness does this (`RecordingSession.blocked_tools`); refused calls are recorded per answer.
 - **The logged answers are not a comparison.** They came from several agent versions with different
   briefs and live search. They're used only in the error analysis, labelled with the date and commit.
 - **Code checks:** offered to search but didn't; claimed an action (saved, bookmarked, updated) with no
   matching tool call.
   An offer opened with the agent's `offer` tool (Option A: the brief waits, "yes" runs the offered
   search in code) is not a deflection; it is counted as `offered_via_tool`.
+- **Offer checks read state where the agent has it:** after the turn, the session's
+  `dialogue.open_offer` (Option A / B) decides `offered_via_state` and whether the offer was a search;
+  the offer's question, said by code, is left out of the word checks. A spoken offer with no state
+  behind it is still found by words. Main's agent has no offer state: the word checks are the fallback.
+  `offer_check` (`state` / `words`) records which was used.
 - **Recorded per answer:** the voice architecture (`--voice-architecture single|planner_speaker`, or
-  `$VOICE_EVAL_ARCHITECTURE`; only on an agent with `voice.architecture`) and the time from the question
-  to the first spoken sentence (text mode), so architectures can be compared side by side.
+  `$VOICE_EVAL_ARCHITECTURE`, else the agent's `$VOICE_ARCHITECTURE`; only on an agent with
+  `voice.architecture`; the harness sets `$VOICE_ARCHITECTURE` and the config value for the run), the
+  model that served each voice role (`voice.turn`; `voice.plan`, `voice.speak` on B; configured models
+  in the run meta), and, in text mode, the time from the question to the first spoken sentence and to the
+  first non-filler sentence (median and p90 per arm).
+- **Filler rule:** a sentence of at most 6 words whose comma/dash-separated parts are all acknowledgement
+  or stall phrases ("Sure.", "Okay, one moment.", "Let me check.", "Good question."; list in
+  `harness.FILLER_PHRASES`), or the session's configured filler. "Sure, it raised $5 billion." is not filler.
+- **A vs B:** run each architecture on the same questions with one search cache, grade both with the
+  same judge, then `t3 compare --a RUN_A --b RUN_B` gives judge labels, code checks and latency per run
+  and an exact McNemar test on correct_supported over the answers both judges labelled.
 
 ### T4 Conversation control
 About 15 scripted conversations in text mode against the real voice model, each checked in code:
@@ -139,8 +156,9 @@ sentences holds; "yes" runs exactly the offered search / bookmark in code; a rhe
 closed answer resumes; "stop" while thinking has no side effects; "say that again" / "from the top" are
 routed without a model call; "more of X" uses one interests tool (three phrasings, each a standing
 interest change). The harness grades main's agent and Option A's (detected from the agent's tools),
-logs `offer` / `offer_reply` events, and records the architecture and per-utterance time to the first
-spoken sentence in each run.
+logs `offer` / `offer_reply` events, and records the architecture, the configured and served model of
+each voice role, and per-utterance time to the first spoken sentence and to the first non-filler
+sentence (filler rule as in T3; median and p90 in the tables) in each run.
 
 ### Error analysis
 - Sources: failures from T1–T4 on the frozen tag, plus Kate's real sessions (labelled by version).

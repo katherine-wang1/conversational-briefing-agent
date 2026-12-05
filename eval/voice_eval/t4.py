@@ -23,7 +23,11 @@ The suite runs against main's voice agent and Option A's (offers as state, yes/n
 resolved in code); assertions accept either way of producing a behaviour where both are correct. T4-18..28
 are Option A's state scenarios (docs/design/agent-root-causes.md on that branch). Each run records the
 voice architecture (`--voice-architecture` / $VOICE_EVAL_ARCHITECTURE, Option B) and, per listener
-utterance, the time to the first sentence spoken back (`latency`, text mode), so A and B can be compared.
+utterance, the time to the first sentence spoken back and to the first non-filler sentence (`latency`,
+text mode; filler per `harness.is_filler`: at most 6 words, all acknowledgement / stall phrases such as
+"Sure." or "Let me check."), with median and p90 per run in the tables, plus the configured and served
+models of the voice roles (voice.turn; voice.plan and voice.speak on Option B), so A and B can be
+compared.
 """
 
 from __future__ import annotations
@@ -50,7 +54,6 @@ from eval.voice_eval.harness import (
     agent_features,
     config_architecture,
     finish_brief,
-    first_spoken_ms,
     interrupt,
     live_client,
     live_search,
@@ -58,8 +61,10 @@ from eval.voice_eval.harness import (
     make_session,
     open_text_session,
     play,
+    role_models,
     say,
     select_architecture,
+    spoken_latency,
     voice_config,
 )
 
@@ -91,6 +96,7 @@ class Driver:
         self.model = RecordingModel(model, recorder=self.recorder)
         cfg = voice_config(idle_end_s=0, auto_resume_delay_s=resume_delay_s)
         self.architecture = config_architecture(cfg)
+        self.filler = getattr(cfg, "filler", None)
         self.session, self.store = make_session(
             ctx, model=self.model, tools={"search": search}, recorder=self.recorder, config=cfg
         )
@@ -1077,7 +1083,8 @@ async def run_scenario(sc: Scenario, ctx: Context, model: Any, search: Any) -> d
             "story_of": {s.sid: s.story_ref for s in ctx.brief.sentences},
             "model_rounds": d.model.rounds,
             "architecture": d.architecture,
-            "latency": turn_latency(d.recorder, ctx.sids),
+            "models_by_role": d.model.models_by_role(),
+            "latency": turn_latency(d.recorder, ctx.sids, d.filler),
             "cost_usd": round(d.model.cost_usd, 6),
             "wall_s": round(time.time() - t0, 2),
         }
@@ -1085,9 +1092,11 @@ async def run_scenario(sc: Scenario, ctx: Context, model: Any, search: Any) -> d
     return record
 
 
-def turn_latency(recorder: Recorder, brief_sids: list[str]) -> list[dict[str, Any]]:
-    """Per listener utterance: ms to the first sentence spoken back (None: nothing was said before the
-    next client step, e.g. a command handled without words)."""
+def turn_latency(
+    recorder: Recorder, brief_sids: list[str], filler: str | None = None
+) -> list[dict[str, Any]]:
+    """Per listener utterance: ms to the first sentence spoken back and to the first non-filler one
+    (None: nothing was said before the next client step, e.g. a command handled without words)."""
     says = [i for i, e in enumerate(recorder.events) if e["dir"] == "client" and e["step"] == "say"]
     out = []
     for i in says:
@@ -1103,14 +1112,14 @@ def turn_latency(recorder: Recorder, brief_sids: list[str]) -> list[dict[str, An
         out.append(
             {
                 "say": recorder.events[i]["text"],
-                "first_sentence_ms": first_spoken_ms(recorder, i, brief_sids, nxt),
+                **spoken_latency(recorder, i, brief_sids, nxt, filler),
             }
         )
     return out
 
 
-def _first_ms(r: dict[str, Any]) -> list[int]:
-    return [x["first_sentence_ms"] for x in r.get("latency") or [] if x.get("first_sentence_ms") is not None]
+def _first_ms(r: dict[str, Any], key: str = "first_sentence_ms") -> list[int]:
+    return [x[key] for x in r.get("latency") or [] if x.get(key) is not None]
 
 
 def results_from(records: list[dict[str, Any]], scs: dict[str, Scenario]) -> list[dict[str, Any]]:
@@ -1131,16 +1140,36 @@ def results_from(records: list[dict[str, Any]], scs: dict[str, Scenario]) -> lis
                 "wall_s": r.get("wall_s"),
                 "architecture": r.get("architecture") or "single",
                 "first_sentence_ms": _first_ms(r),
+                "first_content_ms": _first_ms(r, "first_content_ms"),
+                "models_by_role": r.get("models_by_role") or {},
             }
         )
     return out
 
 
-def table(results: list[dict[str, Any]], architecture: str | None = None) -> str:
+def _models_line(results: list[dict[str, Any]], configured: dict[str, str] | None = None) -> str:
+    used: dict[str, set[str]] = {}
+    for r in results:
+        for role, m in (r.get("models_by_role") or {}).items():
+            used.setdefault(role, set()).add(m)
+    roles = sorted(set(used) | set(configured or {}))
+    cells = []
+    for role in roles:
+        u = "/".join(sorted(used.get(role, ()))) or "not called"
+        c = (configured or {}).get(role)
+        cells.append(f"{role} = {u}" + (f" (configured {c})" if c and c not in used.get(role, ()) else ""))
+    return "; ".join(cells) or "-"
+
+
+def table(
+    results: list[dict[str, Any]], architecture: str | None = None, configured: dict[str, str] | None = None
+) -> str:
     arch = architecture or "/".join(sorted({r.get("architecture") or "single" for r in results})) or "single"
     lat = [ms for r in results for ms in r.get("first_sentence_ms") or []]
+    lat_c = [ms for r in results for ms in r.get("first_content_ms") or []]
     lines = [
         f"Voice architecture: {arch}",
+        f"Models: {_models_line(results, configured)}",
         "",
         "| id | behaviour | status | failed assertions |",
         "|---|---|---|---|",
@@ -1158,10 +1187,10 @@ def table(results: list[dict[str, Any]], architecture: str | None = None) -> str
     lines += [
         "",
         "| architecture | scenarios | pass | fail | precondition not met | error | pass rate (of pass+fail) "
-        "| first sentence ms, median (p90; n turns) |",
-        "|---|---|---|---|---|---|---|---|",
+        "| first sentence ms, median (p90; n turns) | first non-filler ms, median (p90; n turns) |",
+        "|---|---|---|---|---|---|---|---|---|",
         f"| {arch} | {len(results)} | {counts['pass']} | {counts['fail']} | {counts['precondition_not_met']} "
-        f"| {counts['error']} | {rate} | {_lat_cell(lat)} |",
+        f"| {counts['error']} | {rate} | {_lat_cell(lat)} | {_lat_cell(lat_c)} |",
     ]
     return "\n".join(lines) + "\n"
 
@@ -1177,7 +1206,7 @@ def write_results(out: Path, results: list[dict[str, Any]], meta: dict[str, Any]
     (out / "results.json").write_text(
         json.dumps({"meta": meta, "scenarios": results}, indent=1, ensure_ascii=False) + "\n"
     )
-    md = table(results, meta.get("architecture"))
+    md = table(results, meta.get("architecture"), meta.get("role_models"))
     (out / "results.md").write_text(md)
     print(md)
 
@@ -1228,6 +1257,11 @@ async def cmd_run(args: argparse.Namespace) -> None:
         "fixture": {"brief_id": FIXTURE[0], "memory": FIXTURE[1]},
         "voice_model_role": loader.models().for_role("voice.turn").model,
         "architecture": architecture,
+        "role_models": role_models(),
+        "models_by_role_used": {
+            role: sorted({(r.get("models_by_role") or {}).get(role) for r in records} - {None})
+            for role in sorted({k for r in records for k in (r.get("models_by_role") or {})})
+        },
         "agent_features": agent_features(),
         "resume_delay_s": RESUME_DELAY_S,
         "cost_usd": round(spend.spent, 4),
@@ -1253,14 +1287,22 @@ def summarize_runs(runs: list[Path]) -> str:
     per_run = []
     archs: list[str] = []
     lat: list[int] = []
+    lat_c: list[int] = []
+    all_results: list[dict[str, Any]] = []
+    configured: dict[str, str] = {}
     for d in runs:
         data = json.loads((Path(d) / "results.json").read_text())
+        all_results += data["scenarios"]
+        configured.update((data.get("meta") or {}).get("role_models") or {})
         per_run.append({r["id"]: r for r in data["scenarios"]})
         archs.append((data.get("meta") or {}).get("architecture") or "single")
         lat += [ms for r in data["scenarios"] for ms in r.get("first_sentence_ms") or []]
+        lat_c += [ms for r in data["scenarios"] for ms in r.get("first_content_ms") or []]
     behaviour = {sid: r["behaviour"] for pr in per_run for sid, r in pr.items()}
     head = " | ".join(f"run {i} ({a})" for i, a in enumerate(archs, 1))
     lines = [
+        f"Models: {_models_line(all_results, configured)}",
+        "",
         f"| id | behaviour | {head} | pass | decided | pass rate |",
         "|---|---|" + "---|" * len(runs) + "---|---|---|",
     ]
@@ -1278,10 +1320,11 @@ def summarize_runs(runs: list[Path]) -> str:
     lines += [
         "",
         "| architecture | runs | scenarios | scenario-runs passed / decided | overall pass rate "
-        "| scenarios passing every run | first sentence ms, median (p90; n turns) |",
-        "|---|---|---|---|---|---|---|",
+        "| scenarios passing every run | first sentence ms, median (p90; n turns) "
+        "| first non-filler ms, median (p90; n turns) |",
+        "|---|---|---|---|---|---|---|---|",
         f"| {'/'.join(sorted(set(archs)))} | {len(runs)} | {len(behaviour)} | {tot_pass} / {tot_dec} "
-        f"| {overall} | {always} | {_lat_cell(lat)} |",
+        f"| {overall} | {always} | {_lat_cell(lat)} | {_lat_cell(lat_c)} |",
     ]
     return "\n".join(lines) + "\n"
 

@@ -116,3 +116,26 @@ def test_answer_status() -> None:
         )
         == "partial"
     )
+
+
+def test_offers_are_read_from_the_session_state_when_the_agent_has_it() -> None:
+    ask = "Want me to look up recent coverage?"
+    a = f"I don't have what people think of Cognition. {ask}"
+    state = {"available": True, "open_offer": {"action": "quick_search", "ask": ask, "args": {"query": "x"}}}
+    c = check_answer(a, [], state)
+    assert c["offer_check"] == "state" and c["offered_via_state"] and c["offered_search"]
+    assert c["open_offer_action"] == "quick_search"
+    assert not c["offered_search_without_call"] and not c["deflected_with_offer"]
+    # a bookmark offer is state too, but not an offer to search
+    bm = {"available": True, "open_offer": {"action": "bookmark_question", "ask": "Bookmark it?", "args": {}}}
+    c = check_answer("Nothing turned up. Bookmark it?", [], bm)
+    assert c["offered_via_state"] and not c["offered_search"]
+    # state available, nothing open: an offer in words has no state behind it (speech carrying a decision)
+    none_open = {"available": True, "open_offer": None}
+    c = check_answer(a, [], none_open)
+    assert c["offer_check"] == "state" and not c["offered_via_state"]
+    assert c["offered_search_without_call"] and c["deflected_with_offer"]
+    # main's agent: no state, the words decide
+    c = check_answer(a, [], {"available": False, "open_offer": None})
+    assert c["offer_check"] == "words" and c["offered_search_without_call"]
+    assert check_answer(a, [])["offer_check"] == "words"

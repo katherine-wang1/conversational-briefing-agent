@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -181,6 +182,8 @@ def test_architecture_selection(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setitem(loader.agent(), "voice", dict(loader.agent().get("voice") or {}))
     monkeypatch.delenv(harness.ARCHITECTURE_ENV, raising=False)
+    monkeypatch.setenv(harness.AGENT_ARCHITECTURE_ENV, "x")  # restored after the test
+    monkeypatch.delenv(harness.AGENT_ARCHITECTURE_ENV)
     with pytest.raises(SystemExit, match="must be one of"):
         harness.select_architecture("two_models")
     if not harness.supports_architecture():
@@ -197,9 +200,63 @@ def test_architecture_selection(monkeypatch: pytest.MonkeyPatch) -> None:
     assert harness.supports_architecture()
     assert harness.select_architecture("planner_speaker") == "planner_speaker"
     assert loader.agent()["voice"]["architecture"] == "planner_speaker"
+    assert os.environ[harness.AGENT_ARCHITECTURE_ENV] == "planner_speaker"  # what the agent's config reads
     assert harness.config_architecture(harness.voice_config(idle_end_s=0)) == "planner_speaker"
     monkeypatch.setenv(harness.ARCHITECTURE_ENV, "single")
     assert harness.select_architecture(None) == "single"
+    assert os.environ[harness.AGENT_ARCHITECTURE_ENV] == "single"
+    # the agent's own variable is honoured when the eval's is unset
+    monkeypatch.delenv(harness.ARCHITECTURE_ENV)
+    monkeypatch.setenv(harness.AGENT_ARCHITECTURE_ENV, "planner_speaker")
+    assert harness.select_architecture(None) == "planner_speaker"
+    assert set(harness.role_models()) >= {"voice.turn"}
+
+
+@pytest.mark.parametrize(
+    ("text", "filler"),
+    [
+        ("Sure.", True),
+        ("Let me check.", True),
+        ("Okay, one moment.", True),
+        ("Right — let me look that up.", True),
+        ("Good question.", True),
+        ("Sure, Anthropic raised five billion dollars.", False),
+        ("Yes, that is right.", False),
+        ("No.", False),
+        ("Let me check what the sources say about the fares and the cities.", False),
+    ],
+)
+def test_is_filler(text: str, filler: bool) -> None:
+    assert harness.is_filler(text) is filler
+
+
+def test_spoken_latency_skips_filler() -> None:
+    rec = harness.Recorder()
+    rec.events = [
+        {"t": 0.0, "dir": "client", "step": "say", "text": "q"},
+        {
+            "t": 0.2,
+            "dir": "server",
+            "msg": {"type": "transcript", "role": "agent", "turn_id": "s001", "text": "Brief."},
+        },
+        {
+            "t": 0.5,
+            "dir": "server",
+            "msg": {"type": "transcript", "role": "agent", "turn_id": "t1", "text": "Sure."},
+        },
+        {
+            "t": 1.25,
+            "dir": "server",
+            "msg": {"type": "transcript", "role": "agent", "turn_id": "t1", "text": "It rose."},
+        },
+    ]
+    lat = harness.spoken_latency(rec, 0, ["s001"])
+    assert lat == {"first_sentence_ms": 500, "first_content_ms": 1250}
+    assert harness.spoken_latency(rec, 0, ["s001"], until=3) == {
+        "first_sentence_ms": 500,
+        "first_content_ms": None,
+    }
+    assert harness.pct([300, None, 100, 200], 0.5) == 200 and harness.pct([], 0.9) is None
 
 
 def test_summarize_pass_rate_across_runs(tmp_path: Path) -> None:

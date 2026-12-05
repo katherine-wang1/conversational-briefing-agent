@@ -11,6 +11,13 @@
   that something is missing), `deflected` (only "I don't have that" / offers / a question back), or
   `empty`.
 
+Offers are read from the session's structured state when the agent has it (Option A / B:
+`dialogue.open_offer` after the turn, `offer_state`; `offer_check: "state"`): `offered_via_state` is an
+open offer, `offered_search` is an open offer whose action is quick_search, and the offer's own question
+(spoken by code from the state) is left out of the word checks. A spoken offer with no state behind it
+is still found by words, since there is no state to read for it. Main's agent has no offer state:
+everything falls back to the words (`offer_check: "words"`).
+
 Sentence-level regexes, deliberately simple and unit-tested; the judge's `abstained` label is the
 second view on deflection.
 """
@@ -117,26 +124,50 @@ def answer_status(answer: str) -> str:
     return "partial" if admits else "answered"
 
 
-def check_answer(answer: str, tool_calls: Iterable[dict[str, Any]]) -> dict[str, Any]:
+def _norm(s: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", s.lower()).split())
+
+
+def check_answer(
+    answer: str, tool_calls: Iterable[dict[str, Any]], offer_state: dict[str, Any] | None = None
+) -> dict[str, Any]:
     """All code checks for one answer. `tool_calls`: the tools the turn ran ({"name": ...}), with the
-    offers it opened (`offer`, Option A) and a resolved yes / no (`offer_reply`) as entries too."""
+    offers it opened (`offer`, Option A) and a resolved yes / no (`offer_reply`) as entries too.
+    `offer_state` (`harness.offer_state` after the turn): when `available`, offers are read from it."""
     tool_calls = list(tool_calls)
     names = {c["name"] for c in tool_calls}
     claims = claimed_actions(answer)
     unbacked = [c for c in claims if not (CLAIMS[c][1] & names)]
-    offered = offered_search(answer)
-    via_tool = "offer" in names
-    status = answer_status(answer)
+    by_state = bool(offer_state and offer_state.get("available"))
+    open_offer = (offer_state or {}).get("open_offer") if by_state else None
+    if by_state:
+        ask = _norm(open_offer.get("ask") or "") if open_offer else ""
+        # the open offer's question is said by code from the state: not the model offering in words
+        words = [s for s in sentences(answer) if not ask or _norm(s) != ask]
+        text = " ".join(words)
+        via_state = open_offer is not None
+        spoken_offer = offered_search(text)  # an offer in words with no state behind it
+        offered = (via_state and open_offer.get("action") == "quick_search") or spoken_offer
+        via_tool = via_state or "offer" in names
+    else:
+        text = answer
+        spoken_offer = offered = offered_search(answer)
+        via_state = False
+        via_tool = "offer" in names
+    status = answer_status(text)
     return {
+        "offer_check": "state" if by_state else "words",
         "offered_search": offered,
         "offered_via_tool": via_tool,
-        "offered_search_without_call": offered and "quick_search" not in names and not via_tool,
+        "offered_via_state": via_state,
+        "open_offer_action": open_offer.get("action") if open_offer else None,
+        "offered_search_without_call": spoken_offer and "quick_search" not in names and not via_tool,
         "claimed_actions": claims,
         "claimed_action_without_tool": bool(unbacked),
         "unbacked_claims": unbacked,
         "answer_status": status,
         # the offer stood in for an answer: "I don't have that; I can search if you'd like"
-        "deflected_with_offer": offered
+        "deflected_with_offer": spoken_offer
         and "quick_search" not in names
         and not via_tool
         and status in ("partial", "deflected"),
