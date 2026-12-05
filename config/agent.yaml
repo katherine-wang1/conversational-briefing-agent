@@ -66,7 +66,10 @@ voice:
   # a typed decision, code runs it, a speaker with no tools says the answer (Option B,
   # docs/design/planner-speaker.md). Env VOICE_ARCHITECTURE overrides.
   architecture: single
-  planner_speculate: true   # planner_speaker: start the speaker alongside the planner; kept only when the plan needs no evidence (docs/design/planner-speaker.md v2)
+  planner_speculate: true   # planner_speaker v2 only: start the speaker alongside the planner; kept only when the plan needs no evidence (docs/design/planner-speaker.md v2)
+  # planner_speaker: retrieve = code retrieves the evidence and the planner only judges its coverage (v3);
+  # plan = the planner cites the evidence and the speaker waits for it (v2). Env VOICE_PLANNER_EVIDENCE overrides.
+  planner_evidence: retrieve
 schedule:
   cos_lead_min: 60
 # Bounded concurrency (asyncio). Performance only: results are merged in input order. 1 = sequential.

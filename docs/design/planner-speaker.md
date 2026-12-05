@@ -1,8 +1,10 @@
 # Voice agent, option B: planner / speaker (2026-12-04)
 
-Status: **built, v2 (grounded speaker) measured, off by default** (`voice.architecture: single` in
-`config/agent.yaml`; see [v2](#v2-a-grounded-speaker-2026-12-05) for the decision). Branch
-`claude/voice-planner-speaker-1796426798`, on top of option A (`docs/design/agent-root-causes.md`).
+Status: **built, v3 (code-selected evidence) measured, off by default** (`voice.architecture: single`
+in `config/agent.yaml`; B is `planner_speaker`, with `voice.planner_evidence: retrieve` for v3 or `plan`
+for v2; see [v3](#v3-code-selected-evidence-coverage-verdict-code-decides-the-search-2026-12-05) for the
+decision). Branch `claude/voice-planner-speaker-1796426798`, on top of option A
+(`docs/design/agent-root-causes.md`).
 
 ## Why
 
@@ -76,6 +78,183 @@ critical path:
    is cancelled and the speaker runs after the actions with the full plan and results. Cost: one extra
    speaker call (~$0.0005, cached prefix) on turns that act. With speculation the answer plan (gist,
    cites) is only used when the speaker runs after the plan.
+
+## v3: code-selected evidence, coverage verdict, code decides the search (2026-12-05)
+
+v2 left one trade-off. A model step (the planner) picked the evidence, so the speaker couldn't start
+until the planner had finished. The search decision was also the planner's free choice. v3 removes both
+by design. It was one bounded attempt, with a hard stop if the numbers came out clearly off.
+
+### Design
+
+```
+utterance ─► route() (A) ─► control / yes / no ─► code
+                │ answer
+                ▼
+   code: EvidenceRetriever.retrieve(utterance, last 2 turns, focus story)   ~1 ms
+                │
+       ┌────────┴──────────────────────────────┐
+       ▼                                       ▼
+ speaker (voice.speak v2) on the        planner (voice.cover.md, v5) over the same items:
+ retrieved EVIDENCE, from t = 0          {intent, control, answer, offer, coverage, search, also, actions}
+ sentences queued, NOT said             head = control, answer, offer, coverage (streamed first)
+       │                                       │
+       └──────────► code: coverage_step(verdict) ◄┘
+            yes / none_needed     → say the held sentences now; actions and offer after
+            partly                → say them, then offer quick_search(search) as state
+            asked-first offer     → say them, then ask that offer
+            no + `also` resolves  → drop them unheard; new speaker on evidence + named CORPUS items
+            no                    → drop them unheard; filler, quick_search now, new speaker on evidence + results
+            control / no answer   → drop them; navigate, or run the actions and confirm
+```
+
+- **Retrieval** (`app/agents/voice/retrieval.py`). BM25 with light stemming runs over CORPUS facts and
+  reactions, passages, the stored set's summaries (`stored:<story>`), story notes (`note:<story>:<n>`,
+  loaded in the background at `hello`, at most 0.3 s wait on the first turn) and earlier search hits.
+  - The query is the utterance (weight 1) plus the last two turns (0.4 if the utterance has fewer than
+    two content words, else 0.1).
+  - The story in focus gets a bonus: the last answer's story, or the story playing.
+  - At most 8 facts, 3 passages, 2 stored and 4 web items are kept; anything under 20 % of the top
+    score is cut. That is about 13 items.
+  - Retrieval takes 0.2–5 ms.
+  - The local embedding model (fastembed bge-small, `newsroom` extra) was measured: 4 ms per query, but
+    0.7 s to embed 300 items and 1–5 s to load, in the web process. That doesn't fit a per-session start
+    (or T3's one-question sessions), so it isn't used.
+- **Coverage verdict, then a rule in code** (`dialogue.CoveragePlan`, `coverage_head`, `coverage_step`).
+  - The planner answers one narrow question over the retrieved items: `yes | partly | no |
+    none_needed`. It also returns a search query, `also` (CORPUS ids for what retrieval missed),
+    actions (never a lookup) and an offer.
+  - The step and its reason are logged (`coverage: … -> step (why)`), and `timings` records `coverage`,
+    `step`, `verdict_ms`, `hold_ms` and `retrieve_ms`.
+- **Hold.** The speaker's sentences stay in its queue until the verdict head has streamed.
+  - On the answer paths they are said at once. The rest of the plan (query, actions) streams meanwhile;
+    actions are confirmed and the offer is asked after the answer.
+  - On `no`, control or no answer, they are dropped unheard.
+  - `hold_ms` measures how long a ready first sentence waited. In practice it was 0 on most turns: the
+    verdict (0.9–1.4 s) arrived before the speaker's first sentence.
+- **Kept from v2.** Evidence ids with short aliases, speaker prompt v2 (cite every factual sentence,
+  nothing between the facts), the guard, retry, then fact fallback (never silence). One addition:
+  `speaker_form` says "the evidence I have…" as "what I have…".
+- **Config.** `voice.planner_evidence: retrieve` (v3, the default for B) or `plan` (v2), overridden by
+  env `VOICE_PLANNER_EVIDENCE`. A yes to an offer still takes v2's code path: it runs the offered
+  action and speaks from the result.
+- **Tests.** `tests/unit/platform/test_voice_retrieved.py` (fake models) covers:
+  - retrieval: ranking, focus, conversation weight, stored, notes and web items;
+  - the coverage rule table and the parser;
+  - the speaker started before the planner, on the retrieved evidence;
+  - held output dropped on search;
+  - `hold_ms`;
+  - release on the verdict head before the rest of the plan;
+  - partly → offer → yes runs it;
+  - expand without search;
+  - asked-first offer, action-only, control, unreadable verdict, empty search → bookmark offer.
+
+### Results: A vs B v1 vs B v2 vs B v3
+
+The setup was the same as v2:
+- OpenRouter only, Haiku 5.5 for every voice role, harness from `claude/compassionate-cori-qf0wif`
+  (not committed).
+- T3: `voice_full`, first 30 questions, judge `openai/gpt-6.2-sol`. A and B v3 were rerun on one shared
+  search cache, seeded from v2's A cache.
+- T4: 28 scenarios × 3, A and B v3 interleaved.
+- Latency: T4 pooled over 3 runs (69 model turns per arm). T3 is from `t3 compare`.
+
+A's v3-day column is this run. Its v2-day numbers are in brackets.
+
+| | A (single) | B v1 | B v2 (planner v4) | **B v3** |
+|---|---|---|---|---|
+| T3 correct, supported | **17** [17] | 3 of 10 | 17 | 11 |
+| T3 unsupported | 7 [10] | 6 of 10 | 6 | 12 |
+| T3 incorrect / abstained | 2 / 4 [2 / 1] | 1 / 0 | 3 / 4 | 6 / 1 |
+| paired vs A (both / A only / B only / neither), McNemar p | | | 10 / 7 / 7 / 6, p = 1.0 | 7 / 10 / 4 / 9, p = 0.18 |
+| T3 quick_search / offers opened as state | 16 / 0 | 9 / – | 10 / 11 | 4 / 19 |
+| T3 first sentence, median (p90) | 1.42 s (2.04) | – | 2.31 s (4.16) | **1.20 s (1.66)** |
+| T3 first non-filler, median (p90) | 1.90 s (7.43) | – | 2.76 s (6.96) | **1.25 s (4.80)** |
+| T4 passed / decided (3 runs) | 81 / 84 | 83 / 84 | 83 / 84 | 77 / 77 (+7 setup not met) |
+| T4 first sentence, median (p90) | 1.82 s (2.35) | 1.19 s* | 2.45 s (3.10) | **1.21 s (1.69)** |
+| T4 first non-filler, median (p90) | 1.84 s (2.46) | 1.24 s* | 2.48 s (3.14) | **1.25 s (2.47)** |
+
+\* v1 was measured with a scratch script on 2026-12-04.
+
+On T4, A failed T4-18 (statement offer) in all 3 runs. B v3 failed nothing it was graded on, but 7
+scenario-runs didn't meet their setup, so they weren't graded:
+- T4-01 ×1 and T4-02 ×3 expect a closed answer, and B v3 ended them with "Want me to look up the
+  rest?";
+- T4-21 ×3 is a rhetorical-question answer that also ended on that offer.
+
+That is the `partly → offer` rule firing on closed factual questions.
+
+### Diagnosis
+
+**Latency is solved by design.** Retrieval takes about 1 ms. The speaker starts at t = 0. The verdict
+head arrives at 0.9–1.4 s, usually before the speaker's first sentence (`hold_ms` 0). B v3's first
+sentence is 0.6 s faster than A on T4 and 0.2 s faster on T3. First non-filler is also faster, because
+"partly" answers don't search.
+
+**Grounding is clearly worse: 11 vs 17 correct-supported, 12 vs 7 unsupported, 6 vs 2 incorrect.**
+The judge's reasons show two causes, both from the design rather than the wording.
+
+1. **Absence claims from a retrieved subset.** The speaker is told to say first when the evidence
+   doesn't answer. With a retrieved subset, "the evidence" is not "what the brief has". So it says
+   "Amazon gives no comparison with OpenAI or Anthropic" (t3-001, t3-013), or "nothing on OpenAI's
+   valuation" (t3-016, a bare "Open AI" follow-up where the conversation context pulled the Amazon
+   items). Each time the CORPUS had the fact, and the judge marked it *incorrect*.
+   - BM25 ranked passages and the stored line above the one fact that answered.
+   - The planner, which sees the whole CORPUS in its prefix, could have named the fact in `also`, but
+     never did.
+
+   In v2 the planner cited the facts with the whole CORPUS in view, so this failure couldn't happen.
+   It is the cost of selecting evidence without a model.
+2. **The coverage verdict collapses to "partly".** 19 of 30 T3 answers ended with a search offer and
+   only 4 searched (A: 16). On questions where A's search found the answer (news about a category,
+   stories beyond the brief, what something means), B v3 answered from the subset, filled in around
+   it, and offered to look up "the rest". The judge marked these *unsupported*: added details, wrong
+   attributions (t3-006/010/017/018/024/025). The verdict was meant to make the search decision
+   principled. In practice it moved v2's "offers instead of searching" into a code rule that the
+   planner triggers with "partly". The same rule also breaks closed answers in T4.
+
+Neither fix fits this attempt's scope.
+- The first needs retrieval whose recall matches the planner's view of the CORPUS: dense retrieval
+  warmed at session start, or always including every fact of the story in focus. It also needs a
+  speaker that never asserts absence.
+- The second needs a better-calibrated coverage judge, or a rule that searches on "partly" too. That
+  undoes the offer half of the spec.
+
+Both are more prompt and rule tuning on the same trade-off, so per the hard stop v3 ends here.
+
+### Decision
+
+**Keep `voice.architecture: single` (A) as the default.** B v3 meets the latency condition by a wide
+margin: T4 first sentence 1.21 s vs 1.82 s. It fails the grounding conditions:
+- T3 correct-supported is 11 vs 17 (needed ≥ 17, or ≥ 16 with p > 0.5; McNemar p = 0.18);
+- unsupported is 12 vs 7 (needed ≤ 8).
+
+T4 is mixed. B v3 passes 77 of 77 graded scenario-runs against A's 81 of 84. But 7 runs weren't
+graded, because its "partly" offers turned closed answers into open ones. That doesn't count as ≥ A.
+
+B v3 stays in the code behind the flag (`planner_speaker` with `planner_evidence: retrieve`; `plan`
+gives v2).
+
+What this round shows: speed comes from starting the speaker on code-selected evidence, and grounding
+comes from evidence chosen with the whole corpus in view. v3 has the first without the second. A next
+attempt would be:
+- retrieval with the planner's recall (all facts of the named or focused story plus dense ranking,
+  warmed at `hello`);
+- a speaker that answers what the items say and never claims what they lack;
+- `partly` treated as `no` (search) unless they asked to be asked.
+
+### Spend (v3)
+
+About $1.59 of live spend, under the $4 cap:
+
+| item | cost |
+|---|---|
+| T3 judge (two runs of 30) | $1.23 |
+| T3 voice (A and B v3, 30 each) | $0.14 |
+| T4 (3 runs of A, 3 runs of B v3) | $0.13 |
+| smokes and probes | $0.10 |
+
+The embedding probe ran locally at no cost.
 
 ## v2: a grounded speaker (2026-12-05)
 
