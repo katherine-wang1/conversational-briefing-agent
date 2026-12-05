@@ -140,16 +140,36 @@ def render_stored_fallback(story: StoredStory, *, in_corpus: bool = False) -> st
     return wrap_untrusted("\n".join(body), tool="get_story", id=story.story_ref)
 
 
-def render_corpus(packs: list[SourcePack]) -> str:
+def fact_labels(packs: list[SourcePack]) -> list[tuple[str, SourcePack, str, list[str], str]]:
+    """Every CORPUS fact and reaction with a short label (f1, f2, ... in corpus order): (label, pack,
+    kind, passage ids, text). The planner names an answer's evidence by these labels: a passage id is
+    ~20 tokens, a label 2, and the planner's output is on the critical path of every answer."""
+    out = []
+    for p in packs:
+        for f in p.facts:
+            out.append((f"f{len(out) + 1}", p, "fact", f.passage_ids, f.text))
+        if p.reaction:
+            out.append((f"f{len(out) + 1}", p, "reaction", p.reaction_passage_ids, p.reaction))
+    return out
+
+
+def render_corpus(packs: list[SourcePack], *, labels: bool = False) -> str:
+    """`labels`: each fact line carries its short label ("- fact f3: ...", planner_speaker prefixes)."""
     if not packs:
         return "CORPUS: (empty)"
+    labelled = {(id(p), kind, text): lab for lab, p, kind, _, text in fact_labels(packs)} if labels else {}
     out = ["CORPUS"]
     for p in packs:
         out.append(f"## story_id={p.story_ref}: {p.headline}")
         for f in p.facts:
-            out.append(f"- fact: {f.text} [{', '.join('p:' + x for x in f.passage_ids)}]")
+            lab = labelled.get((id(p), "fact", f.text))
+            out.append(
+                f"- fact{' ' + lab if lab else ''}: {f.text} [{', '.join('p:' + x for x in f.passage_ids)}]"
+            )
         if p.reaction:
-            out.append(f"- reaction: {p.reaction} [{', '.join('p:' + x for x in p.reaction_passage_ids)}]")
+            lab = labelled.get((id(p), "reaction", p.reaction))
+            pids = ", ".join("p:" + x for x in p.reaction_passage_ids)
+            out.append(f"- reaction{' ' + lab if lab else ''}: {p.reaction} [{pids}]")
         for r in p.related:
             out.append(f"- related earlier: {r.headline} ({r.shown_on or 'earlier'})")
         for ps in p.passages:
@@ -171,12 +191,14 @@ def prefix_messages(
     packs: list[SourcePack],
     story_set: UserStorySet | None = None,
     prompt: str | None = None,
+    *,
+    labels: bool = False,
 ) -> list[Message]:
     """System prompt + the cached context (brief, stored set, corpus). `prompt`: another role's system
     prompt over the same context (the planner and the speaker of the planner_speaker architecture)."""
     if prompt is None:
         prompt, _ = voice_prompt()
-    parts = [render_brief(brief), render_stored(story_set), render_corpus(packs)]
+    parts = [render_brief(brief), render_stored(story_set), render_corpus(packs, labels=labels)]
     return [
         Message(role="system", content=prompt),
         Message(role="system", content="\n\n".join(p for p in parts if p), cache_breakpoint=True),

@@ -23,7 +23,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-from app.agents.voice.context import PASSAGE_CHARS, load_prompt
+from app.agents.voice.context import PASSAGE_CHARS, fact_labels, load_prompt
 from app.agents.voice.dialogue import Offer, PlannerDecision
 from app.contracts.brief import SourcePack
 from app.contracts.llm import ToolCall
@@ -55,22 +55,17 @@ class EvidenceIndex:
     evidence from here, so it knows which facts it may state and which ids to cite."""
 
     def __init__(self, packs: Iterable[SourcePack] = ()):
-        self._facts: dict[str, list[str]] = {}  # id -> the first-party fact lines citing it
+        packs = list(packs)
+        self._facts: dict[str, list[str]] = {}  # passage id or fact label -> the first-party fact lines
         self._items: dict[str, str] = {}  # id -> one wrapped item (passage, search hit) or a cited line
         self._story_facts: dict[str, list[str]] = {}  # story_ref -> its fact lines
+        for label, p, kind, pids, text in fact_labels(packs):
+            line = f"- {kind}: {text} " + " ".join(f"[p:{x}]" for x in pids)
+            self._story_facts.setdefault(p.story_ref, []).append(line)
+            self._facts[label] = [line]
+            for x in pids:
+                self._facts.setdefault(x, []).append(line)
         for p in packs:
-            lines = []
-            for f in p.facts:
-                line = f"- fact: {f.text} " + " ".join(f"[p:{x}]" for x in f.passage_ids)
-                lines.append(line)
-                for x in f.passage_ids:
-                    self._facts.setdefault(x, []).append(line)
-            if p.reaction:
-                line = f"- reaction: {p.reaction} " + " ".join(f"[p:{x}]" for x in p.reaction_passage_ids)
-                lines.append(line)
-                for x in p.reaction_passage_ids:
-                    self._facts.setdefault(x, []).append(line)
-            self._story_facts[p.story_ref] = lines
             for ps in p.passages:
                 self._items[ps.passage_id] = wrap_untrusted(
                     ps.text[:PASSAGE_CHARS], tool="source_pack", id=ps.passage_id, source=ps.source
@@ -169,25 +164,30 @@ def speaker_tail(
     ask_after: str | None = None,
     nothing_found: bool = False,
     note: str = "",
-) -> str:
+) -> tuple[str, dict[str, str]]:
     """The end of the speaker's last message: the plan, its EVIDENCE (the facts and results the answer
     may state, with the ids to cite), what the session has already said, and the question the session
-    asks after the answer."""
+    asks after the answer. Evidence ids are shown as short aliases (e1, e2, ...: a passage id is ~20
+    tokens, and the speaker writes one per factual sentence); returns (tail, alias -> id) for
+    `unalias`."""
     lines = ["", "", "---", *_plan_lines(decision)]
     if note:
         lines.append(note)
     looked = [(c, r) for c, r in ran if c.name in ("quick_search", "get_story")]
+    aliases: dict[str, str] = {}
     if evidence or looked:
-        lines.append(
-            "EVIDENCE (state only what these items say; end every factual sentence with the [p:ID] markers"
-            " of the items it rests on; a web item's ID is its id attribute):"
-        )
-        lines.extend(evidence)
+        block = list(evidence)
         for c, r in looked:
             arg = (
                 c.arguments.get("query") or c.arguments.get("story_ref") or c.arguments.get("story_id") or ""
             )
-            lines.append(f"- from {c.name}({arg!r}), run this turn:\n{r[:RESULT_CHARS]}")
+            block.append(f"- from {c.name}({arg!r}), run this turn:\n{r[:RESULT_CHARS]}")
+        block, aliases = _short_ids(block)
+        lines.append(
+            "EVIDENCE (state only what these items say; end every factual sentence with the [p:ID] markers"
+            " of the items it rests on; a web item's ID is its id attribute):"
+        )
+        lines.extend(block)
     else:
         lines.append(
             "EVIDENCE: none for this turn. State no news fact, number, name or date unless a CORPUS or"
@@ -211,13 +211,39 @@ def speaker_tail(
             f"AFTER YOU, THE SESSION SAYS: \"{ask_after}\" Don't say it or anything like it: don't mention"
             " looking anything up, searching, saving or what you could do. Just answer what you can now."
         )
-    return "\n".join(lines)
+    return "\n".join(lines), aliases
+
+
+def _short_ids(block: list[str]) -> tuple[list[str], dict[str, str]]:
+    """Replace each citable id in the evidence ([p:id] markers, id="..." attributes) by e1, e2, ..."""
+    alias: dict[str, str] = {}
+    for t in block:
+        for m in re.finditer(r'\[p:([^\]]+)\]|\bid="([^"]+)"', t):
+            cid = m.group(1) or m.group(2)
+            if cid not in alias:
+                alias[cid] = f"e{len(alias) + 1}"
+
+    def sub(t: str) -> str:
+        t = _CITED.sub(lambda m: f"[p:{alias[m.group(1)]}]", t)
+        return _ATTR_ID.sub(lambda m: f'id="{alias[m.group(1)]}"', t)
+
+    return [sub(t) for t in block], {v: k for k, v in alias.items()}
+
+
+_ALIAS = re.compile(r"\[p:(e\d+)\]")
+
+
+def unalias(sentence: str, aliases: dict[str, str]) -> str:
+    """The speaker's sentence with its evidence aliases back to the real citation ids."""
+    if not aliases:
+        return sentence
+    return _ALIAS.sub(lambda m: f"[p:{aliases.get(m.group(1), m.group(1))}]", sentence)
 
 
 def speculative_tail() -> str:
     """The speaker started before the plan is known. Its words are kept only when the plan needs no
     evidence (no action, no cited passage, no story), so it is told there is none."""
-    return speaker_tail(None, [])
+    return speaker_tail(None, [])[0]
 
 
 def retry_note(dropped: list[tuple[str, str]]) -> str:
@@ -279,4 +305,5 @@ __all__ = [
     "speaker_tail",
     "speaker_violation",
     "speculative_tail",
+    "unalias",
 ]

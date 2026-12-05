@@ -126,7 +126,7 @@ async def test_answer_with_evidence_waits_for_the_plan_and_shows_the_speaker_its
     plan_req, speak_req = h.reqs("voice.plan")[0], h.reqs("voice.speak")[1]
     tail = speak_req.messages[-1].content
     assert "EVIDENCE (state only what these items say" in tail
-    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:p2]" in tail
+    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:e1]" in tail
     assert "EVIDENCE: none" in h.reqs("voice.speak")[0].messages[-1].content
     assert not plan_req.tools and not speak_req.tools  # neither model can call a tool
     assert "JSON decision only" in plan_req.messages[-1].content
@@ -160,7 +160,7 @@ async def test_search_plan_runs_in_code_then_speaker_answers_from_results():
     assert h.said() == ["Let me check.", "Kite also invested, Acme Daily says."]
     tail = h.reqs("voice.speak")[1].messages[-1].content
     assert "EVIDENCE (" in tail and "from quick_search('Acme round investors'), run this turn" in tail
-    assert "Gridline and Kite" in tail and 'id="d0"' in tail  # the web item's id is its citation id
+    assert "Gridline and Kite" in tail and 'id="e2"' in tail  # the web item's id (aliased) is its citation
     assert "d0" in h.s.evidence  # later turns' plans can cite it
     assert h.resumes() == ["s2"]
 
@@ -299,7 +299,7 @@ async def test_no_speculation_runs_the_speaker_after_the_plan_with_it():
     assert h.model.roles() == ["voice.plan", "voice.speak"]
     tail = h.reqs("voice.speak")[0].messages[-1].content
     assert "Gist to put in your own words, as far as the EVIDENCE supports it: who led the round" in tail
-    assert "Acme raised $40M led by Gridline Ventures. [p:p2]" in tail
+    assert "Acme raised $40M led by Gridline Ventures. [p:e1]" in tail
 
 
 async def test_stop_while_planning_cancels_everything():
@@ -407,7 +407,7 @@ async def test_plan_without_cites_uses_the_story_facts_as_evidence():
     await h.start()
     await h.say("who led it?")
     tail = h.reqs("voice.speak")[0].messages[-1].content
-    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:p2]" in tail
+    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:e1]" in tail
 
 
 async def test_speaker_starts_when_the_plan_object_closes_not_when_the_stream_ends():
@@ -533,3 +533,34 @@ async def test_no_evidence_and_nothing_said_falls_back_to_a_plain_line():
     await h.start()
     await h.say("hmm, interesting")
     assert h.said() == [NOTHING_SAID]
+
+
+async def test_speaker_cites_short_aliases_that_map_back_to_the_evidence_ids():
+    h = Harness(
+        {"voice.plan": [plan(answer=ANSWER)], "voice.speak": ["Gridline Ventures led it [p:e1]."]},
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("who led it?")
+    assert h.said() == ["Gridline Ventures led it."]
+    assert h.s.history[-1] == ("agent", "Gridline Ventures led it [p:p2].")
+    cites = [
+        m.citations for m in h.out if m.type == "transcript" and m.role == "agent" and m.turn_id[0] != "s"
+    ]
+    assert cites == [["p2"]]
+
+
+async def test_planner_names_evidence_by_short_fact_labels():
+    by_label = {"story_id": "st1", "say": "who led the round", "cite": ["f1"], "length": "short"}
+    h = Harness(
+        {"voice.plan": [plan(answer=by_label)], "voice.speak": ["Gridline led it [p:e1]."]},
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("who led it?")
+    corpus = h.reqs("voice.plan")[0].messages[1].content
+    assert "- fact f1: Acme raised $40M led by Gridline Ventures. [p:p2]" in corpus
+    assert "- fact f1: Acme raised $40M" not in h.s._prefix[1].content  # option A's context is unchanged
+    tail = h.reqs("voice.speak")[0].messages[-1].content
+    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:e1]" in tail
+    assert h.s.history[-1] == ("agent", "Gridline led it [p:p2].")

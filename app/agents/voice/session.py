@@ -90,6 +90,7 @@ from app.agents.voice.planner import (
     speaker_tail,
     speaker_violation,
     speculative_tail,
+    unalias,
 )
 from app.agents.voice.store import SessionStore
 from app.agents.voice.tools import (
@@ -267,8 +268,9 @@ class VoiceSession:
         self._plan_prefix: list[Message] = []
         self._speak_prefix: list[Message] = []
         if self.cfg.architecture == "planner_speaker":
-            self._plan_prefix = prefix_messages(brief, packs, story_set, prompt=plan_prompt()[0])
-            self._speak_prefix = prefix_messages(brief, packs, story_set, prompt=speak_prompt()[0])
+            # CORPUS facts carry short labels (f1, f2, ...): the planner names the answer's evidence by them
+            for name, prompt in (("_plan_prefix", plan_prompt()[0]), ("_speak_prefix", speak_prompt()[0])):
+                setattr(self, name, prefix_messages(brief, packs, story_set, prompt=prompt, labels=True))
         self._last_search_hits = 0  # hits of the last quick_search (0: failed, timed out or empty)
         self._turn_task: asyncio.Task | None = None
         self._resume_task: asyncio.Task | None = None
@@ -901,7 +903,7 @@ class VoiceSession:
             )
 
         async def say_from_speaker(
-            queue: asyncio.Queue[tuple[str, Any]], allowed: set[str]
+            queue: asyncio.Queue[tuple[str, Any]], allowed: set[str], aliases: dict[str, str] | None = None
         ) -> tuple[int, list[tuple[str, str]]]:
             """Say the speaker's sentences as they arrive. A question is held until the next sentence: one
             that ends the answer is not said (questions are the plan's offers, asked by the session).
@@ -913,6 +915,7 @@ class VoiceSession:
 
             async def say_one(s: str) -> None:
                 nonlocal n_said
+                s = unalias(s, aliases or {})
                 why = speaker_violation(s)
                 if why:
                     log.info("voice turn %s: speaker sentence not said (%s): %r", turn_id, why, s[:200])
@@ -1080,7 +1083,7 @@ class VoiceSession:
                     1 for c, _ in ran if c.name in ("quick_search", "get_story")
                 )
 
-                def tail(note: str = "") -> str:
+                def tail(note: str = "") -> tuple[str, dict[str, str]]:
                     return speaker_tail(
                         decision,
                         ran,
@@ -1094,20 +1097,21 @@ class VoiceSession:
                 allowed = evidence_ids(
                     evidence + [r for c, r in ran if c.name in ("quick_search", "get_story")]
                 )
+                aliases: dict[str, str] = {}
                 if spec is None:
                     lead = True
-                    spec = self._speaker(b_messages(self._speak_prefix, tail=tail()), budget, turn_id)
-                n_said, dropped = await say_from_speaker(spec[1], allowed)
+                    text_tail, aliases = tail()
+                    spec = self._speaker(b_messages(self._speak_prefix, tail=text_tail), budget, turn_id)
+                n_said, dropped = await say_from_speaker(spec[1], allowed, aliases)
                 if n_said == 0:
                     # Nothing the speaker wrote could be said (an offer, a closing question, tool text, or
                     # nothing at all): the listener is never left with silence. One more try, told why;
                     # then a fact from the evidence, said as written, or a plain "no clear answer".
                     await self.debug_event("info", "speaker said nothing; asking again", turn_id=turn_id)
                     timings["speaker_retry"] = True
-                    spec = self._speaker(
-                        b_messages(self._speak_prefix, tail=tail(retry_note(dropped))), budget, turn_id
-                    )
-                    n_said, _ = await say_from_speaker(spec[1], allowed)
+                    text_tail, aliases = tail(retry_note(dropped))
+                    spec = self._speaker(b_messages(self._speak_prefix, tail=text_tail), budget, turn_id)
+                    n_said, _ = await say_from_speaker(spec[1], allowed, aliases)
                 if n_said == 0:
                     timings["speaker_fallback"] = True
                     await self.debug_event("info", "speaker said nothing twice; fallback", turn_id=turn_id)
