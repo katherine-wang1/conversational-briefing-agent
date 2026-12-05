@@ -1,6 +1,7 @@
 # Voice agent, option B: planner / speaker (2026-12-04)
 
-Status: **built, off by default** (`voice.architecture: single` in `config/agent.yaml`). Branch
+Status: **built, v2 (grounded speaker) measured, off by default** (`voice.architecture: single` in
+`config/agent.yaml`; see [v2](#v2-a-grounded-speaker-2026-12-05) for the decision). Branch
 `claude/voice-planner-speaker-1796426798`, on top of option A (`docs/design/agent-root-causes.md`).
 
 ## Why
@@ -59,6 +60,10 @@ utterance ─► route() (A, unchanged) ─► control / yes / no ─► code (n
 
 ### Latency design
 
+(v1. In v2 the speaker waits for the answer plan's evidence, so point 3 applies only to plans that
+need no evidence, and the planner writes its answer before its actions, so point 2's head is the
+whole plan. See v2 below.)
+
 The planner is a whole extra model call before any answer word, so three things keep it off the
 critical path:
 
@@ -72,7 +77,174 @@ critical path:
    speaker call (~$0.0005, cached prefix) on turns that act. With speculation the answer plan (gist,
    cites) is only used when the speaker runs after the plan.
 
-## Results (live, 2026-12-04, post-merge code)
+## v2: a grounded speaker (2026-12-05)
+
+v1 lost on spoken-answer grounding (T3, 10 questions: 3 correct-supported vs A's 6; see the v1
+results below). v2 treats that as a design problem, not a wording problem.
+
+### Root causes (confirmed)
+
+1. **The speaker spoke before it knew its evidence.** The speculative speaker started with the
+   planner, before the answer plan (story, cites) existed, and its words were kept on every
+   answer-only turn. The plan's cites were only logged. So on most answer turns, nothing told the
+   speaker which facts the answer rests on.
+2. **Search results reached the speaker without citable ids.** They came as a `RESULTS` text block,
+   and the prompt said "search results have no ids: attribute them to the outlet". Nothing tied a
+   sentence about a search result to the result.
+3. **The prompt asked for connective narration.** Prompt v1 kept v18's "connect sentences ('That
+   matters because…')". With no item behind them, those connections were inference: "means sending
+   your data to their services", "sources disagree".
+4. **The guard could leave silence.** `say_from_speaker` dropped offers, tool text and a closing
+   question. Nothing checked that anything was left, which is the likely cause of T4-01 run 2's empty
+   answer.
+
+Confirmation: in v2's T3 run, on questions where neither arm searched, B v2 is as good as A (7 vs 7
+correct-supported of 14). In v1 the same kind of question failed on the added inferences.
+
+### What changed
+
+- **An explicit evidence set.** `EvidenceIndex` (`planner.py`) maps each citation id to its text:
+  - CORPUS facts and passages, from the source packs;
+  - note facts, stored summaries and search hits (by doc id), registered as `get_story` and
+    `quick_search` return them, so later turns can cite them too.
+
+  The speaker's tail now carries an `EVIDENCE` block: the items the plan cites, plus this turn's
+  lookups with their ids. A plan with no cites but a story gets that story's facts. Unknown ids are
+  logged.
+- **Evidence-gated start.** The speaker starts once the answer plan has closed in the planner's
+  stream (`plan_complete`), not when the stream ends; with actions, after they run. The speculative
+  early start is kept only when `PlannerDecision.needs_evidence` is false: no action, no cited item
+  and no story (a general term, their interests, chit-chat). Control and yes/no never reach the
+  speaker anyway.
+- **Speaker prompt v2.** Every sentence that states something about the world ends with markers from
+  the EVIDENCE (or from a CORPUS / STORED line it names). Only framing goes uncited: naming the story,
+  "it isn't clear yet", a general-term explanation. The prompt also bans:
+  - implications, consequences and judgements of the sources;
+  - rounding ("dozens", "several");
+  - characterisation that no item makes.
+
+  When two items give different figures, the speaker gives both, each with its outlet. "That matters
+  because" is gone.
+- **Planner prompt v3 → v4.** `cite` is the answer's evidence set. CORPUS facts carry short labels in
+  the B prefixes (`- fact f12: …`), and the planner cites those. v4 writes the answer, with its
+  evidence, *before* the actions, and searches only for what the cited items leave open (see the
+  diagnosis below).
+- **Short handles.** A passage id is about 20 tokens. The planner cites fact labels, and the speaker
+  sees the evidence ids as `e1`, `e2`, …; `unalias` maps them back before anything is spoken,
+  recorded or resolved to a source. In a live probe, the plan time dropped from 1.4–2.1 s to
+  1.25–1.6 s.
+- **Never silence.** If nothing the speaker wrote could be said:
+  1. it is asked once more, and told why (`retry_note`);
+  2. if that also fails, the session says the first evidence fact as written, or failing that,
+     "Sorry, I don't have a clear answer to that from what I have."
+- **Diagnostics per turn** (`timings`): `speaker_sentences`, `speaker_uncited`,
+  `speaker_cites_outside` (cites outside the evidence), `speaker_retry`, `speaker_fallback`,
+  `evidence_items`, `plan_ms`.
+- **Unit tests** (`tests/unit/platform/test_voice_planner_speaker.py`, fake models), one for each:
+  - the speaker waits for the plan and sees its evidence;
+  - the speaker starts when the object closes, not at the stream's end;
+  - speculation is kept only for no-evidence plans;
+  - a story's facts are used when there are no cites;
+  - the evidence index (corpus, search, note);
+  - aliases and fact labels round-trip;
+  - the retry, then the fact fallback, then the plain line;
+  - v4 key order with a search.
+
+### Results: A vs B v1 vs B v2
+
+All runs: OpenRouter only, Haiku 5.5 for every voice role, eval harness from
+`claude/compassionate-cori-qf0wif` at 3ba6f3c (not committed here). T3 used the `voice_full` arm on the
+first 30 questions, one shared search cache (from the A run), and judge `openai/gpt-6.2-sol` (passed
+with `--judge-model`, since this branch's `judge.qa` role is stale). T4 used 28 scenarios × 3 runs,
+with A and B interleaved. B v1's T3 numbers are from 10 questions (v1 results below), so they are a
+proportion, not a paired comparison.
+
+| | A (single) | B v1 | B v2, planner v3 (actions first) | **B v2, planner v4 (evidence first)** |
+|---|---|---|---|---|
+| T3 n | 30 | 10 | 30 | 30 |
+| correct, supported | **17** | 3 (of 10) | 13 | **17** |
+| unsupported | 10 | 6 (of 10) | 11 | **6** |
+| incorrect | 2 | 1 | 4 | 3 |
+| abstained | 1 | 0 | 2 | 4 |
+| answered / partial / deflected | 22 / 7 / 1 | 7 / 3 / 0 | 20 / 10 / 0 | 18 / 12 / 0 |
+| paired vs A (both / A only / B only / neither), McNemar p | | | 9 / 8 / 4 / 9, p = 0.39 | 10 / 7 / 7 / 6, p = 1.0 |
+| quick_search calls / offers opened as state | 15 / 1 | 9 / – | 21 / 0 | 10 / 11 |
+| T3 first sentence, median (p90) | 1.44 s (2.52) | – | 1.34 s (2.81) | 2.31 s (4.16) |
+| T3 first non-filler, median (p90) | 2.31 s (8.06) | – | 4.45 s (6.25) | 2.76 s (6.96) |
+| T4 passed / decided (3 runs) | 81 / 84 | 83 / 84 | 28 / 28 (1 run) | **83 / 84** |
+| T4 first sentence, median (p90) | **1.76 s (2.39)** | 1.19 s (1.72)* | 2.73 s (3.56) (1 run) | 2.45 s (3.10) |
+| T4 first non-filler, median (p90) | **1.81 s (2.59)** | 1.24 s* | – | 2.48 s (3.14) |
+
+\* v1's latency was measured on 2026-12-04 with a scratch script. In this run, A measured 1.76 s with
+the harness, against 1.80 s with the script, so the two are comparable.
+
+On T4, A failed T4-18 (a statement offer) in all 3 runs. B v2 failed it once: the planner opened no
+offer and the speaker said it couldn't tell. Every other scenario passed 3 / 3 on both.
+
+### Diagnosis of what is left
+
+**The speaker is grounded now.** Under v4, B's unsupported answers fall from A's 10 to 6. Most of
+those 6 are attribution slips (an outlet named for a figure that came from another snippet) or the
+judge refusing the session's own bookmark confirmation, which A gets too. They are not added
+inferences.
+
+**What still separates B from A is the planner's search decision.** It is made in one pass, before any
+answer is drafted:
+- **Actions first (v3):** the planner over-searched. It ran 21 searches to A's 15, including on six
+  questions the corpus answers. On those six, A got 6 right and B got 3, as web snippets displaced
+  better corpus facts.
+- **Evidence first (v4):** grounding matches A (17 vs 17). But the planner now *offers* the search
+  in 9 answers instead of running it, against its prompt ("never offer what you can just do now").
+  That is the "offering instead of acting" pattern from cluster 2, moved into the plan. It explains
+  the extra partial answers and abstentions.
+
+A decides to search while drafting its answer, which is a better-informed moment than either planner
+ordering. Two rounds of reordering moved the error rather than removing it, so v2 stops here instead
+of adding prompt rules for it.
+
+**The latency gain is gone.** v1's speed came from the speculative speaker running alongside the
+planner, and that early start is exactly what spoke without evidence. Gating the speaker on the
+evidence puts planner and speaker in series:
+- the planner takes about 1.3 s to a closed object;
+- the speaker takes about 0.7–1.0 s to its first token, and about 1.1 s to its first sentence.
+
+So B v2 is about 0.7 s *slower* than A to the first sentence on T4 (2.45 s vs 1.76 s), where v1 was
+0.6 s faster.
+
+### Decision
+
+**Keep `voice.architecture: single` (A) as the default.** B v2 now matches A on grounding (T3 17 vs 17
+correct-supported, fewer unsupported) and keeps its conversation-control lead (T4 83 vs 81 of 84). But
+it fails the other condition: it loses its latency gain and is about 0.7 s slower than A. Its
+evidence-first planner also offers searches it should run. B stays in the code, off by default, with
+planner v4 and speaker v2.
+
+What B would need to become the default:
+1. **Evidence available at t = 0, without the planner.** Code could select the evidence (lexical or
+   embedding retrieval over the labelled CORPUS facts, the story at the POSITION line, and the stored
+   notes), so the speaker can start in parallel with the planner *and* know its evidence. The planner
+   would then decide only actions, offers and control. This removes the serial planner → speaker
+   step, which is v2's whole latency cost.
+2. **A search decision made with sight of the evidence.** For example, the planner returns
+   `covered: full | partial | none` over the retrieved items, and code turns `partial` or `none` into
+   a search. Offers for a search would then come only from an explicit `ask_first` flag. That keeps
+   both "search when needed" and "never offer what you can do" in code.
+3. A re-run of T3 (30 questions, ideally two seeds per arm) and T4 3× against these targets: no
+   significant T3 drop, a point estimate within 1–2 answers of A, and a first sentence at or below
+   A's.
+
+### Spend (v2)
+
+About $2.44 in total, under the $5 cap:
+
+| item | cost |
+|---|---|
+| T3 voice runs (A, B v2 with v3, B v2 with v4; 30 questions each) | about $0.21 |
+| T3 judge (`openai/gpt-6.2-sol`, three runs of 30) | $1.84 |
+| T4: 3 runs of A, 3 runs of B v2, plus two smoke runs | about $0.36 |
+| latency probes | about $0.03 |
+
+## v1 results (live, 2026-12-04, post-merge code)
 
 All runs used OpenRouter only (`env -u CLAUDE_API_KEY -u ANTHROPIC_API_KEY`), Haiku 5.5 for every voice role,
 with the architecture selected by `VOICE_ARCHITECTURE`. The A and B runs were interleaved (A1, B1, A2, B2, A3,
@@ -169,7 +341,8 @@ About $0.80 in total live spend, under the $4 cap:
 
 ## Limitations
 
-- **Grounding of the speaker (T3).** See the diagnosis above. The likely fixes are:
+- **Grounding of the speaker (T3), v1.** Addressed in v2 (evidence set, citations, gated start).
+  v1's candidate fixes were:
   - a speaker prompt rule against connective claims not in the material;
   - running the speaker after the full plan when the plan cites search results;
   - giving the speaker the results as tool messages.
@@ -195,6 +368,10 @@ About $0.80 in total live spend, under the $4 cap:
 
 ## Harness changes (eval/voice_eval, not committed here)
 
+(v1 notes. Items 1, 2 and 4 are now in the eval harness on `claude/compassionate-cori-qf0wif`
+(`--voice-architecture`, first-sentence and first-non-filler latency, offers read from state), with
+`t3 compare` for paired A-vs-B tables; v2's runs used it.)
+
 1. **Architecture selection: no code change needed.** `make_session` builds `VoiceConfig.from_agent_config`,
    which reads `VOICE_ARCHITECTURE`. All the runs above used `VOICE_ARCHITECTURE=… python -m
    eval.voice_eval.t4 run …` and `… t3 run …`. Recommended additions:
@@ -216,7 +393,7 @@ About $0.80 in total live spend, under the $4 cap:
 4. **T3 offer checks.** Read `session.dialogue.open_offer` (and the accepted offer) at the end of the turn
    instead of matching offer wording.
 
-## Recommendation
+## Recommendation (v1, superseded by the v2 decision above)
 
 **Keep `single` (A) as the default for now. Switch to `planner_speaker` (B) once its speaker grounding
 matches A on a larger T3 run.**
