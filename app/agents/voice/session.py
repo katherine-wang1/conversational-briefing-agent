@@ -69,16 +69,23 @@ from app.agents.voice.dialogue import (
     offer_from_args,
     offer_note,
     parse_plan,
+    plan_complete,
     plan_head,
     plan_reply,
     route,
 )
 from app.agents.voice.planner import (
+    MAX_EVIDENCE,
     NO_NOTE,
     NOTHING_FOUND_ASK,
+    NOTHING_SAID,
     PLAN_REMINDER,
+    EvidenceIndex,
+    evidence_ids,
+    fallback_fact,
     plan_prompt,
     planner_offer_note,
+    retry_note,
     speak_prompt,
     speaker_tail,
     speaker_violation,
@@ -164,8 +171,9 @@ class VoiceConfig:
     # a planner returns only a typed decision, code runs it, a speaker with no tools says the answer
     # (Option B, docs/design/planner-speaker.md). Env VOICE_ARCHITECTURE overrides the config.
     architecture: str = "single"
-    # planner_speaker: start the speaker while the planner runs; its words are kept only if the plan is
-    # answer-only (no action, offer or control), else it is cancelled and the speaker runs after the plan.
+    # planner_speaker: start the speaker while the planner runs; its words are kept only if the plan needs
+    # no evidence (no action, cited passage or story: PlannerDecision.needs_evidence), else it is cancelled
+    # and the speaker starts once the answer plan has streamed, with the plan's EVIDENCE.
     planner_speculate: bool = True
 
     @classmethod
@@ -268,6 +276,8 @@ class VoiceSession:
         self._send_lock = asyncio.Lock()
         self._sids = [s.sid for s in brief.sentences] if brief else []
         self.citations = citations or CitationIndex(packs)
+        # planner_speaker: id -> text of everything an answer can rest on (the speaker's EVIDENCE)
+        self.evidence = EvidenceIndex(packs)
         # Live log ("under the hood"): off until the client sends debug_subscribe.
         self.debug = False
         self._debug_cost = 0.0
@@ -849,6 +859,8 @@ class VoiceSession:
                     self._last_applied = []
                     result = await self._run_voice_tool(call, turn_id, nav)
                 failed = result.startswith("<tool_error>")
+                if not failed and call.name in ("quick_search", "get_story"):
+                    self.evidence.add_result(result)
                 ran.append((call, result))
                 if call.name in ACTION_TOOLS:
                     conf = None if failed else confirmation(call.name, call.arguments, self._last_applied)
@@ -888,18 +900,37 @@ class VoiceSession:
                 tail=tail,
             )
 
-        async def say_from_speaker(queue: asyncio.Queue[tuple[str, Any]]) -> None:
+        async def say_from_speaker(
+            queue: asyncio.Queue[tuple[str, Any]], allowed: set[str]
+        ) -> tuple[int, list[tuple[str, str]]]:
             """Say the speaker's sentences as they arrive. A question is held until the next sentence: one
-            that ends the answer is not said (questions are the plan's offers, asked by the session)."""
+            that ends the answer is not said (questions are the plan's offers, asked by the session).
+            Returns how many sentences were said and the ones that were not (with why). `allowed`: the ids
+            of the turn's evidence; citations are counted against it (logged, for the eval)."""
             held: str | None = None
+            n_said = 0
+            dropped: list[tuple[str, str]] = []
 
             async def say_one(s: str) -> None:
+                nonlocal n_said
                 why = speaker_violation(s)
                 if why:
                     log.info("voice turn %s: speaker sentence not said (%s): %r", turn_id, why, s[:200])
                     await self.debug_event("drop", f"not said ({why}): {s[:200]}", turn_id=turn_id)
+                    dropped.append((s, why))
                     return
-                await speak(s)
+                if not await speak(s):
+                    dropped.append((s, "narration"))
+                    return
+                n_said += 1
+                _, cites = strip_citations(s)
+                timings["speaker_sentences"] = timings.get("speaker_sentences", 0) + 1
+                if not cites:
+                    timings["speaker_uncited"] = timings.get("speaker_uncited", 0) + 1
+                elif allowed and any(c not in allowed for c in cites):
+                    timings["speaker_cites_outside"] = timings.get("speaker_cites_outside", 0) + 1
+                    outside = [c for c in cites if c not in allowed]
+                    await self.debug_event("info", f"cited outside the evidence: {outside}"[:300])
 
             while True:
                 kind, val = await queue.get()
@@ -917,16 +948,34 @@ class VoiceSession:
             if held is not None:
                 log.info("voice turn %s: speaker ended on a question, not said: %r", turn_id, held[:200])
                 await self.debug_event("drop", f"not said (a question outside the plan): {held[:200]}")
+                dropped.append((held, "a closing question"))
+            return n_said, dropped
+
+        def turn_evidence(decision: PlannerDecision) -> list[str]:
+            """The answer plan's evidence: its cited ids, else the facts of the story it is about. This
+            turn's lookups are added by `speaker_tail` from their results."""
+            a = decision.answer
+            if a is None:
+                return []
+            lines, unknown = self.evidence.render(a.cite[:MAX_EVIDENCE])
+            if unknown:
+                log.info("voice turn %s: plan cites unknown ids %s", turn_id, unknown[:8])
+            if not lines and a.story_id:
+                lines = self.evidence.story_facts(self._valid_story(a.story_id) or a.story_id)
+            return lines
 
         async def run_planned() -> None:
             """planner_speaker: plan (typed decision) -> code runs it -> the speaker says the answer.
 
             The planner streams its JSON with control, actions and offer before the answer plan: once those
-            are in (the plan's head), code acts on them without waiting for the answer plan. A speculative
-            speaker started with the planner is kept when the head has nothing to do (an answer-only turn)."""
+            are in (the plan's head), code acts on them without waiting for the answer plan. The speaker
+            starts once the answer plan has closed in the stream, with the plan's EVIDENCE (cited passages,
+            this turn's results) in front of it. A speculative speaker started with the planner is kept only
+            when the plan needs no evidence (nothing to run, no cited passage, no story)."""
             nonlocal offered, lead
             spec: tuple[asyncio.Task[None], asyncio.Queue[tuple[str, Any]]] | None = None
             plan_task: asyncio.Task[PlannerDecision | None] | None = None
+            evidence: list[str] = []
             try:
                 if plan.calls:  # a yes resolved in code: the offered action has run; speak from its result
                     decision = PlannerDecision(intent="accepted", answer=AnswerPlan())
@@ -936,10 +985,16 @@ class VoiceSession:
                             b_messages(self._speak_prefix, tail=speculative_tail()), budget, turn_id
                         )
                     p0 = time.time()
-                    head_ready: asyncio.Future[PlannerDecision] = asyncio.get_running_loop().create_future()
+                    loop = asyncio.get_running_loop()
+                    head_ready: asyncio.Future[PlannerDecision] = loop.create_future()
+                    full_ready: asyncio.Future[PlannerDecision] = loop.create_future()
                     plan_task = asyncio.create_task(
                         self._plan(
-                            b_messages(self._plan_prefix, reminder=PLAN_REMINDER), budget, turn_id, head_ready
+                            b_messages(self._plan_prefix, reminder=PLAN_REMINDER),
+                            budget,
+                            turn_id,
+                            head_ready,
+                            full_ready,
                         )
                     )
                     await asyncio.wait({plan_task, head_ready}, return_when=asyncio.FIRST_COMPLETED)
@@ -955,23 +1010,9 @@ class VoiceSession:
                             await self.debug_event("error", f"planner offer rejected: {err}"[:300])
                         else:
                             offered = offer.model_copy(update={"turn_id": turn_id})
-                    # The speculative speaker's words are kept when nothing runs before the answer: an
-                    # answer-only turn, or an answer followed by an offer (asked by code after it; the
-                    # speaker's own offer or closing question is not said). Not for a choice: the plan
-                    # may want only the question asked.
-                    keep = (
-                        head.control is None
-                        and not head.actions
-                        and (offered is None or offered.action != "choose")
-                    )
-                    if spec is not None and not keep:
+                    if spec is not None and (head.control is not None or head.actions):
                         spec[0].cancel()
                         spec = None
-                    timings["speculative"] = spec is not None
-                    if spec is not None:
-                        # the speaker is already talking; the rest of the plan is only logged
-                        await say_from_speaker(spec[1])
-                        return
                     if head.control is not None:
                         c = head.control
                         if c.action == "stop":
@@ -985,11 +1026,25 @@ class VoiceSession:
                         outcomes = await run_calls(calls, [])
                         for line in merge_confirmations(outcomes):
                             await speak(line)
-                    full = await plan_task
+                    # The answer plan says what the answer rests on: the speaker waits for it.
+                    await asyncio.wait({plan_task, full_ready}, return_when=asyncio.FIRST_COMPLETED)
+                    full = full_ready.result() if full_ready.done() else plan_task.result()
                     timings["plan_ms"] = int((time.time() - p0) * 1000)
                     decision = head.model_copy(
                         update={"answer": full.answer if full else (head.answer or AnswerPlan())}
                     )
+                    # The speculative speaker's words are kept only when the answer needs no evidence and
+                    # nothing ran before it (an offer is asked by code after it; not a choice, where the
+                    # plan may want only the question asked).
+                    keep = (
+                        decision.answer is not None
+                        and not decision.needs_evidence
+                        and (offered is None or offered.action != "choose")
+                    )
+                    if spec is not None and not keep:
+                        spec[0].cancel()
+                        spec = None
+                    timings["speculative"] = spec is not None
                     if (
                         decision.answer is not None
                         and calls
@@ -1020,16 +1075,43 @@ class VoiceSession:
                         args={"question": text[:500]},
                         turn_id=turn_id,
                     )
-                lead = True
-                tail = speaker_tail(
-                    decision,
-                    ran,
-                    said=list(spoken),
-                    ask_after=offered.ask if offered else None,
-                    nothing_found=empty,
+                evidence = turn_evidence(decision)
+                timings["evidence_items"] = len(evidence) + sum(
+                    1 for c, _ in ran if c.name in ("quick_search", "get_story")
                 )
-                spec = self._speaker(b_messages(self._speak_prefix, tail=tail), budget, turn_id)
-                await say_from_speaker(spec[1])
+
+                def tail(note: str = "") -> str:
+                    return speaker_tail(
+                        decision,
+                        ran,
+                        evidence=evidence,
+                        said=list(spoken),
+                        ask_after=offered.ask if offered else None,
+                        nothing_found=empty,
+                        note=note,
+                    )
+
+                allowed = evidence_ids(
+                    evidence + [r for c, r in ran if c.name in ("quick_search", "get_story")]
+                )
+                if spec is None:
+                    lead = True
+                    spec = self._speaker(b_messages(self._speak_prefix, tail=tail()), budget, turn_id)
+                n_said, dropped = await say_from_speaker(spec[1], allowed)
+                if n_said == 0:
+                    # Nothing the speaker wrote could be said (an offer, a closing question, tool text, or
+                    # nothing at all): the listener is never left with silence. One more try, told why;
+                    # then a fact from the evidence, said as written, or a plain "no clear answer".
+                    await self.debug_event("info", "speaker said nothing; asking again", turn_id=turn_id)
+                    timings["speaker_retry"] = True
+                    spec = self._speaker(
+                        b_messages(self._speak_prefix, tail=tail(retry_note(dropped))), budget, turn_id
+                    )
+                    n_said, _ = await say_from_speaker(spec[1], allowed)
+                if n_said == 0:
+                    timings["speaker_fallback"] = True
+                    await self.debug_event("info", "speaker said nothing twice; fallback", turn_id=turn_id)
+                    await speak(fallback_fact(evidence) or NOTHING_SAID)
             finally:
                 for t in (spec[0] if spec else None, plan_task):
                     if t is not None and not t.done():
@@ -1409,10 +1491,12 @@ class VoiceSession:
         budget: TokenBudget,
         turn_id: str,
         head: asyncio.Future[PlannerDecision] | None = None,
+        full: asyncio.Future[PlannerDecision] | None = None,
     ) -> PlannerDecision | None:
         """The planner's decision for this turn (None when its output can't be read: the caller answers).
         `head` gets the decision without its answer plan as soon as control, actions and offer have
-        streamed (`plan_head`)."""
+        streamed (`plan_head`); `full` gets the whole decision as soon as its JSON object has closed
+        (`plan_complete`), before the stream's end."""
         req = ChatRequest(
             role="voice.plan",
             messages=messages,
@@ -1432,6 +1516,12 @@ class VoiceSession:
                     h = plan_head(text)
                     if h is not None:
                         head.set_result(h)
+                if full is not None and not full.done() and "}" in ev.text:
+                    d = plan_complete(text)
+                    if d is not None:
+                        if head is not None and not head.done():
+                            head.set_result(d)
+                        full.set_result(d)
             elif ev.type == "done" and ev.response:
                 text = text or ev.response.content
                 await self._debug_model(ev.response, 0, first_ms, role="voice.plan")

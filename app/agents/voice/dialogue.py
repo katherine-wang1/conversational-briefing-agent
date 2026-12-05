@@ -546,6 +546,16 @@ class PlannerDecision(BaseModel):
         """Nothing to run, no offer, no control: only words (a speculative speaker's words can be used)."""
         return self.control is None and not self.actions and not self.offer and self.answer is not None
 
+    @property
+    def needs_evidence(self) -> bool:
+        """The answer rests on something the speaker must be shown first: a lookup this turn, cited
+        passages, or a story (whose facts are its evidence). Only an answer that needs none (a general
+        term, their interests, chit-chat) may be spoken by a speaker started before the plan."""
+        if self.actions:
+            return True
+        a = self.answer
+        return a is not None and (bool(a.cite) or a.story_id is not None)
+
     def tool_calls(self) -> list[ToolCall]:
         return [
             ToolCall(id=f"plan_{next(_plan_ids)}", name=c.tool, arguments=dict(c.args))
@@ -599,6 +609,22 @@ def parse_plan(text: str) -> tuple[PlannerDecision | None, str | None]:
         return PlannerDecision.model_validate(raw), None
     except ValidationError as e:
         return None, f"invalid decision: {str(e)[:300]}"
+
+
+def plan_complete(text: str) -> PlannerDecision | None:
+    """The whole decision as soon as its JSON object has closed in the stream (before the stream's own
+    end, which carries the usage report): the speaker can start on the answer plan at once."""
+    i = text.find("{")
+    if i < 0:
+        return None
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text[i:])
+    except ValueError:
+        return None
+    if not isinstance(obj, dict):
+        return None
+    d, _ = parse_plan(json.dumps(obj))
+    return d
 
 
 def plan_head(text: str) -> PlannerDecision | None:

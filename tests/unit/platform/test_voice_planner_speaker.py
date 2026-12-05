@@ -107,19 +107,27 @@ class Harness:
         return [r for r in self.model.requests if r.role == role]
 
 
-async def test_answer_only_plan_keeps_the_speculative_speaker_and_resumes():
+async def test_answer_with_evidence_waits_for_the_plan_and_shows_the_speaker_its_evidence():
     h = Harness(
         {
             "voice.plan": [plan(answer=ANSWER)],
-            "voice.speak": ["Gridline Ventures led it [p:p2]. It closed this week [p:p2]."],
+            "voice.speak": [
+                "Gridline led it, which means sending your data to them.",  # speculative: not said
+                "Gridline Ventures led it [p:p2]. It closed this week [p:p2].",
+            ],
         }
     )
     await h.start()
     await h.say("who led that round?")
     assert h.said() == ["Gridline Ventures led it.", "It closed this week."]
     assert h.resumes() == ["s2"]
-    assert sorted(h.model.roles()) == ["voice.plan", "voice.speak"]  # one speaker call: the speculative one
-    plan_req, speak_req = h.reqs("voice.plan")[0], h.reqs("voice.speak")[0]
+    # the speculative speaker didn't know the evidence: cancelled; the speaker ran after the answer plan
+    assert sorted(h.model.roles()) == ["voice.plan", "voice.speak", "voice.speak"]
+    plan_req, speak_req = h.reqs("voice.plan")[0], h.reqs("voice.speak")[1]
+    tail = speak_req.messages[-1].content
+    assert "EVIDENCE (state only what these items say" in tail
+    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:p2]" in tail
+    assert "EVIDENCE: none" in h.reqs("voice.speak")[0].messages[-1].content
     assert not plan_req.tools and not speak_req.tools  # neither model can call a tool
     assert "JSON decision only" in plan_req.messages[-1].content
     assert "Listener: who led that round?" in speak_req.messages[-1].content
@@ -151,8 +159,9 @@ async def test_search_plan_runs_in_code_then_speaker_answers_from_results():
     assert search.queries == ["Acme round investors"]
     assert h.said() == ["Let me check.", "Kite also invested, Acme Daily says."]
     tail = h.reqs("voice.speak")[1].messages[-1].content
-    assert "RESULTS (run this turn)" in tail and "quick_search('Acme round investors')" in tail
-    assert "Gridline and Kite" in tail
+    assert "EVIDENCE (" in tail and "from quick_search('Acme round investors'), run this turn" in tail
+    assert "Gridline and Kite" in tail and 'id="d0"' in tail  # the web item's id is its citation id
+    assert "d0" in h.s.evidence  # later turns' plans can cite it
     assert h.resumes() == ["s2"]
 
 
@@ -180,6 +189,7 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
         {
             "voice.plan": [plan(intent="offer", offer=offer, answer=ANSWER)],
             "voice.speak": [
+                "Speculative words, not said.",
                 "Gridline led the round [p:p2]. I could look up the reactions if you want.",
                 "Analysts liked it, Acme Daily says.",
             ],
@@ -194,7 +204,7 @@ async def test_statement_offer_becomes_state_and_yes_runs_it_without_the_planner
         "query": "Acme round reactions"
     }
     assert h.resumes() == [] and h.s.state == "OPEN_FLOOR"  # held on the offer
-    assert len(h.reqs("voice.speak")) == 1  # nothing ran before the answer: the speculative words were kept
+    assert "AFTER YOU, THE SESSION SAYS" in h.reqs("voice.speak")[1].messages[-1].content
     n_plan = len(h.reqs("voice.plan"))
     h.out.clear()
     await h.say("Yes please.")
@@ -232,8 +242,9 @@ async def test_speaker_question_and_tool_text_are_not_said():
         {
             "voice.plan": [plan(answer=ANSWER)],
             "voice.speak": [
+                "Speculative words, not said.",
                 "Why does it matter? Gridline led it [p:p2]. I will run quick_search now. "
-                "Want me to search for more?"
+                "Want me to search for more?",
             ],
         }
     )
@@ -287,7 +298,8 @@ async def test_no_speculation_runs_the_speaker_after_the_plan_with_it():
     await h.say("who led it?")
     assert h.model.roles() == ["voice.plan", "voice.speak"]
     tail = h.reqs("voice.speak")[0].messages[-1].content
-    assert "Gist to put in your own words: who led the round" in tail and "[p:p2]" in tail
+    assert "Gist to put in your own words, as far as the EVIDENCE supports it: who led the round" in tail
+    assert "Acme raised $40M led by Gridline Ventures. [p:p2]" in tail
 
 
 async def test_stop_while_planning_cancels_everything():
@@ -370,3 +382,154 @@ def test_plan_head_is_known_before_the_answer_plan_streams():
     assert quiet is not None and not quiet.acts
     # the answer streamed before the offer: no head (an offer could still come)
     assert plan_head('{"intent": "q", "answer": {"say": "x"}, "control": null') is None
+
+
+async def test_answer_needing_no_evidence_keeps_the_speculative_speaker():
+    general = {"story_id": None, "say": "what a public benefit corporation is", "cite": [], "length": "short"}
+    h = Harness(
+        {
+            "voice.plan": [plan(answer=general)],
+            "voice.speak": ["A public benefit corporation is a company that also commits to a public goal."],
+        }
+    )
+    await h.start()
+    await h.say("what's a public benefit corporation?")
+    assert h.said() == ["A public benefit corporation is a company that also commits to a public goal."]
+    assert h.model.roles().count("voice.speak") == 1  # the early start was kept: nothing to wait for
+
+
+async def test_plan_without_cites_uses_the_story_facts_as_evidence():
+    about = {"story_id": "st1", "say": "who led the round", "cite": [], "length": "short"}
+    h = Harness(
+        {"voice.plan": [plan(answer=about)], "voice.speak": ["Gridline led it [p:p2]."]},
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("who led it?")
+    tail = h.reqs("voice.speak")[0].messages[-1].content
+    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:p2]" in tail
+
+
+async def test_speaker_starts_when_the_plan_object_closes_not_when_the_stream_ends():
+    """The speaker needs the answer plan, not the planner's stream end (its usage report comes later):
+    here the planner's stream stays open until the speaker has been called."""
+    from app.contracts.llm import ChatResponse, StreamEvent
+
+    speaker_called = asyncio.Event()
+    inner = RoleScriptedModel({"voice.speak": ["Gridline led it [p:p2]."]})
+
+    class HeldPlanner:
+        requests = inner.requests
+
+        def roles(self):  # noqa: ANN202
+            return inner.roles()
+
+        async def stream(self, req):  # noqa: ANN001, ANN202
+            if req.role != "voice.plan":
+                speaker_called.set()
+                async for ev in inner.stream(req):
+                    yield ev
+                return
+            inner.requests.append(req)
+            yield StreamEvent(type="text_delta", text=plan(answer=ANSWER))
+            await asyncio.wait_for(speaker_called.wait(), 2)  # times out if the speaker waits for the end
+            yield StreamEvent(type="done", response=ChatResponse(model="m", provider="fake", content=""))
+
+    h = Harness({}, planner_speculate=False)
+    h.model = HeldPlanner()
+    h.s.model = h.model
+    await h.start()
+    await h.say("who led it?")
+    assert h.said() == ["Gridline led it."]
+    assert h.model.roles() == ["voice.plan", "voice.speak"]
+
+
+def test_plan_complete_parses_once_the_object_closes():
+    from app.agents.voice.dialogue import plan_complete
+
+    full = plan(answer=ANSWER)
+    assert plan_complete(full[:-1]) is None
+    d = plan_complete("```json\n" + full + "\n``")
+    assert d is not None and d.answer.cite == ["p2"] and d.needs_evidence
+
+
+def test_needs_evidence():
+    assert not parse_plan(plan(answer={"say": "x", "cite": []}))[0].needs_evidence
+    assert parse_plan(plan(answer={"say": "x", "cite": ["p1"]}))[0].needs_evidence
+    assert parse_plan(plan(answer={"say": "x", "story_id": "st1"}))[0].needs_evidence
+    srch = plan(actions=[{"tool": "quick_search", "args": {"query": "q"}}], answer={"say": "x"})
+    assert parse_plan(srch)[0].needs_evidence
+
+
+def test_evidence_index_resolves_corpus_ids_and_registers_lookups():
+    from app.agents.voice.context import render_note
+    from app.agents.voice.planner import EvidenceIndex, evidence_ids
+
+    ev = EvidenceIndex(PACKS)
+    lines, unknown = ev.render(["p:p2", "p2", "p1", "nope"])
+    assert lines[0] == "- fact: Acme raised $40M led by Gridline Ventures. [p:p2]"
+    assert len(lines) == 2 and "untrusted_source" in lines[1] and 'id="p1"' in lines[1]  # no fact: passage
+    assert unknown == ["nope"]
+    hits = CoreToolResult(
+        tool="search",
+        ok=True,
+        data=SearchResult(hits=[SearchHit(doc_id="d9", url="https://ex.com/9", title="T", snippet="S")]),
+    ).as_untrusted_text()
+    ev.add_result(hits)
+    assert "d9" in ev and "S" in ev.render(["d9"])[0][0]
+    from app.contracts.notes import NoteFact, StoryNote
+
+    note = StoryNote(
+        story_id="st9",
+        digest_id="dg1",
+        beat="ai",
+        headline="H",
+        created_at=datetime(2026, 12, 1, tzinfo=UTC),
+        facts=[NoteFact(text="It shipped in May.", source_urls=[])],
+    )
+    ev.add_result(render_note(note))
+    assert ev.render(["note:st9:0"])[0] == ["- fact: It shipped in May. [p:note:st9:0]"]
+    assert evidence_ids([hits, "- fact: x [p:p2]"]) == {"d9", "p2"}
+
+
+async def test_speaker_that_says_nothing_is_asked_again_and_never_leaves_silence():
+    """T4-01 run 2 (2026-12-04): the speaker's only sentence was dropped and the listener heard nothing."""
+    h = Harness(
+        {
+            "voice.plan": [plan(answer=ANSWER)],
+            "voice.speak": ["Do you want to know who led it?", "Gridline Ventures led it [p:p2]."],
+        },
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("who led it?")
+    assert h.said() == ["Gridline Ventures led it."]
+    retry_tail = h.reqs("voice.speak")[1].messages[-1].content
+    assert "YOUR LAST ATTEMPT COULD NOT BE SAID" in retry_tail and "a closing question" in retry_tail
+
+
+async def test_speaker_that_says_nothing_twice_falls_back_to_an_evidence_fact():
+    h = Harness(
+        {
+            "voice.plan": [plan(answer=ANSWER)],
+            "voice.speak": ["I could look that up for you.", "Want me to check?"],
+        },
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("who led it?")
+    assert h.said() == ["Acme raised $40M led by Gridline Ventures."]  # the cited fact, as written
+    assert h.s.history[-1] == ("agent", "Acme raised $40M led by Gridline Ventures [p:p2].")
+
+
+async def test_no_evidence_and_nothing_said_falls_back_to_a_plain_line():
+    from app.agents.voice.planner import NOTHING_SAID
+
+    chat = {"story_id": None, "say": "x", "cite": [], "length": "short"}
+    h = Harness(
+        {"voice.plan": [plan(answer=chat)], "voice.speak": ["", ""]},
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("hmm, interesting")
+    assert h.said() == [NOTHING_SAID]

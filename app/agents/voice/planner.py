@@ -6,32 +6,129 @@
    tool actions, an offer, and an answer plan. It never speaks.
 2. code runs the decision (tools through the session's own tool code, the offer as `DialogueState`, control
    through `_navigate`) and speaks the confirmations it derives from the results;
-3. the **speaker** (role `voice.speak`, no tools) words the answer from the plan, the material and the
-   results, streamed sentence by sentence as before.
+3. the **speaker** (role `voice.speak`, no tools) words the answer from the plan and its EVIDENCE (the
+   passages, note facts and search results the plan rests on, with their ids), streamed sentence by
+   sentence as before. Every factual sentence cites that evidence (speaker prompt v2).
 
 So speech can't carry an action, an offer or a control step: those are fields of the decision, and the
 speaker has no tools and is told what has been done. The router, the dialogue state, the tools and the
 streaming / TTS path are Option A's, shared by both architectures.
 
-This module holds the pure parts: prompts, the messages for each model, and the speaker's output guard.
+This module holds the pure parts: prompts, the messages for each model, the evidence set the speaker is
+given (`EvidenceIndex`), and the speaker's output guard.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 
-from app.agents.voice.context import load_prompt
+from app.agents.voice.context import PASSAGE_CHARS, load_prompt
 from app.agents.voice.dialogue import Offer, PlannerDecision
+from app.contracts.brief import SourcePack
 from app.contracts.llm import ToolCall
 from app.speech.sentence_splitter import strip_citations
+from app.tools.untrusted import wrap_untrusted
 
 PLAN_PROMPT = "voice.plan.md"
 SPEAK_PROMPT = "voice.speak.md"
 PLAN_REMINDER = "\n\n(Reply with the JSON decision only.)"
 RESULT_CHARS = 6000  # per tool result shown to the speaker
+MAX_EVIDENCE = 12  # ids from the answer plan shown to the speaker as its evidence
 NOTHING_FOUND_ASK = "Want me to bookmark that question for your next brief?"
 # get_story's answer when no note is stored and the corpus has nothing (context.render_stored_fallback)
 NO_NOTE = "No detailed note is stored for this story"
+# Said when the speaker twice produced nothing sayable and there is no evidence fact to fall back on.
+NOTHING_SAID = "Sorry, I don't have a clear answer to that from what I have."
+
+
+_CITED = re.compile(r"\[p:([^\]]+)\]")
+_ITEM = re.compile(r"<untrusted_source\b([^>]*)>\n?(.*?)\n?</untrusted_source>", re.DOTALL)
+_ATTR_ID = re.compile(r'\bid="([^"]+)"')
+_ATTR_TOOL = re.compile(r'\btool="([^"]+)"')
+
+
+class EvidenceIndex:
+    """Citation id -> the text it stands for, for everything an answer can rest on: CORPUS facts and
+    passages (from the source packs), and, as tools return them, note facts (`note:<story>:<n>`), stored
+    summaries (`stored:<story>`) and search results (their doc ids). The speaker is shown its turn's
+    evidence from here, so it knows which facts it may state and which ids to cite."""
+
+    def __init__(self, packs: Iterable[SourcePack] = ()):
+        self._facts: dict[str, list[str]] = {}  # id -> the first-party fact lines citing it
+        self._items: dict[str, str] = {}  # id -> one wrapped item (passage, search hit) or a cited line
+        self._story_facts: dict[str, list[str]] = {}  # story_ref -> its fact lines
+        for p in packs:
+            lines = []
+            for f in p.facts:
+                line = f"- fact: {f.text} " + " ".join(f"[p:{x}]" for x in f.passage_ids)
+                lines.append(line)
+                for x in f.passage_ids:
+                    self._facts.setdefault(x, []).append(line)
+            if p.reaction:
+                line = f"- reaction: {p.reaction} " + " ".join(f"[p:{x}]" for x in p.reaction_passage_ids)
+                lines.append(line)
+                for x in p.reaction_passage_ids:
+                    self._facts.setdefault(x, []).append(line)
+            self._story_facts[p.story_ref] = lines
+            for ps in p.passages:
+                self._items[ps.passage_id] = wrap_untrusted(
+                    ps.text[:PASSAGE_CHARS], tool="source_pack", id=ps.passage_id, source=ps.source
+                )
+
+    def __contains__(self, cid: object) -> bool:
+        c = str(cid).strip().removeprefix("p:")
+        return c in self._facts or c in self._items
+
+    def add_result(self, text: str) -> None:
+        """Register the citable parts of a tool result: lines carrying [p:id] markers (note facts, a stored
+        summary) and wrapped items with an id and no markers of their own (search hits)."""
+        for m in _ITEM.finditer(text):
+            attrs, body = m.group(1), m.group(2)
+            ident = _ATTR_ID.search(attrs)
+            if ident and not _CITED.search(body):
+                tool = _ATTR_TOOL.search(attrs)
+                self._items.setdefault(
+                    ident.group(1),
+                    wrap_untrusted(body, tool=tool.group(1) if tool else "result", id=ident.group(1)),
+                )
+            for line in body.splitlines():
+                for cid in _CITED.findall(line):
+                    self._items.setdefault(cid, line.strip())
+
+    def story_facts(self, story_ref: str | None) -> list[str]:
+        return list(self._story_facts.get(story_ref or "", []))
+
+    def render(self, ids: Iterable[str]) -> tuple[list[str], list[str]]:
+        """(evidence lines for these ids, in order and without repeats; the ids that aren't known)."""
+        out: list[str] = []
+        unknown: list[str] = []
+        for raw in ids:
+            cid = str(raw).strip().removeprefix("p:")
+            lines = self._facts.get(cid) or ([self._items[cid]] if cid in self._items else [])
+            if not lines:
+                unknown.append(cid)
+            for line in lines:
+                if line not in out:
+                    out.append(line)
+        return out, unknown
+
+
+def evidence_ids(texts: Iterable[str]) -> set[str]:
+    """The citable ids in evidence lines and tool results: [p:id] markers and wrapped items' id attributes."""
+    out: set[str] = set()
+    for t in texts:
+        out.update(_CITED.findall(t))
+        out.update(_ATTR_ID.findall(t))
+    return out
+
+
+def fallback_fact(evidence: list[str]) -> str | None:
+    """A first-party fact from the evidence, as a sentence to say (with its markers), or None."""
+    for line in evidence:
+        if line.startswith("- fact: "):
+            return line.removeprefix("- fact: ").strip()
+    return None
 
 
 def plan_prompt() -> tuple[str, str]:
@@ -55,13 +152,11 @@ def planner_offer_note(offer: Offer | None) -> str:
 
 def _plan_lines(decision: PlannerDecision | None) -> list[str]:
     if decision is None or decision.answer is None:
-        return ["PLAN: answer what they asked from the material; short unless they ask for more."]
+        return ["PLAN: answer what they asked; short unless they ask for more."]
     a = decision.answer
     out = ["PLAN: " + (f"about story_id={a.story_id}; " if a.story_id else "") + f"length {a.length}."]
     if a.say:
-        out.append(f"Gist to put in your own words: {a.say}")
-    if a.cite:
-        out.append("It rests on: " + ", ".join(f"[p:{c}]" for c in a.cite[:12]))
+        out.append(f"Gist to put in your own words, as far as the EVIDENCE supports it: {a.say}")
     return out
 
 
@@ -69,24 +164,36 @@ def speaker_tail(
     decision: PlannerDecision | None,
     ran: list[tuple[ToolCall, str]],
     *,
+    evidence: list[str] = (),  # type: ignore[assignment]
     said: list[str] = (),  # type: ignore[assignment]
     ask_after: str | None = None,
     nothing_found: bool = False,
     note: str = "",
 ) -> str:
-    """The end of the speaker's last message: the plan, what ran this turn and its results, what the
-    session has already said, and the question the session asks after the answer."""
+    """The end of the speaker's last message: the plan, its EVIDENCE (the facts and results the answer
+    may state, with the ids to cite), what the session has already said, and the question the session
+    asks after the answer."""
     lines = ["", "", "---", *_plan_lines(decision)]
     if note:
         lines.append(note)
     looked = [(c, r) for c, r in ran if c.name in ("quick_search", "get_story")]
-    if looked:
-        lines.append("RESULTS (run this turn):")
+    if evidence or looked:
+        lines.append(
+            "EVIDENCE (state only what these items say; end every factual sentence with the [p:ID] markers"
+            " of the items it rests on; a web item's ID is its id attribute):"
+        )
+        lines.extend(evidence)
         for c, r in looked:
             arg = (
                 c.arguments.get("query") or c.arguments.get("story_ref") or c.arguments.get("story_id") or ""
             )
-            lines.append(f"- {c.name}({arg!r}):\n{r[:RESULT_CHARS]}")
+            lines.append(f"- from {c.name}({arg!r}), run this turn:\n{r[:RESULT_CHARS]}")
+    else:
+        lines.append(
+            "EVIDENCE: none for this turn. State no news fact, number, name or date unless a CORPUS or"
+            " STORED STORIES line says it, cited by its id; otherwise answer from the conversation, their"
+            " interests or a general explanation, or say plainly that you don't have it."
+        )
     failed = [
         (c, r) for c, r in ran if c.name not in ("quick_search", "get_story") and r.startswith("<tool_error>")
     ]
@@ -95,7 +202,7 @@ def speaker_tail(
     if nothing_found:
         lines.append(
             "The search found nothing useful (or timed out): say so in one sentence, with anything the"
-            " material does support."
+            " EVIDENCE does support."
         )
     if said:
         lines.append("ALREADY SAID BY THE SESSION (don't repeat it): " + " ".join(f'"{s}"' for s in said))
@@ -108,8 +215,20 @@ def speaker_tail(
 
 
 def speculative_tail() -> str:
-    """The speaker started before the plan is known (only kept if the plan turns out to be answer-only)."""
+    """The speaker started before the plan is known. Its words are kept only when the plan needs no
+    evidence (no action, no cited passage, no story), so it is told there is none."""
     return speaker_tail(None, [])
+
+
+def retry_note(dropped: list[tuple[str, str]]) -> str:
+    """For the speaker's second try when nothing it wrote could be said (every sentence was an offer, a
+    closing question or tool text, or it wrote nothing): the listener is never left with silence."""
+    why = "; ".join(f'"{s[:120]}" ({w})' for s, w in dropped[:3]) or "it was empty"
+    return (
+        f"YOUR LAST ATTEMPT COULD NOT BE SAID: {why}. Say the answer itself now, as plain statements: no"
+        " question, no offer, no mention of tools or searching. If the EVIDENCE doesn't answer it, say so"
+        " in one sentence and give what it does say."
+    )
 
 
 # The speaker has no tools and is told never to offer or ask: these guard that contract. A sentence that
@@ -147,7 +266,12 @@ def speaker_violation(sentence: str) -> str | None:
 
 __all__ = [
     "NOTHING_FOUND_ASK",
+    "NOTHING_SAID",
     "NO_NOTE",
+    "EvidenceIndex",
+    "evidence_ids",
+    "fallback_fact",
+    "retry_note",
     "PLAN_REMINDER",
     "plan_prompt",
     "planner_offer_note",
