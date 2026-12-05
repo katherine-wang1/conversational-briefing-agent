@@ -564,3 +564,30 @@ async def test_planner_names_evidence_by_short_fact_labels():
     tail = h.reqs("voice.speak")[0].messages[-1].content
     assert "- fact: Acme raised $40M led by Gridline Ventures. [p:e1]" in tail
     assert h.s.history[-1] == ("agent", "Gridline led it [p:p2].")
+
+
+async def test_evidence_first_plan_order_runs_its_actions_and_speaks_from_cites_and_results():
+    """Planner prompt v4 writes the answer (with its evidence) before the actions: the decision is
+    acted on when the object closes, and the speaker gets both the cited facts and the results."""
+    v4 = json.dumps(
+        {
+            "intent": "question",
+            "control": None,
+            "answer": {"story_id": "st1", "cite": ["f1"], "say": "the other investors", "length": "short"},
+            "offer": None,
+            "actions": [{"tool": "quick_search", "args": {"query": "Acme round other investors"}}],
+        }
+    )
+    search = FakeSearch()
+    h = Harness(
+        {"voice.plan": [v4], "voice.speak": ["Kite also invested [p:e2]."]},
+        tools={"search": search},
+        planner_speculate=False,
+    )
+    await h.start()
+    await h.say("who else was in that round?")
+    assert search.queries == ["Acme round other investors"]
+    assert h.said() == ["Let me check.", "Kite also invested."]
+    tail = h.reqs("voice.speak")[0].messages[-1].content
+    assert "- fact: Acme raised $40M led by Gridline Ventures. [p:e1]" in tail and 'id="e2"' in tail
+    assert h.s.history[-1] == ("agent", "Let me check. Kite also invested [p:d0].")

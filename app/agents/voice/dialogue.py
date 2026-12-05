@@ -528,13 +528,14 @@ class AnswerPlan(BaseModel):
 
 
 class PlannerDecision(BaseModel):
-    """A turn's decision, as data. Field order is the planner's output order: control and actions first."""
+    """A turn's decision, as data. Field order is the planner's output order (prompt v4): the answer and
+    its evidence before the actions, so a search is decided from what the cited items leave open."""
 
     intent: str = "question"  # for the log: question | action | feedback | control | offer | chat
     control: ControlPlan | None = None
-    actions: list[PlannedCall] = []
-    offer: dict[str, Any] | None = None  # validated with `offer_from_args` (the offer tool's arguments)
     answer: AnswerPlan | None = None
+    offer: dict[str, Any] | None = None  # validated with `offer_from_args` (the offer tool's arguments)
+    actions: list[PlannedCall] = []
 
     @property
     def acts(self) -> bool:
@@ -629,7 +630,9 @@ def plan_complete(text: str) -> PlannerDecision | None:
 
 def plan_head(text: str) -> PlannerDecision | None:
     """The decision without its answer plan, from the planner's streamed JSON so far: available once
-    control, actions and offer have all streamed and the "answer" key has begun (they come first)."""
+    control, actions and offer have all streamed and the "answer" key has begun. Only for a planner that
+    writes the answer last (prompt v2/v3 order); with the evidence-first order (v4) the head is the whole
+    decision and comes from `plan_complete`."""
     i = text.find('"answer"')
     if i < 0:
         return None
