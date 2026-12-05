@@ -1,5 +1,5 @@
-"""Option B (voice.architecture: planner_speaker): the planner returns a typed decision, code runs it, a
-speaker with no tools says the answer. Fake models, no network."""
+"""Option B v2 (voice.architecture: planner_speaker, planner_evidence: plan): the planner returns a typed
+decision, code runs it, a speaker with no tools says the answer. Fake models, no network."""
 
 from __future__ import annotations
 
@@ -56,7 +56,13 @@ class Harness:
         self.store = MemorySessionStore("sess1")
         if interests:
             self.store.interests = list(interests)
-        conf = {"auto_resume_delay_s": 0.0, "idle_end_s": 0, "architecture": "planner_speaker", **cfg}
+        conf = {
+            "auto_resume_delay_s": 0.0,
+            "idle_end_s": 0,
+            "architecture": "planner_speaker",
+            "planner_evidence": "plan",  # B v2 (the planner cites the evidence); v3: test_voice_retrieved.py
+            **cfg,
+        }
         self.model = RoleScriptedModel(scripts)
 
         async def send(m):  # noqa: ANN001

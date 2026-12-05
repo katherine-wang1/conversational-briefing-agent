@@ -641,3 +641,150 @@ def plan_head(text: str) -> PlannerDecision | None:
         return None
     d, _ = parse_plan(head.rstrip().rstrip(",") + "}")
     return d
+
+
+# ---- B v3: code-selected evidence, the planner judges coverage, code decides the search ------------
+#
+# The evidence is retrieved by code at the start of the turn (`retrieval.py`) and the speaker starts on
+# it at once. The planner no longer picks the evidence or decides to search: it answers a narrow,
+# structured question (does the retrieved evidence answer what they asked: yes / partly / no) and code
+# turns the verdict into the turn's step with one explicit rule (`coverage_step`).
+
+Coverage = Literal["yes", "partly", "no", "none_needed"]
+# What code does with the speaker it started on the retrieved evidence:
+#   answer        its words are said (held until the verdict arrives)
+#   answer_offer  said, then the session asks the offer (a search: "partly", or they asked to be asked)
+#   expand        not said; a new speaker on the retrieved evidence plus the CORPUS items the planner
+#                 named for what retrieval missed ("no", with `also`)
+#   search        not said; filler, quick_search now, a new speaker on evidence + results ("no")
+#   act           not said; only the plan's actions and their confirmations (no answer)
+#   control       not said; the brief is controlled
+Step = Literal["answer", "answer_offer", "expand", "search", "act", "control"]
+
+
+class CoveragePlan(BaseModel):
+    """The planner's v3 output (prompt voice.cover.md). Field order is its output order."""
+
+    intent: str = "question"
+    control: ControlPlan | None = None
+    answer: bool = True  # False: nothing to say beyond the actions' confirmations, or only the offer
+    offer: dict[str, Any] | None = None  # validated with `offer_from_args`
+    coverage: Coverage = "yes"
+    search: str | None = None  # the query for what the evidence leaves open ("partly" / "no")
+    also: list[str] = []  # CORPUS fact labels / passage / note ids that answer what retrieval missed
+    actions: list[PlannedCall] = []  # never a lookup: code decides those from `coverage`
+
+    def tool_calls(self) -> list[ToolCall]:
+        return [
+            ToolCall(id=f"plan_{next(_plan_ids)}", name=c.tool, arguments=dict(c.args))
+            for c in self.actions[:MAX_PLANNED_CALLS]
+        ]
+
+    def describe(self) -> str:
+        parts = [f"intent={self.intent}", f"coverage={self.coverage}"]
+        if self.control:
+            parts.append(f"control={self.control.action}")
+        if not self.answer:
+            parts.append("no answer")
+        if self.actions:
+            parts.append("actions=" + ", ".join(c.tool for c in self.actions))
+        if self.search:
+            parts.append(f"search={self.search!r}")
+        if self.also:
+            parts.append(f"also={self.also}")
+        if self.offer:
+            parts.append(f"offer={self.offer.get('action')}")
+        return " ".join(parts)
+
+
+LOOKUP_TOOLS = frozenset({"quick_search", "get_story"})
+COVERAGE_VALUES = ("yes", "partly", "no", "none_needed")
+
+
+def parse_coverage(text: str) -> tuple[CoveragePlan | None, str | None]:
+    """The planner's v3 JSON -> (plan, None) or (None, why). Lenient like `parse_plan`; lookups in
+    actions are dropped (code decides them), an unknown coverage reads as "yes"."""
+    from app.llm.structured import extract_json_text
+
+    try:
+        raw = json.loads(extract_json_text(text))
+    except ValueError as e:
+        return None, f"not JSON: {e}"
+    if not isinstance(raw, dict):
+        return None, "not a JSON object"
+    raw = {k: v for k, v in raw.items() if k in CoveragePlan.model_fields}
+    acts = raw.get("actions") or []
+    if not isinstance(acts, list):
+        return None, "actions must be a list"
+    raw["actions"] = [
+        {"tool": a["tool"], "args": a.get("args") if isinstance(a.get("args"), dict) else {}}
+        for a in acts
+        if isinstance(a, dict) and a.get("tool") in PLAN_TOOLS and a.get("tool") not in LOOKUP_TOOLS
+    ]
+    ctl = raw.get("control")
+    if ctl is not None and not (isinstance(ctl, dict) and ctl.get("action") in CONTROL_ACTIONS):
+        raw["control"] = None
+    if raw.get("coverage") not in COVERAGE_VALUES:
+        raw["coverage"] = "yes"
+    if raw.get("offer") is not None and not isinstance(raw.get("offer"), dict):
+        raw["offer"] = None
+    search = raw.get("search")
+    raw["search"] = search.strip() if isinstance(search, str) and search.strip() else None
+    also = raw.get("also") if isinstance(raw.get("also"), list) else []
+    raw["also"] = [str(x).strip().removeprefix("p:") for x in also if isinstance(x, str | int)][:8]
+    if not isinstance(raw.get("answer"), bool):
+        raw["answer"] = raw.get("answer") is not None
+    try:
+        return CoveragePlan.model_validate(raw), None
+    except ValidationError as e:
+        return None, f"invalid decision: {str(e)[:300]}"
+
+
+def coverage_complete(text: str) -> CoveragePlan | None:
+    """The v3 plan as soon as its JSON object has closed in the stream (before the stream's end)."""
+    i = text.find("{")
+    if i < 0:
+        return None
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(text[i:])
+    except ValueError:
+        return None
+    if not isinstance(obj, dict):
+        return None
+    d, _ = parse_coverage(json.dumps(obj))
+    return d
+
+
+def coverage_head(text: str) -> CoveragePlan | None:
+    """The verdict (control, answer, offer, coverage) from the planner's streamed JSON so far: available
+    once those keys have streamed and the "search" key has begun, before the query and the actions."""
+    i = text.find('"search"')
+    if i < 0:
+        return None
+    head = text[:i]
+    if not all(f'"{k}"' in head for k in ("control", "answer", "offer", "coverage")):
+        return None
+    d, _ = parse_coverage(head.rstrip().rstrip(",") + "}")
+    return d
+
+
+def coverage_step(plan: CoveragePlan, *, also_known: bool = False) -> tuple[Step, str]:
+    """The rule from the planner's verdict to what the turn does, with the reason (logged).
+
+    control set -> control. answer false -> act. An offer to search that they asked for ("ask me
+    first") -> answer_offer, whatever the coverage. coverage yes / none_needed -> answer. partly ->
+    answer, then offer a search for the rest. no -> expand when the planner named CORPUS items that
+    retrieval missed (`also_known`: at least one of them resolves), otherwise search now."""
+    if plan.control is not None:
+        return "control", f"control {plan.control.action}"
+    if not plan.answer:
+        return "act", "nothing to answer"
+    if plan.offer and plan.offer.get("action") == "quick_search":
+        return "answer_offer", f"coverage {plan.coverage}; they asked to be asked before a search"
+    if plan.coverage in ("yes", "none_needed"):
+        return "answer", f"coverage {plan.coverage}"
+    if plan.coverage == "partly":
+        return "answer_offer", "coverage partly: answer from the evidence, offer a search for the rest"
+    if also_known:
+        return "expand", "coverage no; the CORPUS has it: answer from the items retrieval missed"
+    return "search", "coverage no: search now"

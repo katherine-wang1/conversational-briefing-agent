@@ -59,15 +59,20 @@ from app.agents.voice.dialogue import (
     AnswerPlan,
     ControlAction,
     ControlDecision,
+    CoveragePlan,
     DialogueState,
     Offer,
     PlannerDecision,
     ReplyDecision,
     TurnPlan,
     confirmation,
+    coverage_complete,
+    coverage_head,
+    coverage_step,
     merge_confirmations,
     offer_from_args,
     offer_note,
+    parse_coverage,
     parse_plan,
     plan_complete,
     plan_head,
@@ -80,18 +85,23 @@ from app.agents.voice.planner import (
     NOTHING_FOUND_ASK,
     NOTHING_SAID,
     PLAN_REMINDER,
+    SEARCH_OFFER_ASK,
     EvidenceIndex,
+    cover_prompt,
+    coverage_tail,
     evidence_ids,
     fallback_fact,
     plan_prompt,
     planner_offer_note,
     retry_note,
     speak_prompt,
+    speaker_form,
     speaker_tail,
     speaker_violation,
     speculative_tail,
     unalias,
 )
+from app.agents.voice.retrieval import EvidenceRetriever
 from app.agents.voice.store import SessionStore
 from app.agents.voice.tools import (
     INTEREST_OPS,
@@ -144,6 +154,7 @@ SILENT_BEFORE = LOOKUP_TOOLS | ACTION_TOOLS | {"navigate"}
 
 
 ARCHITECTURES = ("single", "planner_speaker")
+PLANNER_EVIDENCE = ("retrieve", "plan")
 
 
 @dataclass
@@ -176,6 +187,14 @@ class VoiceConfig:
     # no evidence (no action, cited passage or story: PlannerDecision.needs_evidence), else it is cancelled
     # and the speaker starts once the answer plan has streamed, with the plan's EVIDENCE.
     planner_speculate: bool = True
+    # planner_speaker: where the answer's evidence comes from. "retrieve" (B v3): code retrieves it at the
+    # start of the turn and the speaker starts on it at once, in parallel with the planner, which only
+    # judges whether it covers the question (yes / partly / no); code decides the search from that
+    # verdict (dialogue.coverage_step). "plan" (B v2): the planner cites it and the speaker waits for
+    # the plan. Env VOICE_PLANNER_EVIDENCE overrides.
+    planner_evidence: str = "retrieve"
+    # B v3: the first turn waits at most this long for the story notes to load into the retriever
+    notes_wait_s: float = 0.3
 
     @classmethod
     def from_agent_config(cls, agent_cfg: dict[str, Any], **overrides: Any) -> VoiceConfig:
@@ -184,9 +203,13 @@ class VoiceConfig:
         arch = os.environ.get("VOICE_ARCHITECTURE") or v.get("architecture") or "single"
         if arch not in ARCHITECTURES:
             raise ValueError(f"voice.architecture must be one of {ARCHITECTURES}, not {arch!r}")
+        evidence = os.environ.get("VOICE_PLANNER_EVIDENCE") or v.get("planner_evidence") or "retrieve"
+        if evidence not in PLANNER_EVIDENCE:
+            raise ValueError(f"voice.planner_evidence must be one of {PLANNER_EVIDENCE}, not {evidence!r}")
         kw: dict[str, Any] = {
             "architecture": arch,
             "planner_speculate": bool(v.get("planner_speculate", True)),
+            "planner_evidence": evidence,
             "auto_resume_delay_s": v.get("auto_resume_delay_s", 1.5),
             "idle_end_s": v.get("idle_end_s", 90),
             "quick_search_timeout_s": b.get("quick_search_timeout_s", 3),
@@ -267,10 +290,17 @@ class VoiceSession:
         # planner_speaker: the planner's and the speaker's system prompts over the same cached context
         self._plan_prefix: list[Message] = []
         self._speak_prefix: list[Message] = []
+        # B v3 (planner_evidence "retrieve"): code retrieves each turn's evidence; the planner judges it
+        self.retriever: EvidenceRetriever | None = None
+        self._notes_task: asyncio.Task | None = None
+        self._last_story: str | None = None  # the story the last answer was about (retrieval focus)
         if self.cfg.architecture == "planner_speaker":
             # CORPUS facts carry short labels (f1, f2, ...): the planner names the answer's evidence by them
-            for name, prompt in (("_plan_prefix", plan_prompt()[0]), ("_speak_prefix", speak_prompt()[0])):
+            plan_text = (cover_prompt() if self.cfg.planner_evidence == "retrieve" else plan_prompt())[0]
+            for name, prompt in (("_plan_prefix", plan_text), ("_speak_prefix", speak_prompt()[0])):
                 setattr(self, name, prefix_messages(brief, packs, story_set, prompt=prompt, labels=True))
+            if self.cfg.planner_evidence == "retrieve":
+                self.retriever = EvidenceRetriever(packs, stored)
         self._last_search_hits = 0  # hits of the last quick_search (0: failed, timed out or empty)
         self._turn_task: asyncio.Task | None = None
         self._resume_task: asyncio.Task | None = None
@@ -278,6 +308,11 @@ class VoiceSession:
         self._send_lock = asyncio.Lock()
         self._sids = [s.sid for s in brief.sentences] if brief else []
         self.citations = citations or CitationIndex(packs)
+        if self.retriever is not None:
+            for st in stored:  # retrieved stored summaries are cited as stored:<story>
+                self.citations.add_source(
+                    stored_cite_id(st.story_ref), st.urls[0] if st.urls else None, None, st.headline
+                )
         # planner_speaker: id -> text of everything an answer can rest on (the speaker's EVIDENCE)
         self.evidence = EvidenceIndex(packs)
         # Live log ("under the hood"): off until the client sends debug_subscribe.
@@ -435,6 +470,7 @@ class VoiceSession:
         await self.store.update_session(client=msg.client)
         self.state = "READY"
         await self.send(StateMsg(state="READY"))
+        self._start_notes()
 
     async def _on_playback(self, msg: Playback) -> None:
         self._note_position(msg.segment_id, msg.offset_ms)
@@ -863,6 +899,8 @@ class VoiceSession:
                 failed = result.startswith("<tool_error>")
                 if not failed and call.name in ("quick_search", "get_story"):
                     self.evidence.add_result(result)
+                    if self.retriever is not None:
+                        self.retriever.add_result(result, self._valid_story(call.arguments.get("story_id")))
                 ran.append((call, result))
                 if call.name in ACTION_TOOLS:
                     conf = None if failed else confirmation(call.name, call.arguments, self._last_applied)
@@ -915,7 +953,7 @@ class VoiceSession:
 
             async def say_one(s: str) -> None:
                 nonlocal n_said
-                s = unalias(s, aliases or {})
+                s = speaker_form(unalias(s, aliases or {}))
                 why = speaker_violation(s)
                 if why:
                     log.info("voice turn %s: speaker sentence not said (%s): %r", turn_id, why, s[:200])
@@ -1121,6 +1159,186 @@ class VoiceSession:
                     if t is not None and not t.done():
                         t.cancel()
 
+        async def run_retrieved() -> None:
+            """B v3: code retrieves the evidence -> the speaker starts on it at once while the planner
+            judges whether it covers the question -> code decides from the verdict (`coverage_step`).
+
+            The speaker's sentences are held (queued, not said) until the verdict is in. The verdict is
+            the head of the planner's JSON (control, answer, coverage): on yes / partly / none_needed with
+            nothing to control, the held sentences are said at once, while the rest of the plan (search
+            query, actions, offer) streams; its actions run and its offer is asked after the answer. On
+            no, or control, or nothing to answer, the speaker's words are dropped unheard and the whole
+            plan decides: a search, or the CORPUS items it named, and a new speaker on that evidence."""
+            nonlocal offered, lead
+            assert self.retriever is not None
+            spec: tuple[asyncio.Task[None], asyncio.Queue[tuple[str, Any]]] | None = None
+            cover_task: asyncio.Task[CoveragePlan | None] | None = None
+            empty = False
+
+            async def say_answer(
+                ev: list[str], looked: list[tuple[ToolCall, str]], aliases: dict[str, str]
+            ) -> None:
+                """The speaker's sentences, then (if nothing could be said) one retry, then a fallback."""
+                nonlocal spec
+
+                def tail(note: str = "") -> tuple[str, dict[str, str]]:
+                    return speaker_tail(
+                        None,
+                        looked,
+                        evidence=ev,
+                        said=list(spoken),
+                        ask_after=offered.ask if offered else None,
+                        nothing_found=empty,
+                        note=note,
+                        retrieved=True,
+                    )
+
+                allowed = evidence_ids(ev + [r for _, r in looked])
+                if spec is None:  # search / expand: a new speaker on the evidence it now has
+                    text_tail, aliases = tail()
+                    spec = self._speaker(b_messages(self._speak_prefix, tail=text_tail), budget, turn_id)
+                n_said, dropped = await say_from_speaker(spec[1], allowed, aliases)
+                if n_said == 0:
+                    await self.debug_event("info", "speaker said nothing; asking again", turn_id=turn_id)
+                    timings["speaker_retry"] = True
+                    text_tail, aliases = tail(retry_note(dropped))
+                    spec = self._speaker(b_messages(self._speak_prefix, tail=text_tail), budget, turn_id)
+                    n_said, _ = await say_from_speaker(spec[1], allowed, aliases)
+                if n_said == 0:
+                    timings["speaker_fallback"] = True
+                    await self.debug_event("info", "speaker said nothing twice; fallback", turn_id=turn_id)
+                    await speak(fallback_fact(ev) or NOTHING_SAID)
+
+            async def decided(cp: CoveragePlan, also_lines: list[str]) -> str:
+                """Log the verdict -> step, open the plan's offer, run its actions (confirmed by code)."""
+                nonlocal offered, lead
+                step, why = coverage_step(cp, also_known=bool(also_lines))
+                timings["coverage"] = cp.coverage
+                timings["step"] = step
+                log.info("voice turn %s: coverage %s -> %s (%s)", turn_id, cp.coverage, step, why)
+                await self.debug_event(
+                    "info", f"coverage: {cp.describe()} -> {step} ({why})"[:400], turn_id=turn_id, step=step
+                )
+                if cp.offer:
+                    offer, err = offer_from_args(cp.offer, self._valid_story)
+                    if offer is None:
+                        await self.debug_event("error", f"planner offer rejected: {err}"[:300])
+                    else:
+                        offered = offer.model_copy(update={"turn_id": turn_id})
+                if step == "answer_offer" and offered is None:
+                    offered = Offer(
+                        action="quick_search",
+                        ask=SEARCH_OFFER_ASK,
+                        args={"query": (cp.search or text)[:500]},
+                        turn_id=turn_id,
+                    )
+                calls = cp.tool_calls() if step != "control" else []
+                if calls:
+                    lead = True
+                    for line in merge_confirmations(await run_calls(calls, [])):
+                        await speak(line)
+                return step
+
+            try:
+                r0 = time.time()
+                if self._notes_task is None:
+                    self._start_notes()
+                if self._notes_task is not None and not self._notes_task.done():
+                    await asyncio.wait({self._notes_task}, timeout=self.cfg.notes_wait_s)
+                focus = self._last_story if self._answer_last else None
+                focus = focus or (self._story_of(self._current_sid()) if not self.brief_completed else None)
+                context = [strip_citations(t)[0] for _, t in self.history[:-1][-2:]]
+                items = self.retriever.retrieve(text, context, focus)
+                evidence = [it.line for it in items]
+                if items:
+                    self._last_story = items[0].story_ref
+                timings["retrieve_ms"] = int((time.time() - r0) * 1000)
+                timings["evidence_items"] = len(evidence)
+                await self.debug_event(
+                    "info",
+                    f"retrieved {len(items)} items (focus {focus}): "
+                    + ", ".join(f"{it.kind}:{it.id[:30]}" for it in items[:10]),
+                    turn_id=turn_id,
+                )
+                meta: dict[str, float] = {}
+                spk_tail, aliases = speaker_tail(None, [], evidence=evidence, retrieved=True)
+                spec = self._speaker(b_messages(self._speak_prefix, tail=spk_tail), budget, turn_id, meta)
+                p0 = time.time()
+                loop = asyncio.get_running_loop()
+                head_f: asyncio.Future[CoveragePlan] = loop.create_future()
+                full_f: asyncio.Future[CoveragePlan] = loop.create_future()
+                cover_task = asyncio.create_task(
+                    self._cover(
+                        b_messages(self._plan_prefix, reminder=PLAN_REMINDER, tail=coverage_tail(evidence)),
+                        budget,
+                        turn_id,
+                        head_f,
+                        full_f,
+                    )
+                )
+                await asyncio.wait({cover_task, head_f}, return_when=asyncio.FIRST_COMPLETED)
+                head = head_f.result() if head_f.done() else cover_task.result()
+                verdict_at = time.time()
+                timings["verdict_ms"] = int((verdict_at - p0) * 1000)
+                if head is None:  # unreadable verdict: the speaker's evidence-bound answer is said
+                    head = CoveragePlan(intent="unparsed")
+                asked_first = bool(head.offer) and (head.offer or {}).get("action") == "quick_search"
+                if (
+                    head.control is None
+                    and head.answer
+                    and (head.coverage in ("yes", "none_needed", "partly") or asked_first)
+                ):
+                    # The evidence answers it (or most of it): the held sentences are said now.
+                    first_at = meta.get("first_at")
+                    timings["hold_ms"] = int((verdict_at - first_at) * 1000) if first_at else 0
+                    await say_answer(evidence, [], aliases)
+                    await asyncio.wait({cover_task, full_f}, return_when=asyncio.FIRST_COMPLETED)
+                    cp = full_f.result() if full_f.done() else (cover_task.result() or head)
+                    await decided(cp, [])
+                    return
+                # Not answered by the evidence, control or no answer: the whole plan decides. The held
+                # sentences are said only if it is an asked-first offer (answer what you can, then ask).
+                await asyncio.wait({cover_task, full_f}, return_when=asyncio.FIRST_COMPLETED)
+                cp = full_f.result() if full_f.done() else (cover_task.result() or head)
+                also_lines, _ = self.evidence.render(cp.also)
+                also_lines = [x for x in also_lines if x not in evidence]
+                step = await decided(cp, also_lines)
+                if step in ("answer", "answer_offer"):
+                    await say_answer(evidence, [], aliases)
+                    return
+                spec[0].cancel()
+                spec = None
+                if step == "control":
+                    assert cp.control is not None
+                    if cp.control.action == "stop":
+                        self.dialogue.stopped = True
+                    else:
+                        nav.append((cp.control.action, self._valid_story(cp.control.story_id)))
+                    return
+                if step == "act":
+                    return
+                if step == "search":
+                    lead = True
+                    query = (cp.search or text)[:500]
+                    await run_calls(
+                        [ToolCall(id=f"{turn_id}-cs", name="quick_search", arguments={"query": query})], []
+                    )
+                    empty = bool(search_hits) and not any(search_hits)
+                    if empty and offered is None:
+                        offered = Offer(
+                            action="bookmark_question",
+                            ask=NOTHING_FOUND_ASK,
+                            args={"question": text[:500]},
+                            turn_id=turn_id,
+                        )
+                lead = True
+                looked = [(c, r) for c, r in ran if c.name in ("quick_search", "get_story")]
+                await say_answer(evidence + also_lines, looked, {})
+            finally:
+                for t in (spec[0] if spec else None, cover_task):
+                    if t is not None and not t.done():
+                        t.cancel()
+
         try:
             call_model = plan.call_model
             if plan.calls:  # decided before the model: e.g. the action the listener just said yes to
@@ -1134,7 +1352,10 @@ class VoiceSession:
             for line in plan.say:
                 await speak(line)
             if planner_speaker and call_model:
-                await run_planned()
+                if self.retriever is not None and not plan.calls:
+                    await run_retrieved()
+                else:
+                    await run_planned()
             for round_no in range(self.cfg.max_tool_rounds if call_model and not planner_speaker else 0):
                 req = ChatRequest(
                     role="voice.turn",
@@ -1538,11 +1759,96 @@ class VoiceSession:
             await self.debug_event("error", f"planner output unusable ({err}); answering"[:300])
         return decision
 
+    async def _cover(
+        self,
+        messages: list[Message],
+        budget: TokenBudget,
+        turn_id: str,
+        head: asyncio.Future[CoveragePlan] | None = None,
+        full: asyncio.Future[CoveragePlan] | None = None,
+    ) -> CoveragePlan | None:
+        """B v3: the planner's coverage verdict and actions (None when its output can't be read). `head`
+        gets the verdict (control, answer, coverage) as soon as those keys have streamed (`coverage_head`);
+        `full` the whole plan as soon as its JSON object has closed, before the stream's end."""
+        req = ChatRequest(
+            role="voice.plan",
+            messages=messages,
+            max_output_tokens=400,
+            budget=budget,
+            trace=self._trace("voice.plan", turn_id),
+            cache_namespace=self.run_id,
+        )
+        text = ""
+        t0 = time.time()
+        first_ms: int | None = None
+        async for ev in self.model.stream(req):
+            if ev.type == "text_delta" and ev.text:
+                first_ms = first_ms if first_ms is not None else int((time.time() - t0) * 1000)
+                text += ev.text
+                if head is not None and not head.done():
+                    h = coverage_head(text)
+                    if h is not None:
+                        head.set_result(h)
+                if full is not None and not full.done() and "}" in ev.text:
+                    d = coverage_complete(text)
+                    if d is not None:
+                        if head is not None and not head.done():
+                            head.set_result(d)
+                        full.set_result(d)
+            elif ev.type == "done" and ev.response:
+                text = text or ev.response.content
+                await self._debug_model(ev.response, 0, first_ms, role="voice.plan")
+            elif ev.type == "error":
+                raise RuntimeError(ev.error or "planner error")
+        await self.debug_event("info", f"planner output: {text}"[:500], turn_id=turn_id)
+        decision, err = parse_coverage(text)
+        if decision is None:
+            log.warning("voice turn %s: planner output unusable (%s): %r", turn_id, err, text[:300])
+            await self.debug_event("error", f"planner output unusable ({err}); answering"[:300])
+        return decision
+
+    def _start_notes(self) -> None:
+        """B v3: load the stored stories' notes into the retriever in the background (once)."""
+        if self.retriever is None or self.note_store is None or self._notes_task is not None:
+            return
+        try:
+            self._notes_task = asyncio.create_task(self._load_notes())
+        except RuntimeError:  # no running loop (constructed outside one)
+            self._notes_task = None
+
+    async def _load_notes(self) -> None:
+        assert self.retriever is not None and self.note_store is not None
+        refs = [ref for ref, st in self._stored.items() if st.note_status == "shared"]
+        store = self.note_store
+
+        async def one(ref: str) -> None:
+            try:
+                note = await store.get(ref)
+            except Exception:  # noqa: BLE001 - a note read must never break the session
+                log.warning("note store read failed for %s", ref, exc_info=True)
+                return
+            if note is not None and self.retriever is not None:
+                self._register_note(ref, note)
+                self.retriever.add_note(note)
+
+        await asyncio.gather(*(one(r) for r in refs))
+
+    def _register_note(self, ref: str, note: Any) -> None:
+        """Citations for a note's facts (note:<story>:<n> -> the fact's source)."""
+        ok = {src.url: src.outlet for src in note.sources if src.status in ("ok", "snippet")}
+        for i, f in enumerate(note.facts):
+            url = next((u for u in f.source_urls if u in ok), f.source_urls[0] if f.source_urls else None)
+            self.citations.add_source(note_cite_id(ref, i), url, ok.get(url or ""), note.headline)
+
     def _speaker(
-        self, messages: list[Message], budget: TokenBudget, turn_id: str
+        self,
+        messages: list[Message],
+        budget: TokenBudget,
+        turn_id: str,
+        meta: dict[str, float] | None = None,
     ) -> tuple[asyncio.Task[None], asyncio.Queue[tuple[str, Any]]]:
         """Start the speaker (no tools): its sentences go to the queue as ("s", text), then ("end", None);
-        a failure as ("error", exc)."""
+        a failure as ("error", exc). `meta["first_at"]`: when its first sentence was ready."""
         queue: asyncio.Queue[tuple[str, Any]] = asyncio.Queue()
         req = ChatRequest(
             role="voice.speak",
@@ -1562,6 +1868,8 @@ class VoiceSession:
                     if ev.type == "text_delta" and ev.text:
                         first_ms = first_ms if first_ms is not None else int((time.time() - t0) * 1000)
                         for s in splitter.feed(ev.text):
+                            if meta is not None and "first_at" not in meta:
+                                meta["first_at"] = time.time()
                             queue.put_nowait(("s", s))
                     elif ev.type == "done" and ev.response:
                         await self._debug_model(ev.response, 0, first_ms, role="voice.speak")
@@ -1569,6 +1877,8 @@ class VoiceSession:
                         raise RuntimeError(ev.error or "speaker error")
                 for r in splitter.flush():
                     if r.strip():
+                        if meta is not None and "first_at" not in meta:
+                            meta["first_at"] = time.time()
                         queue.put_nowait(("s", r))
                 queue.put_nowait(("end", None))
             except asyncio.CancelledError:
@@ -1592,10 +1902,7 @@ class VoiceSession:
             except Exception:  # noqa: BLE001 - a note read must never break the turn
                 log.warning("note store read failed for %s", ref, exc_info=True)
         if note is not None:
-            ok = {src.url: src.outlet for src in note.sources if src.status in ("ok", "snippet")}
-            for i, f in enumerate(note.facts):
-                url = next((u for u in f.source_urls if u in ok), f.source_urls[0] if f.source_urls else None)
-                self.citations.add_source(note_cite_id(ref, i), url, ok.get(url or ""), note.headline)
+            self._register_note(ref, note)
             await self.debug_event("tool", f"get_story {ref}: note with {len(note.facts)} facts", ref=ref)
             return render_note(note)
         if story is None:  # a brief story missing from the stored set (old briefs): no detail here

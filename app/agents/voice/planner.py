@@ -31,11 +31,14 @@ from app.speech.sentence_splitter import strip_citations
 from app.tools.untrusted import wrap_untrusted
 
 PLAN_PROMPT = "voice.plan.md"
+COVER_PROMPT = "voice.cover.md"  # B v3: the planner judges the retrieved evidence (coverage)
 SPEAK_PROMPT = "voice.speak.md"
 PLAN_REMINDER = "\n\n(Reply with the JSON decision only.)"
 RESULT_CHARS = 6000  # per tool result shown to the speaker
 MAX_EVIDENCE = 12  # ids from the answer plan shown to the speaker as its evidence
 NOTHING_FOUND_ASK = "Want me to bookmark that question for your next brief?"
+# B v3: asked after an answer the planner judged "partly" covered by the retrieved evidence
+SEARCH_OFFER_ASK = "Want me to look up the rest?"
 # get_story's answer when no note is stored and the corpus has nothing (context.render_stored_fallback)
 NO_NOTE = "No detailed note is stored for this story"
 # Said when the speaker twice produced nothing sayable and there is no evidence fact to fall back on.
@@ -134,6 +137,22 @@ def speak_prompt() -> tuple[str, str]:
     return load_prompt(SPEAK_PROMPT)
 
 
+def cover_prompt() -> tuple[str, str]:
+    return load_prompt(COVER_PROMPT)
+
+
+def coverage_tail(evidence: list[str]) -> str:
+    """The end of the planner's (v3) last message: the evidence retrieved for this turn, the items the
+    speaker is already answering from, for the coverage verdict."""
+    if not evidence:
+        return "\n\n---\nEVIDENCE: none retrieved for this question."
+    block, _ = _short_ids(list(evidence))
+    return (
+        "\n\n---\nEVIDENCE (retrieved for this question; the speaker is answering from these):\n"
+        + "\n".join(block)
+    )
+
+
 def planner_offer_note(offer: Offer | None) -> str:
     """What the planner is told about the offer the listener's words reply to (closed by now)."""
     if offer is None:
@@ -164,6 +183,7 @@ def speaker_tail(
     ask_after: str | None = None,
     nothing_found: bool = False,
     note: str = "",
+    retrieved: bool = False,
 ) -> tuple[str, dict[str, str]]:
     """The end of the speaker's last message: the plan, its EVIDENCE (the facts and results the answer
     may state, with the ids to cite), what the session has already said, and the question the session
@@ -184,8 +204,14 @@ def speaker_tail(
             block.append(f"- from {c.name}({arg!r}), run this turn:\n{r[:RESULT_CHARS]}")
         block, aliases = _short_ids(block)
         lines.append(
-            "EVIDENCE (state only what these items say; end every factual sentence with the [p:ID] markers"
-            " of the items it rests on; a web item's ID is its id attribute):"
+            (
+                "EVIDENCE (retrieved for this question: not every item bears on it, use only those that"
+                " do, and never mention these items, the evidence or what you have; "
+                if retrieved
+                else "EVIDENCE ("
+            )
+            + "state only what these items say; end every factual sentence with the [p:ID] markers"
+            " of the items it rests on; a quoted item's ID is its id attribute):"
         )
         lines.extend(block)
     else:
@@ -280,6 +306,20 @@ _WILL_ACT = re.compile(
 )
 
 
+# The speaker is told never to talk about its material, and still says "the evidence I have doesn't
+# say…" when the retrieved items only partly answer (B v3 smoke, 2026-12-05). Said as "what I have".
+_MATERIAL = re.compile(
+    r"\bthe (?:evidence|items|material|sources) (?:that )?i(?: was given| have| retrieved| found)\b"
+    r"|^the evidence\b|\bthe evidence (?=(?:doesn['’]t|does not|only|here)\b)",
+    re.IGNORECASE,
+)
+
+
+def speaker_form(sentence: str) -> str:
+    """The speaker's sentence with talk about its material said as "what I have"."""
+    return _MATERIAL.sub(lambda m: "What I have" if m.group(0)[0] == "T" else "what I have", sentence)
+
+
 def speaker_violation(sentence: str) -> str | None:
     """Why a speaker sentence must not be said ("tool" text, an offer in words), or None."""
     clean, _ = strip_citations(sentence)
@@ -291,7 +331,11 @@ def speaker_violation(sentence: str) -> str | None:
 
 
 __all__ = [
+    "COVER_PROMPT",
     "NOTHING_FOUND_ASK",
+    "SEARCH_OFFER_ASK",
+    "cover_prompt",
+    "coverage_tail",
     "NOTHING_SAID",
     "NO_NOTE",
     "EvidenceIndex",
@@ -302,6 +346,7 @@ __all__ = [
     "plan_prompt",
     "planner_offer_note",
     "speak_prompt",
+    "speaker_form",
     "speaker_tail",
     "speaker_violation",
     "speculative_tail",
