@@ -80,6 +80,21 @@ the README. Simulated users, ablations, cost and human labels are not required.
   day; k = 3 (best vs Top, but 0 stories on 3 of 6 T1 days) is the sensitivity row. Precision and rank
   agreement improved clearly; recall of Top+Worth fell (some Worth stories were only a copy, e.g. Axios
   on Yahoo), and Nov 29 has no coverage-important story, so the importance-recall pool is small (27).
+- **Out-of-sample check, Dec 1 (2026-12-06, `importance_agreement_v2.md`, section "In-sample vs
+  out-of-sample"):** Kate ranked the live day (30 rows: all 25 v2-important clusters as 18 rows + 12
+  sampled 1-outlet; Top 4 / Worth 14 / Skip 12). Dec 1 alone, v1 → v2: k = 2 identical (vs Top
+  P 0.22 / R 1.00 / F1 0.36; vs Top+Worth P 0.94 / R 0.94 / F1 0.94); k = 3 vs Top P 0.33 → 0.50,
+  F1 0.46 → 0.60 (R 0.75), vs Top+Worth R 0.50 → 0.33 (F1 0.67 → 0.50); ρ 0.82 → 0.84. v2 dropped no
+  shown Top/Worth story below k = 2; it moved three Worth stories from 3 to 2 publishers (Anthropic
+  encryption flaw: NDTV title = LA Times title + suffix; Rep. Moran AI caucus: Yahoo copy of CBS19;
+  EU ministers' AI pact: ua.news "… — Politico" rewrite). Skip share: 40 % on Dec 1 vs 64 % on the
+  rebuilt days; of v2-important rows 1 of 18 skipped (an Nvidia-VP gossip story) vs 7 of 23 on T1 days.
+  Pooled over 7 days, v1 → v2: ρ 0.37 → 0.56; k = 2 vs Top+Worth P 0.53 → 0.80, R 0.65 → 0.55,
+  F1 0.59 → 0.65; vs Top F1 0.21 → 0.34; k = 3 vs Top F1 0.47 → 0.62. **Verdict: v2 holds up out of
+  sample, no sign of overcorrection at k = 2; no metric change (v2, k = 2; k = 3 sensitivity row).**
+  Limit: Dec 1 rows were chosen with v2, so the 21 v1-only clusters that day (mostly wire / press-release
+  copies, e.g. four AP copies of the encryption story on local TV sites, which v2 counts as one) were not
+  shown, and Dec 1's v1 recall is optimistic. The T1 table's human check stays on Nov 24–29 (run days).
 - **Caveat for the report:** if a persona's onboarding text restates its hidden weights, relevance
   partly measures onboarding extraction.
 
@@ -211,7 +226,7 @@ model bake-off, the Aug–Oct Wayback replay, energy and physical-AI beats.
 
 | Batch | Items | Used for | Time |
 |---|---|---|---|
-| L-importance | per-day ranking of the T1 days (Nov 24–29; 16–30 stories a day, 118 in all): all coverage-important stories plus as many sampled 1-outlet ones, blind and shuffled; each sorted Top (~5) / Worth hearing / Skip, Top optionally ordered. At least 3 days: start with Nov 27, 26, 28 | validating the T1 importance labels and choosing k (or a top-N rule) | ~10 min a day, ~30 min |
+| L-importance | per-day ranking of the T1 days (Nov 24–29; 16–30 stories a day, 118 in all) plus the live day Dec 1 (30 stories, out-of-sample check of rule v2): all coverage-important stories plus as many sampled 1-outlet ones, blind and shuffled; each sorted Top (~5) / Worth hearing / Skip, Top optionally ordered. At least 3 days: start with Nov 27, 26, 28 | validating the T1 importance labels and choosing k (or a top-N rule) | ~10 min a day, ~30 min |
 | Judge disagreements (optional) | the 15 sentences the two T2 judges still disagree on with prompt v2 (`judge_disagreements_v2.md`) | confirms which judge is the T2 headline | ~15 min |
 | Examples | 2–3 worked examples from the sorted failures | error analysis | ~5 min |
 
@@ -277,7 +292,7 @@ With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cu
 | F-6 | T3 question replay (`voice_full` vs `voice_baseline`) from the exports, plus code checks | Claude | open |
 | F-7 | T4 scripted conversation suite | Claude | open |
 | F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | done (`docs/smoke/2026-12-04/eval_check/results.md`) |
-| K-1 | Rank L-importance, at least Nov 27, 26, 28 (~10 min a day); optionally adjudicate the 15 v2 judge disagreements (~15 min) | Kate | done: all 6 days ranked (`labels_importance_kate.jsonl`); optional judge adjudication not in the repo |
+| K-1 | Rank L-importance, at least Nov 27, 26, 28 (~10 min a day); optionally adjudicate the 15 v2 judge disagreements (~15 min) | Kate | done: all 6 days + Dec 1 ranked (`labels_importance_kate.jsonl`); optional judge adjudication not in the repo |
 | K-2 | Last agent change, merge, tag `eval-final` (Sat Dec 5 evening) | Kate | open |
 | F-9 | Two-judge calibration (sol + gemini-4-hydrogen) | Claude | done: T2 both judges (κ 0.40), T3 sol (κ 0.70) |
 | F-9c | T2 judge disagreements: causes, rubric v2, rerun | Claude | done: agreement 0.89, κ 0.36; both judges, gemini headline (`judge_disagreement_analysis.md`) |

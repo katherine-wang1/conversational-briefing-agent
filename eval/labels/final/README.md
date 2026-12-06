@@ -140,7 +140,8 @@ sorts every story into **Top** ("the handful an informed AI follower must hear a
 |---|---|---|---|
 | `items_importance_days.jsonl` | 148 stories: 118 over the six T1 days (Nov 24: 16, 25: 16, 26: 20, 27: 30, 28: 20, 29: 16) + 30 on Dec 1 (rows 119–148) | tier per story, Top order per day | coverage labels (T1 days built from the v1 file `coverage_ai_2026-11-16_2026-12-01.jsonl`; Dec 1 from the v2 file `coverage_ai_2026-11-16_2026-12-01_v2.jsonl`, which T1 now grades with, see below) |
 
-Kate ranked all six T1 days (2026-12-06). **Dec 1** (added afterwards, ~10 min) is the
+Kate ranked all six T1 days and Dec 1 (2026-12-06; Dec 1: Top 4 / Worth 14 / Skip 12, see the
+out-of-sample section of `importance_agreement_v2.md`). **Dec 1** (added afterwards, ~10 min) is the
 **out-of-sample live check**: the one live-collected day (`eval/days/2026-12-01/`), not used to design the
 v2 label rule (designed on Nov 24–29, see below). Its rows are selected with the **v2** labels: all 25
 v2-important clusters, merged by hand into 18 rows (`MERGE`: Anthropic delays its next model, 2 clusters;
