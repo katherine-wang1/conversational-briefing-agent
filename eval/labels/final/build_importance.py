@@ -19,6 +19,11 @@ days as the Nov 29 build T1 grades with):
   dropping junk (section / podcast / newsletter pages, titles under 4 words), papers (at most
   `MAX_PAPERS` a day) and near-duplicates of a story already on the list.
 
+Dec 1 (`LIVE_DAYS`, the one live-collected day) is added the same way but selected with the v2 labels
+(`coverage_ai_2026-11-16_2026-12-01_v2.jsonl`, independent publishers): it is the out-of-sample check
+of the v2 rule, which was designed on Nov 24-29. Its rows follow the six T1 days in the output file;
+the T1 days' rows and ids are unchanged.
+
 Each n=1 row carries a weight (population n=1 stories of that day after the junk filter / sampled n=1
 rows), so `eval/analysis/importance_agreement.py` can estimate population recall.
 
@@ -44,7 +49,11 @@ from eval.tasks.coverage_labels import _SUFFIX, DAYS_DIR, clean_title, load_wind
 
 OUT = Path(__file__).resolve().parent
 LABELS = Path("eval/labels/coverage_ai_2026-11-16_2026-12-01.jsonl")
+LABELS_V2 = Path("eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl")
 T1_DAYS = [date(2026, 11, d) for d in range(24, 30)]
+# The one live-collected day, added after Kate ranked the six T1 days: the out-of-sample check of the
+# v2 label rule (designed on Nov 24-29), so its rows are selected with the v2 labels.
+LIVE_DAYS = [date(2026, 12, 1)]
 SEED = 20261206
 CAP = 30
 MIN_DAY = 16
@@ -57,7 +66,13 @@ MERGE = [
     ("hs-da22dc8bb940", "hs-18eba7664c8b"),  # Nov 26 US chip curbs delay Chinese models (Z.AI)
     ("hs-17e39fc722a0", "hs-ec3e69c8a25f"),  # Nov 27 Nvidia chips at sites linked to Alice Huang
     ("hs-c4bf51208e6f", "hs-865a749f9ee5"),  # Nov 28 SEC to mandate the term 'SI'
-]
+    ("hs-7f838bb52a30", "hs-7ecb26df45bc"),  # Dec 1 Anthropic delays next model over safety
+    ("hs-73dfbc4bc0ce", "hs-c8bcef926b50"),  # Dec 1 NeuralGarage raises $3M series A
+    (  # Dec 1 Jensen Huang tells Congress he didn't believe Alice Huang was a spy
+        "hs-ebb08fb6e5e7", "hs-eb5537c5f143", "hs-0aaf7f41d72a", "hs-3179b9ad877d",
+        "hs-8384366b032c", "hs-5b0bf9b6be46",
+    ),
+]  # fmt: skip
 PAPER_HOSTS = ("arxiv.org", "huggingface.co/papers", "openreview.net")
 _JUNK = re.compile(
     r"^(podcast|newsletter|video|watch live|live)\b|^(markets? & stocks|tech life|tech now)$|"
@@ -78,10 +93,15 @@ def clean(t: str) -> str:
 
 def snippet_for(obs: list[Any], title: str) -> str:
     """First observation's snippet that adds something beyond the headline (Google News snippets are
-    just 'title outlet'), cut to ~260 characters at a word boundary."""
+    just 'title outlet'), cut to ~260 characters at a word boundary. Only from an article whose title
+    matches the shown headline (a big cluster can hold other stories, e.g. Dec 1 Nemotron / Amazon Ergo)."""
+    from rapidfuzz import fuzz
+
     for o in obs:
         s = clean(o.snippet or (o.extra or {}).get("summary") or "")
         if not s or s.lower().startswith(clean(o.title).lower()[:40]):
+            continue
+        if fuzz.ratio(clean_title(clean(o.title)), clean_title(clean(title))) < 80:
             continue
         if len(s) > 260:
             s = s[:260].rsplit(" ", 1)[0] + " …"
@@ -164,13 +184,15 @@ def day_rows(rows: list[dict[str, Any]], rng: random.Random) -> tuple[list[dict]
 
 
 def build() -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    cov = [json.loads(line) for line in LABELS.read_text().splitlines() if line]
+    cov_v1 = [json.loads(line) for line in LABELS.read_text().splitlines() if line]
+    cov_v2 = [json.loads(line) for line in LABELS_V2.read_text().splitlines() if line]
     obs = load_window(DAYS_DIR, date(2026, 11, 16), date(2026, 12, 1), "ai")
     by_url = {o.url: o for o in obs}
     items: list[dict[str, Any]] = []
     meta: dict[str, Any] = {}
-    for d in T1_DAYS:
+    for d in T1_DAYS + LIVE_DAYS:
         ds = d.isoformat()
+        cov = cov_v2 if d in LIVE_DAYS else cov_v1
         rows = sorted((r for r in cov if r["first_seen"][:10] == ds), key=lambda r: r["story_id"])
         rng = random.Random(f"{SEED}:{ds}")
         chosen, info = day_rows(rows, rng)
@@ -213,7 +235,7 @@ def build() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         for it, o in zip(day_items, order, strict=True):
             it["day_order"] = o
         items += sorted(day_items, key=lambda it: it["day_order"])
-        meta[ds] = {"rows": len(day_items), **info}
+        meta[ds] = {"rows": len(day_items), "labels": "v2" if d in LIVE_DAYS else "v1", **info}
     return items, meta
 
 

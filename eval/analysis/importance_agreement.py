@@ -24,6 +24,14 @@ five hand-merged rows, the max over the stories holding any of the row's URLs), 
 for the new counts, and a before / after table (the items' own counts vs the new ones) and the
 important stories per day by k over the whole label window are added. The sample stays valid: v2 counts
 never exceed v1 counts, so every v2-important story was among the census of v1-important rows.
+Dec 1 (`--live-days`, the one live-collected day) is the out-of-sample check of the v2 rule (designed on
+Nov 24-29); its rows were selected with the v2 labels while the six T1 days' rows came from v1. So the
+items' own counts are not one rule: the v1 view recounts the live day's rows from the v1 file
+(`--v1-coverage`), and `--coverage` recounts every row. Each report adds a section "In-sample vs
+out-of-sample" with the main numbers for the T1 days, for the live day alone and pooled over all days
+(with `--coverage`, before (v1) and after (the given file)). Under v1 the live day is not a census of
+its v1-important stories (some are v2 1-outlet stories, shown only if sampled), so its v1 recall is
+an upper bound.
 If newsroom digests for the T1 days exist (`<digests>/<date>_ai.json`, written by the final suite), the
 editor's ranking is compared too: rows matched to digest entries by URL; precision/recall of "in the
 digest" and of the editor's top 5 against Top, and ρ between editor importance (0 if absent) and tier.
@@ -44,6 +52,8 @@ from eval.labeling.store import cohen_kappa
 FINAL = Path("eval/labels/final")
 ITEMS = FINAL / "items_importance_days.jsonl"
 LABELS = FINAL / "labels_importance_kate.jsonl"
+V1_COVERAGE = Path("eval/labels/coverage_ai_2026-11-16_2026-12-01.jsonl")
+LIVE_DAYS = ("2026-12-01",)
 DIGESTS = Path("eval/runs/final-full-digests/digests")
 KS = (1, 2, 3, 4)
 TOP_NS = (3, 5, 8, 10)
@@ -498,7 +508,7 @@ def before_after(
     live_days: Sequence[str] = (),
 ) -> str:
     """Markdown: pooled agreement with the items' own counts vs recounted ones, and stories per day."""
-    t1 = sorted(after["per_day"])
+    t1 = sorted(d for d in after["per_day"] if d not in live_days)
     lines = [
         f"## Before / after: counts as built for the batch vs recounted from `{name}`",
         "",
@@ -542,29 +552,107 @@ def before_after(
     return "\n".join(lines) + "\n"
 
 
+def subset(items: Mapping[str, dict], days: Iterable[str], keep: bool = True) -> dict[str, dict]:
+    """Items of the given days (keep=True) or of all other days (keep=False)."""
+    ds = set(days)
+    return {i: it for i, it in items.items() if (it["date"] in ds) == keep}
+
+
+def split_stats(
+    tiers: Tiers, order: Mapping[str, list[str]], items: Mapping[str, dict], live_days: Sequence[str]
+) -> dict[str, Any]:
+    """Pooled results for the T1 days (in-sample), the live days (out-of-sample) and all days; None where
+    no story of that part is ranked yet."""
+    parts = {
+        "in_sample": subset(items, live_days, keep=False),
+        "out_of_sample": subset(items, live_days, keep=True),
+        "all": dict(items),
+    }
+    out: dict[str, Any] = {}
+    for name, its in parts.items():
+        if not any(i in tiers for i in its):
+            out[name] = None
+            continue
+        ords = {d: o for d, o in order.items() if all(i in its for i in o)}
+        _, res = report(tiers, ords, its, None)
+        out[name] = {"n": sum(i in tiers for i in its), "days": sorted(res["per_day"]), **res["pooled"]}
+    return out
+
+
+def split_section(splits: Mapping[str, Mapping[str, Any]], live_days: Sequence[str]) -> str:
+    """Markdown: per rule view (v1, v2, ...), k = 2 and 3 vs Top and Top+Worth for each part."""
+    names = {
+        "in_sample": "T1 days (in-sample)",
+        "out_of_sample": f"{', '.join(live_days) or 'live'} (out-of-sample)",
+        "all": "all days pooled",
+    }
+    lines = [
+        "## In-sample vs out-of-sample",
+        "",
+        "The v2 rule was designed on the T1 days (Nov 24–29); the live day "
+        f"({', '.join(live_days) or '–'}) is the out-of-sample check (its rows were selected with v2). "
+        "P / R / F1 of ≥ k outlets against Kate's tiers; ρ = Spearman, outlet count vs tier.",
+        "",
+        "| rule | part | stories | k=2 vs Top (P / R / F1) | k=2 vs Top+Worth | k=3 vs Top "
+        "| k=3 vs Top+Worth | ρ |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for rule, sp in splits.items():
+        for part, lab in names.items():
+            r = sp.get(part)
+            if r is None:
+                lines.append(f"| {rule} | {lab} | 0 | not ranked yet | | | | |")
+                continue
+            cells = []
+            for k in (2, 3):
+                for g in ("top", "top_worth"):
+                    x = r["k"][k][g]
+                    cells.append(f"{_f(x['precision'])} / {_f(x['recall'])} / {_f(x['f1'])}")
+            lines.append(f"| {rule} | {lab} | {r['n']} | " + " | ".join(cells) + f" | {_f(r['spearman'])} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m eval.analysis.importance_agreement")
     ap.add_argument("--labels", type=Path, default=LABELS)
     ap.add_argument("--items", type=Path, default=ITEMS)
     ap.add_argument("--digests", type=Path, default=DIGESTS)
     ap.add_argument("--coverage", type=Path, default=None, help="recount outlets from this label file")
-    ap.add_argument("--live-days", nargs="*", default=["2026-12-01"], help="collected live (not rebuilt)")
+    ap.add_argument("--live-days", nargs="*", default=list(LIVE_DAYS), help="collected live (not rebuilt)")
+    ap.add_argument(
+        "--v1-coverage", type=Path, default=V1_COVERAGE, help="v1 labels: recount the live days' rows"
+    )
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     items = {it["item_id"]: it for it in map(json.loads, a.items.read_text().splitlines()) if it}
     tiers, order, problems = load_kate(read_rows(a.labels), items)
     for p in problems:
         print("warning:", p)
+    # v1 view: the T1 rows as built (v1), the live rows recounted from the v1 file
+    live = subset(items, a.live_days)
+    if live and a.v1_coverage and a.v1_coverage.exists():
+        v1_rows = [json.loads(x) for x in a.v1_coverage.read_text().splitlines() if x.strip()]
+        v1_items = {**items, **recount(live, v1_rows)}
+    else:
+        v1_items = dict(items)
     if a.coverage:
         rows = [json.loads(x) for x in a.coverage.read_text().splitlines() if x.strip()]
         new = recount(items, rows)
-        _, before = report(tiers, order, items, None)
+        _, before = report(tiers, order, v1_items, None)
         md, res = report(tiers, order, new, a.digests)
         extra = before_after(before, res, stories_per_day(rows), a.coverage.name, a.live_days)
         md = md.replace("\n## Per day\n", "\n" + extra + "\n## Per day\n", 1)
         res["before"] = before["pooled"]
+        splits = {
+            "v1 (before)": split_stats(tiers, order, v1_items, a.live_days),
+            f"after (`{a.coverage.name}`)": split_stats(tiers, order, new, a.live_days),
+        }
     else:
-        md, res = report(tiers, order, items, a.digests)
+        md, res = report(tiers, order, v1_items, a.digests)
+        splits = {"v1": split_stats(tiers, order, v1_items, a.live_days)}
+    sec = split_section(splits, a.live_days)
+    md = md.replace("\n## Per day\n", "\n" + sec + "\n## Per day\n", 1)
+    res["splits"] = splits
     print(md)
     if a.out:
         a.out.write_text(md)

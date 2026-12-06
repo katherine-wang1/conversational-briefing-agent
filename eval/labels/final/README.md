@@ -138,12 +138,21 @@ sorts every story into **Top** ("the handful an informed AI follower must hear a
 
 | File | Rows | Unit | Validates |
 |---|---|---|---|
-| `items_importance_days.jsonl` | 118 stories over the six T1 days (Nov 24: 16, 25: 16, 26: 20, 27: 30, 28: 20, 29: 16) | tier per story, Top order per day | coverage labels (batch built from the v1 file `coverage_ai_2026-11-16_2026-12-01.jsonl`; T1 now grades with the v2 file `coverage_ai_2026-11-16_2026-12-01_v2.jsonl`, see below) |
+| `items_importance_days.jsonl` | 148 stories: 118 over the six T1 days (Nov 24: 16, 25: 16, 26: 20, 27: 30, 28: 20, 29: 16) + 30 on Dec 1 (rows 119–148) | tier per story, Top order per day | coverage labels (T1 days built from the v1 file `coverage_ai_2026-11-16_2026-12-01.jsonl`; Dec 1 from the v2 file `coverage_ai_2026-11-16_2026-12-01_v2.jsonl`, which T1 now grades with, see below) |
 
-Start with **Nov 27, 26 and 28** (the fullest days, 70 stories, ~30 min); the others are optional.
+Kate ranked all six T1 days (2026-12-06). **Dec 1** (added afterwards, ~10 min) is the
+**out-of-sample live check**: the one live-collected day (`eval/days/2026-12-01/`), not used to design the
+v2 label rule (designed on Nov 24–29, see below). Its rows are selected with the **v2** labels: all 25
+v2-important clusters, merged by hand into 18 rows (`MERGE`: Anthropic delays its next model, 2 clusters;
+NeuralGarage series A, 2; Jensen Huang tells Congress he didn't believe Alice Huang was a spy, 6), plus 12
+sampled 1-outlet stories (cap 30; weight ≈ 104, from 1,243 1-outlet stories that day). The six T1 days'
+rows and ids are unchanged (the rebuild reproduces them byte for byte). Snippets are now taken only from
+an article whose title matches the shown headline (a Dec 1 cluster mixed Nvidia Nemotron with Amazon's
+model; no T1 row changes).
 
 Labelling page: claude.ai artifact "Importance labels" (slug `7c9ddb9c-c05f-4c30-ae20-e9a935234e28`,
-https://claude.ai/artifact/GPWt7n4ShiCkFHqH2HuGUo, private to Kate). One tab per day (`#nov-27`); a
+https://claude.ai/artifact/GPWt7n4ShiCkFHqH2HuGUo, private to Kate). One tab per day (`#nov-27`, `#dec-01`;
+the page opens on the "Dec 1 (new)" tab); a
 queue of unsorted stories and three live piles with counters; keys `1`/`2`/`3` (or one tap) sort the
 highlighted story, `↑`/`↓` move the highlight, any story can be re-sorted from its pile; Top is ordered by
 drag or ↑/↓ buttons. Files: `index.html`, `days.json` (written by `--page-json`, no `_hidden`).
@@ -185,7 +194,10 @@ download backup as that file. Then
 
     .venv/bin/python -m eval.analysis.importance_agreement --out eval/labels/final/importance_agreement.md
 
-reports, per day and pooled: precision / recall / F1 / κ of coverage-important (k = 1..4) against Kate's
+reports, per day and pooled (plus a section "In-sample vs out-of-sample": T1 days, Dec 1 alone, and all
+days pooled, under v1 and, with `--coverage`, under the given rule; Dec 1's rows are recounted from the v1
+file for the v1 view, `--v1-coverage`; under v1 Dec 1 is not a census of its v1-important stories, so
+its v1 recall is optimistic): precision / recall / F1 / κ of coverage-important (k = 1..4) against Kate's
 Top and Top+Worth, recall weighted to the day's population, the rule "top N by outlet count per day"
 (N = 3, 5, 8, 10), Spearman ρ and Kendall τ-b between outlet count and tier, Kate's tier mix per outlet
 count, Top order vs outlet count, the k = 2 disagreements, and the k or top-N rule that best matches

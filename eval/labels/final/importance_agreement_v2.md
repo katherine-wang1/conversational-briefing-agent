@@ -1,6 +1,6 @@
 # Importance tiers vs coverage labels
 
-Kate ranked 6 of 6 days (118 stories: top 8, worth 34, skip 76). Coverage label: important if ≥ k distinct outlets (T1 uses k = 2). Every coverage-important story of a day was shown, plus a sample of 1-outlet stories.
+Kate ranked 6 of 7 days (118 stories: top 8, worth 34, skip 76). Coverage label: important if ≥ k distinct outlets (T1 uses k = 2). Every coverage-important story of a day was shown, plus a sample of 1-outlet stories.
 
 ## Before / after: counts as built for the batch vs recounted from `coverage_ai_2026-11-16_2026-12-01_v2.jsonl`
 
@@ -26,6 +26,19 @@ Important stories per day in `coverage_ai_2026-11-16_2026-12-01_v2.jsonl` (all s
 | 3 | 1 | 0 | 5 | 4 | 0 | 0 | 1.7 | 1.9 | 7 |
 | 4 | 0 | 0 | 1 | 3 | 0 | 0 | 0.7 | 1.1 | 4 |
 
+## In-sample vs out-of-sample
+
+The v2 rule was designed on the T1 days (Nov 24–29); the live day (2026-12-01) is the out-of-sample check (its rows were selected with v2). P / R / F1 of ≥ k outlets against Kate's tiers; ρ = Spearman, outlet count vs tier.
+
+| rule | part | stories | k=2 vs Top (P / R / F1) | k=2 vs Top+Worth | k=3 vs Top | k=3 vs Top+Worth | ρ |
+|---|---|---|---|---|---|---|---|
+| v1 (before) | T1 days (in-sample) | 118 | 0.09 / 0.62 / 0.16 | 0.40 / 0.52 / 0.45 | 0.38 / 0.62 / 0.48 | 0.77 / 0.24 / 0.36 | 0.19 |
+| v1 (before) | 2026-12-01 (out-of-sample) | 0 | not ranked yet | | | | |
+| v1 (before) | all days pooled | 118 | 0.09 / 0.62 / 0.16 | 0.40 / 0.52 / 0.45 | 0.38 / 0.62 / 0.48 | 0.77 / 0.24 / 0.36 | 0.19 |
+| after (`coverage_ai_2026-11-16_2026-12-01_v2.jsonl`) | T1 days (in-sample) | 118 | 0.22 / 0.62 / 0.32 | 0.70 / 0.38 / 0.49 | 0.62 / 0.62 / 0.62 | 1.00 / 0.19 / 0.32 | 0.41 |
+| after (`coverage_ai_2026-11-16_2026-12-01_v2.jsonl`) | 2026-12-01 (out-of-sample) | 0 | not ranked yet | | | | |
+| after (`coverage_ai_2026-11-16_2026-12-01_v2.jsonl`) | all days pooled | 118 | 0.22 / 0.62 / 0.32 | 0.70 / 0.38 / 0.49 | 0.62 / 0.62 / 0.62 | 1.00 / 0.19 / 0.32 | 0.41 |
+
 ## Per day
 
 | day | shown | sorted | Top | Worth | Skip | cov. important (k=2) | P vs Top | R vs Top | ρ | τ-b |
@@ -36,6 +49,7 @@ Important stories per day in `coverage_ai_2026-11-16_2026-12-01_v2.jsonl` (all s
 | 2026-11-27 | 30 | 30 | 2 | 10 | 18 | 8 | 0.12 | 0.50 | 0.47 | 0.45 |
 | 2026-11-28 | 20 | 20 | 0 | 8 | 12 | 3 | 0.00 | – | 0.52 | 0.51 |
 | 2026-11-29 | 16 | 16 | 0 | 2 | 14 | 0 | – | – | – | – |
+| 2026-12-01 | 30 | 0 | | | | | | | | |
 
 ## Pooled: coverage rule vs Kate
 

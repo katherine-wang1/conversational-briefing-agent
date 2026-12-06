@@ -170,9 +170,42 @@ def test_recount_from_coverage_file_and_before_after(tmp_path):
     labels = tmp_path / "labels.json"
     labels.write_text(json.dumps(_rows()))
     out = tmp_path / "agree.md"
+    # the live day's rows are recounted from the v1 file for the "before" (v1) view: same counts here
+    v1 = tmp_path / "v1.jsonl"
+    v1.write_text(
+        "".join(
+            json.dumps(row(f"o-{i[3:]}", it["date"], it["_hidden"]["n_domains"], [it["url"]])) + "\n"
+            for i, it in items.items()
+            if it["date"] == "2026-11-25"
+        )
+    )
     argv = ["--labels", str(labels), "--items", str(paths["items"]), "--coverage", str(paths["cov"])]
+    argv += ["--v1-coverage", str(v1)]
     assert main([*argv, "--digests", str(tmp_path), "--out", str(out), "--live-days", "2026-11-25"]) == 0
     md = out.read_text()
     assert "## Before / after" in md and "| 2 | Top+Worth |" in md and "live 11-25" in md
     res = json.loads(out.with_suffix(".json").read_text())
     assert res["before"]["k"]["2"]["top"]["tp"] == 3
+    # in-sample (Nov 24) / out-of-sample (Nov 25) / pooled, for v1 and the recount
+    assert "## In-sample vs out-of-sample" in md and "2026-11-25 (out-of-sample)" in md
+    sp = res["splits"]
+    assert set(sp) == {"v1 (before)", "after (`cov.jsonl`)"}
+    assert sp["v1 (before)"]["in_sample"]["days"] == ["2026-11-24"]
+    assert sp["v1 (before)"]["out_of_sample"]["days"] == ["2026-11-25"]
+    assert sp["v1 (before)"]["all"]["n"] == sp["v1 (before)"]["in_sample"]["n"] + 4
+    # Nov 25: Top is 252 (n = 2 under v1 and after)
+    assert sp["after (`cov.jsonl`)"]["out_of_sample"]["k"]["2"]["top"]["tp"] == 1
+
+
+def test_live_day_not_ranked_yet(tmp_path):
+    from eval.analysis.importance_agreement import main
+
+    items = _items()
+    paths = tmp_path / "items.jsonl"
+    paths.write_text("".join(json.dumps(x) + "\n" for x in items.values()))
+    labels = tmp_path / "labels.json"
+    labels.write_text(json.dumps(_rows()[:1]))  # only Nov 24 ranked
+    out = tmp_path / "a.md"
+    argv = ["--labels", str(labels), "--items", str(paths), "--live-days", "2026-11-25", "--out", str(out)]
+    assert main([*argv, "--v1-coverage", str(tmp_path / "missing.jsonl"), "--digests", str(tmp_path)]) == 0
+    assert "| v1 | 2026-11-25 (out-of-sample) | 0 | not ranked yet |" in out.read_text()
