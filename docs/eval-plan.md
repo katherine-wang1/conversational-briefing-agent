@@ -42,7 +42,16 @@ the README. Simulated users, ablations, cost and human labels are not required.
   weights are the relevance ground truth. Each day's simulated session stays on (cheap) so memory and
   the stored set evolve as in use, but its metrics aren't headline results.
 - **Metrics:** relevance (code, `eval/graders/selection.py`); importance recall against coverage labels
-  (`eval/tasks/coverage_labels.py`, ≥ 2 domains within 48 h); topic diversity.
+  with the corrected rule (`eval/tasks/coverage_labels.py` rule v2,
+  `eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl`: important if ≥ 2 **independent publishers**
+  within 48 h; syndicator hosts such as Yahoo / MSN don't count, near-identical titles on different
+  hosts count once, clustering needs ≥ 2 shared distinctive words); topic diversity. **Human check**
+  (`compare_arms --kate-labels`, in the T1 table): recall of Kate's Top and of her Top + Worth stories
+  (118 tiered stories, Nov 24–29) among the stories each user's briefs carried within 2 days, matched by
+  shared source URL, else the same coverage-label story, else headline match (token-set ratio ≥ 80 and
+  ≥ 2 shared distinctive words). Limitation: both label sets come from the rebuilt days' pool (116 of
+  118 tiered stories are Google News keyword hits), which is thin on real news; Kate's Top has 8
+  stories (none on Nov 28–29), so its recall is a coarse check.
 - **Importance labels validated by Kate:** per-day ranking of the T1 days: each day's coverage-important
   stories plus as many sampled 1-outlet stories (16–30 a day, blind, shuffled), each sorted into Top /
   Worth hearing / Skip; `eval/analysis/importance_agreement.py` reports precision / recall and rank
@@ -59,6 +68,18 @@ the README. Simulated users, ablations, cost and human labels are not required.
   stories as the human check; optionally count syndicated copies as one outlet in
   `coverage_labels.py` (labels only, no agent rerun). Caveat: the rebuilt days' pool is mostly Google
   News keyword hits, so it is thin on real news (Kate: "none of these really feel like top news").
+  (Superseded by the fixed rule below.)
+- **Label rule fixed (2026-12-06, `eval/labels/final/importance_agreement_v2.md`):** the second "outlet"
+  of most skipped 2-outlet stories was a syndicated copy or a false title merge, so the rule now counts
+  independent publishers (v2 above; fixed rules from that evidence, not fitted to Kate's tiers; v1 file
+  kept). Against Kate's tiers, before → after, pooled: Spearman ρ 0.19 → 0.41; k = 2 vs Top+Worth
+  P 0.40 → 0.70, R 0.52 → 0.38, F1 0.45 → 0.49; vs Top P 0.09 → 0.22, R 0.62 → 0.62, F1 0.16 → 0.32;
+  k = 3 vs Top F1 0.48 → 0.62. Important stories / day at k = 2: T1 days 4, 2, 8, 9, 4, 0 (27 in all,
+  was 60), other rebuilt days 5.8, live Dec 1 25; k = 3: 1.7 / 1.9 / 7. **k = 2 kept**: best F1 vs
+  Top+Worth among k ≥ 2 (k = 1 marks every story with any outlet) with ≥ ~5 stories a day on the live
+  day; k = 3 (best vs Top, but 0 stories on 3 of 6 T1 days) is the sensitivity row. Precision and rank
+  agreement improved clearly; recall of Top+Worth fell (some Worth stories were only a copy, e.g. Axios
+  on Yahoo), and Nov 29 has no coverage-important story, so the importance-recall pool is small (27).
 - **Caveat for the report:** if a persona's onboarding text restates its hidden weights, relevance
   partly measures onboarding extraction.
 
@@ -261,6 +282,7 @@ With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cu
 | F-9 | Two-judge calibration (sol + gemini-4-hydrogen) | Claude | done: T2 both judges (κ 0.40), T3 sol (κ 0.70) |
 | F-9c | T2 judge disagreements: causes, rubric v2, rerun | Claude | done: agreement 0.89, κ 0.36; both judges, gemini headline (`judge_disagreement_analysis.md`) |
 | F-9b | Importance agreement and k from Kate's tiers | Claude | done: k = 3 best vs Top (F1 0.48), k = 2 kept pending Kate's call (`importance_agreement.md`, `importance_skip_analysis.md`) |
+| F-9d | Importance label rule: independent publishers (v2), agreement rerun, k chosen, human check in the T1 table | Claude | done: ρ 0.19 → 0.41, k = 2 (`importance_agreement_v2.md`; scripts use the v2 labels) |
 | F-10 | Full suite on `eval-final`, grading, tables and figures | Claude | after K-2 |
 | F-11 | Error analysis first pass | Claude | after F-10 |
 | K-3 | Pick 2–3 worked examples (~5 min) | Kate | after F-11 |

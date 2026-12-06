@@ -130,3 +130,49 @@ def test_newsroom(tmp_path):
     assert s["matched"] == 2
     assert s["in_digest_vs_top"]["precision"] == pytest.approx(0.5)
     assert "Newsroom editor vs Kate" in md
+
+
+def test_recount_from_coverage_file_and_before_after(tmp_path):
+    from eval.analysis.importance_agreement import main, recount, stories_per_day
+
+    items = _items()
+    for iid, it in items.items():
+        it["url"] = f"https://x/{iid}"
+        it["_hidden"]["story_ids"] = [iid[3:]]
+    # hand-merged row: two old stories, the second one's URL carries the count
+    items["rk:hs-245"]["_hidden"]["story_ids"] = ["hs-245", "hs-other"]
+    items["rk:hs-245"]["_hidden"]["urls"] = ["https://x/rk:hs-245", "https://x/other"]
+
+    def row(sid, day, n, urls):
+        return {"story_id": sid, "first_seen": f"{day}T08:00:00Z", "n_domains_14d": n, "urls": urls}
+
+    rows = [
+        row("v-244", "2026-11-24", 1, ["https://x/rk:hs-244"]),  # was 3: syndicated copies collapsed
+        row("v-245a", "2026-11-24", 2, ["https://x/rk:hs-245"]),
+        row("v-245b", "2026-11-24", 4, ["https://x/other"]),
+        row("v-252", "2026-11-25", 2, ["https://x/rk:hs-252"]),
+        row("v-x", "2026-11-25", 3, ["https://elsewhere"]),
+    ]
+    new = recount(items, rows)
+    assert new["rk:hs-244"]["_hidden"]["n_domains"] == 1 and not new["rk:hs-244"]["_hidden"]["important_cov"]
+    assert new["rk:hs-244"]["_hidden"]["n_domains_before"] == 3
+    assert new["rk:hs-245"]["_hidden"]["n_domains"] == 4  # max over the merged row's stories
+    assert new["rk:hs-240"]["_hidden"]["n_domains"] == 0  # URL in no label story
+    assert stories_per_day(rows, ks=(2, 3)) == {
+        2: {"2026-11-24": 2, "2026-11-25": 2},
+        3: {"2026-11-24": 1, "2026-11-25": 1},
+    }
+
+    paths = {}
+    for name, data in (("items", list(items.values())), ("cov", rows)):
+        paths[name] = tmp_path / f"{name}.jsonl"
+        paths[name].write_text("".join(json.dumps(x) + "\n" for x in data))
+    labels = tmp_path / "labels.json"
+    labels.write_text(json.dumps(_rows()))
+    out = tmp_path / "agree.md"
+    argv = ["--labels", str(labels), "--items", str(paths["items"]), "--coverage", str(paths["cov"])]
+    assert main([*argv, "--digests", str(tmp_path), "--out", str(out), "--live-days", "2026-11-25"]) == 0
+    md = out.read_text()
+    assert "## Before / after" in md and "| 2 | Top+Worth |" in md and "live 11-25" in md
+    res = json.loads(out.with_suffix(".json").read_text())
+    assert res["before"]["k"]["2"]["top"]["tp"] == 3

@@ -41,7 +41,8 @@ PY=.venv/bin/python
 export PYTHONPATH=.
 RUNS=eval/runs
 TABLES=report/tables
-LABELS=eval/labels/coverage_ai_2026-11-16_2026-11-29.jsonl
+LABELS=eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl  # independent publishers, k = 2
+KATE=eval/labels/final/labels_importance_kate.jsonl  # T1 human check: Kate's importance tiers
 RUN="env -u ANTHROPIC_API_KEY -u CLAUDE_API_KEY $PY"
 M=eval/runner/manifests
 fail() { echo "EVAL SUITE FAILED: $*" >&2; exit 1; }
@@ -91,7 +92,7 @@ x $RUN -m eval.analysis.check_run --run final-b1 || fail "checks (b1)"
 
 echo "== 5/5 tables -> $TABLES/"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-b1 final-b5 --ref final-full --labels "$LABELS" \
-  --group t1 --out "$TABLES/t1_selection.md" > /dev/null || fail "T1 table"
+  --kate-labels "$KATE" --group t1 --out "$TABLES/t1_selection.md" > /dev/null || fail "T1 table"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-full:pre_c8 final-b5 --ref final-full \
   --group t2 --out "$TABLES/t2_grounding.md" > /dev/null || fail "T2 table"
 if [ -n "$T2_SECOND_JUDGE" ]; then

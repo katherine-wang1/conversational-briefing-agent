@@ -1,4 +1,5 @@
-"""T1 code graders (TDD §18.2): importance recall@K,d, relevance, topic coverage, latent discovery."""
+"""T1 code graders (TDD §18.2): importance recall@K,d, recall of Kate's importance tiers (human check),
+relevance, topic coverage, latent discovery."""
 
 from __future__ import annotations
 
@@ -69,6 +70,77 @@ def importance_recall(
     per_user = {u: (len(hits[u]) / len(imp) if imp else 0.0) for u in users}
     return RecallResult(
         per_user=per_user, mean=mean(per_user.values()) if imp else None, n_important=len(imp), d=d, k=k
+    )
+
+
+# ---- human check: recall of Kate's importance tiers ---------------------------------------------
+
+
+class TierItem(BaseModel):
+    """One story Kate tiered (`eval/labels/final/items_importance_days.jsonl` + her labels)."""
+
+    item_id: str
+    day: date  # the story's first-seen day (the T1 day it was ranked on)
+    headline: str
+    urls: list[str]
+    tier: str  # top / worth / skip
+    label_story_id: str | None = None  # coverage-label story holding the URL she was shown
+
+
+HEADLINE_MATCH_RATIO = 80.0
+HEADLINE_MATCH_WORDS = 2
+
+
+def headline_match(a: str, b: str) -> bool:
+    """Fallback story identity for a brief headline (agent-written) vs a labelled headline: token-set
+    ratio ≥ 80 on cleaned titles and ≥ 2 shared distinctive words (`coverage_labels.distinctive_words`)."""
+    from rapidfuzz import fuzz
+
+    from eval.tasks.coverage_labels import clean_title, distinctive_words
+
+    if not a.strip() or not b.strip():
+        return False
+    shared = distinctive_words(a) & distinctive_words(b)
+    return (
+        len(shared) >= HEADLINE_MATCH_WORDS
+        and fuzz.token_set_ratio(clean_title(a), clean_title(b)) >= HEADLINE_MATCH_RATIO
+    )
+
+
+def story_matches_item(story: ShownStory, story_urls: Iterable[str], item: TierItem) -> bool:
+    """Same story if (1) they share a URL, else (2) both map to the same coverage-label story, else
+    (3) their headlines match (`headline_match`)."""
+    if set(story_urls) & set(item.urls):
+        return True
+    if item.label_story_id and story.label_story_id == item.label_story_id:
+        return True
+    return headline_match(story.headline, item.headline)
+
+
+def tier_recall(
+    items: Iterable[TierItem],
+    shown: Iterable[ShownStory],
+    users: Sequence[str],
+    *,
+    tiers: frozenset[str] | set[str] = frozenset({"top"}),
+    urls_of: Mapping[tuple[str, date, str], Sequence[str]] | None = None,
+    d: int = 2,
+    window: tuple[date, date] | None = None,
+) -> RecallResult:
+    """Share of Kate's stories in `tiers` (e.g. Top, or Top + Worth) that a user's briefs carried within
+    `d` days of the day she ranked them on, averaged over users: the human check on importance recall.
+    `urls_of[(user, day, story_ref)]`: source URLs of a shown story (digest entry or candidate)."""
+    pos = [i for i in items if i.tier in tiers and (window is None or window[0] <= i.day <= window[1])]
+    hits: dict[str, set[str]] = defaultdict(set)
+    for s in shown:
+        urls = (urls_of or {}).get((s.user_id, s.day, s.story_ref), ())
+        for it in pos:
+            if it.item_id not in hits[s.user_id] and 0 <= (s.day - it.day).days <= d:
+                if story_matches_item(s, urls, it):
+                    hits[s.user_id].add(it.item_id)
+    per_user = {u: (len(hits[u]) / len(pos) if pos else 0.0) for u in users}
+    return RecallResult(
+        per_user=per_user, mean=mean(per_user.values()) if pos else None, n_important=len(pos), d=d, k=None
     )
 
 

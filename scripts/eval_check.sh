@@ -25,7 +25,8 @@ OUT="${EVAL_CHECK_DIR:-eval/runs/check/$(date -u +%Y%m%dT%H%M%SZ)}"
 mkdir -p "$OUT"
 export EVAL_RUNS_DIR="$OUT" EVAL_LEDGER_DIR="$OUT" PYTHONPATH=. LLM_SPEND_CAP_USD="${LLM_SPEND_CAP_USD:-3}"
 RUN="env -u ANTHROPIC_API_KEY -u CLAUDE_API_KEY $PY"
-LABELS=eval/labels/coverage_ai_2026-11-16_2026-11-29.jsonl
+LABELS=eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl  # independent publishers, k = 2
+KATE=eval/labels/final/labels_importance_kate.jsonl  # T1 human check: Kate's importance tiers
 t0=$(date +%s)
 fail() { echo "EVAL CHECK FAILED: $*" >&2; exit 1; }
 exec 3>&2  # dry-run lines go to the original stderr, past any redirect of the step
@@ -44,7 +45,7 @@ x $RUN -m eval.analysis.check_run --runs-dir "$OUT" --run check-full --judged ||
 
 echo "== 4/5 tables (one user-day: plumbing, not results)"
 x $RUN -m eval.analysis.compare_arms --runs check-full --ref check-full --runs-dir "$OUT" \
-  --ledger "$OUT/agent_ledger.jsonl" --labels "$LABELS" --resamples 200 --out "$OUT/tables.md" > /dev/null \
+  --ledger "$OUT/agent_ledger.jsonl" --labels "$LABELS" --kate-labels "$KATE" --resamples 200 --out "$OUT/tables.md" > /dev/null \
   || fail "compare_arms failed"
 x grep -q "Relevance to hidden interests" "$OUT/tables.md" || fail "no T1 table"
 x grep -q "Unsupported claims per story" "$OUT/tables.md" || fail "no T2 table"

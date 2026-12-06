@@ -220,3 +220,89 @@ def test_url_clusterer():
         obs_("z", "https://b.com/", 0),
     ]
     assert sorted(len(c) for c in hs.UrlClusterer().cluster(obs)) == [1, 2]
+
+
+# ---- coverage labels, rule v2 (independent publishers) ----
+
+
+def gn_(title: str, outlet_url: str, n: int, hours: int = 6) -> HeadlineObservation:
+    """A Google News item: the outlet is `extra.outlet_url`, the title ends in " - Outlet"."""
+    return HeadlineObservation(
+        source_id="gn_ai",
+        beat="ai",
+        url=f"https://news.google.com/rss/articles/{n}",
+        title=f"{title} - Outlet{n}",
+        observed_at=datetime(2026, 11, 27, tzinfo=UTC) + timedelta(hours=hours),
+        extra={"outlet": f"Outlet{n}", "outlet_url": outlet_url},
+    )
+
+
+def test_same_article_and_distinctive_words():
+    from eval.tasks import coverage_labels as cl
+
+    t = "Can Nvidia Become a $5 Trillion Company Once Again? The Answer May Surprise You"
+    assert cl.same_article(t, t.replace("?", "") + " - Yahoo Finance")
+    # truncated scraper copy and "| Section | Site" suffix: prefix rule
+    assert cl.same_article(
+        "How Artificial Intelligence Is Reshaping University Asses...",
+        "How Artificial Intelligence Is Reshaping University Assessment",
+    )
+    assert cl.same_article(
+        "What are AI chips, and what’s so special about Nvidia’s?",
+        "What Are AI Chips, and What's So Special About Nvidia's? | National News | U.S. News",
+    )
+    # independent rewrites of one story are not copies
+    assert not cl.same_article(
+        "Nvidia halts chip shipments to south-east Asia",
+        "Nvidia Tells Partners to Pause Shipments to Southeast Asia",
+    )
+    assert cl.distinctive_words("Prediction: This Will Be Anthropic’s Stock Price by the End of 2026") == {
+        "anthropic",
+        "2026",
+    }
+    assert cl.distinctive_words("Black Friday sales spark artificial intelligence wars") == {
+        "black", "sales", "spark", "wars"
+    }  # fmt: skip
+
+
+def test_count_publishers_collapses_syndication_and_copies():
+    from eval.tasks import coverage_labels as cl
+
+    fool = "Here's Why I'd Still Buy Nvidia Over AMD With or Without Jensen Huang at CEO."
+    g = [
+        gn_(fool, "https://www.fool.com", 1),
+        gn_(fool, "https://finance.yahoo.com", 2),  # syndicator host: never counts
+        gn_(fool, "https://www.theglobeandmail.com", 3),  # copy of the Fool article
+    ]
+    assert cl.count_publishers(g) == ["fool.com"]
+    wire = "Trump heads to Arizona next week for a high-stakes expansion of TSMC's computer chip factories"
+    g = [
+        gn_(wire, "https://apnews.com", 1),
+        gn_(wire, "https://www.pbs.org", 2),  # AP copy: counts once for the wire
+        gn_("Trump to break ground on massive Arizona chip plant expansion", "https://foxbusiness.com", 3),
+        gn_("Nvidia halts server shipments to four Southeast Asian countries, FT reports",
+            "https://www.reuters.com", 4),  # a credited rewrite is still its own article
+        gn_("Yahoo-only piece", "https://finance.yahoo.com", 5),
+    ]  # fmt: skip
+    assert cl.count_publishers(g) == ["apnews.com", "foxbusiness.com", "reuters.com"]
+
+
+def test_v2_clusterer_splits_template_titles_and_rows(tmp_path):
+    from eval.tasks import coverage_labels as cl
+
+    obs = [
+        gn_("The Expansion Of State Artificial Intelligence Laws", "https://legal500.com", 1),
+        gn_("The Human Limitation of Artificial Intelligence", "https://cpapracticeadvisor.com", 2),
+        gn_("OpenAI countersues Apple for stealing trade secrets", "https://ft.com", 3),
+        gn_("OpenAI countersues Apple for stealing trade secrets", "https://reuters.com", 4),
+        gn_("OpenAI countersues Apple in ongoing trade secrets fight", "https://cnn.com", 5),
+        gn_("OpenAI counter-sues Apple over alleged theft of trade secrets", "https://finance.yahoo.com", 6),
+    ]
+    v1 = {r.title.split(" - ")[0]: r for r in cl.story_label_rows(obs, "v1")}
+    v2 = {r.title.split(" - ")[0]: r for r in cl.story_label_rows(obs, "v2")}
+    assert len(v1) == 2 and len(v2) == 3  # v1 merged the two template titles
+    apple = v2["OpenAI countersues Apple for stealing trade secrets"]
+    assert apple.n_domains_raw == 4 and apple.n_domains_14d == 2  # Yahoo dropped, Reuters = FT copy
+    assert apple.publishers == ["cnn.com", "ft.com"]
+    assert all(r.n_domains_14d <= (r.n_domains_raw or 0) for r in v2.values())
+    assert v1["OpenAI countersues Apple for stealing trade secrets"].n_domains_raw is None

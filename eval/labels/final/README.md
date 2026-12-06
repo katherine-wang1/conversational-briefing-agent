@@ -138,7 +138,7 @@ sorts every story into **Top** ("the handful an informed AI follower must hear a
 
 | File | Rows | Unit | Validates |
 |---|---|---|---|
-| `items_importance_days.jsonl` | 118 stories over the six T1 days (Nov 24: 16, 25: 16, 26: 20, 27: 30, 28: 20, 29: 16) | tier per story, Top order per day | coverage labels (T1 uses `coverage_ai_2026-11-16_2026-11-29.jsonl`; same important set and ids on these days as the Dec 1 build used here) |
+| `items_importance_days.jsonl` | 118 stories over the six T1 days (Nov 24: 16, 25: 16, 26: 20, 27: 30, 28: 20, 29: 16) | tier per story, Top order per day | coverage labels (batch built from the v1 file `coverage_ai_2026-11-16_2026-12-01.jsonl`; T1 now grades with the v2 file `coverage_ai_2026-11-16_2026-12-01_v2.jsonl`, see below) |
 
 Start with **Nov 27, 26 and 28** (the fullest days, 70 stories, ~30 min); the others are optional.
 
@@ -192,3 +192,33 @@ count, Top order vs outlet count, the k = 2 disagreements, and the k or top-N ru
 Top. If the final suite's newsroom digests exist (`eval/runs/final-full-digests/digests/<date>_ai.json`,
 `--digests`), the newsroom editor's selection and importance are compared with Kate's tiers too
 (rows matched by URL; no model calls). Tests: `tests/unit/eval/test_importance_agreement.py`.
+
+## Corrected label rule (v2) and the human check in T1
+
+Most 2-outlet stories Kate skipped were one article counted twice (`importance_skip_analysis.md`), so
+`eval/tasks/coverage_labels.py` now counts **independent publishers** (rule v2; the v1 file is kept):
+syndicator hosts (`SYNDICATOR_DOMAINS`: Yahoo, MSN, AOL, ...) don't count; items on different hosts
+whose titles are near-identical (normalised ratio ≥ 90, or a ≥ 25-character prefix) are one publisher
+(wire copies, Motley Fool on the Globe and Mail, scraper blogs); and two titles cluster only if they
+also share ≥ 2 distinctive words (this split 7 clusters, all different articles sharing a template).
+No byline is available (Google News), and a rewrite crediting another outlet still counts.
+
+    .venv/bin/python -m eval.tasks.coverage_labels --start 2026-11-16 --end 2026-12-01 --rule v2 --k 2
+    .venv/bin/python -m eval.analysis.importance_agreement \
+        --coverage eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl \
+        --out eval/labels/final/importance_agreement_v2.md
+
+`importance_agreement_v2.md` recounts each tiered row from the v2 file (the story holding the URL Kate
+was shown; max over the stories of the five hand-merged rows) and reports before / after and stories
+per day by k. Pooled: Spearman ρ 0.19 → 0.41; k = 2 vs Top+Worth P 0.40 → 0.70, R 0.52 → 0.38,
+F1 0.45 → 0.49; vs Top F1 0.16 → 0.32; k = 3 vs Top F1 0.48 → 0.62. k = 2 kept (best F1 vs Top+Worth
+among k ≥ 2 with ≥ ~5 stories a day on the live day, Dec 1: 25; T1 days 4.5 a day, 27 in all);
+k = 3 is the sensitivity row. Since v2 counts never exceed v1 counts, the batch's census of
+coverage-important rows still covers every v2-important story.
+
+Human check in the T1 table (`compare_arms --kate-labels labels_importance_kate.jsonl`, used by
+`scripts/eval_suite.sh` and `eval_check.sh`): recall of Kate's Top and of her Top + Worth among the
+stories each user's briefs carried within 2 days of the day she ranked them on, per user, for run days
+in Nov 24–29. Matching (`eval/graders/selection.py`, `tier_recall`): same story if a brief story and a
+tiered story share a source URL, else both map to the same coverage-label story, else the headlines
+match (token-set ratio ≥ 80 and ≥ 2 shared distinctive words).

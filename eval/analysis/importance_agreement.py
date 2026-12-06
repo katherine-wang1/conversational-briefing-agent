@@ -18,6 +18,12 @@ Reported per day and pooled:
 - the rule "top N by outlet count" (ties at the cut split pro rata) against Top, N = 3, 5, 8, 10;
 - Spearman ρ and Kendall τ-b between outlet count and Kate's tier (Top 3, Worth 2, Skip 1);
 - a recommendation: the k or top-N rule with the best pooled F1 against Top.
+With `--coverage FILE` (e.g. the v2 labels, `coverage_ai_2026-11-16_2026-12-01_v2.jsonl`) each row's
+outlet count is recomputed from that file (`recount`: the story holding the URL Kate was shown; for the
+five hand-merged rows, the max over the stories holding any of the row's URLs), the report is written
+for the new counts, and a before / after table (the items' own counts vs the new ones) and the
+important stories per day by k over the whole label window are added. The sample stays valid: v2 counts
+never exceed v1 counts, so every v2-important story was among the census of v1-important rows.
 If newsroom digests for the T1 days exist (`<digests>/<date>_ai.json`, written by the final suite), the
 editor's ranking is compared too: rows matched to digest entries by URL; precision/recall of "in the
 digest" and of the editor's top 5 against Top, and ρ between editor importance (0 if absent) and tier.
@@ -96,6 +102,35 @@ def load_kate(
         if top:
             order[day] = top
     return tiers, order, problems
+
+
+def recount(items: Mapping[str, dict], rows: Sequence[dict]) -> dict[str, dict]:
+    """Items with `_hidden.n_domains` / `important_cov` (k = 2) recomputed from coverage label rows.
+    Kept: `_hidden.n_domains_before`. A row whose URL is in no label story gets 0."""
+    by_url = {u: r for r in rows for u in r["urls"]}
+    out = {}
+    for iid, it in items.items():
+        h = dict(it["_hidden"])
+        if len(h.get("story_ids") or []) > 1:  # hand-merged row: one story split by the clusterer
+            urls = h.get("urls") or [it["url"]]
+        else:
+            urls = [it["url"]]
+        n = max((by_url[u]["n_domains_14d"] for u in urls if u in by_url), default=0)
+        h["n_domains_before"] = h["n_domains"]
+        h["n_domains"] = n
+        h["important_cov"] = n >= 2
+        out[iid] = {**it, "_hidden": h}
+    return out
+
+
+def stories_per_day(rows: Sequence[dict], ks: Sequence[int] = KS) -> dict[int, dict[str, int]]:
+    """Important stories per first-seen day for each k (all stories in the label file)."""
+    days = sorted({r["first_seen"][:10] for r in rows})
+    out: dict[int, dict[str, int]] = {}
+    for k in ks:
+        c = Counter(r["first_seen"][:10] for r in rows if r["n_domains_14d"] >= k)
+        out[k] = {d: c[d] for d in days}
+    return out
 
 
 # -- statistics ----------------------------------------------------------------------------------------
@@ -455,18 +490,81 @@ def report(
     return "\n".join(lines) + "\n", res
 
 
+def before_after(
+    before: Mapping[str, Any],
+    after: Mapping[str, Any],
+    per_day: Mapping[int, Mapping[str, int]],
+    name: str,
+    live_days: Sequence[str] = (),
+) -> str:
+    """Markdown: pooled agreement with the items' own counts vs recounted ones, and stories per day."""
+    t1 = sorted(after["per_day"])
+    lines = [
+        f"## Before / after: counts as built for the batch vs recounted from `{name}`",
+        "",
+        "| k | vs | P before | P after | R before | R after | F1 before | F1 after |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for k in KS:
+        for g, lab in (("top", "Top"), ("top_worth", "Top+Worth")):
+            b, a = before["pooled"]["k"][k][g], after["pooled"]["k"][k][g]
+            lines.append(
+                f"| {k} | {lab} | {_f(b['precision'])} | {_f(a['precision'])} | {_f(b['recall'])} | "
+                f"{_f(a['recall'])} | {_f(b['f1'])} | {_f(a['f1'])} |"
+            )
+    lines += [
+        "",
+        f"Spearman ρ, outlet count vs tier: {_f(before['pooled']['spearman'])} before, "
+        f"{_f(after['pooled']['spearman'])} after; Kendall τ-b {_f(before['pooled']['kendall'])} → "
+        f"{_f(after['pooled']['kendall'])}.",
+        "",
+        f"Important stories per day in `{name}` (all stories, not only the labelled sample):",
+        "",
+        "| k | "
+        + " | ".join(d[5:] for d in t1)
+        + " | mean T1 days | mean other rebuilt days | live "
+        + (", ".join(d[5:] for d in live_days) or "–")
+        + " |",
+        "|---|" + "---|" * (len(t1) + 3),
+    ]
+    for k, row in per_day.items():
+        other = [n for d, n in row.items() if d not in t1 and d not in live_days]
+        live = [row[d] for d in live_days if d in row]
+        lines.append(
+            f"| {k} | "
+            + " | ".join(str(row.get(d, 0)) for d in t1)
+            + f" | {sum(row.get(d, 0) for d in t1) / len(t1):.1f} | "
+            + (f"{sum(other) / len(other):.1f}" if other else "–")
+            + " | "
+            + (", ".join(str(x) for x in live) or "–")
+            + " |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m eval.analysis.importance_agreement")
     ap.add_argument("--labels", type=Path, default=LABELS)
     ap.add_argument("--items", type=Path, default=ITEMS)
     ap.add_argument("--digests", type=Path, default=DIGESTS)
+    ap.add_argument("--coverage", type=Path, default=None, help="recount outlets from this label file")
+    ap.add_argument("--live-days", nargs="*", default=["2026-12-01"], help="collected live (not rebuilt)")
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
     items = {it["item_id"]: it for it in map(json.loads, a.items.read_text().splitlines()) if it}
     tiers, order, problems = load_kate(read_rows(a.labels), items)
     for p in problems:
         print("warning:", p)
-    md, res = report(tiers, order, items, a.digests)
+    if a.coverage:
+        rows = [json.loads(x) for x in a.coverage.read_text().splitlines() if x.strip()]
+        new = recount(items, rows)
+        _, before = report(tiers, order, items, None)
+        md, res = report(tiers, order, new, a.digests)
+        extra = before_after(before, res, stories_per_day(rows), a.coverage.name, a.live_days)
+        md = md.replace("\n## Per day\n", "\n" + extra + "\n## Per day\n", 1)
+        res["before"] = before["pooled"]
+    else:
+        md, res = report(tiers, order, items, a.digests)
     print(md)
     if a.out:
         a.out.write_text(md)

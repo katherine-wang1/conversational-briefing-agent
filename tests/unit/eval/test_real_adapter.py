@@ -137,6 +137,28 @@ def test_compare_arms_on_fake_runs(tmp_path):
     md = compare(["f-full", "f-b1_importance_only"], "f-full", units, n_resamples=200)
     assert "Relevance to hidden interests" in md and "`f-b1_importance_only`" in md
 
+    # human check: Kate's tiers matched to brief stories (here by headline; one Top, one Skip)
+    from datetime import date
+
+    from eval.graders.selection import TierItem
+    from eval.runner.traces import load_day_records
+
+    recs = load_day_records(tmp_path, "f-full")
+    first = next(r for (pid, _), r in sorted(recs.items()) if pid == "sim_kate" and r.brief.stories)
+    st = first.brief.stories[0]
+    kate = [
+        TierItem(item_id="a", day=first.day, headline=st.headline, urls=[], tier="top"),
+        TierItem(
+            item_id="b", day=date(2026, 11, 22), headline="Nothing like it at all", urls=[], tier="worth"
+        ),
+        TierItem(item_id="c", day=first.day, headline=st.headline, urls=[], tier="skip"),
+    ]
+    u = run_units("f-full", profiles, runs_dir=tmp_path, kate_items=kate)
+    assert u["kate_top_recall"][("sim_kate", "all")] == 1.0
+    assert u["kate_top_worth_recall"][("sim_kate", "all")] == 0.5
+    md = compare(["f-full"], "f-full", {"f-full": u}, n_resamples=50)
+    assert "Human check: recall of Kate's Top stories" in md
+
 
 async def test_search_cache_shared_across_agents(tmp_path):
     path = tmp_path / "search_cache.jsonl"

@@ -6,7 +6,15 @@ each metric with a cluster-bootstrap CI over users and a paired comparison again
 `--judged` files once the judges have run.
 
     python -m eval.analysis.compare_arms --runs test-full-s1 test-b1-s1 test-b5-s1 --ref test-full-s1 \
-        --labels eval/labels/coverage_ai_2026-11-16_2026-11-29.jsonl --out report/tables/arms.md
+        --labels eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl \
+        --kate-labels eval/labels/final/labels_importance_kate.jsonl --out report/tables/arms.md
+
+Importance recall uses the coverage labels (`--labels`; v2 = independent publishers, k as built, 2).
+The human check (`--kate-labels`, with `--kate-items`): recall of Kate's Top and of her Top + Worth
+stories (118 tiered stories, Nov 24-29) among the stories each user's briefs carried within 2 days of
+the day she ranked them on. A brief story is the same story as a tiered one if they share a source URL,
+else if both map to the same coverage-label story (the one holding the URL she was shown), else if the
+headlines match (token-set ratio ≥ 80 and ≥ 2 shared distinctive words; `gsel.headline_match`).
 
 `<run>:pre_c8` names the pre-claim-check variant of a run (T2: the same run's sampled story slots as
 drafted before C8, judged by `eval/analysis/judge_runs.py`); it has only the T2 judge metrics.
@@ -38,6 +46,8 @@ Units = dict[tuple[str, Any], float]
 METRICS: list[tuple[str, str]] = [
     ("relevance", "Relevance to hidden interests (code; 0–1)"),
     ("importance_recall", "Importance recall, d=2 (share of hindsight-important stories briefed)"),
+    ("kate_top_recall", "Human check: recall of Kate's Top stories, d=2 (share briefed)"),
+    ("kate_top_worth_recall", "Human check: recall of Kate's Top + Worth stories, d=2 (share briefed)"),
     ("topic_entropy", "Topic entropy per 7-day window (bits)"),
     ("latent_discovery", "Latent interests surfaced (share)"),
     ("length_ok", "Brief length within ±20% of preferred"),
@@ -55,7 +65,16 @@ METRICS: list[tuple[str, str]] = [
 
 # Metric groups for the report tables (scripts/eval_suite.sh writes one file per group).
 GROUPS: dict[str, list[str]] = {
-    "t1": ["relevance", "importance_recall", "topic_entropy", "latent_discovery", "length_ok", "cost_usd"],
+    "t1": [
+        "relevance",
+        "importance_recall",
+        "kate_top_recall",
+        "kate_top_worth_recall",
+        "topic_entropy",
+        "latent_discovery",
+        "length_ok",
+        "cost_usd",
+    ],
     "t2": [
         "story_supported_rate",
         "story_unsupported",
@@ -77,6 +96,7 @@ def run_units(
     beat: str = "ai",
     ledger: Path | None = None,
     judge_suffix: str = "",
+    kate_items: list[gsel.TierItem] | None = None,
 ) -> dict[str, Units]:
     """`judge_suffix`: read the T2 judge files of a second judge (`faithfulness_story<suffix>.json`,
     as `judge_runs.py --models A B` writes them for B, e.g. ".google_gemini-4-hydrogen")."""
@@ -109,6 +129,7 @@ def run_units(
         imp_first = {r.story_id: r.first_seen.date() for r in label_rows if r.important_cov}
     u: dict[str, Units] = defaultdict(dict)
     shown_all = []
+    urls_of: dict[tuple[str, date, str], list[str]] = {}
     days_by_user: dict[str, int] = defaultdict(int)
     for (pid, d), rec in sorted(recs.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         dg = load_digest(runs_dir, dg_run, d, beat)
@@ -118,6 +139,8 @@ def run_units(
         lmap = label_map_from_urls(urls, label_rows) if label_rows else None
         shown = shown_stories(rec, entries, lmap)
         shown_all += shown
+        for s in shown:
+            urls_of[(s.user_id, s.day, s.story_ref)] = list(urls.get(s.story_ref) or [])
         days_by_user[pid] += 1
         p = profiles[pid]
         if shown:
@@ -135,6 +158,15 @@ def run_units(
         rr = gsel.importance_recall(imp_first, shown_all, users, window=(days[0], days[-1]))
         for pid, v in rr.per_user.items():
             u["importance_recall"][(pid, "all")] = v
+    if kate_items:
+        days = sorted({d for _, d in recs})
+        for key, tiers in (("kate_top_recall", {"top"}), ("kate_top_worth_recall", {"top", "worth"})):
+            tr = gsel.tier_recall(
+                kate_items, shown_all, users, tiers=tiers, urls_of=urls_of, window=(days[0], days[-1])
+            )
+            if tr.mean is not None:
+                for pid, v in tr.per_user.items():
+                    u[key][(pid, "all")] = v
     start = min(d for _, d in recs)
     cov = gsel.topic_coverage(shown_all, start)
     ent: dict[str, list[float]] = defaultdict(list)
@@ -159,6 +191,30 @@ def run_units(
         for pid in days_by_user:
             u["cost_usd"][(pid, "all")] = total / n if n else 0.0
     return u
+
+
+def load_kate_items(
+    items_path: Path, labels_path: Path, coverage: list[dict] | None = None
+) -> list[gsel.TierItem]:
+    """Kate's tiered stories (`items_importance_days.jsonl` + her exported labels), each with the
+    coverage-label story holding the URL she was shown (when `coverage` rows are given)."""
+    from eval.analysis.importance_agreement import load_kate, read_rows
+
+    items = {it["item_id"]: it for it in map(json.loads, items_path.read_text().splitlines()) if it}
+    tiers, _, _ = load_kate(read_rows(labels_path), items)
+    by_url = {x: r["story_id"] for r in coverage or [] for x in r["urls"]}
+    return [
+        gsel.TierItem(
+            item_id=iid,
+            day=date.fromisoformat(it["date"]),
+            headline=it["headline"],
+            urls=sorted(set(it["_hidden"].get("urls") or []) | {it["url"]}),
+            tier=tiers[iid],
+            label_story_id=by_url.get(it["url"]),
+        )
+        for iid, it in items.items()
+        if iid in tiers
+    ]
 
 
 def _row(line: str) -> dict:
@@ -267,6 +323,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--ref", required=True)
     ap.add_argument("--labels", type=Path)
+    ap.add_argument("--kate-labels", type=Path, help="Kate's importance tiers (human check on T1)")
+    ap.add_argument("--kate-items", type=Path, default=Path("eval/labels/final/items_importance_days.jsonl"))
     ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
     ap.add_argument("--ledger", type=Path, default=RUNS_DIR / "agent_ledger.jsonl")
     ap.add_argument("--resamples", type=int, default=10_000)
@@ -278,9 +336,16 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     profiles = {p.id: p for p in load_panel()}
     labels = [json.loads(x) for x in a.labels.read_text().splitlines() if x] if a.labels else None
+    kate = load_kate_items(a.kate_items, a.kate_labels, labels) if a.kate_labels else None
     units = {
         r: run_units(
-            r, profiles, runs_dir=a.runs_dir, labels=labels, ledger=a.ledger, judge_suffix=a.judge_suffix
+            r,
+            profiles,
+            runs_dir=a.runs_dir,
+            labels=labels,
+            ledger=a.ledger,
+            judge_suffix=a.judge_suffix,
+            kate_items=kate,
         )
         for r in a.runs
     }

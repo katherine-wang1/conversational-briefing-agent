@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
 [ -x "$PY" ] || { python3 -m venv .venv && .venv/bin/pip install -q -e ".[dev,newsroom]"; }
-LABELS=eval/labels/coverage_ai_2026-11-16_2026-11-29.jsonl
+LABELS=eval/labels/coverage_ai_2026-11-16_2026-12-01_v2.jsonl  # independent publishers, k = 2
 case "${1:-grade}" in
   grade)
     RUNS=docs/smoke/2026-12-01/eval_smoke
