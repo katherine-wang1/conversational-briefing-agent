@@ -43,12 +43,25 @@ opens **http://localhost:8000**. Reruns start in a few seconds. **Ctrl-C** stops
 | Option | What it does |
 |---|---|
 | `./scripts/dev.sh --reset` | Wipes the local database first (after asking), so you can onboard again |
+| `./scripts/dev.sh --demo` | Runs on a shipped **demo day** instead of today's live news (see below) |
 
 What it does, in order (each step is skipped when already done): checks Python and Node; creates
 `.venv` and installs the Python packages; finds or starts Postgres and creates the `briefing`
 database and schema; creates `.env` from `.env.example` with local settings and your keys, and
 checks the OpenRouter key; builds the web app; starts the API server and the background worker,
 with one combined live log (also saved to `var/logs/`).
+
+### Demo day: frozen news, OpenRouter key only
+
+> Work in progress: the mechanism is in place, but no demo day is shipped in `demo/` yet. What is
+> left before submission: [`docs/reproducibility-checklist.md`](docs/reproducibility-checklist.md).
+
+`./scripts/dev.sh --demo` loads one day of news shipped in [`demo/`](demo/README.md): each beat's
+digest, the shared story notes, and the articles the agent read that day. The app then *lives on that
+day*. It gathers no news, builds your brief from the shipped digests, reads the shipped articles, and
+answers questions by searching them. You need only an OpenRouter key (no Tavily key), the brief is
+ready about 1–2 minutes after onboarding, and you get the same news as the paper whenever you run it.
+`--demo=demo/<date>` picks a day; a plain `./scripts/dev.sh` is back on live news.
 
 ### What to try
 

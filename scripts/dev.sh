@@ -3,6 +3,8 @@
 #
 #   ./scripts/dev.sh           set up whatever is missing, then run the API server + worker
 #   ./scripts/dev.sh --reset   also wipe the database first (you onboard again)
+#   ./scripts/dev.sh --demo    run on the shipped demo day (demo/<date>/): no news gathering, only an
+#                              OpenRouter key needed; --demo=demo/2026-12-03 picks a day
 #
 # Safe to rerun: every step skips work that is already done. Ctrl-C stops everything.
 # Written for bash 3.2 (macOS's /bin/bash) as well as newer bash.
@@ -16,11 +18,14 @@ URL="http://localhost:${PORT}"
 PG_ADMIN="postgresql://postgres:postgres@localhost:5432/postgres"
 PG_DB="briefing"
 RESET=0
+DEMO=""
 
 for arg in "$@"; do
   case "$arg" in
     --reset) RESET=1 ;;
-    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    --demo) DEMO="latest" ;;
+    --demo=*) DEMO="${arg#--demo=}" ;;
+    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -111,6 +116,21 @@ envpy ensure-db "$PG_ADMIN" "$PG_DB"
 MIGRATIONS_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/${PG_DB}" \
   "$VPY" -m app.db.migrate --dev-role-passwords | tail -1 | sed 's/^/  /'
 
+# ---- 3b. Demo day (--demo): load the shipped news, and live on that day ----------------------------
+DEMO_AT=""
+if [ -n "$DEMO" ]; then
+  step "Demo day"
+  if [ "$DEMO" = latest ]; then DEMO_ARG=""; else DEMO_ARG="$DEMO"; fi
+  # shellcheck disable=SC2086
+  DEMO_AT="$("$VPY" scripts/demo_day.py info $DEMO_ARG --demo-at)" \
+    || die "no demo day found${DEMO_ARG:+ at $DEMO_ARG} (expected demo/<date>/manifest.json)."
+  # shellcheck disable=SC2086
+  "$VPY" scripts/demo_day.py load $DEMO_ARG --dsn "postgresql://postgres:postgres@localhost:5432/${PG_DB}" \
+    | sed 's/^/  /'
+  [ "${PIPESTATUS[0]}" = 0 ] || die "could not load the demo day (output above)."
+  ok "the app lives on ${DEMO_AT%%T*} (DEMO_AT=$DEMO_AT); no news is gathered"
+fi
+
 # ---- 4. Configuration (.env) --------------------------------------------------------------------
 step "Configuration"
 for f in .env.txt env .env.local; do
@@ -161,7 +181,9 @@ ask_key() { # ask_key VAR "label" required|optional
   fi
 }
 ask_key OPENROUTER_API_KEY "OpenRouter API key" required
-ask_key SEARCH_API_KEY "Tavily API key" optional
+if [ -z "$DEMO" ]; then
+  ask_key SEARCH_API_KEY "Tavily API key" optional
+fi
 envpy check || die "fix .env (see above), then rerun."
 
 # ---- 5. Web app -----------------------------------------------------------------------------------
@@ -187,6 +209,8 @@ step "Starting the server and the worker"
 if "$VPY" -c "import socket,sys; s=socket.socket(); sys.exit(s.connect_ex(('127.0.0.1', $PORT)) != 0)"; then
   die "something is already running on port $PORT (an earlier ./scripts/dev.sh or uvicorn?). Stop it first."
 fi
+# The demo day is for this run only (not saved to .env): a plain ./scripts/dev.sh is live again.
+export DEMO_AT
 # Only this script's worker runs locally, so jobs still marked 'running' were cut off by the last Ctrl-C.
 envpy requeue "postgresql://postgres:postgres@localhost:5432/${PG_DB}"
 mkdir -p var/logs
@@ -226,6 +250,21 @@ if grep -q "agents=stub" var/logs/worker.log; then
 fi
 grep -q "agents=real" var/logs/worker.log || { tail -20 var/logs/worker.log >&2; die "the worker didn't start (log above)."; }
 
+if [ -n "$DEMO" ]; then
+cat <<EOF
+
+${G}${B}Ready in $(( $(date +%s) - T0 )) s (demo day ${DEMO_AT%%T*}).${N}  Open ${B}${URL}${N}
+
+  1. Click ${B}Dev sign-in (bypass)${N}.
+  2. Say what you want to hear about (or paste the example in the README), then submit.
+  3. Your brief takes about 1-2 minutes: the news for ${DEMO_AT%%T*} is already loaded, so only
+     your brief is written (no news gathering, no search key needed).
+  4. Play it. Tap the microphone (or "Type instead") any time to ask a question.
+
+  Ctrl-C stops everything. Logs: var/logs/. Start over: ./scripts/dev.sh --demo --reset
+
+EOF
+else
 cat <<EOF
 
 ${G}${B}Ready in $(( $(date +%s) - T0 )) s.${N}  Open ${B}${URL}${N}
@@ -239,6 +278,7 @@ ${G}${B}Ready in $(( $(date +%s) - T0 )) s.${N}  Open ${B}${URL}${N}
   Ctrl-C stops everything. Logs: var/logs/. Start over: ./scripts/dev.sh --reset
 
 EOF
+fi
 if [ "$(uname)" = Darwin ] && have open; then open "$URL" || true; fi
 
 # Live log: server and worker lines, prefixed (outgoing-request noise filtered out).

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import UTC, date, datetime, time, timedelta
+from datetime import UTC, datetime, time, timedelta
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -19,6 +19,7 @@ from app.agents.memory.edit import (
 from app.agents.voice.citations import CitationIndex, load_titles, pack_doc_ids
 from app.api.auth import CurrentUser
 from app.api.deps import current_user
+from app.common import clock
 from app.contracts.brief import SourcePack
 from app.contracts.memory import InterestChange
 from app.db.ids import new_id
@@ -322,7 +323,7 @@ async def brief_view(request: Request, b: dict[str, Any]) -> dict[str, Any]:
 
 @router.get("/briefs/today")
 async def brief_today(request: Request, response: Response, user: CurrentUser = User) -> dict[str, Any]:
-    d = local_today(user.profile["timezone"], datetime.now(UTC))
+    d = local_today(user.profile["timezone"], clock.now())
     async with _db(request).user_scope(user.user_id) as s:
         b = await s.briefs.find_one(local_date=d, run_id="live", status=["ready", "fallback"])
         pending = None if b else await s.briefs.find_one(local_date=d, run_id="live")
@@ -345,7 +346,7 @@ async def brief_today(request: Request, response: Response, user: CurrentUser = 
     # TODO(TDD §20): after 3 min, serve the importance-only quick brief from the digest (B1 logic).
     failed = (pending or {}).get("status") == "failed"
     async with _db(request).system_scope() as s:
-        gathering = await news_pending(s, datetime.now(UTC))
+        gathering = await news_pending(s, clock.now())
     return {
         "brief_id": (pending or {}).get("id"),
         "status": "failed" if failed else "pending",  # W-F: pending | ready | failed
@@ -387,7 +388,7 @@ async def create_session(body: SessionCreate, request: Request, user: CurrentUse
 
 @router.get("/history")
 async def history(request: Request, days: int = Query(14, ge=1, le=90), user: CurrentUser = User) -> dict:
-    since = date.today() - timedelta(days=days)
+    since = clock.now().date() - timedelta(days=days)
     async with _db(request).user_scope(user.user_id) as s:
         briefs = await s.fetch_all(
             "select id, local_date, status, arm, script->'stories' as stories from briefs"
@@ -437,7 +438,7 @@ async def propose_interests(
     body: InterestsProposeIn, request: Request, user: CurrentUser = User
 ) -> dict[str, Any]:
     """docs/feedback/INTERESTS_CONTRACT.md: the user's words → proposed changes. Nothing is saved."""
-    now = datetime.now(UTC)
+    now = clock.now()
     async with _db(request).user_scope(user.user_id) as s:
         memory = await load_memory(s, now.date())
     try:
