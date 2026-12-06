@@ -1,0 +1,4 @@
+{"ts":"2026-12-05 22:48:46,609","level":"INFO","logger":"app.jobs.worker","msg":"worker <computer>:72033 started (concurrency 4, per-type limits {'newsroom_run': 1}, agents=real)"}
+{"ts":"2026-12-05 22:48:46,817","level":"INFO","logger":"httpx","msg":"HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK""}
+{"ts":"2026-12-05 22:48:48,559","level":"INFO","logger":"httpx","msg":"HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK""}
+{"ts":"2026-12-05 22:48:48,583","level":"INFO","logger":"app.jobs.worker","msg":"job 11200 memory_update done in 1947 ms"}

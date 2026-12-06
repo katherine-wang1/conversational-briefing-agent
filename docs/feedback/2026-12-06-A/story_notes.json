@@ -1,0 +1,1074 @@
+{
+ "ai-fc950ddc705f": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Anthropic and OpenAI said in a joint statement that researchers testing unreleased models separately found weaknesses in some cryptography that protects the internet.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-cryptography"
+    ]
+   },
+   {
+    "text": "The two companies said the weaknesses are in the underlying mathematics and have always existed.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-cryptography",
+     "https://openai.com/index/joint-statement-recent-advances-cryptography",
+     "https://bbc.co.uk/news/articles/ckreg03197ygo"
+    ]
+   },
+   {
+    "text": "The companies said the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-cryptography",
+     "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    ]
+   },
+   {
+    "text": "The companies said they promptly reported the weaknesses to the US government and have worked closely with it since.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-cryptography",
+     "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    ]
+   },
+   {
+    "text": "The US National Security Agency said on Wednesday that the discoveries could pose a significant threat to online security.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/ckreg03197ygo"
+    ]
+   },
+   {
+    "text": "The NSA stressed there was no immediate and widespread threat, while eight major tech firms urged organisations to update their security systems as soon as possible.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/ckreg03197ygo"
+    ]
+   },
+   {
+    "text": "The companies said they strongly support the government's call to speed up the move to post-quantum cryptography, whose new standards rely on different math principles.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-cryptography",
+     "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    ]
+   },
+   {
+    "text": "The companies said they have restricted access to the findings, tightened security around their most capable models, and are not publishing their methods or exact discovery timelines.",
+    "source_urls": [
+     "https://anthropic.com/news/joint-statement-cryptography",
+     "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    ]
+   },
+   {
+    "text": "The companies did not reveal how existing encryption could be undermined.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/ckreg03197ygo"
+    ]
+   },
+   {
+    "text": "The UK government's Downing Street said there was no imminent risk and that the UK has some of the strongest defences in the world.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/ckreg03197ygo"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Encryption protects data such as bank transfers and private messages by using hard mathematical problems that ordinary computers cannot solve in practice. Post-quantum cryptography is a set of newer encryption methods designed to resist attacks from future quantum computers, which could in principle break today's systems. NIST, the US National Institute of Standards and Technology, sets cryptographic standards, and the NSA advises organisations on security.",
+  "sources": [
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "anthropic.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "openai.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/ckreg03197ygo",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bbc.co.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Anthropic",
+   "OpenAI",
+   "National Security Agency",
+   "NIST"
+  ],
+  "headline": "Anthropic and OpenAI confirm their models found weaknesses in internet cryptography, accelerate post-quantum migration to H1 2027",
+  "story_id": "ai-fc950ddc705f",
+  "digest_id": "ai-20261205T1800Z-651cf538",
+  "created_at": "2026-12-06T04:32:12.117523Z",
+  "open_questions": [
+   "How the existing encryption could be undermined has not been disclosed.",
+   "The exact discovery timelines and methods are not being published.",
+   "The sources do not say how quickly other organisations will complete their migrations."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The findings show AI testing can uncover weaknesses in widely used encryption, which could affect organisations and users who rely on it. The companies and the NSA are urging faster migration to post-quantum cryptography, with the labs targeting the first half of 2027 for their own systems."
+ },
+ "ai-3970de638ce6": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Bloomberg reports that Cognition AI has raised more than $3 billion at a $78 billion valuation.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the round was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the round was set to be announced on Thursday.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   },
+   {
+    "text": "Bloomberg reports the valuation includes the money raised.",
+    "source_urls": [
+     "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "summary",
+  "context": "Cognition AI Inc. is an artificial intelligence coding company based in San Francisco. Startups in this field build AI tools that help software developers write and manage code. A valuation is the estimated total worth of a company, typically set by the price investors pay for shares in a funding round.",
+  "sources": [
+   {
+    "url": "https://tradingview.com/news/reuters.com,2026:newsml_FWN47E26C:0-ai-startup-cognition-raises-more-than-3-billion-in-new-78-billion-valuation-bloomberg-news",
+    "text": null,
+    "error": "text 205 chars",
+    "match": null,
+    "title": null,
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5"
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "text": "AI Coding Startup Cognition Valued at $78 Billion in New Round\nCognition AI Inc. has raised more than $3 billion in funding at a $78 billion valuation, propelling the artificial intelligence coding company into the upper ranks of the most valuable startups. The round, set to be announced Thursday, was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners. The valuation includes the money raised. Bloomberg previously reported details of the funding discussions.San Francisco-based Cognition is part of a growing crop o",
+    "error": null,
+    "match": null,
+    "title": "AI Coding Startup Cognition Valued at $78 Billion in New Round",
+    "outlet": "Bloomberg",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Cognition AI",
+   "Avenir",
+   "Founders Fund",
+   "General Catalyst",
+   "Khosla Ventures",
+   "Lightspeed Venture Partners"
+  ],
+  "headline": "Cognition raises over $3B at $78B valuation",
+  "story_id": "ai-3970de638ce6",
+  "digest_id": "ai-20261203T1800Z-d0f74af0",
+  "created_at": "2026-12-03T18:57:38.937523Z",
+  "open_questions": [
+   "The full details of the funding round were not yet confirmed in the available source, which is a publisher summary only."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The round places Cognition among the most valuable startups, according to Bloomberg. It signals strong investor interest in AI coding tools."
+ },
+ "ai-ce8bbd3ba31b": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Discovery Loop closed an oversubscribed seed round raising $1.2 billion, according to the company's blog.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The round was led by Radical Ventures and Khosla Ventures, per the company.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop was founded in August by Jeff Dean with Sanjay, Oriol, and Quoc, according to the company's blog post.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "Discovery Loop is a Public Benefit Corporation whose stated aim is to bring the benefits of science and technology to the world much faster.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The company says its founding team has grown to 43 people.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The round includes more than 200 individual investors, including Geoffrey Hinton, Yann LeCun and Vint Cerf, according to the company.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The company says it has run more than 5,000 automated improvement loops with AI agents working on its models and infrastructure.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "Dean says the company is at least 10x as productive per person as what he has seen elsewhere, based on various metrics.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round",
+     "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed"
+    ]
+   },
+   {
+    "text": "The company built its own version control system, distributed file system, cluster scheduler and coding harness in-house rather than buying or adapting existing tools.",
+    "source_urls": [
+     "https://discoveryloop.com/blog/our-seed-round"
+    ]
+   },
+   {
+    "text": "The Financial Times reports that Discovery Loop, also called Disco Loop, raised a $1.2B seed round and hired 43 staff, and is a public benefit corporation.",
+    "source_urls": [
+     "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1"
+    ]
+   },
+   {
+    "text": "The Financial Times reports that an investor in Discovery Loop predicts it could be 'the most valuable company in the world'.",
+    "source_urls": [
+     "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Jeff Dean is a well-known computer scientist who was chief scientist at Google before leaving to start a company. A public benefit corporation is a for-profit company legally required to pursue a stated public benefit goal. A seed round is an early funding round used to build a company's first team and infrastructure.",
+  "sources": [
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "discoveryloop.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://tradingview.com/news/reuters.com,2026:newsml_L6N47D14D:0-ex-google-chief-scientist-jeff-dean-s-ai-startup-discovery-loop-raises-1-2-billion-in-seed-round",
+    "text": null,
+    "error": "text 208 chars",
+    "match": null,
+    "title": null,
+    "outlet": "tradingview.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPY0JzdEJZT05PeV9YWUVTOTN1M043YU81YWJMSXFXRTRSY200VnJLc3dFc3ZzYXFYbS1Kbmg1Skp2Zkl0Zm1lWjJ2ZS1GTHZpZFJDbzJjQ3Fvb3N2SlhyeFNuWENhc3hCbnZ0cXpzWUVRa2sxUDJhX3AzWHBNa3hnNXhJeXdFQUM3UWY3SkY3UlctQlJjcnZaaklQbWJpUW05T19QY0dObkE2Nm5GekZjYzNhRkE3YTlFTk9XUGRnV21uMnprZVJUV3FSTmZhQ3g5QmNxa0g5eTQyTlFpRFlDbkNlQ3l1Tm41b2xCX3pVU2lZVE4xb0hBZi1B?oc=5"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObGJWYjBlSW5mNlFiVmp6TG43eXlnVUdXSXdwOXM3MDhKUGs5T1RPbUthdF9SenhaR2dwVmdyN1FoNHcxMTlfRWtKV0p5bU5ieU1vM2ItYjZ1OUowdjdtc2RKTnhDUXVtMlBNR2kzdEszbnl4cFF0MUxnYkJfbTJJNjJrQWxJRVJLN0ZZemkwTE11MDhfTHI4YUpNVUpLNUU?oc=5"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE81VGRSUzIxSW55ZndxZGNQbDV4M090QS1kRG9CcVlxaldBS2N5WnlNNVBKQlBFellJWGFobzhDSXNzU3hnVE9YaFhtVVlUb25fdkpveHMzSHpEX3RNcGdnWGJROFVITUNkaDZkSC1zR1RqZw?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "paywalled",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&syn-25a6b1a6=1",
+    "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC\nInvestor in Jeffrey Dean's Discovery Loop predicts it could be \u2018the most valuable company in the world\u2019",
+    "error": null,
+    "match": null,
+    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC",
+    "outlet": "the Financial Times",
+    "status": "snippet",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Jeff Dean",
+   "Discovery Loop",
+   "Radical Ventures",
+   "Khosla Ventures",
+   "Sanjay Ghemawat",
+   "Quoc Le",
+   "Oriol Vinyals",
+   "Alphabet",
+   "Geoffrey Hinton",
+   "Yann LeCun"
+  ],
+  "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+  "story_id": "ai-ce8bbd3ba31b",
+  "digest_id": "ai-20261203T0600Z-06ec9230",
+  "created_at": "2026-12-03T06:00:57.575736Z",
+  "open_questions": [
+   "What specific products Discovery Loop plans to sell is not yet disclosed.",
+   "Which companies received the early results the company has shared is not named.",
+   "Whether the company will raise more money later is not addressed in the sources."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The large seed round and high-profile backers signal major investor confidence in a startup aiming to use AI to speed up scientific and engineering research. The company has said it has shared early results with a small group of outside companies."
+ },
+ "ai-29c0f32acdfe": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Nvidia's top lawyer Tim Teter contradicted CEO Jensen Huang during closed-door congressional questioning, according to lawmakers.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "House Foreign Affairs Committee chair Brian Mast said there were \"absolutely\" contradictions between Teter's and Huang's testimonies.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "Mast said the answers 'I don't know' or 'I don't recall' should not have been given by the company's CEO.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "Huang did not deny in his private testimony that some US-made powerful chips had been diverted to China, according to lawmakers present.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "Huang testified publicly before the Senate Banking Committee on Thursday, where senators questioned him for more than three hours.",
+    "source_urls": [
+     "https://theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next"
+    ]
+   },
+   {
+    "text": "Huang said his company complies fully with export controls but sells chips to computer companies whose supply chain is large and complex.",
+    "source_urls": [
+     "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger"
+    ]
+   },
+   {
+    "text": "Huang said he did not believe Singapore-based data centre company MegaSpeed was diverting chips to China, according to his planned opening statement.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "Alice Huang, alleged to be a Chinese spy, had been an executive at MegaSpeed at the time of their alleged affair; China has denied espionage claims.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "Huang admitted Vice-President JD Vance personally called Nvidia board members to support his reinstatement as CEO, according to Democrat Ro Khanna.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   },
+   {
+    "text": "Senators have discussed subpoenaing members of Nvidia's board after the board reversed course on Huang's return following a call from Trump.",
+    "source_urls": [
+     "https://theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next"
+    ]
+   },
+   {
+    "text": "The Department of Justice has subpoenaed Nvidia regarding potential chip smuggling, but treats the company only as a witness, not a suspect.",
+    "source_urls": [
+     "https://bbc.co.uk/news/articles/cw1l0r63np6qo"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Nvidia is a US chipmaker whose advanced AI chips are subject to US export bans on sales to China. Congressional committees question executives in closed-door interviews and public hearings, and can issue subpoenas to compel documents or testimony. Huang's testimony concerns alleged smuggling of Nvidia's Blackwell chips into China and his personal relationship with Alice Huang, who is alleged to be a Chinese spy.",
+  "sources": [
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "bbc.co.uk",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "techcrunch.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theguardian.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Jensen Huang",
+   "Nvidia",
+   "Alice Huang",
+   "Tim Teter",
+   "Brian Mast",
+   "Gregory Meeks",
+   "Elizabeth Warren",
+   "Tim Scott",
+   "Howard Lutnick",
+   "MegaSpeed",
+   "Donald Trump",
+   "Ro Khanna"
+  ],
+  "headline": "Jensen Huang's congressional testimony deepens Nvidia's chip-smuggling and China scrutiny",
+  "story_id": "ai-29c0f32acdfe",
+  "digest_id": "ai-20261205T1800Z-651cf538",
+  "created_at": "2026-12-06T04:32:12.117523Z",
+  "open_questions": [
+   "Whether Huang's security clearance was revoked or still intact, and whether he was required to report his relationship with Alice Huang.",
+   "How the Justice Department concluded Huang was not a security risk and whether Trump's intervention affected that.",
+   "Whether Nvidia's board will be subpoenaed and what it knew about Huang's reinstatement.",
+   "Where Nvidia's chips ultimately ended up and how Megaspeed was involved."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The inquiry could expose Nvidia to further legal and regulatory consequences and threatens Huang's leadership, with investors and the company directly affected. Lawmakers from both parties say national security is at stake, and scrutiny of the Trump administration's role in Huang's reinstatement may follow."
+ },
+ "physical_ai-3d30cdd036c8": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "China demonstrated humanoid 'robot soldiers' carrying out simulated combat missions alongside four-legged robotic 'wolves'.",
+    "source_urls": [
+     "https://azernews.az/region/268735.html"
+    ]
+   },
+   {
+    "text": "The humanoid robots were unveiled publicly for the first time ahead of Airshow China in Zhuhai.",
+    "source_urls": [
+     "https://azernews.az/region/268735.html"
+    ]
+   },
+   {
+    "text": "During demonstrations the robot soldiers showed tactical communications, crawling to plant explosives, and entering buildings during urban combat.",
+    "source_urls": [
+     "https://azernews.az/region/268735.html"
+    ]
+   },
+   {
+    "text": "Norinco representative Wang Xiaosen said the robot has optical and radar sensors for independent navigation, patrols and monitoring important areas.",
+    "source_urls": [
+     "https://azernews.az/region/268735.html"
+    ]
+   },
+   {
+    "text": "Military expert Song Zhongping told Global Times the robot still appears to need human control to avoid obstacles and is not yet fully autonomous.",
+    "source_urls": [
+     "https://nextgendefense.com/chinas-humanoid-robot-soldier-leads-robot-wolf-pack"
+    ]
+   },
+   {
+    "text": "Three robot soldier prototypes have been developed for engineering operations, chemical defence and reconnaissance missions.",
+    "source_urls": [
+     "https://azernews.az/region/268735.html"
+    ]
+   },
+   {
+    "text": "According to Global Times, the smallest robot wolf is designed for unmanned demolition and can reportedly carry explosives for suicide attacks.",
+    "source_urls": [
+     "https://nextgendefense.com/chinas-humanoid-robot-soldier-leads-robot-wolf-pack"
+    ]
+   },
+   {
+    "text": "Norinco, a state-backed weapons maker, publicly unveiled the humanoid robot soldier prototype at the Zhuhai air show on Thursday, December 4, 2026.",
+    "source_urls": [
+     "https://wisevoter.com/world/2026/12/06/china-humanoid-robot-soldier-zhuhai-air-show"
+    ]
+   },
+   {
+    "text": "The company envisions the robot providing battlefield logistical support as well as functioning as a killing machine, according to Wisevoter.",
+    "source_urls": [
+     "https://wisevoter.com/world/2026/12/06/china-humanoid-robot-soldier-zhuhai-air-show"
+    ]
+   },
+   {
+    "text": "The Hanguang Type B was shown only as a conceptual display model, and the robot's performance specifications were not disclosed.",
+    "source_urls": [
+     "https://wisevoter.com/world/2026/12/06/china-humanoid-robot-soldier-zhuhai-air-show"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Norinco, formally China North Industries Group Corporation, is a state-owned Chinese weapons manufacturer that produces military equipment and vehicles. Airshow China is China's largest military air show, held biennially in Zhuhai. Teleoperation means a human remotely controls a machine's movements, often through a wearable device.",
+  "sources": [
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "azernews.az",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ldEQ3dHRFWG93bEJxWUdmaGZhRXNWd29aMjVreDFCd2lsRWpfSGFSdGtxdDJzcnVMMTRQQUxPbVJ0am1oMjNwWkN6QTItT2lxMjVOLQ?oc=5"
+   },
+   {
+    "url": "https://nextgendefense.com/chinas-humanoid-robot-soldier-leads-robot-wolf-pack",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "nextgendefense.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5"
+   },
+   {
+    "url": "https://wisevoter.com/world/2026/12/06/china-humanoid-robot-soldier-zhuhai-air-show",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "wisevoter.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTVBxRDJma0Y2RUZkSEpHb3VUQXdyMkJXQ05wUDdyVGpsaTJqYVRKQzZ5QmhsdDY4VlZUdzNfV0pubzhhQVlLOTJ5S3lsMlM4dVhBV2Robnl2SUk3S2E5bXNfQ285Z3RRc0U1bmhldnNENUk3bmQ2b0tUQjNpblJ2ZE9UZkNBSThRT2dr?oc=5"
+   }
+  ],
+  "entities": [
+   "Norinco",
+   "China North Industries Group Corporation",
+   "Wang Xiaosen",
+   "Airshow China",
+   "Zhuhai",
+   "Song Zhongping",
+   "Global Times",
+   "CCTV"
+  ],
+  "headline": "China unveils humanoid 'robot soldier' commanding robot wolves ahead of Zhuhai air show",
+  "story_id": "physical_ai-3d30cdd036c8",
+  "digest_id": "physical_ai-20261205T1800Z-af6dedc0",
+  "created_at": "2026-12-06T04:34:34.428501Z",
+  "open_questions": [
+   "Whether the robot soldier can operate autonomously rather than under human control.",
+   "Whether the displayed prototypes will move from display to operational deployment.",
+   "Whether the humanoid robot is related to Norinco's Fuxi teleoperated humanoid shown in August, which state media did not confirm."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The displays show China publicly positioning humanoid and quadruped robots as core military tools meant to reduce risks to human soldiers, which matters for observers assessing future force structures amid the US-China military and technology rivalry. Analysts quoted in the sources say practical battlefield effectiveness has not been demonstrated."
+ },
+ "physical_ai-4474103914cd": {
+  "beat": "physical_ai",
+  "facts": [],
+  "model": null,
+  "status": "no_text",
+  "context": "",
+  "sources": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOR3AtRkpSOEJiV2U5ZzJyNzlDUVF0VlRqdVJLcGJVbF8zZHlOVWVwdEF5cld5SUtUTnYxdzRSUC15T1RQdlB3MUhzck5PVlp3aWpvd2JwQ3BiYVN3V2dpVFFadlR4Mll1VXk5VTY3c2lnd3NnQVFmNkExTG5UbWJiQ2s4ZVdMNlJKcTBfUlNveDFEYVRnYjEyS0drOGVFQjlrVW5aR2JldWZROGczNHFhbkJ5ZzUwVlFfWmhGSXVMSGZ3Nzd4QWR2QlBPZGdjMkQ1dnNQNHBKZ1E2YUlPWVJ5Um15M0RvOTAzbWFnRUlPQQ?oc=5",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": null,
+    "title": null,
+    "outlet": null,
+    "status": "failed",
+    "found_via": null,
+    "listed_url": null
+   },
+   {
+    "url": "https://www.benzinga.com/markets/private-markets/26/12/63895459/from-anduril-to-unitree-robotics-startups-attract-50-billion-as-vc-investors-chase-physical-ai",
+    "text": null,
+    "error": "unavailable: HTTP 403",
+    "match": "title 96, entities 3/3, published 2026-12-04 20:45",
+    "title": "From Anduril To Unitree, Robotics Startups Attract $50B As VC Investors Chase Physical AI - Benzinga",
+    "outlet": null,
+    "status": "failed",
+    "found_via": "free_coverage_search",
+    "listed_url": null
+   }
+  ],
+  "entities": [],
+  "headline": "Robotics startups from Anduril to Unitree attract $50B as VC chases physical AI",
+  "story_id": "physical_ai-4474103914cd",
+  "digest_id": "physical_ai-20261205T1800Z-af6dedc0",
+  "created_at": "2026-12-06T04:34:34.428501Z",
+  "open_questions": [],
+  "prompt_version": null,
+  "why_it_matters": ""
+ },
+ "physical_ai-1ee3f04ec0c9": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "California regulators voted 5\u20130 on December 3 to let more robotaxi operators serve airports, including companies still in the state's driverless pilot program.",
+    "source_urls": [
+     "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote"
+    ]
+   },
+   {
+    "text": "The CPUC vote does not give Tesla a driverless permit, and it does not clear Tesla to run driverless airport trips.",
+    "source_urls": [
+     "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote"
+    ]
+   },
+   {
+    "text": "Under the decision, a carrier needs permission from each airport it plans to serve, plus applicable state authorizations and a separate notice to the CPUC for every airport.",
+    "source_urls": [
+     "https://neoteo.com/en/californias-robotaxi-airport-pickup-rules-require-local-approval"
+    ]
+   },
+   {
+    "text": "The commission said airport consent should remain the primary prerequisite for access to airport property.",
+    "source_urls": [
+     "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote"
+    ]
+   },
+   {
+    "text": "Airport authorities can attach their own requirements, including safety, emergency response, congestion management and operational conditions.",
+    "source_urls": [
+     "https://neoteo.com/en/californias-robotaxi-airport-pickup-rules-require-local-approval"
+    ]
+   },
+   {
+    "text": "Tesla has served San Jose Mineta International Airport through its Bay Area ride-hailing app since October 2025, with a person behind the wheel.",
+    "source_urls": [
+     "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote"
+    ]
+   },
+   {
+    "text": "California's DMV lists Tesla Robotaxi LLC among companies authorized to test with a driver, not among those authorized to test without one.",
+    "source_urls": [
+     "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote"
+    ]
+   },
+   {
+    "text": "Under the new rules, once an operator has airport consent and permits, it must notify CPUC staff before starting service and no longer needs a separate written CPUC sign-off for that airport.",
+    "source_urls": [
+     "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "The California Public Utilities Commission (CPUC) regulates passenger transportation services in the state, including robotaxis, which are driverless vehicles that carry paying passengers. California runs pilot and deployment programs, with pilot programs being the earlier, more limited stage. Airports are owned and run by local authorities, who control access to their property.",
+  "sources": [
+   {
+    "url": "https://teslanorth.com/2026/12/05/california-robotaxi-airport-rules-vote",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "teslanorth.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xcDhWcHprQ0wtU2dEcndiOHVkdDZoZHk3ODZhbUhPcnVMNDJjTFNCaThQT05WUmhuTkZOZDY4eFN4OV9reUJ4RlVuZUw0Y05vN2d4M2ZLLWtkdEQ4NXBndzVucERUd0Q4NEZ4bVl3SEkxaFN3THFRNU55WGtYdw?oc=5"
+   },
+   {
+    "url": "https://cedarnews.net/newstasks/1242594/waymos-4-cpuc-airports-robotaxi-airport-pickups",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "cedarnews.net",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQYWwtR2FDbk4zTmt3VEh1em9OVkFwWWlBcVdyaXNOMDh0azFjYjB0TTd5YUJOS1lCNVFlUDEwNkRIWHBMTDJQOGRzSnZqS3pRODZfVUlNUURBWFRxcndBVXB6ZnZtNXNIWFBicXllRngwcXRVNjNra2Z2ZFg5cWNvaDEtWC1ObVFkVjAwaXBBOWYzdw?oc=5"
+   },
+   {
+    "url": "https://neoteo.com/en/californias-robotaxi-airport-pickup-rules-require-local-approval",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "neoteo.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcXRIUTFMajgxcUpCRkVGbHM4UE9mSFNEUWlLbTFrN2tNWEhFN1dXdTJMMmROdW5kdG0zcnI4blpkdFpvYkhmZnNVc3VMRVNWLWVoNU1YdUVuSGllSWpJTy13UGRhVFc2amlwR01ncHp1bUdGU0xTLVlYZUsxNkI2ekh6Z2lxNkhIcE41Z1JveUQtOFhn?oc=5"
+   }
+  ],
+  "entities": [
+   "California Public Utilities Commission",
+   "Tesla",
+   "Zoox",
+   "Waymo",
+   "San Jose Mineta International Airport",
+   "California Department of Motor Vehicles"
+  ],
+  "headline": "California CPUC vote clears Tesla, Zoox and Waymo for robotaxi airport pickups, with local approval required",
+  "story_id": "physical_ai-1ee3f04ec0c9",
+  "digest_id": "physical_ai-20261205T1800Z-af6dedc0",
+  "created_at": "2026-12-06T04:34:34.428501Z",
+  "open_questions": [
+   "Which airports will approve robotaxi pickups under the new rules is not stated in the sources.",
+   "Whether Tesla will obtain the permits needed for driverless airport service is not yet determined."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The decision removes a barrier that previously kept driverless airport pickups out of the pilot program, so companies such as Tesla, Zoox and Waymo could eventually offer airport rides. Airports still decide whether to allow service on their property, so riders will only see these services where local authorities agree."
+ },
+ "ai-d69368553470": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "Anthropic introduced Claude Opus 5.5, the first model in its new Claude 5.5 family.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 performs at the level of Claude Fable 5.1 on most work.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 costs 40% less to run than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 was tested before release by external evaluators, including Frontier Design and METR.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is the strongest-performing model it has tested on its automated behavioral audit.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is much less likely than recent models to take hard-to-reverse actions or act outside its boundaries.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is more resistant to prompt injection than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is comparable to Claude Mythos 5.1 in biology and cybersecurity, so it is deployed with safeguards similar to those on Claude Fable 5.1.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Opus 5.5 is priced at $4 per million input tokens and $20 per million output tokens, 20% less than Opus 5.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   },
+   {
+    "text": "Anthropic says Claude Sonnet 5.5 and Claude Haiku 5.5 will follow in the coming weeks.",
+    "source_urls": [
+     "https://anthropic.com/claude-opus-5-5"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Anthropic is an AI company that develops the Claude family of large language models. Opus is one of its model tiers, generally positioned as its most capable offering, while Sonnet and Haiku are other tiers. Tokens are the units of text a model reads and writes, and pricing is usually quoted per million tokens.",
+  "sources": [
+   {
+    "url": "https://anthropic.com/claude-opus-5-5",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "anthropic.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": null
+   }
+  ],
+  "entities": [
+   "Anthropic",
+   "Claude Opus 5.5",
+   "Claude Fable 5.1",
+   "Claude Opus 5",
+   "METR",
+   "Gray Swan"
+  ],
+  "headline": "Anthropic introduces Claude Opus 5.5",
+  "story_id": "ai-d69368553470",
+  "digest_id": "ai-20261205T1800Z-651cf538",
+  "created_at": "2026-12-06T04:32:12.117523Z",
+  "open_questions": [
+   "When Sonnet 5.5 and Haiku 5.5 will be released beyond 'in the coming weeks'.",
+   "The full results of the Opus 5.5 System Card evaluation beyond the summary provided."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "Developers and businesses that use Claude for coding and agentic work could get comparable performance at lower cost, according to Anthropic's own figures. The model's safety claims are Anthropic's own account and rest on its internal and external testing."
+ },
+ "physical_ai-3612acce401f": {
+  "beat": "physical_ai",
+  "facts": [
+   {
+    "text": "Odyssey, an AI startup building world models, introduced its third-generation model Odyssey-3 at AWS's re:Invent conference in Las Vegas.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Odyssey says Odyssey-3 can drive robot arms, humanoids, drones and self-driving cars from a single system.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Chief executive Oliver Cameron said the physical AI industry has spent years building machines the wrong way.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Odyssey-3 was trained with AWS's in-house Trainium 3 chips.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "According to the presentation, Odyssey has licensed Odyssey-3 to more than 10 major physical AI firms over the past two months.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Cameron said that in an internal demonstration, two robotic arms switched on a lamp, with one arm handing the plug to the other for repositioning.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Cameron estimated the inference cost of the lamp task at roughly 20 cents.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Cameron said he expects the largest world models to reside in data centers, with robots streaming instructions over industrial-grade connections.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "Cameron said humanoids will be in some U.S. households within a year, unloading dishwashers and tidying children's rooms.",
+    "source_urls": [
+     "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b"
+    ]
+   },
+   {
+    "text": "The Verge published a Decoder podcast episode, recorded live at AWS re:Invent, interviewing Odyssey CEO Oliver Cameron.",
+    "source_urls": [
+     "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+    ]
+   },
+   {
+    "text": "Cameron previously served as vice president of product at the self-driving unit Cruise.",
+    "source_urls": [
+     "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "ok",
+  "context": "Odyssey is an AI startup building world models, which are AI systems trained on video to predict how physical events unfold and how actions change the outcome. Robot arms are manipulators used in factories, humanoids are human-shaped robots, and drones are small unmanned flying machines. Cruise was a self-driving car company whose products were built on narrow task-specific models.",
+  "sources": [
+   {
+    "url": "https://finance.biggo.com/news/a7284589-906a-4617-83b4-67ad9e11301b",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "finance.biggo.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBaZl9wZEdLV0ZCdHl3ZEstX0RiZS11S0RibkgtT0pVUVdaQmVQWHdMaVBDeFFPbmZhdGowaklVNXE1a1o5OWxtNDJnMGxJZ3lTRzBLVkhLb1FaQl9KSHotdEgxcXpBTTZveHB2N0JCREZOandRYWc?oc=5"
+   },
+   {
+    "url": "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "theverge.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU2pHWmVMeXJfeVNrWVZweUNpUEJQNGI1ZUd3WlhOMmdZSXd4Szl4SUk3a1RpMDlYOXlYZzVzZ25wcWM1TENBaHl6Q3FZaXVIQ0FCQ0dSUjdtdWV1VU4tajhtU0EwVXpsWGVsM2lnNEJkYTNSaEIyb0J3Rkt2a0JYc1dPNzZtVnl2dFhBR0pQcmExYllSNU9lM0RwM3pCRzdMNFN3cW9qdlJ6LUVzczRyYmlRT2R2ckxjRHR5dWJ3?oc=5"
+   }
+  ],
+  "entities": [
+   "Odyssey",
+   "Oliver Cameron",
+   "Amazon Web Services",
+   "Cruise",
+   "The Verge"
+  ],
+  "headline": "Odyssey unveils world model that runs robot arms, humanoids and cars on one brain",
+  "story_id": "physical_ai-3612acce401f",
+  "digest_id": "physical_ai-20261205T1800Z-af6dedc0",
+  "created_at": "2026-12-06T04:34:34.428501Z",
+  "open_questions": [
+   "Whether Odyssey-3 works on unfamiliar hardware without examples (zero-shot), which Cameron said the company expects to reach eventually.",
+   "How safety fail-safes such as speed and lifting caps will be implemented, which Cameron said is the responsibility of robot makers."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "If a single world model can control many kinds of machines, robot makers could build on shared software instead of task-specific systems. Makers of robots, drones and self-driving cars, as well as video data suppliers, would be affected."
+ },
+ "ai-0b9cd7fdf5e8": {
+  "beat": "ai",
+  "facts": [
+   {
+    "text": "AI startup Cognition said it has raised more than $3 billion at a $78 billion valuation.",
+    "source_urls": [
+     "https://entrepreneur.economictimes.indiatimes.com/news/funding/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/136477899"
+    ]
+   },
+   {
+    "text": "The new valuation is more than 60% higher than the $48 billion valuation Cognition secured in September.",
+    "source_urls": [
+     "https://entrepreneur.economictimes.indiatimes.com/news/funding/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/136477899"
+    ]
+   },
+   {
+    "text": "Cognition is the developer of autonomous software-engineering agents.",
+    "source_urls": [
+     "https://entrepreneur.economictimes.indiatimes.com/news/funding/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/136477899"
+    ]
+   },
+   {
+    "text": "Cognition said it will use the funding to build AI agents that work as teams of coworkers.",
+    "source_urls": [
+     "https://entrepreneur.economictimes.indiatimes.com/news/funding/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/136477899"
+    ]
+   },
+   {
+    "text": "Cognition said the funding will also help it locate software vulnerabilities.",
+    "source_urls": [
+     "https://entrepreneur.economictimes.indiatimes.com/news/funding/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/136477899"
+    ]
+   }
+  ],
+  "model": "anthropic/claude-haiku-5.5",
+  "status": "partial",
+  "context": "Cognition is an AI startup that develops autonomous software-engineering agents, AI systems that can carry out programming tasks with limited human direction. Startups in this space raise large funding rounds at high valuations, which are the estimated market value of the company based on investor deals.",
+  "sources": [
+   {
+    "url": "https://entrepreneur.economictimes.indiatimes.com/news/funding/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/136477899",
+    "text": null,
+    "error": null,
+    "match": null,
+    "title": null,
+    "outlet": "entrepreneur.economictimes.indiatimes.com",
+    "status": "ok",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQS05eVJ4cElOUHZXcGV6b2VTUXR5NVFaSkVRamtBXzc3SlEzZnJPOTFra3FzbFhHTGI5TFJtUWFxTFBFdjNJbXVhUlVkS0ZKOFlXSnhLS1RHSnJOQngtczdEbnhKWG9OZi0xZnZUcnBOUTZkM3dYUzEtbUhZZnJWcTY0NnVnYk5ZRXlneEhIOVhVUGtJUXVfdzV5b1dmMUJXSDZvSWFtU1dUclJYTEpkUXNZY2tINWxPRVA4b21keVZFWUU5cnNqR0JkU0d5Tzd3UmVQVUdnaHfSAd4BQVVfeXFMTmJrRHJxekJpX3d1a1NOMjNSRU1WWGh1OVFGeXl6T0lySGgxb3BUbnkxRFBPWmNTVTM5NmtlN1A2N18yZjNocjFBVmxwdjhDVktSaU92OUdmV25kRG5WcGREbG1RaFdkbEFUZkc1amFhWnVUb1U1dEh4QmlGNXBhUGgtbHdnbm14QnY5V1NWSHJ2OG90eVZiY2J6QlU5eGxZSUVma3ZUcUlkQ1VGdllfbFNqSzFuWDAxSVJrd0UzdVB1b1NLZEV0QTItNzlLbllIVVpoS05HTE16UHhRNkxn?oc=5"
+   },
+   {
+    "url": "https://digg.com/tech/htz5wk9x",
+    "text": null,
+    "error": "text 83 chars",
+    "match": null,
+    "title": null,
+    "outlet": "digg.com",
+    "status": "failed",
+    "found_via": null,
+    "listed_url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5WVXZPZWhJSjI3VzFldzZEeVMzYkhEb1VyeEVrUHdnRWFoWlVzT2RucjdXMzVpQUs3RXhSREZQLXpqSDFj?oc=5"
+   }
+  ],
+  "entities": [
+   "Cognition"
+  ],
+  "headline": "Cognition valued at $78B in $3B round; Jeff Dean's Discovery Loop reportedly raises $1.2B seed",
+  "story_id": "ai-0b9cd7fdf5e8",
+  "digest_id": "ai-20261205T1800Z-651cf538",
+  "created_at": "2026-12-06T04:32:12.117523Z",
+  "open_questions": [
+   "The sources do not say which investors led the round.",
+   "The sources do not give details of how the agent teams or vulnerability-finding tools will work."
+  ],
+  "prompt_version": "3",
+  "why_it_matters": "The reported valuation signals strong investor confidence in AI tools for software development. The sources do not describe direct effects on customers or competitors."
+ }
+}
