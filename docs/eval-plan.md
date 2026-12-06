@@ -43,9 +43,11 @@ the README. Simulated users, ablations, cost and human labels are not required.
   the stored set evolve as in use, but its metrics aren't headline results.
 - **Metrics:** relevance (code, `eval/graders/selection.py`); importance recall against coverage labels
   (`eval/tasks/coverage_labels.py`, ≥ 2 domains within 48 h); topic diversity.
-- **Importance labels validated by Kate:** 50 stories from the T1 days, stratified by outlet count, labelled
-  blind yes / no / unsure ("one of the day's important AI stories?"); `eval/analysis/importance_agreement.py`
-  reports accuracy, κ and confusion against the coverage labels for k = 1..4, which justifies k = 2.
+- **Importance labels validated by Kate:** per-day ranking of the T1 days: each day's coverage-important
+  stories plus as many sampled 1-outlet stories (16–30 a day, blind, shuffled), each sorted into Top /
+  Worth hearing / Skip; `eval/analysis/importance_agreement.py` reports precision / recall and rank
+  correlation of outlet count against her tiers per day and pooled, and the k (or top-N rule) that best
+  matches her Top tier, which justifies k = 2 or replaces it.
 - **Caveat for the report:** if a persona's onboarding text restates its hidden weights, relevance
   partly measures onboarding extraction.
 
@@ -173,11 +175,11 @@ voice edits instead), prompt injection, follow-up research, ablations `a1`–`a3
 voice latency arms (real latency is quoted from Kate's live logs, descriptively), multiple seeds,
 model bake-off, the Aug–Oct Wayback replay, energy and physical-AI beats.
 
-## Human labels (Kate, ~25 min)
+## Human labels (Kate, ~40 min)
 
 | Batch | Items | Used for | Time |
 |---|---|---|---|
-| L-importance | 50 stories from the T1 days (Nov 24–29), stratified by outlet count, shown blind: "one of the day's important AI stories?" yes / no / unsure | validating the T1 importance labels and choosing k | ~15 min |
+| L-importance | per-day ranking of the T1 days (Nov 24–29; 16–30 stories a day, 118 in all): all coverage-important stories plus as many sampled 1-outlet ones, blind and shuffled; each sorted Top (~5) / Worth hearing / Skip, Top optionally ordered. At least 3 days: start with Nov 27, 26, 28 | validating the T1 importance labels and choosing k (or a top-N rule) | ~10 min a day, ~30 min |
 | Judge disagreements (optional) | the 15 sentences the two T2 judges still disagree on with prompt v2 (`judge_disagreements_v2.md`) | confirms which judge is the T2 headline | ~15 min |
 | Examples | 2–3 worked examples from the sorted failures | error analysis | ~5 min |
 
@@ -235,7 +237,7 @@ With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cu
 |---|---|---|---|
 | F-1 | This plan | Claude | done |
 | F-2 | Labelling batch (L-story, L-answer) and labelling page | Claude | done (now the judges' calibration set) |
-| F-2b | Importance batch (L-importance), page, `importance_agreement.py` | Claude | done (`eval/labels/final/README.md`) |
+| F-2b | Importance batch (L-importance), page, `importance_agreement.py`; reworked 2026-12-06 as per-day tier ranking | Claude | done (`eval/labels/final/README.md`) |
 | F-3 | Bring the eval tooling from `claude/determined-mendel-wh00ev` onto current `main`; resolve conflicts (`specs.py`, `from_run.py`, `models.yaml`) | Claude | done (`eval/runner/real.py`: held briefs, story-level C8 in traces) |
 | F-4 | Judges: story-level faithfulness wired into grading; OpenAI judge candidates; judge selection script | Claude | done (`eval/analysis/judge_runs.py`, `select_judge.py`) |
 | F-5 | T1/T2 manifests (5 personas × Nov 24–29) | Claude | done (`eval/runner/manifests/final-*.yaml`; the `full_no_claim_check` arm was dropped for the pre-C8 capture, F-13) |
@@ -243,11 +245,11 @@ With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cu
 | F-6 | T3 question replay (`voice_full` vs `voice_baseline`) from the exports, plus code checks | Claude | open |
 | F-7 | T4 scripted conversation suite | Claude | open |
 | F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | done (`docs/smoke/2026-12-04/eval_check/results.md`) |
-| K-1 | Label L-importance (~15 min); optionally adjudicate the 15 v2 judge disagreements (~15 min) | Kate | open |
+| K-1 | Rank L-importance, at least Nov 27, 26, 28 (~10 min a day); optionally adjudicate the 15 v2 judge disagreements (~15 min) | Kate | open |
 | K-2 | Last agent change, merge, tag `eval-final` (Sat Dec 5 evening) | Kate | open |
 | F-9 | Two-judge calibration (sol + gemini-4-hydrogen) | Claude | done: T2 both judges (κ 0.40), T3 sol (κ 0.70) |
 | F-9c | T2 judge disagreements: causes, rubric v2, rerun | Claude | done: agreement 0.89, κ 0.36; both judges, gemini headline (`judge_disagreement_analysis.md`) |
-| F-9b | Importance agreement and k from Kate's labels | Claude | after K-1 |
+| F-9b | Importance agreement and k from Kate's tiers | Claude | after K-1 |
 | F-10 | Full suite on `eval-final`, grading, tables and figures | Claude | after K-2 |
 | F-11 | Error analysis first pass | Claude | after F-10 |
 | K-3 | Pick 2–3 worked examples (~5 min) | Kate | after F-11 |

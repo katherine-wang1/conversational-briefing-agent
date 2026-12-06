@@ -127,35 +127,68 @@ headline, sol as the strict reading. Files:
 `<out>_claims.jsonl` (every judge's raw claims with their sids), so a disagreement can be traced to the
 claim behind it. Kate may adjudicate the 15 v2 disagreements in `judge_disagreements_v2.md` (~15 min).
 
-# L-importance: story importance (Kate, ~15 min)
+# L-importance: per-day importance ranking (Kate, ~10 min a day, at least 3 days)
 
 Kate does not hand-label grounding (the T2/T3 judges are validated by two independent judges, see
-`select_judge.py`). Instead she labels story importance, which validates T1's "importance recall"
+`select_judge.py`). Instead she ranks story importance, which validates T1's "importance recall"
 (hindsight coverage labels, `eval/tasks/coverage_labels.py`: important if ≥ k distinct outlets cover the
-story, k = 2).
+story, k = 2). Importance is relative to the rest of the day, so she sees one whole T1 day at a time and
+sorts every story into **Top** ("the handful an informed AI follower must hear about today", aim ~5),
+**Worth hearing** or **Skip**, then optionally orders the Top tier.
 
-| File | Items | Unit | Validates |
+| File | Rows | Unit | Validates |
 |---|---|---|---|
-| `items_importance.jsonl` | 50 AI-beat stories first seen Nov 24–29 (the T1 days) | yes / no / unsure per story | coverage labels `coverage_ai_2026-11-16_2026-11-29.jsonl` |
+| `items_importance_days.jsonl` | 118 stories over the six T1 days (Nov 24: 16, 25: 16, 26: 20, 27: 30, 28: 20, 29: 16) | tier per story, Top order per day | coverage labels (T1 uses `coverage_ai_2026-11-16_2026-11-29.jsonl`; same important set and ids on these days as the Dec 1 build used here) |
+
+Start with **Nov 27, 26 and 28** (the fullest days, 70 stories, ~30 min); the others are optional.
 
 Labelling page: claude.ai artifact "Importance labels" (slug `7c9ddb9c-c05f-4c30-ae20-e9a935234e28`,
-https://claude.ai/artifact/GPWt7n4ShiCkFHqH2HuGUo, private to Kate). Question per item: "Was this one of
-the day's important AI stories — something an informed follower of AI should hear about that day?"
+https://claude.ai/artifact/GPWt7n4ShiCkFHqH2HuGUo, private to Kate). One tab per day (`#nov-27`); a
+queue of unsorted stories and three live piles with counters; keys `1`/`2`/`3` (or one tap) sort the
+highlighted story, `↑`/`↓` move the highlight, any story can be re-sorted from its pile; Top is ordered by
+drag or ↑/↓ buttons. Files: `index.html`, `days.json` (written by `--page-json`, no `_hidden`).
 
-Rebuild: `python -m eval.labels.final.build_importance` (no model calls; fixed seed). Sampling: stratified
-by outlet count, 0: 8, 1: 16, 2: 12, 3: 6, 4+: 8 (26 important and 24 not at k = 2; the population on the
-T1 days is 151 / 1177 / 45 / 6 / 9, so 3 and 4+ are nearly all included), spread over the six days
-round-robin. Shown blind: the earliest outlet's headline, that one outlet, the date, a snippet when the
-feed had one (10 of 50; Google News items have none) and a link; never the outlet count or the label
-(`_hidden`). The older `eval/labels/items_L1.jsonl` was not reused: only 13 of its 50 stories are from
-the T1 days and it has no snippets.
+Rebuild (no model calls; fixed seed):
 
-Storage: artifact database, collection `labels`, `labels/i01` … `labels/i50` (`display_order`):
-`{item_id, kind: "importance", label: "yes"|"no"|"unsure", note, updated_at}`. Backup: the page's
-"Download labels (JSON)". Export the rows to `labels_importance_kate.jsonl`, then
+    .venv/bin/python -m eval.labels.final.build_importance --page-json /tmp/days.json
+
+Per day, from `coverage_ai_2026-11-16_2026-12-01.jsonl` (full 48 h hindsight for Nov 28–29), one row per
+story cluster: **all** coverage-important stories (n ≥ 2; five pairs of clusters that are plainly one
+story split by the title clusterer are merged into one row, `MERGE`, outlet count = the max), plus an
+equal number of 1-outlet stories (at least enough for 16 rows a day, at most 30 rows), sampled at random
+after dropping junk (podcast / newsletter / section pages, titles under 4 words), more than one paper a
+day, and near-duplicates of a story already listed. 0-outlet stories are not candidates. Each sampled
+1-outlet row has `_hidden.weight` = 1-outlet stories that day / sampled ones (≈ 15–25), used for
+population recall. Shown blind and shuffled: headline, one outlet (the earliest), a snippet when the
+feed had one (3 of 118; Google News items have none), link; never outlet counts or labels.
+
+Row schema (`items_importance_days.jsonl`): `item_id` (`rk:<story_id>`), `story_id`, `date`, `headline`,
+`outlet`, `summary`, `url`, `day_order`, `_hidden` `{n_domains, important_cov, story_ids, weight,
+first_seen, urls}`.
+
+## Where the rankings are stored
+
+Artifact database of the page, collection `ranking`, one document per day, id = the date
+(`ranking/2026-11-27`), written on every change:
+
+    {kind: "importance_rank", date: "2026-11-27",
+     tiers: {<item_id>: "top"|"worth"|"skip", ...},   # sorted stories only
+     top_order: [<item_id>, ...],                     # the Top tier, most important first
+     n_items, n_sorted, complete: bool, note, updated_at}
+
+(The old per-story collection `labels` is unused and empty.) Backup: the page's "Download (JSON)" gives
+`{exported_at, days: [<same documents>]}`.
+
+Export to `labels_importance_kate.jsonl`: `db_list(slug, collection="ranking")` and save each returned
+document as one line (`{"id": "<date>", "data": {...}}` or the bare document; both are read), or save the
+download backup as that file. Then
 
     .venv/bin/python -m eval.analysis.importance_agreement --out eval/labels/final/importance_agreement.md
 
-reports accuracy, κ, confusion and precision/recall of the coverage label against Kate's yes/no for
-k = 1..4 (unsure left out), a population-weighted accuracy (strata weighted by their share of T1-day
-stories), Kate's yes rate per outlet count, and the k = 2 disagreements.
+reports, per day and pooled: precision / recall / F1 / κ of coverage-important (k = 1..4) against Kate's
+Top and Top+Worth, recall weighted to the day's population, the rule "top N by outlet count per day"
+(N = 3, 5, 8, 10), Spearman ρ and Kendall τ-b between outlet count and tier, Kate's tier mix per outlet
+count, Top order vs outlet count, the k = 2 disagreements, and the k or top-N rule that best matches
+Top. If the final suite's newsroom digests exist (`eval/runs/final-full-digests/digests/<date>_ai.json`,
+`--digests`), the newsroom editor's selection and importance are compared with Kate's tiers too
+(rows matched by URL; no model calls). Tests: `tests/unit/eval/test_importance_agreement.py`.
