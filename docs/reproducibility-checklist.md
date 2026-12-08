@@ -52,9 +52,13 @@ scores next to the paper's number for that cell.
       `scripts/demo_day.py export --date 2026-12-03 --reference-user 00000000-0000-4000-8000-000000000001`,
       then `./scripts/dev.sh --demo` with only the OpenRouter key (its own database: the live one is untouched) and compare to
       `demo/2026-12-03/reference/brief.md`. Tests the whole path with real models before the final day.
-- [ ] **Audit article text already committed.** `docs/feedback/*/source_packs.json` and some
-      `docs/smoke/` files contain verbatim passages (short excerpts, but many of them). Decide: remove
-      the passage text from those, or move them out of the public repo, before submission.
+- [x] **Article text stripped from committed docs** (2026-12-08): 1,595 values in 74 files under `docs/`
+      set to "" (article passages in source packs and answers, story-note source snippets, publisher RSS
+      snippets, per-user story summaries copied from articles, EventRegistry article bodies). Kept: our
+      own scripts, note facts and summaries, headlines, URLs. Left as is: a few note facts and brief
+      sentences that closely paraphrase an article sentence.
+- [ ] **Git history still has the old text.** Stripping changes the current files only. Removing it from
+      history means rewriting `main` (e.g. `git filter-repo`) and force-pushing: Kate's call.
 - [ ] **Single-instance eval command.** Something like
       `python -m eval.runner --manifest eval/runner/manifests/quickstart.yaml`: one profile, one day, the
       demo day's data, prints grader scores. Ideally it reuses the demo day so it needs only OpenRouter.
