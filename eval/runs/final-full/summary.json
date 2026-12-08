@@ -1,0 +1,50 @@
+{
+  "days_failed": 0,
+  "days_ok": 30,
+  "experiment": "full",
+  "replay": {
+    "fetches": 835,
+    "fetches_dated": 579,
+    "fetches_newer_than_sim": 14,
+    "hits_dropped_later": 55,
+    "hits_dropped_undated": 351,
+    "hits_kept": 823,
+    "search_cache_hits": 11,
+    "searches": 417
+  },
+  "run_id": "final-full",
+  "seed": 1,
+  "users": [
+    {
+      "days_failed": 0,
+      "days_ok": 6,
+      "profile_id": "sim_kate",
+      "user_id": "final-full:sim_kate"
+    },
+    {
+      "days_failed": 0,
+      "days_ok": 6,
+      "profile_id": "sim_t01",
+      "user_id": "final-full:sim_t01"
+    },
+    {
+      "days_failed": 0,
+      "days_ok": 6,
+      "profile_id": "sim_t03",
+      "user_id": "final-full:sim_t03"
+    },
+    {
+      "days_failed": 0,
+      "days_ok": 6,
+      "profile_id": "sim_t05",
+      "user_id": "final-full:sim_t05"
+    },
+    {
+      "days_failed": 0,
+      "days_ok": 6,
+      "profile_id": "sim_t10",
+      "user_id": "final-full:sim_t10"
+    }
+  ],
+  "wall_s": 1054.58
+}

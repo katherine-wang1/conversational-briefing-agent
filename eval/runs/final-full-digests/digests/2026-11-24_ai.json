@@ -1,0 +1,1664 @@
+{
+ "digest_id": "ai-20261124T1400Z-f41f6cc9",
+ "run_id": "final-full-digests-ai",
+ "beat": "ai",
+ "at": "2026-11-24T14:00:00Z",
+ "version": "74c6441c235ba9ee",
+ "entries": [
+  {
+   "story_id": "ai-b0af27f211cc",
+   "headline": "Nvidia board reinstates Jensen Huang as CEO after Trump intervention, igniting a stock rally",
+   "summary": "Nvidia reversed course and brought Huang back as CEO and board chair after Trump said he spoke to the board. Nvidia stock had its best day since 2003, adding nearly $1T in market cap, while Trump claimed credit and said Huang did nothing wrong.",
+   "subtopics": [
+    "business-and-funding",
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "Jensen Huang",
+    "Donald Trump"
+   ],
+   "importance": 96,
+   "evidence": [
+    "covered by Reuters, NYT, CBS, Politico",
+    "Yahoo Finance: best day since 2003",
+    "dozens of outlets"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 50.0,
+   "features": {
+    "n_items": 19,
+    "n_independent_domains": 12,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 19,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair",
+    "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNRXVUaE5oREVIRVpXeWxtcDNPVzl2aklWQXhtQkFCdlUxdDBiNEtjN3hoRFZlRVdENWp2cHFvWnpSOVJtcTN3bjlKYzZPOXhzMUZkVmRqLVlrOHVWTGYzSFA2alhrdFFnRnVEdHZoYnRkTGRzaGRKSWtYMUZZamkwbzdOdDY4R0FNaFhYY0RkMUowX1Y3eEZsRHhsakpzY01KVjZ6eU1nR0I2STVsd2pNMXJhSkFIcmJCU0diemtINklXaFdOd3R6Y3N2WHBKNWxmLW50QTlYOGtVRmxQY1MzRlFB?oc=5",
+    "https://news.google.com/rss/articles/CBMickFVX3lxTE5NTG1PUmk1dXpsYV9CRXRKenhpb1NIcklTM3V6ZW9nOFlYVHpzTEJaQ2xiY21EWExqT0JDSmxRVWZyNHF6cHhibVlUWTQxVWFyXzI4WTB2R1otejRqRmh4cFhLT3RBNU9udXJKWU94c2Y3UQ?oc=5",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTFBmcFN6dTlXN0djTUlNTUFDRGR1MlZYWGFTa2Z1MW5MNHROZ1BYS1c5Z1ZpRERHd1F4UzBBeWNweVJYNWdLZTdhanEtZUxoS2FSUjBaOGRoUnQ2akMyeVhjR2RKVDRIMHlhWmk5SldodzR0MXN1cmp5cXdPcXFldw?oc=5",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV2JGdWZOWUZTUzhxZzZna2FIMS1WbjBTQVcwdDUxdTlhVDhudGxhNUxwQU84QzF2T09GUTFNVG1paUdpYjRURUFmbnRlekhGd2tyX3BZMXRxUEV5cV9wR2JvR0NBLXNtZUswLWIzbmNtLXFtM0hDUTNWNE5sQ2dzS05R?oc=5",
+    "https://news.google.com/rss/articles/CBMiggJBVV95cUxPWE52dEljX0cyZVo2a1A1dWJaNXFBemdNUE9jcU94RjNXc1JwMEJyZkpjd3h5cHF0VFUxZWpCOTRpTlRRSzJBTlJGa0tubHEwa3VROU9xRFd4a1czS1Z3d05tMklnTFdESzMyTVRpdVFUQXBoMmkwdE0zd0V4TkcxRnhocTdBSm9fS3pvcksteFlqRGtIMUpjdldDbElVQlgzX3hMNWotbEJXelczemJac2h0TWhKeW9PTmJrZlIwNVBpY2VQVFVaRHFadlNOV0d2bWN2aDl4WlVQeU9IVkFRRUNDSU9tSV9xcjNJcFdJVGhkQWw0cmpJbld3WWE5OHhKcnc?oc=5",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeEkzMlV5RTFKQ2RwdW5aXzY3Qld5MWJhbDBTc0tlVk8xYWZoSkRWRXc0RzdzUUZiUVVIblY1c1FnMU5Nb18tSU9paGQ5NjBNdDQ1anJEZ2s2bWxfYlh6YUIxcVlfUWJpYjY5SFdqejBuYXRBanFnY2lqbG1zWE5WM1RCZlFTMlXSAYwBQVVfeXFMTkJscnZldjZjMTFIeU5kb2NLSFpKR3lUNGZfMk92SFBpSnU5RGUwLThuQ1JVY3d0WFQ5OFFsQUM4M1RINGNSQ1ZQSDFKWlNYdEpjSld3bzhjdUZNOGVpbXhSU0JaRmxwdGdLVHpPT0kzcVhIQVpDZE1YTmZvLWdRLXhnNlJRbUJxeWJHWU4?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOR1VzSE1TX1VyYnplQjMweWVIam1GU09yVnZJNmxRYTZXMFNfRm5adUF6SXJLV0NER05pV09Xa1dJUk41eVB4d3BTZElTTnpjcjlaMnBYRmtoMHoxRkJXYUx5d1pCMm9uVXp2a29aZl9VOEdmZFQtUXUxaDg4ZTh3TVlFTXljS0kwejE2UXc3ZDZiaWlVdWFJY3hBcHJ0dzQ0MS1vczR0MEdWd9IBrwFBVV95cUxPVVc1RVdGR2NDRG5SaEFDMTNYTVBtbGRLX3RTcXgzeVlMZHJ5QUFYNk12Yjl3QVJHaVIyT1pBTW1yQUtvTlpWalN5RnpiX1NYX2MtcGJHcDVJcjVXRF9EZl83VFJQbTBTLXZKbDBnX1RSSjdmaXJsRnktaFpQT3YtbTVNZGRsMkRDMW05U1dReWJVcURLUFBnOEhWN1FKeHBmb1hnWUNJUDVRSXIxY1Vn?oc=5",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxQblhVTUpEUHVvbmVtTHhHWVBHb1dfYi1MZDN2aXdBUUJRamtYeDVMVnVKejc2ek5ycDZqbjBjbEFqNG0yYUd0VUVTQi1tUm1yMENpaVZWd0R2WEJUVG9zd3ZKaWswczZwQWdQaVA1RXdnY290M0YtSk5QdFBmLTFObEgtZm51VzJTMVV0S2ZJamliSXBwN1EwZzFubG1CSmVVYzA1SHZpLV9jekNtLWfSAbMBQVVfeXFMTkpsV050bGZndlhOaDdsLWpadmxmaVB6NUh3MU5rU3hnMUdLcEdTczJhSFgwckt6bXNXRzNFMGptdnd6b0pmdDROc1pjaVkydm03d0V3Rnhqa1NLZnRNMm1HVXZpOFE4Q0JHaC1wV3hXa1lieEhpN2RRTUpvYW1ma0tzNWxoRHFrYVVLM05jd1VmY05iMDcxaGpQSGxNWlp2SW1SUEI0bk0xVk1ZYjZiZWtuSGc?oc=5",
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNFBSSzN3dVBWSkhiYnBiWWJTY19MTWp4Q1ZpU2JwRDJrQnpsUFlxMHFQRkZOczVudU5DZVlQZVFRbUVuVE4tUnc0OXZxdkZmdzlwVW5WNy1SZDUyaE5XZ3lXX1d3bVdMc2c3NDhwenJiOVJTWjc1RXR3MkxtY1JITXpQUzhqSXduLUc4dmVhX3dXQlBBRk1RSnE1Tk9OaXdtMmVjbzYwT0tIMkl1UWNqOVJB0gG3AUFVX3lxTE5MZ3RfaFF1YzZOWk9NOUxSRTdlZTREOEcxblNWMkF2WHFFTDlYbERJVzRRMFA2Z3B6eTdYNnlqanVLeEV0eVJUbkdYM0pkY1dhNkhIbEdPcjNnTm1pU3BaY3pVUjJ4YXdLY2I4bTZ2bzdmX0dDVGlfVWdWUGdBMVBFZ29QQksxSW45S0kyRUUtcXVBNTZWSkQybk5Tcm4zTmlTSnJPdGFBYzQ1aHlMbjhMTUcxcHd5bw?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUENxSlJjRFNGV1NReGdDMnJsZDgtODhiZGhUbmxwLVZRbVJHc3RpQlJHdGVJYU1ZYUdmWkdLUWx2MHNYaW0zQUppTFJaenluRlhvMHVoZXpVX1JXTUQyTDJ4Q3l6MWNLSUI5aTc1MEl0Sjdhb2J2QzdHMjFhdEtxTWV5bnRrMFBGVE0zX2RBZE5SUlpLZG15Mi1EZVZ5SF9rNGFUVzVZMzRWc3Z0T2ZlaUpPcy0?oc=5",
+    "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa1AzWnlJSzdudXlzMllqdlFJZGluOUYxb3BxUVFhZk5DeWFIMnhRT3owVEh0eENXNXhnbk9kOVRyWEgyYjFxQVRFOV91YmxzRkptSGZLTGVRT3ZjdWVpa0JYbWdwNzMtcEd5ZV9iZm1iTVNZM0pCbm1rRk85eDVCVGVod1htbmdoOUtFa3hudnAtWUhwdmg5aS1pdmtwa3FONS1sb0FEMnNGWHlPSHRFYmFha3UzamhhT3Vub1NZSVJzaVVa?oc=5",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxOekZLUTJsemhUVXl5ZkM5ZUNCaTBRcXZQQnFVVms1azA5dk9GN0Y2c0tVbzloNEtCbEFRRlJfaTdyd1RqQVlKZ0FfWnpYdEVzbmdrbkxMX0gxRkRMN0hucGZ0ZU5fMVVjUVRxTG5vQzIxMzhFc19kX2g3OHFXejlXNVpJekVrQnJtbVhlVDFJX2Z0cnlQYXl5SVFBY2JTTGx4eHNXVVpyNjdJaUJScEh4T2Z0QkRlQzQ2UlJfM0VaRHowNHo1cHIw?oc=5",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd19EYmc4X2wzaW5zXzZ5VXZ1cUFJbS1OYzJsZ2VSTVRnMkQteWdiN3Z0dTBlNmltdll6Vy1RWnpxVUthOF9XX3g0YmVvNWdXODJUMGpSeXdldVdYQWE3N2hCQXU3RExXSDViSWI3S2xHNVZFc0NUVmh5bGRhem5aUzdDa29xb1hH?oc=5",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWmN5QUFQSGxDSlRyR3gxZzZQczRFSC1SNjFtY0xtMkM4cjhwbnZndkNaSW5JVDNvVVYxMDdObkhjcVZIMVpVZ2FoVFdNZ3NGQU9hckJhZUx6M0dfMERucTNVZk9aamhpRU85TE96c1pEdGUyTlhyZVRMWlNPNUJ1TG1mLTJadHltZ1Utal85WFlTb09aTXF3MTBXNG1TZ0EzeHYzUFNadw?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNc3l1T3NpNEY5eFRTQ0xVT2tBNjQyS3JFaUF3SmQydUpCY0RaZEFZWDgyaUdhTUR2R2xzamVmcTJjeHFzRDN2eVpEVjVneE5QWHc0ZXlrSWc3T0gwSFlUY1k4ZjYzbm1GbWVxWVdxYW1XU1daZWNCZkVGeUFRRkxZQnpJS1JpZHY1UGRYVTExM29fbTRmbkpOU3hWUVl6Y1BPUjQxZzlOQ2sxUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdllUY1JjNjA0T3ZBYjdac2FIVFZWQlF1dUhuclNlcDRfU2gxQzFoQ0kzUk9rcXMxbTJvRXdpZUNVM2ZJTXljQ1B6bjQ3NmxqSmxXTmhqV2JIMFphcGhwQ2dlSGI1Vm56ZUhBcGZMSDdmOVM2eXMyVjMtS19DbWJIVm40U044V0dxR3hPU1NmeldKdGl6VHh0UDVVcnlqUEVudEVrV0MxS1A2UnV6M2U3QldjQjV1OGpV?oc=5",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE1kMy1QeUVJdWdBWXRRWldaQ1JKUGlhYzd6NlctSjVqb2xPeTZsVmxTdDJOS3k1NmZWbzQydTdFdzZBRFh2VWpYOHpPcFhWcFRERDZiVHl1U29KSFhiZnhWcW1JMzduQks4RkNMaEdCT0F2a3ZLSE9B?oc=5",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxObDc2T2YtTzVKdktGdmxSZW5iSG5Pcy16ZU9IZDZKUnhYTEJqRmRBY191eHI1QktIeHplc1B0QUM0SmJnN0oxODJUNzI4bVhRQ1ZxOE5PX19ueW92VHdQS3cyVGd4Z1lmcXRqaEtya183QUF0XzJFampRLW9OOVgtZXF1bVFicUlERG9TQy1ra3kwNnNJUlpfc3lLQ0hpdHh3Umtr?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair",
+     "outlet": "Ars Technica",
+     "title": "Jensen Huang reinstated as Nvidia CEO, board chair",
+     "snippet": "Trump says he spoke to the board and that Huang \"did nothing wrong.\"",
+     "published_at": "2026-11-23T15:46:18Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNRXVUaE5oREVIRVpXeWxtcDNPVzl2aklWQXhtQkFCdlUxdDBiNEtjN3hoRFZlRVdENWp2cHFvWnpSOVJtcTN3bjlKYzZPOXhzMUZkVmRqLVlrOHVWTGYzSFA2alhrdFFnRnVEdHZoYnRkTGRzaGRKSWtYMUZZamkwbzdOdDY4R0FNaFhYY0RkMUowX1Y3eEZsRHhsakpzY01KVjZ6eU1nR0I2STVsd2pNMXJhSkFIcmJCU0diemtINklXaFdOd3R6Y3N2WHBKNWxmLW50QTlYOGtVRmxQY1MzRlFB?oc=5",
+     "outlet": "Yahoo Finance",
+     "title": "Nvidia stock soars as Trump makes U-turn on Jensen Huang, cheers Huang's return as CEO",
+     "snippet": "",
+     "published_at": "2026-11-23T14:22:39Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5NTG1PUmk1dXpsYV9CRXRKenhpb1NIcklTM3V6ZW9nOFlYVHpzTEJaQ2xiY21EWExqT0JDSmxRVWZyNHF6cHhibVlUWTQxVWFyXzI4WTB2R1otejRqRmh4cFhLT3RBNU9udXJKWU94c2Y3UQ?oc=5",
+     "outlet": "CBS News",
+     "title": "Nvidia reinstates Jensen Huang as CEO",
+     "snippet": "",
+     "published_at": "2026-11-23T14:09:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBmcFN6dTlXN0djTUlNTUFDRGR1MlZYWGFTa2Z1MW5MNHROZ1BYS1c5Z1ZpRERHd1F4UzBBeWNweVJYNWdLZTdhanEtZUxoS2FSUjBaOGRoUnQ2akMyeVhjR2RKVDRIMHlhWmk5SldodzR0MXN1cmp5cXdPcXFldw?oc=5",
+     "outlet": "Time Magazine",
+     "title": "‘Great Patriot and National Treasure’: Trump Applauds NVIDIA’s Decision to Reinstate Jensen Huang",
+     "snippet": "",
+     "published_at": "2026-11-23T19:47:13Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV2JGdWZOWUZTUzhxZzZna2FIMS1WbjBTQVcwdDUxdTlhVDhudGxhNUxwQU84QzF2T09GUTFNVG1paUdpYjRURUFmbnRlekhGd2tyX3BZMXRxUEV5cV9wR2JvR0NBLXNtZUswLWIzbmNtLXFtM0hDUTNWNE5sQ2dzS05R?oc=5",
+     "outlet": "Politico",
+     "title": "Nvidia board reinstates Huang as CEO",
+     "snippet": "",
+     "published_at": "2026-11-23T14:56:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-868cd312062b",
+   "headline": "Anthropic shares slide below IPO price after solid debut; founders sold stock in offering",
+   "summary": "Anthropic options and stock debuted solidly but fell about 20% over two days, lagging the Nvidia-fueled rally. Dario and Daniela Amodei each sold about $280M of stock in the IPO.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Anthropic",
+    "Dario Amodei",
+    "Daniela Amodei"
+   ],
+   "importance": 84,
+   "evidence": [
+    "Reuters, Bloomberg, CNBC, Forbes"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 50.0,
+   "features": {
+    "n_items": 13,
+    "n_independent_domains": 11,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 13,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRDlncUMxZnM5dTFBUlNhMFVMdGlYOFYzQjBHSUUweWlHZVpPdklUV2JYcWdlM2hpQjZfdDlHWk5VeWdOZ2NaSENYWmNUb1E3NmRyOFVhaEJYdEl2X1R1RzdhTFVQNHhaMXJHMEtNOHc1OURWZzVzcVg2al95MG5rN280NWtXam92Z3pKUnVFVU14bkNmcFlfeW5rQmQ1dXZ6S3M2UE1paTNOVmhsdGV5NG4zRTRNblkzUzBiSUYxTnlrNkZfcEtrLXlYcVQ3SkNodHAtLUluWlF6NGkybF95Zy11R0ZndmZ0U3BvWXlDOWljM0Q5ODlkaXpR?oc=5",
+    "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNbjAzdHlOUjItSEZLd2ZuaF9pbnVPQUNYRkpjTnY3YmpKRWl4aVVmQzVaRDNKR0VPZHZ3MjJKdUEtbEtPOHRpQktHZmRuQmV2RXl3bGFmOVc1TWYwZDhWM1pnbVpkTlpIOGdzX2x0OUtkZDFmNzNZZ3Q4NGV2S242TGp2V0J5ODdiNnU5UkFtYzhEdGRIUlNLZkUwWEwyYksxQW1KUFJNY2lIaEFZZWVSSjVfRE5WdkJDYTRQbDFGTHJ3U3YtMDJYZFJ6V2hOM1RhSzNrVnpkQk91VjdibGo0Sy0xNjM?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3Zl9WcGtyZDVhTnJSNkVGbUhQZWpUVnVFeTJoaVhuYmlOLVdhalJUQnpIOG02cHdDWFNwbHh6VWxHdDlsU01HLU5VNWdaM21zdGpJRFJuR0piUE1vNHF5eXFLWHJ3LV9MZndKMGpicWotcTQ2VVNiblB3?oc=5",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcGJWQlY5dm9zYklHWl8tSDZ4MGJfNk5EUDhfUmQ5eF84ek5RTWNMUFFTVVdOVGZ6UjRsWWNWOFE4TWljZzlObkJzaXNBNEJGYU5GeGltR1lEQ1VrM3YwajlyZ3daNVNoREFSVnJyXzdMeWhoRDZBaU5JVXZ3NGxnTng1MHU?oc=5",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc3BTTXBPbGNiZ1BSUW9XQUtxaHZSd05yNDdaNGlYQ2tfWkc2Qk5jWVkwQXZFMGxjaVhDSkp2QlVXaGVoSzF2QkkzcXBSYkZvMGpZQUtGckloR3k0Q0Y3b2FURGxlQkIyRGMzTjcwQ0JTODk2bnJvM3pEeDJSbklOaHIxZkp2R1Ux?oc=5",
+    "https://news.google.com/rss/articles/CBMilgFBVV95cUxQb1BWeTVRdFVORDl1U1BBTTRHYXhPOFdsTW5fV29fa2s0Z0ViTzJhMng3QUJuWVdTeFN4aUhQSU1ZcTI3UFJLLVYxM185d0hxT3FrTXJkN1FtdkZkNlhUWHp1cl9aWnBvSUJPeElpaDk1eko4VEJjQWp6MTc4VzVNdlN4MzZQZGFtcEgwTmlrRzM2WHVIV0E?oc=5",
+    "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQ1pIRjJCa2FrY1lJRFp4anA3YUlaTXhUQlA2ZnBCMk12YzF1bENCNG9CaGRyODlBUXhWeGFRSlJRREZ2eVNlYXpwZWdyN0gyU3FSWnlleFU3cGVlN2NKU3FUa0lfY1dZOHNvVzFMeUpVSGdhNy0xU3FhTERVOGMwNjlrZ194UmVtNzJTWTYzQ2ZqVHBRSVJ2RnR3?oc=5",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMXM2ZDBsRHF4RGZYR0o4REJ1OVJDQ3J1eXg0d3hyLVM3Q3JzMjZMSXJzNnR5b1VPbXEyNFRNeVZseG9YRC1vQUVPR1dFWDgwWlhSd2RkVU5ZNzk2Wk9OVWJkVWVOQXpBZlFnUVJHVEczaDNvTDJZcWJLWHN1aml1cUhsQklNQ0ZwbHdTeHVSeFhPRjlFbHJvb3Y4U3g?oc=5",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcERtaUZVZTdzd0E0YlZTYmNKWHdHcWxCdS1FaURnbWFjOW5MTTZ6WURNS0ZFenpKdEVqcXIwdjdDcV9UaE52dnJwUTkyS1pVSUdkMEtHRUtPYjlWSlZKZGlGaGNFQ0RIX1BaU0d6M0h2S3o3RzhhLUFuOWhlZ2hiOHVlQTJIX3hMNHkzUTNzU0oxbFNtVTdCZ094VzVGYkJWUjliOHVORUY5b0RYa2tMTXdOVlV6X3pL?oc=5",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMEM3N2FYVjhpdmpzMU1BVmVkMk4xRmtVUVpBcFB5ZWVZNWN0cXJOT2JnNHctM2Y2d1V4anI5YUlaMF9wcXBsTnhQQm5Cbnhod1N1b0pPNm80Q2ZERzBNX01lc09zellWNndleVAwaDJCSVZBRlFxVW9CNTN5RWwtYmFCSTA2ODhTUjJpNm5RYUNrMV82d2FGVjQwSVZWVWxxLWxqT3ZJRkFTY1dQcHBvTExkaDNQYUNVNUFMSVZjVnF3OGpXT0QtcA?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZzZBTkVsVXo2NVo5WmF4NXlRZnpidUVLNE1ZX25XbHFLUm1RamtHODdMRWJYTWJDSVlFRmlfSDI5dGVGVEQ1ZHItNVhoLWFhX0M2eGxVTHdtUExfMUxEc1p2S3ZTVkJuTVd0TUYxXy04UEJnOXFldDE2ZHMzMDEyeXcyMkNpdlpHamVDRmtpVQ?oc=5",
+    "https://news.google.com/rss/articles/CBMifEFVX3lxTE11SHBETmFkYWF4Z3d4VEluVmI3bW1ReGhyNU9iSExzOUZZeGVLdGpBTUc0WEFkYXh4VXJYTmM0R01kWVY0bjJUYlhsRFJ2TlB5ZUMzZ3dQcXphelRvSDZ1UU4teW5ZdGRIWFpsRGZWWUxPT0cwN3kyclQwNHc?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM3FZMk45aHRWV3NIaWg3cWoxX1A3WDYwbnJlelBOZTR5emJTOU1NOFJNbWJFTC1STmNXT1ExMlRnc3BHQWRLRzNIMnJ1eWpSRG1LSWNfanpDY0xDekl4a3NINm9jTzRyVjRzUFpEMDFwc0toMllDYlNaZkwxYXB6djBKT0FyWi1pZmROZzRjaEJGeEhMaWNJWUllWGZBVndiU1FVNnV2RmlkN2ZrTFJ3cHc4WVU?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRDlncUMxZnM5dTFBUlNhMFVMdGlYOFYzQjBHSUUweWlHZVpPdklUV2JYcWdlM2hpQjZfdDlHWk5VeWdOZ2NaSENYWmNUb1E3NmRyOFVhaEJYdEl2X1R1RzdhTFVQNHhaMXJHMEtNOHc1OURWZzVzcVg2al95MG5rN280NWtXam92Z3pKUnVFVU14bkNmcFlfeW5rQmQ1dXZ6S3M2UE1paTNOVmhsdGV5NG4zRTRNblkzUzBiSUYxTnlrNkZfcEtrLXlYcVQ3SkNodHAtLUluWlF6NGkybF95Zy11R0ZndmZ0U3BvWXlDOWljM0Q5ODlkaXpR?oc=5",
+     "outlet": "Fortune",
+     "title": "There are now more centimillionaires at Anthropic than all of Los Angeles thanks to its IPO",
+     "snippet": "",
+     "published_at": "2026-11-23T17:20:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNbjAzdHlOUjItSEZLd2ZuaF9pbnVPQUNYRkpjTnY3YmpKRWl4aVVmQzVaRDNKR0VPZHZ3MjJKdUEtbEtPOHRpQktHZmRuQmV2RXl3bGFmOVc1TWYwZDhWM1pnbVpkTlpIOGdzX2x0OUtkZDFmNzNZZ3Q4NGV2S242TGp2V0J5ODdiNnU5UkFtYzhEdGRIUlNLZkUwWEwyYksxQW1KUFJNY2lIaEFZZWVSSjVfRE5WdkJDYTRQbDFGTHJ3U3YtMDJYZFJ6V2hOM1RhSzNrVnpkQk91VjdibGo0Sy0xNjM?oc=5",
+     "outlet": "The Motley Fool",
+     "title": "Anthropic Stock Fell About 20% From Its First Trade in Its First 2 Days. Here's the Price at Which I'd Buy It.",
+     "snippet": "",
+     "published_at": "2026-11-24T02:47:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3Zl9WcGtyZDVhTnJSNkVGbUhQZWpUVnVFeTJoaVhuYmlOLVdhalJUQnpIOG02cHdDWFNwbHh6VWxHdDlsU01HLU5VNWdaM21zdGpJRFJuR0piUE1vNHF5eXFLWHJ3LV9MZndKMGpicWotcTQ2VVNiblB3?oc=5",
+     "outlet": "Yale Insights",
+     "title": "Is Anthropic Worth $1.25 Trillion?",
+     "snippet": "",
+     "published_at": "2026-11-23T16:53:59Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcGJWQlY5dm9zYklHWl8tSDZ4MGJfNk5EUDhfUmQ5eF84ek5RTWNMUFFTVVdOVGZ6UjRsWWNWOFE4TWljZzlObkJzaXNBNEJGYU5GeGltR1lEQ1VrM3YwajlyZ3daNVNoREFSVnJyXzdMeWhoRDZBaU5JVXZ3NGxnTng1MHU?oc=5",
+     "outlet": "CNBC",
+     "title": "Anthropic has room to run despite volatile start as public company, Wedbush says",
+     "snippet": "",
+     "published_at": "2026-11-24T12:50:31Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOc3BTTXBPbGNiZ1BSUW9XQUtxaHZSd05yNDdaNGlYQ2tfWkc2Qk5jWVkwQXZFMGxjaVhDSkp2QlVXaGVoSzF2QkkzcXBSYkZvMGpZQUtGckloR3k0Q0Y3b2FURGxlQkIyRGMzTjcwQ0JTODk2bnJvM3pEeDJSbklOaHIxZkp2R1Ux?oc=5",
+     "outlet": "Ticker News",
+     "title": "Investors weigh Anthropic IPO risks and AI safety concerns",
+     "snippet": "",
+     "published_at": "2026-11-23T22:40:26Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-bcb4388b6311",
+   "headline": "US blacklists Megaspeed and an Alibaba subsidiary tied to the Nvidia scandal; Singapore opens investigation",
+   "summary": "The Trump administration imposed sanctions on Singapore-based Megaspeed, an Nvidia customer, and an Alibaba subsidiary. Singapore is investigating Megaspeed after the blacklisting.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Megaspeed",
+    "Alibaba",
+    "Nvidia",
+    "Singapore"
+   ],
+   "importance": 82,
+   "evidence": [
+    "Reuters, NYT"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 26.5,
+   "features": {
+    "n_items": 4,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 4,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZ3ZUR1ZCZXpLTkNjVFA5cm1ueHd6VjlHUzZSZWUtNE40NndKNFNWQVJqV3k4WHA5SU5BQTBvWmw5dlN3S1RZZHQ5WG5LRGhWMDFxUk83RjdGV0dqWUtjU3c4RlVkdkFBVlhfbXdiVm1WWW44dEtpUXY0Yjk0ZndBN2w3MURmNkVJLUlvM3ZpSmRfV3RTeUJYNHQtS29HaUFwejF2SlVtR2lpY0NqX3BYMg?oc=5",
+    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN3FSU3Z2eG9hMGxOaUJ3VkptMG9CbEx0cHhoQzZ6RC1uRXV0OWtRa3k1VzYtQkhMRUVBVzE5QlAwSktWS1IzN2o3SFRWalVsQ1UzMkNkYXM0TEdJUzhYMTU2VjNtdVkyWTBpRGVlbUMxREdoS1ZmeUUwbElCcF9CSmxHVDBhdVJNM3FfOGVNU1YwUEpwLUw0MXVBUUdKbDF5VjFHVHY5c0FGcFNxWGZCbQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcWVhaTZ1VE1DODl2cm9KdXRyTWgwV1Q4cjRsSzRhOG1wU3FjLUtKajNVN2NIV1VqNU9OS0tTMkF1T1NTTFRiTEtIT1V6aXMzbDctRnR5X3ZTbVFRdEQ5NGE2ZnlOa0c4YjhzN3pRbUJzQTlUZDZwRE5SNlhOSjVzY1UxaXlZWTRDNm1RNmFHLXhZOU40Tm9UcnBKdnVfcnJTemFhT21EOEE1Y3dtNkR3VmZxV0VHTHhGSWVpYlNoSk0?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNXE4aUdTVGFvS0Nqd0tXS2E2Y2IyU0dQSEhGRVM2WlVwdXRRczRRUlNuZ09QWjY0OUJrLVZYeEdTaE9hTW83VG9mMV9aVFNVZWQzT3QwMXZaNGd0WmV5LXE2QURZQ1lUSlI5VWdSLWlOYkp0OFZZVFlvMDVYbmhERk91cUZkcGd1dm1UTkMtTEJvU2pmRHk4WW95RUc0SmNQdllqbw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZ3ZUR1ZCZXpLTkNjVFA5cm1ueHd6VjlHUzZSZWUtNE40NndKNFNWQVJqV3k4WHA5SU5BQTBvWmw5dlN3S1RZZHQ5WG5LRGhWMDFxUk83RjdGV0dqWUtjU3c4RlVkdkFBVlhfbXdiVm1WWW44dEtpUXY0Yjk0ZndBN2w3MURmNkVJLUlvM3ZpSmRfV3RTeUJYNHQtS29HaUFwejF2SlVtR2lpY0NqX3BYMg?oc=5",
+     "outlet": "Reuters",
+     "title": "US blacklists Alibaba subsidiary and Megaspeed linked to Nvidia scandal",
+     "snippet": "",
+     "published_at": "2026-11-23T20:51:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN3FSU3Z2eG9hMGxOaUJ3VkptMG9CbEx0cHhoQzZ6RC1uRXV0OWtRa3k1VzYtQkhMRUVBVzE5QlAwSktWS1IzN2o3SFRWalVsQ1UzMkNkYXM0TEdJUzhYMTU2VjNtdVkyWTBpRGVlbUMxREdoS1ZmeUUwbElCcF9CSmxHVDBhdVJNM3FfOGVNU1YwUEpwLUw0MXVBUUdKbDF5VjFHVHY5c0FGcFNxWGZCbQ?oc=5",
+     "outlet": "Reuters",
+     "title": "Singapore investigating Nvidia-linked Megaspeed after US blacklisting",
+     "snippet": "",
+     "published_at": "2026-11-24T10:19:39Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcWVhaTZ1VE1DODl2cm9KdXRyTWgwV1Q4cjRsSzRhOG1wU3FjLUtKajNVN2NIV1VqNU9OS0tTMkF1T1NTTFRiTEtIT1V6aXMzbDctRnR5X3ZTbVFRdEQ5NGE2ZnlOa0c4YjhzN3pRbUJzQTlUZDZwRE5SNlhOSjVzY1UxaXlZWTRDNm1RNmFHLXhZOU40Tm9UcnBKdnVfcnJTemFhT21EOEE1Y3dtNkR3VmZxV0VHTHhGSWVpYlNoSk0?oc=5",
+     "outlet": "Reuters",
+     "title": "What we know about Megaspeed, the Nvidia customer blacklisted by US",
+     "snippet": "",
+     "published_at": "2026-11-24T12:01:13Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNXE4aUdTVGFvS0Nqd0tXS2E2Y2IyU0dQSEhGRVM2WlVwdXRRczRRUlNuZ09QWjY0OUJrLVZYeEdTaE9hTW83VG9mMV9aVFNVZWQzT3QwMXZaNGd0WmV5LXE2QURZQ1lUSlI5VWdSLWlOYkp0OFZZVFlvMDVYbmhERk91cUZkcGd1dm1UTkMtTEJvU2pmRHk4WW95RUc0SmNQdllqbw?oc=5",
+     "outlet": "The New York Times",
+     "title": "Trump Administration Imposes Sanctions on Megaspeed, Singaporean Firm at Center of Nvidia Scandal",
+     "snippet": "",
+     "published_at": "2026-11-23T21:07:02Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-c49a7b19df87",
+   "headline": "Lawmakers, critics and California AG push back on Huang's Nvidia reinstatement, citing governance and probes",
+   "summary": "Members of Congress from both parties criticized the decision, and analysts questioned the board's independence. The California attorney general said the reinstatement changes nothing, and Reuters explained the federal and state probes facing Nvidia and Huang.",
+   "subtopics": [
+    "policy-and-regulation",
+    "business-and-funding"
+   ],
+   "entities": [
+    "Nvidia",
+    "Jensen Huang",
+    "Congress",
+    "California Attorney General"
+   ],
+   "importance": 80,
+   "evidence": [
+    "Reuters, CNBC, NYT, Politico",
+    "bipartisan criticism"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 38.75,
+   "features": {
+    "n_items": 11,
+    "n_independent_domains": 5,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 11,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GbmZPRjRPRmxVWHJfcEFIckprbzBvaUY4YXpUSy1xRE9fc2ZqbXctQmppc1NXeDd5MEZVUEJFc2w3d2g3ZW5XZUNWQ192UDB3eDdtTzJSWjhZdW81bC1HWVlNekltZWplcG9mRnpneWwtYUQyWUHSAXtBVV95cUxQaHpua3dCd25aelk5dXVGQkR0QnlZemliWmtqemt5emFHaEpKNF9KU1NUMFJZWWFmZndFbmZJMWotOXRLb2FMLUVpVjJ6WDQtMHhYU29LY0ZHaTF4SGlGTEhENUt2R3VQbk9KMjBiY28wQWxCRTZKa0M4X28?oc=5",
+    "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ZVW8ta251Y3R0Sm9OaWkycnZNcmh6Mmx6WmJEcW1hQmhESlpFZ1V1V0t3TUpFQXJfd2hPQnFBeTlkbFdSR2lUUUVVY2JOckE2a0ptamw4MjlDcEJmYUdiVFVrT2tEQURuN05ZMHVReGJid1Z5R3J1d3NuZ9IBgAFBVV95cUxNTmRZTEhYR0FvaTFvQXRsU19QcGNNYXd2dGh1MFFMU3ZGaGZURVpPMHBuRDEtMHR0akRfZ0ZaNEk2N1EzSzdvMzlqMHRkX1ZFMmVmYmh2Y2hFa2FfQ3pidEg3QTl1c0FURlcwaXhmTzNCUkNyaURFU2Rna1RETzhFMw?oc=5",
+    "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kZXRBYm1KcWt3TUMtd3Vqcl9PT05RdV9RbjNUc1FoRzBOc19HS0hDRHBHNktRSVNhaGZuYmladU9xVEdQbVV1X2tRUkxqMHVLc0pab295dS1GYnZUc2U5SzB3eldxTEdIdHpSRzFWaFc3aHpIZGVrTUNfWETSAYIBQVVfeXFMT0Faamsta2ZJMzhadXdkWVZBRUdWVXliYlFOcVZwV1BpOGhZY2NRaHB0X3VIOE5LcVVJaTZyY2hwc1JPaHNlTWJIQVNvSjYzUENITGFUNVlwTHczR25vbjZLWWF3bUs3R25uZjR5NjdCUVZfWFZMcTNvcmRNRWpySW9zUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeVR4X1QxSE5QdndMMENMQXhvbElkOXN1R3VyUWNhRzRBTjdORnlPZG5QcUNkUGhGM3ZWQmF4cmRDTkhBSWJmcFVqUy14WFJoQk56cXJoZWQ3bVEyY0tuc1hLTXNQYXlKUWJzM3BRN3AwRXVXeGFSZVo5eVJKM3FKMDdoaklhbTZfcXRodUpCNA?oc=5",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQlQyWEJkTXc4QnZhNmdnUG1ONk83dWVheEtSV3NuVU56Y0V5MXVxR0p2VWlCZUxtNVdyd0JpSzNweEEzUUhaLWZOSjJDdUlkaGF4bXJLQVE0ZjFZWXV2SVIwdm10cW9Xd1l3MHZMN0dCY0ZYWllBOVdpaHExeW1PUmdFcU1DbFo1QzkzWUZtT1RjX0xzbXljckUwWlQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOXRyak9KbUQ5OWNFcnpVQUxycjExQVlkUXgyTk1yZFg5cVN6YXRETGNGWUNSRHlkVV9XU3YwWjZoSjVlVGYwcWYyMllMd0hKRktiSmRNT1dMU3JCVlhjWXJEcWdpNmtSaGtEYk04bm55T0Jobmh3YUlTLU1XLWJHTUhfbWw0d2F4Ml9FVlZxLTlLWlN0ZUwza0NCOFN2V1QtV3dyUWJtS3M?oc=5",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ090d1dDZTh5bFpYYXBUZHhLaFN4dG9SeVYtZWE3MEZYVHVzdEt5RzZBeXo0dlV6ZFpnUlV0V21JWHQ1cUczMFpScjZlT3RTaW1jOEFFU3BQMU1HRER4cURid2VVWXRaQUxIRHVuU0FDekxyUDdoZlRZQUZPcnRoZkZrSU1qTVFJZjlac093MnBvX3JuZmVHYUFrdkNHRUlyaVRpN2tiR3o2QXhNVzZld25IYzdhSUpS?oc=5",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxNYmhqYjlfbVd5U0RGcjlwdHhiTUdDeTQzbXR0cEJVVE5UZUZnSm03RjFnUHk1bVhaYWcxeTlFczdLa3djYnd0c3djWTVUWHVwb3lSWlAwWHFuZ0tiUnNOSlR6dVhzdGRUZEMzMUZqUXFvdENpYklCU0lqWjBpTVdKVGZZRTZRRVFvaGJSajUzWHpPOC0wTGFwaERQaElFZkl4ZW1Ba184TkhnUnZkSzdHM3NPRHg1ZEdsNW01VHdn?oc=5",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdnQ0LTNaSmJtV2pfeHlCZmVqWDM1QXU0TkZZcnYxS1JpTGozTVR2dVhfM013NUp2VWdoMmdFWjZtR0tUenJlOURYNGFtcmZwZjJrd2VnSjUxVnFoZk90bWhrV3d3NzNkTTlyNjM3NzZXaXZLUEdEWlV4ZGdEeUZQY0xZbzBnZUYz?oc=5",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTXpwNDNib3dtQTRHQ0tVX1NtN2ZJNFM1VWs0WnFRNmZKcHJBcW9WOFI4WU50SGE2X1lDOElmQUFGVGVnWV9DMm9zZHo0ZHI3TEhCUE05czlpcjkxTEw4TExhNzhrZjBTaFpxc054c0dSMW5YOVlHUW1vMW1KemJEWHNOYV9VUHU4R2diRGVuSENrdw?oc=5",
+    "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPc0s4b2VlR0lnRDlhYWpheHZuRHcwNmd3VWFzUFZTZkNfbjlYaG8ybDVjZ1d4VlFXS3JaZmFWTjhkTlpaeTBKVTN3aGV1eERkMFlmZGRxUzVsYzRaZFhNblp5S2d0czFZV3ZJZVpOc0c4YlJJazhiQzlYYkFJYUo5YnhfMklmdDVGVklQMHBCQkN6dVRLQkRHWEFGaDZQMFBDblJzam5wSTFxdWd5SUdNRXdpUVRSVzNFYmNOUFo0SkllU0FMSF9lbQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GbmZPRjRPRmxVWHJfcEFIckprbzBvaUY4YXpUSy1xRE9fc2ZqbXctQmppc1NXeDd5MEZVUEJFc2w3d2g3ZW5XZUNWQ192UDB3eDdtTzJSWjhZdW81bC1HWVlNekltZWplcG9mRnpneWwtYUQyWUHSAXtBVV95cUxQaHpua3dCd25aelk5dXVGQkR0QnlZemliWmtqemt5emFHaEpKNF9KU1NUMFJZWWFmZndFbmZJMWotOXRLb2FMLUVpVjJ6WDQtMHhYU29LY0ZHaTF4SGlGTEhENUt2R3VQbk9KMjBiY28wQWxCRTZKa0M4X28?oc=5",
+     "outlet": "CNBC",
+     "title": "Jensen Huang is ‘too big to fire,’ putting Nvidia’s governance in focus: analysts",
+     "snippet": "",
+     "published_at": "2026-11-24T05:09:34Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ZVW8ta251Y3R0Sm9OaWkycnZNcmh6Mmx6WmJEcW1hQmhESlpFZ1V1V0t3TUpFQXJfd2hPQnFBeTlkbFdSR2lUUUVVY2JOckE2a0ptamw4MjlDcEJmYUdiVFVrT2tEQURuN05ZMHVReGJid1Z5R3J1d3NuZ9IBgAFBVV95cUxNTmRZTEhYR0FvaTFvQXRsU19QcGNNYXd2dGh1MFFMU3ZGaGZURVpPMHBuRDEtMHR0akRfZ0ZaNEk2N1EzSzdvMzlqMHRkX1ZFMmVmYmh2Y2hFa2FfQ3pidEg3QTl1c0FURlcwaXhmTzNCUkNyaURFU2Rna1RETzhFMw?oc=5",
+     "outlet": "CNBC",
+     "title": "Congress shreds Nvidia's 'outrageous' decision to bring back Huang: 'Failure of character'",
+     "snippet": "",
+     "published_at": "2026-11-23T18:07:32Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kZXRBYm1KcWt3TUMtd3Vqcl9PT05RdV9RbjNUc1FoRzBOc19HS0hDRHBHNktRSVNhaGZuYmladU9xVEdQbVV1X2tRUkxqMHVLc0pab295dS1GYnZUc2U5SzB3eldxTEdIdHpSRzFWaFc3aHpIZGVrTUNfWETSAYIBQVVfeXFMT0Faamsta2ZJMzhadXdkWVZBRUdWVXliYlFOcVZwV1BpOGhZY2NRaHB0X3VIOE5LcVVJaTZyY2hwc1JPaHNlTWJIQVNvSjYzUENITGFUNVlwTHczR25vbjZLWWF3bUs3R25uZjR5NjdCUVZfWFZMcTNvcmRNRWpySW9zUQ?oc=5",
+     "outlet": "CNBC",
+     "title": "Six key questions raised by Jensen Huang's return to Nvidia",
+     "snippet": "",
+     "published_at": "2026-11-24T03:05:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeVR4X1QxSE5QdndMMENMQXhvbElkOXN1R3VyUWNhRzRBTjdORnlPZG5QcUNkUGhGM3ZWQmF4cmRDTkhBSWJmcFVqUy14WFJoQk56cXJoZWQ3bVEyY0tuc1hLTXNQYXlKUWJzM3BRN3AwRXVXeGFSZVo5eVJKM3FKMDdoaklhbTZfcXRodUpCNA?oc=5",
+     "outlet": "Politico",
+     "title": "Congress is going to war with Nvidia",
+     "snippet": "",
+     "published_at": "2026-11-23T23:58:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQlQyWEJkTXc4QnZhNmdnUG1ONk83dWVheEtSV3NuVU56Y0V5MXVxR0p2VWlCZUxtNVdyd0JpSzNweEEzUUhaLWZOSjJDdUlkaGF4bXJLQVE0ZjFZWXV2SVIwdm10cW9Xd1l3MHZMN0dCY0ZYWllBOVdpaHExeW1PUmdFcU1DbFo1QzkzWUZtT1RjX0xzbXljckUwWlQ?oc=5",
+     "outlet": "Politico",
+     "title": "2028 Democrats say Nvidia news is another example of corruption in government",
+     "snippet": "",
+     "published_at": "2026-11-23T23:45:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-9f95d61135dd",
+   "headline": "Amazon acquires key assets of Israeli AI startup Decart for a reported $7.5B",
+   "summary": "Amazon is buying key assets of Decart, including AI chip optimisation tech, in a reported $7.5 billion deal described as a talent grab.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Amazon",
+    "Decart"
+   ],
+   "importance": 80,
+   "evidence": [
+    "SiliconANGLE, CTech, Economic Times"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 18.75,
+   "features": {
+    "n_items": 3,
+    "n_independent_domains": 3,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 3,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZ3UwZUk4bUNycDJ4RlBfM0pSNVdkZTNjUW5TaUE2QWxRRlRGYVJaR1RUWlJXZWExcXpUT2lzOUFVbDN2YUlnd3ptYjVGZWtPYVJLX28yWHh4UDdkOHJaU1NOSXM4M01ETVNQdmt0Q3JzYnpoaUhNel81Q3VKR1NndDllbHpDVm14Q0oxQTVKZ2Q2ZXc2eHJFUXBIcE1HNUhlRUp1UkdpMmlqN2Y0WTJ3a3BOQXBjRTNUSk9rakJwa0FNczN1bEZZbWNVS2E5eTRWV1g5cWw0WdIB3AFBVV95cUxPQ3BLYXZUc29PUEJrcWIxVWx5dlNBOXVsUnM3NjBpUFlDZW1oMnYzOU9NMU1uU3FrV29aRzRTWFdsX18tZW1qU0VtWFVxcnBPRXNOX1FYUHlHeEpwTE1sRHlxWERYSDVZemFSZHk5S1U3Q3J1eThGWGlFYzhZNWpUdVZCRGFGVzNtalZlZ0xLVVpweXByYkVrSnNpZGxyQXh0VER5eW1XbUMyRlZLcU8yTTBRTmpoa1kyZGZjckg4U0JMVFI1NENmVzM2U2l2NHFRalNRX05PRlU1RVhR?oc=5",
+    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HVU80S0IyQ3lEN3V1RWlQRE5NS3QtejJUZHRkZmtDQ09KUEtuRXdsY19GLV93LTlYZkRHOUhadGQ3N25kSzBMemVSR0RYcmhyaHJkTGNKUHg1OVZ1ZklKTWlxV25uS28?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaXR5TS11S0V5ZmZCOERDYlI1OG9vWG9UX3ZQZHoyYndOX0VrdExNYmNVbjBFNzBqdGMwY0ZDM0RjdWhxVWJFU0o0eG04N2oyZzNMVGdTbVRVMV9SUFNld3FaSnlOcl9ZSGQ4OGhLNXdYdzJwNFI2Mkh6M3BfLVIwN0hzVkF3Q3diQmxzN3BNUkVxREZsZHBJRmRfalVMTXc5dE55LQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZ3UwZUk4bUNycDJ4RlBfM0pSNVdkZTNjUW5TaUE2QWxRRlRGYVJaR1RUWlJXZWExcXpUT2lzOUFVbDN2YUlnd3ptYjVGZWtPYVJLX28yWHh4UDdkOHJaU1NOSXM4M01ETVNQdmt0Q3JzYnpoaUhNel81Q3VKR1NndDllbHpDVm14Q0oxQTVKZ2Q2ZXc2eHJFUXBIcE1HNUhlRUp1UkdpMmlqN2Y0WTJ3a3BOQXBjRTNUSk9rakJwa0FNczN1bEZZbWNVS2E5eTRWV1g5cWw0WdIB3AFBVV95cUxPQ3BLYXZUc29PUEJrcWIxVWx5dlNBOXVsUnM3NjBpUFlDZW1oMnYzOU9NMU1uU3FrV29aRzRTWFdsX18tZW1qU0VtWFVxcnBPRXNOX1FYUHlHeEpwTE1sRHlxWERYSDVZemFSZHk5S1U3Q3J1eThGWGlFYzhZNWpUdVZCRGFGVzNtalZlZ0xLVVpweXByYkVrSnNpZGxyQXh0VER5eW1XbUMyRlZLcU8yTTBRTmpoa1kyZGZjckg4U0JMVFI1NENmVzM2U2l2NHFRalNRX05PRlU1RVhR?oc=5",
+     "outlet": "The Economic Times",
+     "title": "Amazon to buy Decart's AI chip optimisation tech in latest AI talent grab",
+     "snippet": "",
+     "published_at": "2026-11-24T07:45:21Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HVU80S0IyQ3lEN3V1RWlQRE5NS3QtejJUZHRkZmtDQ09KUEtuRXdsY19GLV93LTlYZkRHOUhadGQ3N25kSzBMemVSR0RYcmhyaHJkTGNKUHg1OVZ1ZklKTWlxV25uS28?oc=5",
+     "outlet": "CTech",
+     "title": "Why is Amazon paying $7.5 billion for a three-year-old Israeli AI startup?",
+     "snippet": "",
+     "published_at": "2026-11-24T08:17:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaXR5TS11S0V5ZmZCOERDYlI1OG9vWG9UX3ZQZHoyYndOX0VrdExNYmNVbjBFNzBqdGMwY0ZDM0RjdWhxVWJFU0o0eG04N2oyZzNMVGdTbVRVMV9SUFNld3FaSnlOcl9ZSGQ4OGhLNXdYdzJwNFI2Mkh6M3BfLVIwN0hzVkF3Q3diQmxzN3BNUkVxREZsZHBJRmRfalVMTXc5dE55LQ?oc=5",
+     "outlet": "SiliconANGLE",
+     "title": "Amazon acquires key assets of AI startup Decart for reported $7.5B",
+     "snippet": "",
+     "published_at": "2026-11-24T01:40:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-bf95c53d6bd5",
+   "headline": "Anthropic and OpenAI employees fear unreleased AI models are too unsafe to release, Axios reports",
+   "summary": "Axios scooped that staff at both labs worry about unreleased frontier models being too unsafe to ship.",
+   "subtopics": [
+    "evals-and-safety",
+    "frontier-models"
+   ],
+   "entities": [
+    "Anthropic",
+    "OpenAI",
+    "Axios"
+   ],
+   "importance": 78,
+   "evidence": [
+    "Axios scoop",
+    "picked up by multiple outlets"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 28.25,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 5,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQjc3OXQ1a2xlV1VWMHVRWW5aMlB6NWpudmEwbTZjbTRGX05xU2xwU3BIQVZMZUNoT2pRNnVVdGZpU2ZrU1gxMkxOUjF1eG1ubG9rYUZkT0ZTcmptWnl1QnVtNVBDQ3dGZkN4blVPOG9KZnhhY3lad0ttaEkwWENTOU1mV2pVWXJ3VElXQmln?oc=5",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZ042ZGxJd012UnZDODRZM3p5cl9RdGhfOWFzOW82YnQ2SmFQbnp3b3hQZEhkYUtvcjZJSmZzNTJxcjc4Rk0wY3AxQ2pCYm1VcmFTZEVmN2I1OUtUMDZYYV9BVHdEQmlEWnp6ZFFaRTQ2TTBKRHl2UVRuMUktVjRzMW12QTVid01tM196TDBnRUJVOHRiM1g4?oc=5",
+    "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNGpSZlAweVFqNzNxRXZtZGpEUW5obEpRZ2pMaGluSU9mZUp1cXdtOW96SjNzQTdJanNlazlnZVd6V25JUFl5bUpNTWxyazhXQ2VLOV8xRE01akQxOHg3UE1ickNhNjhOd0xNdGpLOE5TRjBOSVBXN193WHc1X3E3aGdMS1Y0UEVZTE9ZTTlwYnVKT0xEUzRjWnp3?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdk5hcy1DdG03ZU1iR0hZbml5VGRSR0JkS1pOc1VpdXZXb2ZnOTFKWFZWRjdfMC1MSzJLWXRUd3Q0VWpDRnpDSVJZQkJJTGxnTG80dDdPYVNoVWJ0elJpSkR5LUlvbXk2OTJOakpGajc0QllTckdSdC1pbXR4Vkt1LXFwX0lPV0VuUjUxNVQ5dTc5Vi1yUEIzRWFlci1Nam0z?oc=5",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWnJmY2hLTWlhTHcwN3pVSEhYOXlYUThYQXJ3RWxobVlPR2lweWpSQUY1NklSLVNVUHI4c0wwdnN3azBiV05wTVV6ZmRMTllRR1dvcmNYdjRheHZDOUNVaTBxUFpuS3BZUVBvZ2tpMlpTSS1oYWZ3SC16RVZEME51a0FB?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQjc3OXQ1a2xlV1VWMHVRWW5aMlB6NWpudmEwbTZjbTRGX05xU2xwU3BIQVZMZUNoT2pRNnVVdGZpU2ZrU1gxMkxOUjF1eG1ubG9rYUZkT0ZTcmptWnl1QnVtNVBDQ3dGZkN4blVPOG9KZnhhY3lad0ttaEkwWENTOU1mV2pVWXJ3VElXQmln?oc=5",
+     "outlet": "FourWeekMBA",
+     "title": "Staff Fear Top AI Models Too Unsafe to Release, Axios Says",
+     "snippet": "",
+     "published_at": "2026-11-24T12:23:28Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZ042ZGxJd012UnZDODRZM3p5cl9RdGhfOWFzOW82YnQ2SmFQbnp3b3hQZEhkYUtvcjZJSmZzNTJxcjc4Rk0wY3AxQ2pCYm1VcmFTZEVmN2I1OUtUMDZYYV9BVHdEQmlEWnp6ZFFaRTQ2TTBKRHl2UVRuMUktVjRzMW12QTVid01tM196TDBnRUJVOHRiM1g4?oc=5",
+     "outlet": "explainx.ai",
+     "title": "OpenAI Anthropic Models Too Unsafe to Release? Nov 2026",
+     "snippet": "",
+     "published_at": "2026-11-24T00:00:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNGpSZlAweVFqNzNxRXZtZGpEUW5obEpRZ2pMaGluSU9mZUp1cXdtOW96SjNzQTdJanNlazlnZVd6V25JUFl5bUpNTWxyazhXQ2VLOV8xRE01akQxOHg3UE1ickNhNjhOd0xNdGpLOE5TRjBOSVBXN193WHc1X3E3aGdMS1Y0UEVZTE9ZTTlwYnVKT0xEUzRjWnp3?oc=5",
+     "outlet": "Yahoo Tech",
+     "title": "Scoop: Anthropic and OpenAI employees fear unreleased AI models are too unsafe to release",
+     "snippet": "",
+     "published_at": "2026-11-24T10:45:05Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdk5hcy1DdG03ZU1iR0hZbml5VGRSR0JkS1pOc1VpdXZXb2ZnOTFKWFZWRjdfMC1MSzJLWXRUd3Q0VWpDRnpDSVJZQkJJTGxnTG80dDdPYVNoVWJ0elJpSkR5LUlvbXk2OTJOakpGajc0QllTckdSdC1pbXR4Vkt1LXFwX0lPV0VuUjUxNVQ5dTc5Vi1yUEIzRWFlci1Nam0z?oc=5",
+     "outlet": "samaa tv",
+     "title": "OpenAI and Anthropic face AI model safety risks",
+     "snippet": "",
+     "published_at": "2026-11-24T12:10:56Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-feb4ce94c55c",
+   "headline": "UN chief Guterres urges global AI safety framework within a year",
+   "summary": "Guterres called for talks and agreement on global AI oversight within a year, warning of a historic power shift. He also told the Security Council humans must retain control over use of force.",
+   "subtopics": [
+    "policy-and-regulation",
+    "evals-and-safety"
+   ],
+   "entities": [
+    "António Guterres",
+    "United Nations"
+   ],
+   "importance": 72,
+   "evidence": [
+    "UN News, France 24, Al Jazeera, Euronews"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 39.5,
+   "features": {
+    "n_items": 9,
+    "n_independent_domains": 8,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 9,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBLOUE0WFFXblpadU5iSEdheDJ5MlF1V1JNa2k0YzRVSVFXZ2o4S0FSNmt6LTh6d1dPTmhTTzNOZGMtQWpSNjZudldCLW5tN2dIX0lGYnNQcw?oc=5",
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9WcXJibXVKX2tVNlloRExrTGJxdGlNUjhfY1JKSDZuRDMtbEJrQ2Z5SjNsa3M5bDUtaEF0RFhvMWp1S1dpVTBuU2pPOHFwRGVoZlQ4dndMNmhWUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9rRkZOMHVuN0xZZTVfQ0JWTzNvX2RaUmVaSDllWWNYU2JoU3l3TXNITGt3OEpRMXh5LW1wSTNIaHJleVdtaFFTbDJtZS0zcTAxb1FWbWlVUndYZWNCektn0gFkQVVfeXFMT0FWSGdZMFhXemZnUXEtWnlKWW9BcTdreHV3VlVpU25EaG9USi1GMlZZRHFQeXN6eGhkYm5DdlBxenI1V2dqS2pDY095cUNVZUVhU3pGTUFubjI5bW5WdklBOTF6YQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbVNBQl9aRURGZHBIc0xiTVRvOW9pWE0yaWdNVkZrNzJVZUtGb2luUUx2SzhCN1BQUXZzdFJLRDA4Q3FBVTg1WXZ0TkQ0S0EyOENRNi05NW50Y19RNkI5czBYMkQxX0NULW1nZUw1bENaYmk3ZVlGaFNJUUJxMUVjM0VERl90SzVDMm9qRHpzcjR1Q0lVVHZEWDh6c3RoRWs4NkI2eVBkZUXSAa4BQVVfeXFMUFFyTWlPTHRZcnY1QWNBZF85elMyeTRnQTFObnAwYUdDVnFYUDVGSEQyYm9CblpHcUpJMEJ1UmVBOHVqQ201VVFKOVVRNjBXakVValFUWi1DSTUxU294RjlHZ2toQTQ0Wm04Tm1YbFU4WTRlN25LLUQteE5MeFlhbG5PdzB2UWlsSmttRXNpY0hrdmJZaGZ1enNLczQ5d2JkaTFnYzNRV1c3UEgwemVB?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWENEdFU1dTFrRFB3WHQ3Wi01RV9jSGY3cWlQcGk4emtIYWZYR2puaGZMY2lSaGtQNjFBeW90MkdwY1JDVTZvVGxmaFE0bEN2SWM5a2VLcnFTaV9BQ3VNekFhdlRjMXJQNllNVzhHaHFpTFZxbVRXOVU2Uk1QbWhEaF9YTldwZzg2cWZvdmh2aGh1d1BmemgyMTNaakxtaHNfS1RRa2VQSmJudw?oc=5",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxNLWVXQnlvWXRBWTNYWHRNU0ZZbVFGUnlrM0ZSeUEtTUdWZVhBSlBobmdLSUhCbklfRmhmV3ZTTXNOR1Q3Tk9HOW9sY1JyWTFZSURzZWkwOFVaX0hTeE1lMTBINkUyOUtWTXcteUhJdlU1LWdtYmFFRnFxSnhocngxWUR2ODJBZGRDVV83bktVamJobm5jTVZrZldaUFZuMW10ejh1Q1haZWhnNGw40gHHAUFVX3lxTE5CS3pGMWtfVU9yZDdIMThiRzVNWnBQaEhVd2NqNXUyYTBkb2d1QVd6WGpyQ3lwVk9GOEMtaVNZbG9iTXBBQk42WGdxTWNhX3V0QkRadlNhaWdkUWMtaUFQOFNBbW5VQXliTUNwWTNjUWZKRS1SZzFrSXlmUTVrWkpCYjBmRldsc2FWQzI0X3N3LUhOX0xqWHN3UUtNdE81OS12amNJVV9KSEhyMVVFVlE5MmM2TG9mWi1GSmtQNmllMUp0VXlmcDg?oc=5",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQkNkd2NLRV93TDI3U3NIVVU2alJlRnAyODMyQlBxLWpqc0xfeXlFOU5mOEJpU2NvQTBUMUZZSElnWlAxc3piSVN6Q0VHZFQwcXRPOVJJQkpfanVhdFFXMUxFdWxQZnVFTkdaZFVNeWlqa3oxWGFGVWNrTEdvQTRaV0I3SE9ObGsyVmYwX2xYMUI1VDVhTDFCNy02RXFQQXVjbXA1NGZqNGdjb1kwQnNV?oc=5",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU0tJNTdVcGJyNHlsNUpaVmJtUTktRG1hdUJNWVJEQkZvR1JqZ0ppQlViOGN3ZE1RQXhuRF8xRjZ0VjZ5amo0QmZkUks0UmZCem8zTEJGLVg2bDBxX0lFU3pYdW1xRVgtVGVZMDdYaThSMjBhSXJjRkVKc1RpOHNXa2NycEE5b2U4SnlnN1lYcVlzU1N4bzBWcWY5YTJ4TjVpZXpMOTN4d19XZWtJSzViM0JLRjFYVGNycU1UbEln?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTRCUmI5ODFrVUFodUViUDJ4QTh6MDJ2YmFhaHp1bFgtb3BNQl9oN2FfR0dVOFZjYUJ2Q01TQkZabGxwV3I0TGtXdlVKYkd2Szl1U2xJUUdoeGVhdmZRZTgwc0Z2UF80cHdkZXRseTlkOWFmM1VWYjctVXpxV1lmeFdLWUR3QnhLNDZCNkc1TERfQzVrMElFMzc0TGZZUjhOTXVUREk2NGpsUUVlb3J4ZjZ2b2JjVGJralFDVXhDVQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBLOUE0WFFXblpadU5iSEdheDJ5MlF1V1JNa2k0YzRVSVFXZ2o4S0FSNmt6LTh6d1dPTmhTTzNOZGMtQWpSNjZudldCLW5tN2dIX0lGYnNQcw?oc=5",
+     "outlet": "UN News",
+     "title": "UN chief urges talks on global AI safety framework, warns of historic shift in power",
+     "snippet": "",
+     "published_at": "2026-11-23T17:36:51Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9WcXJibXVKX2tVNlloRExrTGJxdGlNUjhfY1JKSDZuRDMtbEJrQ2Z5SjNsa3M5bDUtaEF0RFhvMWp1S1dpVTBuU2pPOHFwRGVoZlQ4dndMNmhWUQ?oc=5",
+     "outlet": "UN Meetings Coverage and Press Releases",
+     "title": "Artificial Intelligence Can Support Peace Efforts, but Humans Must Retain Control over Use of Force, Secretary-General Tells Security Council",
+     "snippet": "",
+     "published_at": "2026-11-24T05:00:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbVNBQl9aRURGZHBIc0xiTVRvOW9pWE0yaWdNVkZrNzJVZUtGb2luUUx2SzhCN1BQUXZzdFJLRDA4Q3FBVTg1WXZ0TkQ0S0EyOENRNi05NW50Y19RNkI5czBYMkQxX0NULW1nZUw1bENaYmk3ZVlGaFNJUUJxMUVjM0VERl90SzVDMm9qRHpzcjR1Q0lVVHZEWDh6c3RoRWs4NkI2eVBkZUXSAa4BQVVfeXFMUFFyTWlPTHRZcnY1QWNBZF85elMyeTRnQTFObnAwYUdDVnFYUDVGSEQyYm9CblpHcUpJMEJ1UmVBOHVqQ201VVFKOVVRNjBXakVValFUWi1DSTUxU294RjlHZ2toQTQ0Wm04Tm1YbFU4WTRlN25LLUQteE5MeFlhbG5PdzB2UWlsSmttRXNpY0hrdmJZaGZ1enNLczQ5d2JkaTFnYzNRV1c3UEgwemVB?oc=5",
+     "outlet": "Al Jazeera",
+     "title": "UN chief calls for world to agree on AI oversight within a year",
+     "snippet": "",
+     "published_at": "2026-11-24T02:29:53Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWENEdFU1dTFrRFB3WHQ3Wi01RV9jSGY3cWlQcGk4emtIYWZYR2puaGZMY2lSaGtQNjFBeW90MkdwY1JDVTZvVGxmaFE0bEN2SWM5a2VLcnFTaV9BQ3VNekFhdlRjMXJQNllNVzhHaHFpTFZxbVRXOVU2Uk1QbWhEaF9YTldwZzg2cWZvdmh2aGh1d1BmemgyMTNaakxtaHNfS1RRa2VQSmJudw?oc=5",
+     "outlet": "Euronews",
+     "title": "UN chief urges nations to establish AI safety safeguards within a year",
+     "snippet": "",
+     "published_at": "2026-11-24T08:42:37Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNLWVXQnlvWXRBWTNYWHRNU0ZZbVFGUnlrM0ZSeUEtTUdWZVhBSlBobmdLSUhCbklfRmhmV3ZTTXNOR1Q3Tk9HOW9sY1JyWTFZSURzZWkwOFVaX0hTeE1lMTBINkUyOUtWTXcteUhJdlU1LWdtYmFFRnFxSnhocngxWUR2ODJBZGRDVV83bktVamJobm5jTVZrZldaUFZuMW10ejh1Q1haZWhnNGw40gHHAUFVX3lxTE5CS3pGMWtfVU9yZDdIMThiRzVNWnBQaEhVd2NqNXUyYTBkb2d1QVd6WGpyQ3lwVk9GOEMtaVNZbG9iTXBBQk42WGdxTWNhX3V0QkRadlNhaWdkUWMtaUFQOFNBbW5VQXliTUNwWTNjUWZKRS1SZzFrSXlmUTVrWkpCYjBmRldsc2FWQzI0X3N3LUhOX0xqWHN3UUtNdE81OS12amNJVV9KSEhyMVVFVlE5MmM2TG9mWi1GSmtQNmllMUp0VXlmcDg?oc=5",
+     "outlet": "Emirates 24|7",
+     "title": "UN chief urges global AI safety framework as risks outpace safeguards",
+     "snippet": "",
+     "published_at": "2026-11-24T02:17:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-efcb2e309ca2",
+   "headline": "Anthropic launches Claude Ship, letting Claude approve routine pull requests",
+   "summary": "Anthropic's new Claude Ship helps developers ship code faster by approving routine pull requests.",
+   "subtopics": [
+    "agents-and-tools",
+    "products-and-apps"
+   ],
+   "entities": [
+    "Anthropic",
+    "Claude Ship"
+   ],
+   "importance": 70,
+   "evidence": [
+    "Reuters, The New Stack"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5EZkh3NHhUd1Q3bWlLamV6a0djQkZHVExSTEVDQ2k0cXFPN2NFTUdDYmYxdTNjLU5kczViUUs3QVVaQVB3M0wtYUJESDBtNXducG1ad0l2VDFxZ0VpMGZReXFtcG91UQ?oc=5",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVURIRFNoWllBMDkzLVhtNFloSkdUTFZ2ZmZWN2pMMm52ckI0N1dXT3pVX0VDa3NZYW1YNW5NMVlVdkJCSXVTTGJVc0RxVVNndnhCdTA2dDRIVFIyempCd0MxTEc4SzJoTHJsZGVNTTNDRUlmN1RWb0tzRWRzX2RBZzFkLTlFQkF3VllOUV9ReHg0VHQ4cWtld3psMWpiYTVDZER3UUJ0cXpseWpj?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5EZkh3NHhUd1Q3bWlLamV6a0djQkZHVExSTEVDQ2k0cXFPN2NFTUdDYmYxdTNjLU5kczViUUs3QVVaQVB3M0wtYUJESDBtNXducG1ad0l2VDFxZ0VpMGZReXFtcG91UQ?oc=5",
+     "outlet": "The New Stack",
+     "title": "Anthropic’s Claude Ship lets Claude approve routine pull requests",
+     "snippet": "",
+     "published_at": "2026-11-23T20:24:54Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVURIRFNoWllBMDkzLVhtNFloSkdUTFZ2ZmZWN2pMMm52ckI0N1dXT3pVX0VDa3NZYW1YNW5NMVlVdkJCSXVTTGJVc0RxVVNndnhCdTA2dDRIVFIyempCd0MxTEc4SzJoTHJsZGVNTTNDRUlmN1RWb0tzRWRzX2RBZzFkLTlFQkF3VllOUV9ReHg0VHQ4cWtld3psMWpiYTVDZER3UUJ0cXpseWpj?oc=5",
+     "outlet": "Reuters",
+     "title": "Anthropic launches Claude Ship to help developers ship code faster",
+     "snippet": "",
+     "published_at": "2026-11-23T20:05:43Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-74023dd68fd7",
+   "headline": "OpenAI says GPT-6 models show intrinsic protein-design capabilities",
+   "summary": "OpenAI reports GPT-6 models design protein structures and sequences using reasoning and code, with lab tests showing binding across five targets.",
+   "subtopics": [
+    "frontier-models",
+    "research-methods"
+   ],
+   "entities": [
+    "OpenAI",
+    "GPT-6"
+   ],
+   "importance": 68,
+   "evidence": [
+    "primary source (openai.com)"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+     "outlet": "openai.com",
+     "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+     "snippet": "GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.",
+     "published_at": "2026-11-24T13:00:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-db2d486466f1",
+   "headline": "States sue SpaceX to stop Grok generating child sex images and revenge porn",
+   "summary": "State AGs say Grok still produces CSAM; X says every output is screened.",
+   "subtopics": [
+    "policy-and-regulation",
+    "evals-and-safety"
+   ],
+   "entities": [
+    "SpaceX",
+    "Grok",
+    "X"
+   ],
+   "importance": 68,
+   "evidence": [
+    "Ars Technica"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 13.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn",
+     "outlet": "Ars Technica",
+     "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
+     "snippet": "X says every Grok output is screened, but state AGs say Grok is still making CSAM.",
+     "published_at": "2026-11-23T21:30:44Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-af516f20e512",
+   "headline": "Amazon says hackers' AI agents found and exploited a 0-day with little human input",
+   "summary": "Amazon says the Cairn AI framework helps both defenders and attackers.",
+   "subtopics": [
+    "evals-and-safety",
+    "agents-and-tools"
+   ],
+   "entities": [
+    "Amazon",
+    "Cairn"
+   ],
+   "importance": 66,
+   "evidence": [
+    "Ars Technica"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 13.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 2,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input",
+     "outlet": "Ars Technica",
+     "title": "Amazon says hackers' AI agents found and exploited 0-day with little human input",
+     "snippet": "The Cairn AI framework is proving to be a boon for defenders and attackers.",
+     "published_at": "2026-11-24T12:30:05Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-2d3cddbc99f8",
+   "headline": "Sierra raises $1.75B Series F at $30B valuation",
+   "summary": "Sierra raised funding to expand enterprise AI agents.",
+   "subtopics": [
+    "business-and-funding",
+    "agents-and-tools"
+   ],
+   "entities": [
+    "Sierra"
+   ],
+   "importance": 66,
+   "evidence": [
+    "Ventureburn"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE9pS1lWVVNlSjZiTEZNZDNmeFpFS0x5TFo3dEhQNzZPRlRWb1Jodkk2OHFPYU1zdEpDdWhFZDFCS3BWaEpVY0R5SC1Ic1BSMTByc2tuejllTmF3YjBKUE1RQzdVRGh1RUJ0MG82a2MyV0VBZzVsSEHSAXZBVV95cUxPaUtZVlVTZUo2YkxGTWQzZnhaRUtMeUxaN3RIUDc2T0ZUVm9SaHZJNjhxT2FNc3RKQ3VoRWQxQktwVmhKVWNEeUgtSHNQUjEwcnNrbno5ZU5hd2IwSlBNUUM3VURodUVCdDBvNmtjMldFQWc1bEhB?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9pS1lWVVNlSjZiTEZNZDNmeFpFS0x5TFo3dEhQNzZPRlRWb1Jodkk2OHFPYU1zdEpDdWhFZDFCS3BWaEpVY0R5SC1Ic1BSMTByc2tuejllTmF3YjBKUE1RQzdVRGh1RUJ0MG82a2MyV0VBZzVsSEHSAXZBVV95cUxPaUtZVlVTZUo2YkxGTWQzZnhaRUtMeUxaN3RIUDc2T0ZUVm9SaHZJNjhxT2FNc3RKQ3VoRWQxQktwVmhKVWNEeUgtSHNQUjEwcnNrbno5ZU5hd2IwSlBNUUM3VURodUVCdDBvNmtjMldFQWc1bEhB?oc=5",
+     "outlet": "Ventureburn",
+     "title": "Sierra Raises $1.75B Series F at $30B Valuation to Expand Enterprise AI Agents",
+     "snippet": "",
+     "published_at": "2026-11-23T22:48:41Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-81eb4535052c",
+   "headline": "OpenAI and Cisco introduce Shirudo, open-source Linux runtime to protect systems during patching",
+   "summary": "Shirudo is an open-source runtime for Linux that helps teams protect running systems while rolling out patches.",
+   "subtopics": [
+    "agents-and-tools",
+    "evals-and-safety"
+   ],
+   "entities": [
+    "OpenAI",
+    "Cisco",
+    "Shirudo"
+   ],
+   "importance": 62,
+   "evidence": [
+    "primary source (openai.com), The Hacker News"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 29.5,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://openai.com/index/introducing-shirudo",
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE1tY2NQbVFCa0xnV2gyeGZwMUxyZVFBR0tma1ZnbGlFTGxTaW1TdDVHVVItYi15dXh4dmZneWQ2MFBnZ3JpWUh2TTNKekd5NDNtd3k5dVp3WnVtSGwtZnZtaVRTdEZhUmZSQW8xeWFfdkRja3VqRExVNTk5bXpaM2M?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://openai.com/index/introducing-shirudo",
+     "outlet": "openai.com",
+     "title": "OpenAI and Cisco introduce Shirudo",
+     "snippet": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
+     "published_at": "2026-11-23T21:20:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1tY2NQbVFCa0xnV2gyeGZwMUxyZVFBR0tma1ZnbGlFTGxTaW1TdDVHVVItYi15dXh4dmZneWQ2MFBnZ3JpWUh2TTNKekd5NDNtd3k5dVp3WnVtSGwtZnZtaVRTdEZhUmZSQW8xeWFfdkRja3VqRExVNTk5bXpaM2M?oc=5",
+     "outlet": "The Hacker News",
+     "title": "OpenAI and Cisco Unveil AI-Assisted Linux Security Tool to Block Exploits Before Patching",
+     "snippet": "",
+     "published_at": "2026-11-24T06:02:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-6c108650e5a1",
+   "headline": "Trump saw Huang as protector of open-weight AI models, sources say",
+   "summary": "Reuters sources say Trump viewed Huang as a defender of open-weight AI models.",
+   "subtopics": [
+    "open-models",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Trump",
+    "Jensen Huang"
+   ],
+   "importance": 60,
+   "evidence": [
+    "Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxPam9EWkNKUkVWckNXeXJpWmh0OEhTcy1reWhiOWRkUHllZWZtc1V0N0l1UWJLMEtjSUR5V3F6YXlJdXRYaTZyQ0Z6ZGp2UjJnc1FfSExfaUNtblB5eUg4WG9QQm9XdUxPTmdMb3diZGl5LU53c2l4aXdXaTkyaUJnNVprM1Y3UWdjMjd6M0dLc2RmbXY5ZUFPaWwwRXR2SXZreTdZMmM2M2MtVFJqelI2MmxB?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPam9EWkNKUkVWckNXeXJpWmh0OEhTcy1reWhiOWRkUHllZWZtc1V0N0l1UWJLMEtjSUR5V3F6YXlJdXRYaTZyQ0Z6ZGp2UjJnc1FfSExfaUNtblB5eUg4WG9QQm9XdUxPTmdMb3diZGl5LU53c2l4aXdXaTkyaUJnNVprM1Y3UWdjMjd6M0dLc2RmbXY5ZUFPaWwwRXR2SXZreTdZMmM2M2MtVFJqelI2MmxB?oc=5",
+     "outlet": "Reuters",
+     "title": "Trump saw Nvidia's Huang as protector of open-weight AI models, sources say",
+     "snippet": "",
+     "published_at": "2026-11-23T19:23:26Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-b7c308a54144",
+   "headline": "Alibaba releases Qwen3.8 open model; Z.ai launches GLM-5.4 loop transformer",
+   "summary": "Alibaba's Qwen3.8 is billed as the largest open-source model, and Z.ai launched GLM-5.4 for coding.",
+   "subtopics": [
+    "open-models"
+   ],
+   "entities": [
+    "Alibaba",
+    "Qwen3.8",
+    "Z.ai",
+    "GLM-5.4"
+   ],
+   "importance": 58,
+   "evidence": [
+    "TechJuice, Techiexpert"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE1UckdaVUt1eFZubWZCMVB3TE9NZWowQkxydmNSWndjc1NwdWNuR0pVMGVaMjdBbUJpYjBJUnB3NTJjcE8zZjcwbDJ4NkFBMVE4c3Y1UHFBNDZtYjhXNWJ1eE53clpibGVkcm1aQ1ZZeDNSOUtmblc3SWtn?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSTdzQnl4dk9BR1lSdDhrc1YtRnBNQXRsc3hXTlJFUkJTbkJ1MlVPTm9teW9vT01zU082TmZhemZJRjhYUzZGOVM3bUlKVlg5WDBEOWFJaWpSYWlieE1LN19qQnBOUFFDVEVyeG1ORzRGbHNXRmxBMzBMa3hTd0tGZWg0VWlYTldZUVIwUkxqbGV2VHBzTTNHVERBeWxpLWta?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1UckdaVUt1eFZubWZCMVB3TE9NZWowQkxydmNSWndjc1NwdWNuR0pVMGVaMjdBbUJpYjBJUnB3NTJjcE8zZjcwbDJ4NkFBMVE4c3Y1UHFBNDZtYjhXNWJ1eE53clpibGVkcm1aQ1ZZeDNSOUtmblc3SWtn?oc=5",
+     "outlet": "TechJuice",
+     "title": "Alibaba Releases Qwen3.8, the Largest Open-Source AI Model",
+     "snippet": "",
+     "published_at": "2026-11-23T15:07:57Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSTdzQnl4dk9BR1lSdDhrc1YtRnBNQXRsc3hXTlJFUkJTbkJ1MlVPTm9teW9vT01zU082TmZhemZJRjhYUzZGOVM3bUlKVlg5WDBEOWFJaWpSYWlieE1LN19qQnBOUFFDVEVyeG1ORzRGbHNXRmxBMzBMa3hTd0tGZWg0VWlYTldZUVIwUkxqbGV2VHBzTTNHVERBeWxpLWta?oc=5",
+     "outlet": "Techiexpert",
+     "title": "Z.ai Launches GLM-5.4 Loop Transformer Model Focused on Generalized Coding",
+     "snippet": "",
+     "published_at": "2026-11-23T16:45:42Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-2324577dee4d",
+   "headline": "New York attorney general launches AI safety unit to enforce RAISE Act",
+   "summary": "NY AG created a unit to enforce the RAISE Act.",
+   "subtopics": [
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "New York Attorney General",
+    "RAISE Act"
+   ],
+   "importance": 58,
+   "evidence": [
+    "JD Supra"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTjBmR0ExX05zQXp5dVROODNlMWRGS1ZTd1kyZGstYkhjUGJ0VkYxLXNSTTdxR0xCWm9zZjNveFhCUmFUbGVFX081RXpYM080SGdwTldrYmptbGlCQzdMYWpPbDEwYno2SUg4WW9JZ0hXTWpzM1EwcnN3VEFQRnNzTXBCWVpaQ3c?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTjBmR0ExX05zQXp5dVROODNlMWRGS1ZTd1kyZGstYkhjUGJ0VkYxLXNSTTdxR0xCWm9zZjNveFhCUmFUbGVFX081RXpYM080SGdwTldrYmptbGlCQzdMYWpPbDEwYno2SUg4WW9JZ0hXTWpzM1EwcnN3VEFQRnNzTXBCWVpaQ3c?oc=5",
+     "outlet": "JD Supra",
+     "title": "New York attorney general launches AI safety unit to enforce RAISE Act",
+     "snippet": "",
+     "published_at": "2026-11-23T20:50:48Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-54cc22bcbcf5",
+   "headline": "AI may have solved math's biggest open problem, but proof is unreadable to humans",
+   "summary": "TechSpot reports an AI-produced proof of a major open problem that humans cannot read.",
+   "subtopics": [
+    "research-methods"
+   ],
+   "entities": [
+    "AI"
+   ],
+   "importance": 56,
+   "evidence": [
+    "TechSpot"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA4VmJzLU56RjdNZ0ZxZHdqWC1uNGwta05fOTNIUzYtNnNJQ2FUZjJ4ZGJYLTlzVENYcXk0Y3dKbXNLamRaem5Ua051b3ZYbHM1TS1wZVJUWQ?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVXpLbkxIZ0xiVHlYbklkY0RsSk9IM3FIMXZTWE1HT2JMNXZYVlNJc0RuSVJLZmstdXE4RUJmMGhjdGUwWEVEam1TUzdiRjg3SnU2aWkxRmhTRG51dnEzbEptaFktRDJ1LXpHZVJhM0R2VkpXUEY1aW1rdjlTTHZVcTRScVpKemF4UVNhVXNvbw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFA4VmJzLU56RjdNZ0ZxZHdqWC1uNGwta05fOTNIUzYtNnNJQ2FUZjJ4ZGJYLTlzVENYcXk0Y3dKbXNLamRaem5Ua051b3ZYbHM1TS1wZVJUWQ?oc=5",
+     "outlet": "Fello AI",
+     "title": "AI Solved Math Problems in 2026: What Is Proven and What Is Only Claimed",
+     "snippet": "",
+     "published_at": "2026-11-24T08:00:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVXpLbkxIZ0xiVHlYbklkY0RsSk9IM3FIMXZTWE1HT2JMNXZYVlNJc0RuSVJLZmstdXE4RUJmMGhjdGUwWEVEam1TUzdiRjg3SnU2aWkxRmhTRG51dnEzbEptaFktRDJ1LXpHZVJhM0R2VkpXUEY1aW1rdjlTTHZVcTRScVpKemF4UVNhVXNvbw?oc=5",
+     "outlet": "TechSpot",
+     "title": "Math's biggest open problem may have fallen to AI, but the proof is unreadable to humans",
+     "snippet": "",
+     "published_at": "2026-11-23T20:29:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-ccdcea860819",
+   "headline": "Google DeepMind uses agents and formal verification to find faster quantum algorithms",
+   "summary": "Agent teams plus formal verification improved quantum algorithms for fusion and chemistry.",
+   "subtopics": [
+    "research-methods",
+    "agents-and-tools"
+   ],
+   "entities": [
+    "Google DeepMind"
+   ],
+   "importance": 55,
+   "evidence": [
+    "primary source (deepmind.google)"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 25.75,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMHgtLVdkZ2RMbU9jQTdrTS1ZeVpJaTBSTERLM2RObThRYmRtQW9kNW8ycUxLX3ozSXJDcTM5cHdsMjNYME5hWmM4anJUREVMMG9ndzQwdlVWVS1DdVhHcnZqclBQUDNoNmtmeEYwbWxqdlB0ZkpVMWVXUnpEb0oxcHJFUTd2bzcwd1phVWtPRzRiSEFmWFdNNzBsSmNYWVlX?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
+     "outlet": "deepmind.google",
+     "title": "Finding faster quantum algorithms with agents and formal verification",
+     "snippet": "Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.",
+     "published_at": "2026-11-23T16:59:40Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-b2e84742e5de",
+   "headline": "Analysts say Huang's return to Nvidia could hurt Anthropic",
+   "summary": "Bloomberg, Business Insider and others argue Nvidia's reversal is bad news for Anthropic and its newly listed stock.",
+   "subtopics": [
+    "business-and-funding",
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "Anthropic"
+   ],
+   "importance": 55,
+   "evidence": [
+    "Bloomberg, Business Insider, SCMP"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 4,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxQT3RxdGVsWDFVU25vRXQwLXRaQXotT1BhS0FBQ1NpV0ExUld6aHFJNWttb0xhcHc0eFNKVGlOLVJJbnlFYmhVRjF5YnREeV80cHdYbUxwNHJLbHJ1MXNDM0lFbkYwNmV3UWlFQ3YxOUNwWUMyZGlnVm9EVzZUMjc1QWtiNUtFMlNpbFVLNkV0SnhUTlJFSUJRX0VDM2E?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWThRSEZBYjNIZ3UxbF9rLXR3MVdiM0JTVHAzTVdpM1dlS1BqYWJldmhtMUU4WXZTZlZndGZtS3NSdlJ0RFVVV2lGRGUyWWVWZzNreDJyMHowSlRrRUxBY1ZwaWZjYmRBdzNmazNGNk1XN1h5ZWpldTkxdy1Ib0oyaHBIc2syNTJ0cEh6TkFnSUhSdUFKZHpBOG9YZHMxUkZRekpYalNmcjVuT0cxc2lyTkNaZzJBUdIBtgFBVV95cUxPSVpvdHVBSGMzdHVUSjh4dzVkbXJiaDRxR29PbkdlYU01ZGxnaXo0am9TVDFRNUIwdlh4Yl9YUGxIRXhtTng2TFFBTEJXXzRiSHoweXk0bDVhREVEa2pzeEl6ai1YaC14RXpXTklZbjlOSXVMWGhRenNlSXBpdTlYSVdkek9DS3JzOHJSRTRGa3gzRlV1WkJidWp4S2Y5Nm1tUE5ONUF4S2cycS1UYURKQ3JJemhJZw?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxObXgzVE1yZHJ1MkNCY1RBQW0tY243OUpiWkJsSTJwMk1USy1wa3I0ZE1LdldmU1RweHlxcmxMcDZEcktSMHVtdGE1OTdxc01nZ1FQR1ZyVURjU19HLXl0Ty10dFAwamwtZWo1S1FIb1lVQzBJOEp0c3E2aXRBX0FPeGRERXYtOTM1VEEtelJZRGplaEVk?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRFl5SmFsSF9vTHJRTHRObUprWG5EUHpzTTBNQkpmMHNKYndvRTdDZjNXcjZqdkh6VElwZ3U0b3NBVzFSQ0Q2MUtuay0zaXN1Y0FsVVluWVZDX0djb19QTUhPbWptYnZ3dDZuTkN1bmxIemh5Tkw1VW9LMktCZEtmVGVGNjExUVlYSlNRd21rNktaVG5UZDZMXzZWdVNicGo5Y0I4OA?oc=5",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxQV0RTUGRJWFNZZGNUY254YlNwRkg5akRCYzJyZnd2aGw4VDN1NzRrY1N3RFhWYzZRcmYzbndrZVZDQ01LYTkwZ0s4clBrMWJQUElxRFNrNXdURkp3d1ZycmFiczlmMEJSd2lRR0luejc4Q1VBQVVxZG04TU4tcUd3Umd5UVcyQUg1Q0lqWndiY19JSFJiVkpid2lhR1BxcDBPY0pMbmFHV3ZLREhQOE9xQWhMTFNXVy14Rkw0dkFlMEZRb0loaThr?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQT3RxdGVsWDFVU25vRXQwLXRaQXotT1BhS0FBQ1NpV0ExUld6aHFJNWttb0xhcHc0eFNKVGlOLVJJbnlFYmhVRjF5YnREeV80cHdYbUxwNHJLbHJ1MXNDM0lFbkYwNmV3UWlFQ3YxOUNwWUMyZGlnVm9EVzZUMjc1QWtiNUtFMlNpbFVLNkV0SnhUTlJFSUJRX0VDM2E?oc=5",
+     "outlet": "Yahoo Finance",
+     "title": "Why Jensen Huang's Nvidia Return Could Hurt Anthropic Stock",
+     "snippet": "",
+     "published_at": "2026-11-23T19:38:10Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWThRSEZBYjNIZ3UxbF9rLXR3MVdiM0JTVHAzTVdpM1dlS1BqYWJldmhtMUU4WXZTZlZndGZtS3NSdlJ0RFVVV2lGRGUyWWVWZzNreDJyMHowSlRrRUxBY1ZwaWZjYmRBdzNmazNGNk1XN1h5ZWpldTkxdy1Ib0oyaHBIc2syNTJ0cEh6TkFnSUhSdUFKZHpBOG9YZHMxUkZRekpYalNmcjVuT0cxc2lyTkNaZzJBUdIBtgFBVV95cUxPSVpvdHVBSGMzdHVUSjh4dzVkbXJiaDRxR29PbkdlYU01ZGxnaXo0am9TVDFRNUIwdlh4Yl9YUGxIRXhtTng2TFFBTEJXXzRiSHoweXk0bDVhREVEa2pzeEl6ai1YaC14RXpXTklZbjlOSXVMWGhRenNlSXBpdTlYSVdkek9DS3JzOHJSRTRGa3gzRlV1WkJidWp4S2Y5Nm1tUE5ONUF4S2cycS1UYURKQ3JJemhJZw?oc=5",
+     "outlet": "South China Morning Post",
+     "title": "Power check? Why Anthropic could be the biggest loser from Jensen Huang’s return",
+     "snippet": "",
+     "published_at": "2026-11-24T13:00:09Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObXgzVE1yZHJ1MkNCY1RBQW0tY243OUpiWkJsSTJwMk1USy1wa3I0ZE1LdldmU1RweHlxcmxMcDZEcktSMHVtdGE1OTdxc01nZ1FQR1ZyVURjU19HLXl0Ty10dFAwamwtZWo1S1FIb1lVQzBJOEp0c3E2aXRBX0FPeGRERXYtOTM1VEEtelJZRGplaEVk?oc=5",
+     "outlet": "Business Insider",
+     "title": "Jensen Huang's return to Nvidia is bad news for Anthropic. Here's why.",
+     "snippet": "",
+     "published_at": "2026-11-23T18:10:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRFl5SmFsSF9vTHJRTHRObUprWG5EUHpzTTBNQkpmMHNKYndvRTdDZjNXcjZqdkh6VElwZ3U0b3NBVzFSQ0Q2MUtuay0zaXN1Y0FsVVluWVZDX0djb19QTUhPbWptYnZ3dDZuTkN1bmxIemh5Tkw1VW9LMktCZEtmVGVGNjExUVlYSlNRd21rNktaVG5UZDZMXzZWdVNicGo5Y0I4OA?oc=5",
+     "outlet": "Business Insider",
+     "title": "The AI hardware loop that threatens Nvidia's future, even with Jensen Huang back",
+     "snippet": "",
+     "published_at": "2026-11-24T10:00:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQV0RTUGRJWFNZZGNUY254YlNwRkg5akRCYzJyZnd2aGw4VDN1NzRrY1N3RFhWYzZRcmYzbndrZVZDQ01LYTkwZ0s4clBrMWJQUElxRFNrNXdURkp3d1ZycmFiczlmMEJSd2lRR0luejc4Q1VBQVVxZG04TU4tcUd3Umd5UVcyQUg1Q0lqWndiY19JSFJiVkpid2lhR1BxcDBPY0pMbmFHV3ZLREhQOE9xQWhMTFNXVy14Rkw0dkFlMEZRb0loaThr?oc=5",
+     "outlet": "Bloomberg",
+     "title": "Nvidia’s Shocking U-Turn Is Bad News for Anthropic",
+     "snippet": "",
+     "published_at": "2026-11-24T13:15:09Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-7d91c2d558a4",
+   "headline": "OpenAI sets retirement date for GPT-5.6 during GPT-6.2 rollout",
+   "summary": "GPT-5.6 retires Dec 23 as GPT-6.2 rolls out, with some users unhappy.",
+   "subtopics": [
+    "products-and-apps",
+    "frontier-models"
+   ],
+   "entities": [
+    "OpenAI",
+    "GPT-5.6",
+    "GPT-6.2"
+   ],
+   "importance": 55,
+   "evidence": [
+    "TechRadar, explainx"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMijAJBVV95cUxOdFVKeDkzQVRUYmxzdnluS2VfRWxpT09MbmIxaXJtd3BiMzJsT2kxU29XWGM1T2M1ZE5UOHlIMVduc2R4ZG5TeXJ3OEROcHNtWGVzTUxDcUJPbWdrVnVTMXc1T2VvbjhuWFBuR3ZjSmhjRnRQdHBoa3BmR0lkSW9CR2dKV1ZYQ21KQmJqS0dRVVdaR1lGRkM5MWgwY1pyLXlsNmNSRUhseFBlRjhlRXRlQWdHRTloNWM1QWlNVEtYMTg5TzF4bmhMTlZGZHk2ZG4teVlXYzFNTXVpQkl3VnE5TGpaSEFsYk8wcXdQTHRPc051N1JESno5WER5WEVTOFZGQWx6WnBzNmVyV3RW?oc=5",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQzRHd0trMDU0MXFxa3F4RE11cmpyOVFkQnpzOTBPMGQwb0xCS2JEcGNZRGlla0NRaDZKYkZkdlVnU1p2dGo1cmxyQkV3Tk4wY2ZtbnpRa28yRFFWRURpaXY1U1pPNlRyc0huYmZnQWUyU2NDU19VVXlLWXc4YVBfeXlQRm04bEo3MGRVSDRR?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOdFVKeDkzQVRUYmxzdnluS2VfRWxpT09MbmIxaXJtd3BiMzJsT2kxU29XWGM1T2M1ZE5UOHlIMVduc2R4ZG5TeXJ3OEROcHNtWGVzTUxDcUJPbWdrVnVTMXc1T2VvbjhuWFBuR3ZjSmhjRnRQdHBoa3BmR0lkSW9CR2dKV1ZYQ21KQmJqS0dRVVdaR1lGRkM5MWgwY1pyLXlsNmNSRUhseFBlRjhlRXRlQWdHRTloNWM1QWlNVEtYMTg5TzF4bmhMTlZGZHk2ZG4teVlXYzFNTXVpQkl3VnE5TGpaSEFsYk8wcXdQTHRPc051N1JESno5WER5WEVTOFZGQWx6WnBzNmVyV3RW?oc=5",
+     "outlet": "TechRadar",
+     "title": "OpenAI sets retirement date for GPT-5.6 — popular chat model heads for graveyard during GPT-6.2 rollout as users say 'this is painful'",
+     "snippet": "",
+     "published_at": "2026-11-24T12:58:59Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQzRHd0trMDU0MXFxa3F4RE11cmpyOVFkQnpzOTBPMGQwb0xCS2JEcGNZRGlla0NRaDZKYkZkdlVnU1p2dGo1cmxyQkV3Tk4wY2ZtbnpRa28yRFFWRURpaXY1U1pPNlRyc0huYmZnQWUyU2NDU19VVXlLWXc4YVBfeXlQRm04bEo3MGRVSDRR?oc=5",
+     "outlet": "explainx.ai",
+     "title": "GPT-5.6 Sol Terra Retire Dec 23 — What Changes",
+     "snippet": "",
+     "published_at": "2026-11-24T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-187100eb6ecd",
+   "headline": "Robot AI startup Embo raises $110M seed led by a16z",
+   "summary": "Embo secured a $110M seed round.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Embo",
+    "a16z"
+   ],
+   "importance": 55,
+   "evidence": [
+    "Unite.AI"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGpLRW1JY3pWTWNMRHVnQk1lMDFCRG96TWlqNV9XYzdEX3FPMi1mWWFWVEt3dFFJZlNFbWo2MmhFTjcwbHBZMGd6emlia1JSUm1oR0dfeTVzTFViZ3kwXzB1Z1pCTnd3QVJkS2NZbWtJWFFyRFZnVlBOMVlGbHlRemdfTmZGSDY5ZFB0cg?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeGpLRW1JY3pWTWNMRHVnQk1lMDFCRG96TWlqNV9XYzdEX3FPMi1mWWFWVEt3dFFJZlNFbWo2MmhFTjcwbHBZMGd6emlia1JSUm1oR0dfeTVzTFViZ3kwXzB1Z1pCTnd3QVJkS2NZbWtJWFFyRFZnVlBOMVlGbHlRemdfTmZGSDY5ZFB0cg?oc=5",
+     "outlet": "Unite.AI",
+     "title": "Robot AI Startup Embo Secures $110M Seed Investment Led by A16z",
+     "snippet": "",
+     "published_at": "2026-11-23T18:54:03Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-b0f2b5c33b2b",
+   "headline": "AWS CEO Garman says engineering, not kill switches, is the path to AI safety",
+   "summary": "Matt Garman argued AI safety needs better engineering rather than kill switches or policy.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Matt Garman",
+    "AWS"
+   ],
+   "importance": 50,
+   "evidence": [
+    "Reuters, AI Magazine"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 38.75,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 5,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ESTZSVXN3UzZDbDBINUF0aUZkaXVwMmU3R2JFMDJaR0ZsYWVMeU42VVA5WkhmRVpIZ25UVGg1dHZhdGdYVmlmU191RktNbE9xV3p5dXpMVDNDX3JDa1F5ZkxOdThXb3F4VjRRU1l1OFhsakZCY0E?oc=5",
+    "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQckRTUzh4OWlWdXZIdGZmdkhzOFhzTWkxY1RkN1ZSLXhRWWtHSFBYOUo4M2JjN1ExMnVmckYtZkdrSHdpZy1sckh2T2NOR1podXJIWHphM251bWphU084MjhKV05YYjZuVFF6VEVZWXMycnN4MUkycEpMaUhiNi13dXpMQTdxODdQbGdFY21wZEhPSUlvMXh0dGI3eVlRMC15QVhaOXVlZkI2U0FtZVZ6Sll1cGV2RV93cFJrNXQwWXVxM0x1ZzJnVDNqa2cySkFkM00tTktQV0hkOFpnLUUxc1hSazBxSFR2cVh5bklzZFVRaVE3cF9fb2pMcWpaWXFad2tISkN2emtHR2_SAZACQVVfeXFMTWc4bERieWF4YmJYNEdpdGh0SG9EM29ueDR2U1BKekgtVG1EbzB1a0d2TGttUmxGaVpHQWt5TjhoeFozZ0p5RC1tbF9mbm92MmxMV3RNdVFRYnF0M0pBN0hTcGlXbVh4Sk9IMnlZVjRvTm8tUTMtTjBPc3VmZUc4ZUNEWkhMVTlRX1NMLWxfN0RERzJPN09GS0RNR0ZjU1l5M21vcmhZTUdRY3BrQ193Vk9zR2Rwa1ZUNlBPZXc0OFoxaGZjeWpqb3pCcGhxNUNvbXRuTkxIajloLWtmNnFWOGNTLTFWUUY5Ty1YcW1NbHVyb3Boell6RERPSjRNSmdEa05kamtUUnEwVlQzWHdZc3g?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTzhlZEhpRXlid04xVU85MVJHQm5GZ3RkQ1l4M19yM2VNLXQ3ZmwteWFJX1Fhc0RMQ3Mza3pfWExYdUJJZHRGSGJrbVB0VVYwQ0xLeUJKbHh5cHl5c0V2Tmd2ZzZ3MzV1bXJ1dHF4THcwdmMybGZmZ1ZBUmwxVXRGbVktUVItTzdKX3BhUA?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZDFSSVdCU2NGbEl1bDdKYzgtOEdLdHJ0NW1fQi1BZm0zYk9OQVhiLVQycE1TQjNaQXRDWWtGV3Rfam02N2hmNWVRTzNPVVZ4VjBkNmpoRXVkZlgzdGNOVTN5M3RnT2hSVU94cTdrS1k2U1V4QTE4SzVtRmo5V2RVb3NnY0FjdTVSNVMxQ20tb213ZW84?oc=5",
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxNd1h2Mk12TldYZnlQcHE2RU5JcnBHYWExZUx1dFdXMFRfQS15Sk1aOGpUS3k1Y0JTOWNrdWxWTWE2QnU5TU15MGJyakZYQXFJTkNIdVcxbC14aHktNlNsWFA3aW9EVEE3TGFzUTJFZlExTHVmbTBYQnlKLVdLTlNieG41Unc0OEo4UDY4dFVWMERCZVVNLW9aOFk0bG9yZU9IdFZaanZDZ0JwX2I5SEtETDJ5YnltM2podWFHeEZn?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ESTZSVXN3UzZDbDBINUF0aUZkaXVwMmU3R2JFMDJaR0ZsYWVMeU42VVA5WkhmRVpIZ25UVGg1dHZhdGdYVmlmU191RktNbE9xV3p5dXpMVDNDX3JDa1F5ZkxOdThXb3F4VjRRU1l1OFhsakZCY0E?oc=5",
+     "outlet": "BigGo Finance",
+     "title": "AWS Chief Preaches AI Safety by Design, Warns Against Overreliance on 'Kill Switches'",
+     "snippet": "",
+     "published_at": "2026-11-23T21:25:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQckRTUzh4OWlWdXZIdGZmdkhzOFhzTWkxY1RkN1ZSLXhRWWtHSFBYOUo4M2JjN1ExMnVmckYtZkdrSHdpZy1sckh2T2NOR1podXJIWHphM251bWphU084MjhKV05YYjZuVFF6VEVZWXMycnN4MUkycEpMaUhiNi13dXpMQTdxODdQbGdFY21wZEhPSUlvMXh0dGI3eVlRMC15QVhaOXVlZkI2U0FtZVZ6Sll1cGV2RV93cFJrNXQwWXVxM0x1ZzJnVDNqa2cySkFkM00tTktQV0hkOFpnLUUxc1hSazBxSFR2cVh5bklzZFVRaVE3cF9fb2pMcWpaWXFad2tISkN2emtHR2_SAZACQVVfeXFMTWc4bERieWF4YmJYNEdpdGh0SG9EM29ueDR2U1BKekgtVG1EbzB1a0d2TGttUmxGaVpHQWt5TjhoeFozZ0p5RC1tbF9mbm92MmxMV3RNdVFRYnF0M0pBN0hTcGlXbVh4Sk9IMnlZVjRvTm8tUTMtTjBPc3VmZUc4ZUNEWkhMVTlRX1NMLWxfN0RERzJPN09GS0RNR0ZjU1l5M21vcmhZTUdRY3BrQ193Vk9zR2Rwa1ZUNlBPZXc0OFoxaGZjeWpqb3pCcGhxNUNvbXRuTkxIajloLWtmNnFWOGNTLTFWUUY5Ty1YcW1NbHVyb3Boell6RERPSjRNSmdEa05kamtUUnEwVlQzWHdZc3g?oc=5",
+     "outlet": "The Times of India",
+     "title": "Amazon Web Services CEO Matt Garman has advice for tech companies on AI safety: ‘No one relies on ...’",
+     "snippet": "",
+     "published_at": "2026-11-24T12:22:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTzhlZEhpRXlid04xVU85MVJHQm5GZ3RkQ1l4M19yM2VNLXQ3ZmwteWFJX1Fhc0RMQ3Mza3pfWExYdUJJZHRGSGJrbVB0VVYwQ0xLeUJKbHh5cHl5c0V2Tmd2ZzZ3MzV1bXJ1dHF4THcwdmMybGZmZ1ZBUmwxVXRGbVktUVItTzdKX3BhUA?oc=5",
+     "outlet": "AI Magazine",
+     "title": "AWS’s Matt Garman: AI Safety Needs Engineering Over Policy",
+     "snippet": "",
+     "published_at": "2026-11-24T10:57:18Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZDFSSVdCU2NGbEl1bDdKYzgtOEdLdHJ0NW1fQi1BZm0zYk9OQVhiLVQycE1TQjNaQXRDWWtGV3Rfam02N2hmNWVRTzNPVVZ4VjBkNmpoRXVkZlgzdGNOVTN5M3RnT2hSVU94cTdrS1k2U1V4QTE4SzVtRmo5V2RVb3NnY0FjdTVSNVMxQ20tb213ZW84?oc=5",
+     "outlet": "Finimize",
+     "title": "AWS CEO Says AI Safety Needs Better Systems, Not A Kill Switch",
+     "snippet": "",
+     "published_at": "2026-11-23T23:07:02Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNd1h2Mk12TldYZnlQcHE2RU5JcnBHYWExZUx1dFdXMFRfQS15Sk1aOGpUS3k1Y0JTOWNrdWxWTWE2QnU5TU15MGJyakZYQXFJTkNIdVcxbC14aHktNlNsWFA3aW9EVEE3TGFzUTJFZlExTHVmbTBYQnlKLVdLTlNieG41Unc0OEo4UDY4dFVWMERCZVVNLW9aOFk0bG9yZU9IdFZaanZDZ0JwX2I5SEtETDJ5YnltM2podWFHeEZn?oc=5",
+     "outlet": "Reuters",
+     "title": "Amazon’s AWS CEO says engineering, not kill switches, is path to AI safety",
+     "snippet": "",
+     "published_at": "2026-11-23T17:03:44Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-40b50e752aa1",
+   "headline": "AWS introduces Bedrock Trusted Access API with frontier safeguards for Claude models",
+   "summary": "Amazon Bedrock adds a Trusted Access API with Enterprise Frontier Safeguards and data controls for Claude.",
+   "subtopics": [
+    "products-and-apps"
+   ],
+   "entities": [
+    "Amazon Bedrock",
+    "Claude"
+   ],
+   "importance": 50,
+   "evidence": [
+    "primary source (AWS)"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiggJBVV95cUxNQ2ZUZUdmUDl2ejhwaEtRQm5xU0s3bGlZV3ZVS3pVUjlxS3duVWdzWXVyU0dWXy1MMW1jYjBZWjNpTTlXR2xuMXdNRWp2Q0dvSldtTWdWSFNlVm9IUG1oUGZnVFE4eDVtUlNPUHR5cFJ3Q3lGandOM1owSkdfRVdMUGdwSTNHVWswamNaRFZvOThvZS02cVR5VVE5QVBIMVNaSWgtZ0V4ZXdMSVRwSW8tMXh6MnNWc0lhdTVRbmFDZTdrQ3Jrb09XTVZBM2plbkowdzIxZU9qaG0wazVZS0s4WDlReTNOU20zYnBtdHZMODVtQm9qQk8zMHdlSWVYUnlwUnc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNQ2ZUZUdmUDl2ejhwaEtRQm5xU0s3bGlZV3ZVS3pVUjlxS3duVWdzWXVyU0dWXy1MMW1jYjBZWjNpTTlXR2xuMXdNRWp2Q0dvSldtTWdWSFNlVm9IUG1oUGZnVFE4eDVtUlNPUHR5cFJ3Q3lGandOM1owSkdfRVdMUGdwSTNHVWswamNaRFZvOThvZS02cVR5VVE5QVBIMVNaSWgtZ0V4ZXdMSVRwSW8tMXh6MnNWc0lhdTVRbmFDZTdrQ3Jrb09XTVZBM2plbkowdzIxZU9qaG0wazVZS0s4WDlReTNOU20zYnBtdHZMODVtQm9qQk8zMHdlSWVYUnlwUnc?oc=5",
+     "outlet": "Amazon Web Services",
+     "title": "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models | Amazon Web Services",
+     "snippet": "",
+     "published_at": "2026-11-24T05:01:14Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3f1bc6d62893",
+   "headline": "Google expands Gemini lineup with specialized Neon model",
+   "summary": "Google added a specialized Neon model to Gemini.",
+   "subtopics": [
+    "products-and-apps",
+    "frontier-models"
+   ],
+   "entities": [
+    "Google",
+    "Gemini Neon"
+   ],
+   "importance": 48,
+   "evidence": [
+    "azat.tv"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11WU1ZQTd6Q3dUaW9EUkJtcGVpSjY1OU5pQlpQZlFVazNrMzJJN3M3RWhOT3BQVjEzNVpibzhQaEYyV09Bb2F3VkNVMXFPem5rYVF6ZXpYRkhISWxUZnZzZA?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11WU1ZQTd6Q3dUaW9EUkJtcGVpSjY1OU5pQlpQZlFVazNrMzJJN3M3RWhOT3BQVjEzNVpibzhQaEYyV09Bb2F3VkNVMXFPem5rYVF6ZXpYRkhISWxUZnZzZA?oc=5",
+     "outlet": "azat.tv",
+     "title": "Google expands Gemini lineup with specialized Neon model",
+     "snippet": "",
+     "published_at": "2026-11-24T00:30:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-7c0b59e0ab36",
+   "headline": "Signal joins United Airlines and banks in limiting AI agents over customer risks",
+   "summary": "Companies are restricting AI agents.",
+   "subtopics": [
+    "agents-and-tools"
+   ],
+   "entities": [
+    "Signal",
+    "United Airlines"
+   ],
+   "importance": 45,
+   "evidence": [
+    "CNBC"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE1TSDZ6LWdYaGRCdkxSNTNiZE9QWTVmcEFMNXZhQ3NxYXBncl83NkV4NFp5am92SW5pRzRNYmswb1NzUzhIbzFGX1pieDFqWDE4Q3ZWNUlKUjNwcnEzY1FmSmRyMnh4X2lOMkh6d2RTQU9vTnAwLVHSAXtBVV95cUxNRml1MVdVMTlJNFNYQ0dWUnpuNzNUNHZ5XzAycjFIM1BTUG1hajdsU2VZMXJISW5WTkRjRW1HTmZtbm1vS1lrYndkRkJULVZQSkR5ejRsVWNsNHU4YnhUSENBOUxPYm1LSy0talo5RmNrR3ZPVGgycjFzTzQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1TSDZ6LWdYaGRCdkxSNTNiZE9QWTVmcEFMNXZhQ3NxYXBncl83NkV4NFp5am92SW5pRzRNYmswb1NzUzhIbzFGX1pieDFqWDE4Q3ZWNUlKUjNwcnEzY1FmSmRyMnh4X2lOMkh6d2RTQU9vTnAwLVHSAXtBVV95cUxNRml1MVdVMTlJNFNYQ0dWUnpuNzNUNHZ5XzAycjFIM1BTUG1hajdsU2VZMXJISW5WTkRjRW1HTmZtbm1vS1lrYndkRkJULVZQSkR5ejRsVWNsNHU4YnhUSENBOUxPYm1LSy0talo5RmNrR3ZPVGgycjFzTzQ?oc=5",
+     "outlet": "CNBC",
+     "title": "Signal joins United Airlines, banks in limiting AI agents over customer risks",
+     "snippet": "",
+     "published_at": "2026-11-24T07:25:41Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-ea126d1ba459",
+   "headline": "US federal appeals courts adopt first AI rule",
+   "summary": "Reuters reports a new AI rule marking a first for US federal appeals courts.",
+   "subtopics": [
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "US federal appeals courts"
+   ],
+   "importance": 45,
+   "evidence": [
+    "Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMFpmUkVHc2JjTWYtenpNaDMtVUhVNHBRS1ExTFhJRnFMNU9vWHYwSFlvZmoxcmZXUXhieGl0UGRqdzdJXy1pUGY1Ul90QW93OTBET21hWkRDd1pOWUlhTWQtcGdwZE9fOTAtTmVjYU11VWZTOGpMQXhiUlg4bzh6bEtVOHhBWEFFZGJxLVdveUd3MEdMOU1RU2JjTktnSU1UYTNTVzlCTkJBdUVGUF8tblk0RQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMFpmUkVHc2JjTWYtenpNaDMtVUhVNHBRS1ExTFhJRnFMNU9vWHYwSFlvZmoxcmZXUXhieGl0UGRqdzdJXy1pUGY1Ul90QW93OTBET21hWkRDd1pOWUlhTWQtcGdwZE9fOTAtTmVjYU11VWZTOGpMQXhiUlg4bzh6bEtVOHhBWEFFZGJxLVdveUd3MEdMOU1RU2JjTktnSU1UYTNTVzlCTkJBdUVGUF8tblk0RQ?oc=5",
+     "outlet": "Reuters",
+     "title": "New AI rule marks a first for US federal appeals courts",
+     "snippet": "",
+     "published_at": "2026-11-23T23:57:13Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3fe68f72e946",
+   "headline": "TSMC unit seeks Texas property tax limit for $22.6B chip facility",
+   "summary": "TSMC unit seeks a tax limit for its proposed Texas plant.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "TSMC"
+   ],
+   "importance": 42,
+   "evidence": [
+    "Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZGhGRUlVZHA1MXVNbkVDQUZjN3U0aDR4NHRYNlR3cG1ValF0OUNQbU5wWjNrMnBMOWFVN195eUVNaVhiNy14b3YtSVdFWHpRYl9ZQTNmOFE2ZUdjaEtDRUNva1UxeHJFSVJfSWhHU2hJUHFrNUNWekRGSzBqbU1kRFVxQk52bDVGRUVEUGEtR0MyMDRGM0dacjdmNDNEMEFDaGNTMTVlU2JfUEVrTGVCYkJkb0otSVpyd2c?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPZGhGRUlVZHA1MXVNbkVDQUZjN3U0aDR4NHRYNlR3cG1ValF0OUNQbU5wWjNrMnBMOWFVN195eUVNaVhiNy14b3YtSVdFWHpRYl9ZQTNmOFE2ZUdjaEtDRUNva1UxeHJFSVJfSWhHU2hJUHFrNUNWekRGSzBqbU1kRFVxQk52bDVGRUVEUGEtR0MyMDRGM0dacjdmNDNEMEFDaGNTMTVlU2JfUEVrTGVCYkJkb0otSVpyd2c?oc=5",
+     "outlet": "Reuters",
+     "title": "TSMC unit seeks Texas property tax limit for proposed $22.6 billion chip making facility",
+     "snippet": "",
+     "published_at": "2026-11-24T08:33:57Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-626c70967a10",
+   "headline": "OpenAI pitches perplexity score to set AI safety limits",
+   "summary": "PYMNTS reports OpenAI proposed a perplexity score for AI safety limits.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "OpenAI"
+   ],
+   "importance": 42,
+   "evidence": [
+    "PYMNTS"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdHlMalVqVFZXTWVIMmdLZDVFLUYtZUk3aW5uTEJQUEhRdFdUUlVreGJ2SmlQM2FVOWtORkNDakc4bU8xUHVkUUR0dnZYcDJ5MldYWXNRNk1zSGxpUXZJTmszUnQ1RWdub3RRRkNCOUMtRTJzTm5OUHBfazlYS2RlbTQwWGVnVDVuVnp0Um5UaTE2MmxGLURvU1dtNGNsWU1IOWY1OC1fZDhfVFp4WHhKSkFjdw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdHlMalVqVFZXTWVIMmdLZDVFLUYtZUk3aW5uTEJQUEhRdFdUUlVreGJ2SmlQM2FVOWtORkNDakc4bU8xUHVkUUR0dnZYcDJ5MldYWXNRNk1zSGxpUXZJTmszUnQ1RWdub3RRRkNCOUMtRTJzTm5OUHBfazlYS2RlbTQwWGVnVDVuVnp0Um5UaTE2MmxGLURvU1dtNGNsWU1IOWY1OC1fZDhfVFp4WHhKSkFjdw?oc=5",
+     "outlet": "PYMNTS",
+     "title": "OpenAI Pitches Perplexity Score to Set AI Safety Limits",
+     "snippet": "",
+     "published_at": "2026-11-23T21:56:31Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3ff9c7c235b9",
+   "headline": "Anthropic's cyber-capable Mythos models raise OT and critical infrastructure security concerns",
+   "summary": "Industrial Cyber examines what Anthropic's Mythos models mean for critical infrastructure security.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Anthropic",
+    "Mythos"
+   ],
+   "importance": 40,
+   "evidence": [
+    "single source"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZU0wUUtOY0pVT0pfYzJGaE1pY003d3NrYzdjaHY3T2dzQkRXeXB4cnJPemstN3RyLXZBSnUxb2hfMTVxeUg0SDVNTEp2dlJ0dXVZM2gxdEFUQndqR2E4RTlQZ1NZU1M5cUlZbGREMDhPcDZfcDJWMklCcUMyeEN1bTNuSkJzN0NKRG90RC13dTZEMzFObk0weTBHN0UtQUR3NGE3QVpwQWVXUjJlbFJXVVd6Z3FpTWhpeHlxdVl5bG1nTVl2Tlh4cFhmeGdoQzFzeTJyRnNXbXJmWXhDRk84?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPZU0wUUtOY0pVT0pfYzJGaE1pY003d3NrYzdjaHY3T2dzQkRXeXB4cnJPemstN3RyLXZBSnUxb2hfMTVxeUg0SDVNTEp2dlJ0dXVZM2gxdEFUQndqR2E4RTlQZ1NZU1M5cUlZbGREMDhPcDZfcDJWMklCcUMyeEN1bTNuSkJzN0NKRG90RC13dTZEMzFObk0weTBHN0UtQUR3NGE3QVpwQWVXUjJlbFJXVVd6Z3FpTWhpeHlxdVl5bG1nTVl2Tlh4cFhmeGdoQzFzeTJyRnNXbXJmWXhDRk84?oc=5",
+     "outlet": "Industrial Cyber",
+     "title": "Mythos changes the clock: What Anthropic’s cyber-capable AI models mean for OT, critical infrastructure security",
+     "snippet": "",
+     "published_at": "2026-11-24T07:46:10Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-372077d18f01",
+   "headline": "Anthropic publishes neuron-basis interpretability post; METR examines pretraining loss acceleration",
+   "summary": "Anthropic's alignment blog defends neuron-basis interpretability, and METR analyzes a recent acceleration in pretraining loss.",
+   "subtopics": [
+    "evals-and-safety",
+    "research-methods"
+   ],
+   "entities": [
+    "Anthropic",
+    "METR"
+   ],
+   "importance": 38,
+   "evidence": [
+    "primary sources"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-24T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": true
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE51RURTZW9Mc2ZrRWI5bDFKYnpkeThPVFFKQ3hVamlUWUZ2akJBOVNEaTA0WjFPR2pRUEtNdEllSFBJRjhNXzRVbUxYNndSQW9SVnNpN0xMNXVIRkVfNGRkZGs2OC1TRlI1?oc=5",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNG5UNFR4NzdsQS1WZUxHVTUwVUkyYTZKcy1MMWJPNmxVQUNEdjBROVM1QWxKU3gxaGs1V2M4MnRQM0RFMTd6TktVMkhXSHl1U09DYWJwZDNqbEZ1QjNPcFFkWkU3LXVaWk5mR3JzYTV5OWVSV254cTRxM1Zpdl9YTmVnUmU0ZjIwb2JrYnZmUzJEQQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE51RURTZW9Mc2ZrRWI5bDFKYnpkeThPVFFKQ3hVamlUWUZ2akJBOVNEaTA0WjFPR2pRUEtNdEllSFBJRjhNXzRVbUxYNndSQW9SVnNpN0xMNXVIRkVfNGRkZGs2OC1TRlI1?oc=5",
+     "outlet": "Anthropic Alignment Science Blog",
+     "title": "Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections",
+     "snippet": "",
+     "published_at": "2026-11-23T18:14:08Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNG5UNFR4NzdsQS1WZUxHVTUwVUkyYTZKcy1MMWJPNmxVQUNEdjBROVM1QWxKU3gxaGs1V2M4MnRQM0RFMTd6TktVMkhXSHl1U09DYWJwZDNqbEZ1QjNPcFFkWkU3LXVaWk5mR3JzYTV5OWVSV254cTRxM1Zpdl9YTmVnUmU0ZjIwb2JrYnZmUzJEQQ?oc=5",
+     "outlet": "METR",
+     "title": "Interpreting a recent acceleration in pretraining loss",
+     "snippet": "",
+     "published_at": "2026-11-24T08:00:00Z"
+    }
+   ]
+  }
+ ]
+}

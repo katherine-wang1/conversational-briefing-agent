@@ -1,0 +1,4025 @@
+{
+ "level": "story",
+ "brief_ids": [
+  "b_0044179bfc2832a9",
+  "b_0dbfe1868fba8b50",
+  "b_1520e6d6538d9c40",
+  "b_204e95b69294b057",
+  "b_21c0d3083bb462bd",
+  "b_23fdb6c75cb43e85",
+  "b_27e9e782ff3f6511",
+  "b_34247f0176db14d9",
+  "b_352af24a2166d720",
+  "b_359331039727900a",
+  "b_45fcb1820fd98cc3",
+  "b_564185dd79618143",
+  "b_5b7c01745aaeb614",
+  "b_65d2fba9b7db1161",
+  "b_758ca4fc27d65611",
+  "b_7d842006ab31926b",
+  "b_7e72babe101e3c02",
+  "b_8166c41e651f3cfb",
+  "b_82ae8bd811b21332",
+  "b_b72fd5ede8190a00",
+  "b_bcf461af4d7c1d72",
+  "b_bf0feb4503220efc",
+  "b_c64a1668acab3f69",
+  "b_d43d430e246d5020",
+  "b_d496635c17c82119",
+  "b_f8669c2750e1b8c4"
+ ],
+ "claims": 229,
+ "supported": 157,
+ "partial": 35,
+ "unsupported": 37,
+ "supported_rate": 0.6855895196506551,
+ "story_mean_supported_rate": 0.6808315295815296,
+ "per_story": {
+  "b_7d842006ab31926b:0a3be5a69e04f5ae0192c1f4a2f68863": {
+   "claims": 1,
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_7d842006ab31926b:7862748937ffc599c331e4a4f41f93bc": {
+   "claims": 2,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_352af24a2166d720:bad9afcb0f57280156c13810d3fa15ff": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_352af24a2166d720:bc0f29b29e2ccb3682cb6f33790add69": {
+   "claims": 2,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_21c0d3083bb462bd:477d476d70a1c4a243d591e350fa64ff": {
+   "claims": 2,
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 1,
+   "supported_rate": 0.5
+  },
+  "b_21c0d3083bb462bd:8d6221c72227f7358ea06d7d1761f214": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_65d2fba9b7db1161:24268c53642c974640be7ed6662cba34": {
+   "claims": 2,
+   "supported": 0,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.0
+  },
+  "b_65d2fba9b7db1161:50e3db278c321cfb4c728fe77874eb42": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_45fcb1820fd98cc3:50495d3f63074664f773fc561e78b48f": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 1,
+   "supported_rate": 0.75
+  },
+  "b_45fcb1820fd98cc3:bc0f29b29e2ccb3682cb6f33790add69": {
+   "claims": 2,
+   "supported": 0,
+   "partial": 0,
+   "unsupported": 2,
+   "supported_rate": 0.0
+  },
+  "b_b72fd5ede8190a00:8a01b6c536279238c72419034e5b06a1": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_b72fd5ede8190a00:df8d84151d25ff7b7973b718c61cd60e": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_0044179bfc2832a9:09449251b46fefa1bb6088d8e58647cc": {
+   "claims": 4,
+   "supported": 4,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_0044179bfc2832a9:8674ea44b7632fe7355ecbb4362fa1dc": {
+   "claims": 8,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 4,
+   "supported_rate": 0.375
+  },
+  "b_0044179bfc2832a9:bc0f29b29e2ccb3682cb6f33790add69": {
+   "claims": 2,
+   "supported": 0,
+   "partial": 0,
+   "unsupported": 2,
+   "supported_rate": 0.0
+  },
+  "b_f8669c2750e1b8c4:acf5729590e18d003735184f2125f281": {
+   "claims": 7,
+   "supported": 5,
+   "partial": 1,
+   "unsupported": 1,
+   "supported_rate": 0.7142857142857143
+  },
+  "b_f8669c2750e1b8c4:d434156ac22559a6773080f5d3c0681e": {
+   "claims": 4,
+   "supported": 4,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_f8669c2750e1b8c4:db0e6a8b169a8ed7886d7b95c8936b41": {
+   "claims": 5,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 1,
+   "supported_rate": 0.6
+  },
+  "b_bf0feb4503220efc:50e3db278c321cfb4c728fe77874eb42": {
+   "claims": 2,
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.5
+  },
+  "b_bf0feb4503220efc:bc0f29b29e2ccb3682cb6f33790add69": {
+   "claims": 4,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 2,
+   "supported_rate": 0.5
+  },
+  "b_0dbfe1868fba8b50:15374928147838b6a383b0493c5650ce": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_0dbfe1868fba8b50:5650fffdc916a91e1b5d982989ce7aa9": {
+   "claims": 4,
+   "supported": 4,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_0dbfe1868fba8b50:7a0d596e9b2fbd36fa751626497eafc9": {
+   "claims": 11,
+   "supported": 8,
+   "partial": 0,
+   "unsupported": 3,
+   "supported_rate": 0.7272727272727273
+  },
+  "b_34247f0176db14d9:1243c89f462f96269a223be5b1af4a4f": {
+   "claims": 2,
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.5
+  },
+  "b_34247f0176db14d9:b1f622174f123cf6d5a6b0f030537d88": {
+   "claims": 4,
+   "supported": 2,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.5
+  },
+  "b_27e9e782ff3f6511:5b6be56855b3a700c9bafb944996faa2": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_27e9e782ff3f6511:7e71677d07f1f1835331ba95a0151264": {
+   "claims": 5,
+   "supported": 4,
+   "partial": 0,
+   "unsupported": 1,
+   "supported_rate": 0.8
+  },
+  "b_27e9e782ff3f6511:b8a75fb67d8179220690902f52a5b2df": {
+   "claims": 3,
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.6666666666666666
+  },
+  "b_c64a1668acab3f69:bf1f3db76277f950ff1848854c956b3c": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_c64a1668acab3f69:d8139ee5b66b8461667b31cc147a0d3a": {
+   "claims": 5,
+   "supported": 5,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_359331039727900a:96b67d70eb3817bca16149e6cfae6775": {
+   "claims": 5,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 2,
+   "supported_rate": 0.6
+  },
+  "b_359331039727900a:9de6ce5d556c1433285a8dc16967a80e": {
+   "claims": 4,
+   "supported": 4,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_204e95b69294b057:9147267f8b63dd8e9039a6ef4b4c1e1a": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_204e95b69294b057:c414be7f7982f35ef48340b73f094e21": {
+   "claims": 5,
+   "supported": 4,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.8
+  },
+  "b_758ca4fc27d65611:50dfc2bfd46255c38b309a3792f67d41": {
+   "claims": 10,
+   "supported": 7,
+   "partial": 3,
+   "unsupported": 0,
+   "supported_rate": 0.7
+  },
+  "b_758ca4fc27d65611:d4cf7f5c81ca6fc673d8a9431fb2356a": {
+   "claims": 5,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 2,
+   "supported_rate": 0.6
+  },
+  "b_bcf461af4d7c1d72:5da56ae9d5c628cf92a359c7d87af4e9": {
+   "claims": 4,
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 1,
+   "supported_rate": 0.5
+  },
+  "b_bcf461af4d7c1d72:770d54289732a676f0ce2096ec3e945a": {
+   "claims": 5,
+   "supported": 5,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_bcf461af4d7c1d72:d04b4929179c2c6ab35ec10e9f2a4a08": {
+   "claims": 3,
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 1,
+   "supported_rate": 0.3333333333333333
+  },
+  "b_564185dd79618143:adf71005c60a760e9312291de6cf42b1": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_564185dd79618143:d04b4929179c2c6ab35ec10e9f2a4a08": {
+   "claims": 3,
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 1,
+   "supported_rate": 0.3333333333333333
+  },
+  "b_564185dd79618143:e602aa27d29bfe91b34eb842ef305cd0": {
+   "claims": 2,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_7e72babe101e3c02:3dcfb90eb40e0b4a46b9281fe6513b2e": {
+   "claims": 2,
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 1,
+   "supported_rate": 0.5
+  },
+  "b_7e72babe101e3c02:bb686f4c52be7de7c0e78fff50c7ad09": {
+   "claims": 4,
+   "supported": 0,
+   "partial": 2,
+   "unsupported": 2,
+   "supported_rate": 0.0
+  },
+  "b_8166c41e651f3cfb:4bf7d1eb456754722a0e03549f074a70": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_8166c41e651f3cfb:ac5cd8a93f5790b21b186a0ff55dcb98": {
+   "claims": 3,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 1,
+   "supported_rate": 0.6666666666666666
+  },
+  "b_1520e6d6538d9c40:0a3be5a69e04f5ae0192c1f4a2f68863": {
+   "claims": 2,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_1520e6d6538d9c40:c63463049e581911dcfaa28d02b8c5cc": {
+   "claims": 5,
+   "supported": 5,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_1520e6d6538d9c40:e50c8de64f23ff9c04a00e7ed5de27b5": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_d43d430e246d5020:bad9afcb0f57280156c13810d3fa15ff": {
+   "claims": 3,
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_d43d430e246d5020:bc0f29b29e2ccb3682cb6f33790add69": {
+   "claims": 2,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_5b7c01745aaeb614:3d2b66137b276549c3d6b2f7e047d91b": {
+   "claims": 4,
+   "supported": 3,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_5b7c01745aaeb614:55dfd81c402d99c961ab9aac85307af2": {
+   "claims": 5,
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 3,
+   "supported_rate": 0.2
+  },
+  "b_5b7c01745aaeb614:af840c1ba75ea70e4c43768b102f7b80": {
+   "claims": 3,
+   "supported": 1,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.3333333333333333
+  },
+  "b_82ae8bd811b21332:8a8b558b1de37cbc78172f57ee7df340": {
+   "claims": 3,
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.6666666666666666
+  },
+  "b_82ae8bd811b21332:e9e890fcfbf1171e7ef488312be3d54b": {
+   "claims": 5,
+   "supported": 5,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_d496635c17c82119:3d2b66137b276549c3d6b2f7e047d91b": {
+   "claims": 3,
+   "supported": 1,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.3333333333333333
+  },
+  "b_d496635c17c82119:55dfd81c402d99c961ab9aac85307af2": {
+   "claims": 3,
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 2,
+   "supported_rate": 0.0
+  },
+  "b_23fdb6c75cb43e85:55dfd81c402d99c961ab9aac85307af2": {
+   "claims": 5,
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 3,
+   "supported_rate": 0.4
+  },
+  "b_23fdb6c75cb43e85:af840c1ba75ea70e4c43768b102f7b80": {
+   "claims": 4,
+   "supported": 2,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.5
+  }
+ },
+ "flagged_sids": [
+  "b_21c0d3083bb462bd:s002",
+  "b_21c0d3083bb462bd:s001",
+  "b_65d2fba9b7db1161:s001",
+  "b_45fcb1820fd98cc3:s003",
+  "b_45fcb1820fd98cc3:s002",
+  "b_0044179bfc2832a9:s004",
+  "b_0044179bfc2832a9:s002",
+  "b_f8669c2750e1b8c4:s001",
+  "b_f8669c2750e1b8c4:s004",
+  "b_bf0feb4503220efc:s005",
+  "b_bf0feb4503220efc:s001",
+  "b_0dbfe1868fba8b50:s003",
+  "b_0dbfe1868fba8b50:s002",
+  "b_34247f0176db14d9:s002",
+  "b_34247f0176db14d9:s004",
+  "b_27e9e782ff3f6511:s005",
+  "b_27e9e782ff3f6511:s008",
+  "b_27e9e782ff3f6511:s004",
+  "b_c64a1668acab3f69:s004",
+  "b_359331039727900a:s001",
+  "b_204e95b69294b057:s005",
+  "b_758ca4fc27d65611:s003",
+  "b_758ca4fc27d65611:s005",
+  "b_bcf461af4d7c1d72:s008",
+  "b_bcf461af4d7c1d72:s005",
+  "b_564185dd79618143:s006",
+  "b_564185dd79618143:s001",
+  "b_7e72babe101e3c02:s002",
+  "b_7e72babe101e3c02:s004",
+  "b_8166c41e651f3cfb:s005",
+  "b_1520e6d6538d9c40:s012",
+  "b_5b7c01745aaeb614:s002",
+  "b_5b7c01745aaeb614:s003",
+  "b_5b7c01745aaeb614:s001",
+  "b_82ae8bd811b21332:s003",
+  "b_d496635c17c82119:s006",
+  "b_d496635c17c82119:s007",
+  "b_23fdb6c75cb43e85:s008",
+  "b_23fdb6c75cb43e85:s009",
+  "b_23fdb6c75cb43e85:s001",
+  "b_23fdb6c75cb43e85:s002"
+ ],
+ "results": [
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_7d842006ab31926b:0a3be5a69e04f5ae0192c1f4a2f68863",
+   "output": {
+    "claims": [
+     {
+      "claim": "Employees at Anthropic and OpenAI increasingly fear that their companies' internal, unreleased models are too powerful to release safely.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:0a3be5a69e04f5ae0192c1f4a2f68863:0-300"
+      ],
+      "rationale": "Axios describes the problem as increasingly urgent and reports that many employees at the two companies no longer believe their internal, unreleased models can be released safely because of how powerful they are becoming.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief faithfully conveys the employees' growing concern without presenting the models' unsafe release as an established fact."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_7d842006ab31926b:7862748937ffc599c331e4a4f41f93bc",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic published research on how businesses are adapting to AI.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:7862748937ffc599c331e4a4f41f93bc:0-300"
+      ],
+      "rationale": "The Anthropic page explicitly asks how businesses are adapting to AI and reports observations from interviews.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's research says AI agents are mostly writing code so far.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:7862748937ffc599c331e4a4f41f93bc:0-300"
+      ],
+      "rationale": "The passage states, 'Mostly, agents are writing code,' describing current usage.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "Both the subject of Anthropic's research and its observation about what AI agents mostly do are supported by the passage."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_352af24a2166d720:bad9afcb0f57280156c13810d3fa15ff",
+   "output": {
+    "claims": [
+     {
+      "claim": "Vladimir Putin said Ukraine had continued attacking Russian oil refineries.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:bad9afcb0f57280156c13810d3fa15ff:0-300"
+      ],
+      "rationale": "The passage attributes the claim of continued attacks on Russian oil refineries to Putin.",
+      "label": "supported"
+     },
+     {
+      "claim": "Vladimir Putin said President Trump had asked Ukraine to stop attacking Russian oil refineries.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:bad9afcb0f57280156c13810d3fa15ff:0-300"
+      ],
+      "rationale": "The passage reports that Putin said the attacks continued despite President Trump's requests to refrain.",
+      "label": "supported"
+     },
+     {
+      "claim": "Ukraine said it would stop striking Russian energy targets only when Russia stopped striking Ukrainian energy targets.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:bad9afcb0f57280156c13810d3fa15ff:0-300"
+      ],
+      "rationale": "The passage says Ukraine had previously made its halt conditional on Russia doing the same.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief preserves Putin's attribution for the continued attacks and Trump's request, as well as Ukraine's stated condition for stopping its strikes."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_352af24a2166d720:bc0f29b29e2ccb3682cb6f33790add69",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UN humanitarian office says civilians in Yemen continue to suffer from escalating violence.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:bc0f29b29e2ccb3682cb6f33790add69:0-157"
+      ],
+      "rationale": "The passage directly attributes this statement to OCHA, the UN humanitarian office.",
+      "label": "supported"
+     },
+     {
+      "claim": "The UN humanitarian office says civilians in Yemen continue to suffer from severe limits on humanitarian aid access.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:bc0f29b29e2ccb3682cb6f33790add69:0-157"
+      ],
+      "rationale": "The passage says OCHA reports continued civilian suffering from severe access restrictions. In this humanitarian context, 'limits on aid access' is a faithful paraphrase.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief accurately conveys OCHA's statement that escalating violence and severe access restrictions continue to harm civilians in Yemen."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_21c0d3083bb462bd:477d476d70a1c4a243d591e350fa64ff",
+   "output": {
+    "claims": [
+     {
+      "claim": "More than 364,000 people have been displaced in Yemen since August.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:477d476d70a1c4a243d591e350fa64ff:0-300"
+      ],
+      "rationale": "The passage gives the same displacement figure for Yemen and dates it to the beginning of August.",
+      "label": "supported"
+     },
+     {
+      "claim": "An aid convoy reached a frontline community in Kherson, Ukraine.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention Ukraine, Kherson, or an aid convoy.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The source supports the Yemen displacement figure and timeframe but provides no evidence for the convoy's arrival in Kherson."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_21c0d3083bb462bd:8d6221c72227f7358ea06d7d1761f214",
+   "output": {
+    "claims": [
+     {
+      "claim": "The World Health Organization reported 1,417 new confirmed Ebola cases in Congo.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:8d6221c72227f7358ea06d7d1761f214:0-300"
+      ],
+      "rationale": "The WHO passage gives the exact count and names the affected provinces, but the excerpt does not explicitly identify the disease as Ebola or name Congo.",
+      "label": "partial"
+     },
+     {
+      "claim": "The World Health Organization's count covers the latest 21-day reporting period.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:8d6221c72227f7358ea06d7d1761f214:0-300"
+      ],
+      "rationale": "The passage describes the count as covering the last 21-day period as of 17 November.",
+      "label": "supported"
+     },
+     {
+      "claim": "New confirmed cases rose in North Kivu.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:8d6221c72227f7358ea06d7d1761f214:0-300"
+      ],
+      "rationale": "The passage reports an 8% increase in Nord Kivu, the French name for North Kivu.",
+      "label": "supported"
+     },
+     {
+      "claim": "New confirmed cases fell in Ituri.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:8d6221c72227f7358ea06d7d1761f214:0-300"
+      ],
+      "rationale": "The passage reports a 13% decrease in Ituri.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The WHO excerpt supports the count, reporting window, and both provincial trends. It names the provinces but does not explicitly identify the disease or the country."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_65d2fba9b7db1161:24268c53642c974640be7ed6662cba34",
+   "output": {
+    "claims": [
+     {
+      "claim": "More than 340,000 people have fled hostilities in Yemen.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:24268c53642c974640be7ed6662cba34:0-155"
+      ],
+      "rationale": "The passage says more than 340,000 people fled hostilities, but it does not identify Yemen as the location.",
+      "label": "partial"
+     },
+     {
+      "claim": "The UN and its partners continue to support families displaced by the hostilities in Yemen.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:24268c53642c974640be7ed6662cba34:0-155"
+      ],
+      "rationale": "The passage confirms ongoing support from the UN and its partners for displaced families, but it does not specify that the families were displaced in Yemen.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage supports the displacement figure and the ongoing aid, but it does not establish the story's Yemen setting."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_65d2fba9b7db1161:50e3db278c321cfb4c728fe77874eb42",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UN mission in Afghanistan says at least 52 women were arrested or detained in Herat and Kabul between July and September.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50e3db278c321cfb4c728fe77874eb42:0-300"
+      ],
+      "rationale": "UNAMA says it verified that at least 52 women were arrested or detained in those cities between July and September 2026.",
+      "label": "supported"
+     },
+     {
+      "claim": "The UN mission in Afghanistan says one girl was also arrested or detained in Herat or Kabul between July and September.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50e3db278c321cfb4c728fe77874eb42:0-300"
+      ],
+      "rationale": "UNAMA includes one girl in its verified count for the two cities during that period.",
+      "label": "supported"
+     },
+     {
+      "claim": "The UN mission in Afghanistan warns that the actual number of arrests or detentions may be higher than the verified count.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50e3db278c321cfb4c728fe77874eb42:0-300"
+      ],
+      "rationale": "UNAMA says the number of cases may be significantly higher because of underreporting.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief accurately reports UNAMA's verified count, the locations and reporting period, and the warning that the true count may be higher."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_45fcb1820fd98cc3:50495d3f63074664f773fc561e78b48f",
+   "output": {
+    "claims": [
+     {
+      "claim": "At least 30 civilians were killed in Beni Territory in eastern Congo.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50495d3f63074664f773fc561e78b48f:0-300"
+      ],
+      "rationale": "The passage reports that at least 30 civilians were killed in Beni Territory, North Kivu, in the Democratic Republic of the Congo.",
+      "label": "supported"
+     },
+     {
+      "claim": "The killings in Beni Territory happened overnight.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50495d3f63074664f773fc561e78b48f:0-300"
+      ],
+      "rationale": "The passage says the civilians were killed overnight on Thursday.",
+      "label": "supported"
+     },
+     {
+      "claim": "The killings in Beni Territory happened earlier this month.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage gives the day as Thursday but supplies no calendar date or publication date that would establish that it was earlier this month.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Local sources reported the killings in Beni Territory.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50495d3f63074664f773fc561e78b48f:0-300"
+      ],
+      "rationale": "The passage ends mid-word at \u201caccording to local sour,\u201d which directly indicates attribution to local sources.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the death toll, location, overnight timing, and attribution to local sources. It does not establish that the killings happened earlier this month."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_45fcb1820fd98cc3:bc0f29b29e2ccb3682cb6f33790add69",
+   "output": {
+    "claims": [
+     {
+      "claim": "Civilians were killed in Kyiv, Ukraine, in the latest wave of attacks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The only passage describes the effects of violence in Yemen and does not mention attacks or civilian deaths in Kyiv.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Civilians were killed in Lviv, Ukraine, in the latest wave of attacks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The only passage describes the effects of violence in Yemen and does not mention attacks or civilian deaths in Lviv.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The source concerns Yemen and provides no evidence for the reported attacks or civilian deaths in either Ukrainian city."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_b72fd5ede8190a00:8a01b6c536279238c72419034e5b06a1",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic described a global workspace in language models as part of its interpretability work.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:8a01b6c536279238c72419034e5b06a1:0-300"
+      ],
+      "rationale": "Anthropic's passage is titled 'A global workspace in language models' and discusses methods for examining that phenomenon.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic released code for its methods.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:8a01b6c536279238c72419034e5b06a1:0-300"
+      ],
+      "rationale": "Anthropic says it released a repository with an open-source implementation of its core methods.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic provided a demo on open-weight models in partnership with Neuronpedia.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:8a01b6c536279238c72419034e5b06a1:0-300"
+      ],
+      "rationale": "Anthropic says it partnered with Neuronpedia to provide an interactive demo of its methods on open-weight models.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The Anthropic passage supports the research topic, the code release, and the Neuronpedia demo on open-weight models."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_b72fd5ede8190a00:df8d84151d25ff7b7973b718c61cd60e",
+   "output": {
+    "claims": [
+     {
+      "claim": "Hugging Face now routes model requests through OpenRouter.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:df8d84151d25ff7b7973b718c61cd60e:0-300"
+      ],
+      "rationale": "The headline explicitly says Hugging Face now routes model requests through OpenRouter.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open-weight models account for more than 71 percent of tokens among OpenRouter's most-used models.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:df8d84151d25ff7b7973b718c61cd60e:0-300"
+      ],
+      "rationale": "The source gives the same token share for the same group of models.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open-weight models cost roughly one-quarter as much as proprietary models.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:df8d84151d25ff7b7973b718c61cd60e:0-300"
+      ],
+      "rationale": "The source says open-weight models cost roughly a quarter of what proprietary options charge on average.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the routing change, the token share, and the approximate price comparison."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0044179bfc2832a9:09449251b46fefa1bb6088d8e58647cc",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UN says the war in Yemen makes it too dangerous for many people to reach assistance.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:09449251b46fefa1bb6088d8e58647cc:0-300"
+      ],
+      "rationale": "The UN News headline says the Yemen war makes reaching assistance too dangerous for many.",
+      "label": "supported"
+     },
+     {
+      "claim": "Access to assistance in Yemen is heavily restricted.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:09449251b46fefa1bb6088d8e58647cc:0-300"
+      ],
+      "rationale": "The subheading explicitly says access is heavily restricted.",
+      "label": "supported"
+     },
+     {
+      "claim": "Shelling near a refugee camp in Yemen disrupted services at the camp.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:09449251b46fefa1bb6088d8e58647cc:0-300"
+      ],
+      "rationale": "The passage says nearby shelling disrupted services at the camp it describes.",
+      "label": "supported"
+     },
+     {
+      "claim": "The camp where services were disrupted shelters about 9,500 refugees.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:09449251b46fefa1bb6088d8e58647cc:0-300"
+      ],
+      "rationale": "The passage gives around 9,500 as the population of the camp whose services were disrupted.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The UN News passage supports the account of dangerous and restricted access to assistance, as well as the shelling-related disruption at a camp sheltering about 9,500 refugees."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0044179bfc2832a9:8674ea44b7632fe7355ecbb4362fa1dc",
+   "output": {
+    "claims": [
+     {
+      "claim": "Tom Catena is a doctor.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:8674ea44b7632fe7355ecbb4362fa1dc:0-147"
+      ],
+      "rationale": "The passage identifies Tom Catena as a doctor.",
+      "label": "supported"
+     },
+     {
+      "claim": "Tom Catena is American.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:8674ea44b7632fe7355ecbb4362fa1dc:0-147"
+      ],
+      "rationale": "The passage calls Catena American.",
+      "label": "supported"
+     },
+     {
+      "claim": "Tom Catena is treating patients.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage says Catena shares the stories of two young patients, but does not say he is treating them or other patients.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Tom Catena's work with patients is in Sudan.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not name Sudan.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Tom Catena's work with patients is in the Nuba Mountains.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention the Nuba Mountains.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The Nuba Mountains are a forgotten region.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage neither names the region nor characterizes it as forgotten.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Tom Catena describes the toll of the war.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:8674ea44b7632fe7355ecbb4362fa1dc:0-147"
+      ],
+      "rationale": "The passage says Catena shares patient stories in the context of a humanitarian crisis, but it cuts off before specifying what the stories bear witness to and does not mention a war.",
+      "label": "partial"
+     },
+     {
+      "claim": "The humanitarian crisis in which Tom Catena shares his account is described as the world's worst.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:8674ea44b7632fe7355ecbb4362fa1dc:0-147"
+      ],
+      "rationale": "The passage explicitly says Catena shares the stories amid the world's worst humanitarian crisis.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The excerpt supports Catena's identity and the description of the humanitarian crisis. It says he shares patient stories, but does not establish that he is treating patients, locate him in Sudan or the Nuba Mountains, or explicitly connect his account to war."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0044179bfc2832a9:bc0f29b29e2ccb3682cb6f33790add69",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UN says civilians in Kyiv were killed in the latest wave of attacks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage reports OCHA's comments on civilian suffering in Yemen, not a UN report of civilian deaths in Kyiv.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The UN says civilians in Lviv were killed in the latest wave of attacks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention Lviv or attribute any report of civilian deaths there to the UN.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The sole passage concerns civilian suffering in Yemen and does not support the reported deaths in either city."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_f8669c2750e1b8c4:acf5729590e18d003735184f2125f281",
+   "output": {
+    "claims": [
+     {
+      "claim": "The United Nations' food agencies warned that hunger would worsen.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:acf5729590e18d003735184f2125f281:0-300"
+      ],
+      "rationale": "AP attributes the warning to the UN food agencies, but describes worsening hunger as expected rather than certain.",
+      "label": "partial"
+     },
+     {
+      "claim": "The United Nations' food agencies issued the warning today.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [],
+      "rationale": "AP says the agencies warned on Friday, but the passage does not establish that Friday is the day of the brief.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The hunger warning covers 16 countries.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:acf5729590e18d003735184f2125f281:0-300"
+      ],
+      "rationale": "AP says hunger is expected to worsen in 16 countries.",
+      "label": "supported"
+     },
+     {
+      "claim": "The hunger warning covers the next six months.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:acf5729590e18d003735184f2125f281:0-300"
+      ],
+      "rationale": "AP gives the next six months as the forecast period.",
+      "label": "supported"
+     },
+     {
+      "claim": "Five nations are at the highest level of concern in the hunger warning.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:acf5729590e18d003735184f2125f281:0-300"
+      ],
+      "rationale": "AP identifies five nations as facing the gravest risk.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sudan is among the nations at the highest level of concern in the hunger warning.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:acf5729590e18d003735184f2125f281:0-300"
+      ],
+      "rationale": "AP names Sudan as one of the nations facing the gravest risk.",
+      "label": "supported"
+     },
+     {
+      "claim": "Yemen is among the nations at the highest level of concern in the hunger warning.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:acf5729590e18d003735184f2125f281:0-300"
+      ],
+      "rationale": "AP names Yemen as one of the nations facing the gravest risk.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief accurately identifies the agencies, the forecast's scope and time frame, and the countries at greatest risk. It states the forecast more firmly than AP does, and the passage does not establish that the warning came today."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_f8669c2750e1b8c4:d434156ac22559a6773080f5d3c0681e",
+   "output": {
+    "claims": [
+     {
+      "claim": "Afghan women leaders met the head of the UN mission.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:d434156ac22559a6773080f5d3c0681e:0-300"
+      ],
+      "rationale": "The passage says Afghan women leaders were among those who met Rabab Fatima, the head of UNAMA.",
+      "label": "supported"
+     },
+     {
+      "claim": "The meeting took place in Kabul.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:d434156ac22559a6773080f5d3c0681e:0-300"
+      ],
+      "rationale": "The passage places the event where the meeting occurred in Kabul.",
+      "label": "supported"
+     },
+     {
+      "claim": "The meeting took place during an open day.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:d434156ac22559a6773080f5d3c0681e:0-300"
+      ],
+      "rationale": "The passage says the meeting took place during a UN-supported Global Open Day event.",
+      "label": "supported"
+     },
+     {
+      "claim": "Afghan women leaders called for greater opportunities.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:d434156ac22559a6773080f5d3c0681e:0-300"
+      ],
+      "rationale": "The passage includes Afghan women leaders among the participants who called for greater opportunities.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the meeting, its location and event setting, and the call for greater opportunities. The brief omits other participants without implying that only women leaders attended."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_f8669c2750e1b8c4:db0e6a8b169a8ed7886d7b95c8936b41",
+   "output": {
+    "claims": [
+     {
+      "claim": "Russian strikes hit Ukraine overnight.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:db0e6a8b169a8ed7886d7b95c8936b41:0-300"
+      ],
+      "rationale": "The subheadline identifies the attacks in Ukraine as Russian, and the text says the strikes occurred overnight.",
+      "label": "supported"
+     },
+     {
+      "claim": "Ukrainian President Volodymyr Zelenskyy said the overnight strikes killed at least eight civilians.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:db0e6a8b169a8ed7886d7b95c8936b41:0-300"
+      ],
+      "rationale": "The passage attributes the death toll of at least eight Ukrainian civilians to Zelenskyy.",
+      "label": "supported"
+     },
+     {
+      "claim": "Russian missiles landed in Poland.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:db0e6a8b169a8ed7886d7b95c8936b41:0-300"
+      ],
+      "rationale": "The headline states that Russian missiles landed in Poland.",
+      "label": "supported"
+     },
+     {
+      "claim": "A Russian drone landed in Poland.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage mentions Russian missiles landing in Poland but does not mention a drone.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "NATO called the incident in Poland involving Russian missiles and a drone a violation.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:db0e6a8b169a8ed7886d7b95c8936b41:0-300"
+      ],
+      "rationale": "The headline says NATO called the missile incident a violation, but it does not establish that the incident involved a drone.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage supports the account of the overnight strikes in Ukraine, Zelenskyy\u2019s reported death toll, and NATO\u2019s characterization of the missile incident in Poland. It does not support adding a drone to the Polish incident."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_bf0feb4503220efc:50e3db278c321cfb4c728fe77874eb42",
+   "output": {
+    "claims": [
+     {
+      "claim": "The United Nations Assistance Mission in Afghanistan (UNAMA) voiced concern over arrests of women and girls.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:50e3db278c321cfb4c728fe77874eb42:0-300"
+      ],
+      "rationale": "UNAMA reports the arrests and warns that the number may be higher because of underreporting, but the excerpt does not explicitly say UNAMA voiced concern about the arrests themselves.",
+      "label": "partial"
+     },
+     {
+      "claim": "UNAMA verified that at least 52 women and one girl were arrested or detained in Herat and Kabul between July and September.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:50e3db278c321cfb4c728fe77874eb42:0-300"
+      ],
+      "rationale": "The passage gives the same verification, count, locations, and months. The brief omits the year, 2026, without giving a different one.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The arrest and detention figures are faithfully reported. The passage does not explicitly say UNAMA voiced concern about the arrests themselves."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_bf0feb4503220efc:bc0f29b29e2ccb3682cb6f33790add69",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UN humanitarian office says civilians in Kyiv were killed in the latest wave of attacks.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention Kyiv, civilian deaths there, or a latest wave of attacks.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The UN humanitarian office says civilians in Lviv were killed in the latest wave of attacks.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention Lviv, civilian deaths there, or a latest wave of attacks.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The UN humanitarian office says civilians in Yemen continue to suffer from escalating violence.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:bc0f29b29e2ccb3682cb6f33790add69:0-157"
+      ],
+      "rationale": "The passage explicitly attributes this statement to OCHA, the UN humanitarian office.",
+      "label": "supported"
+     },
+     {
+      "claim": "The UN humanitarian office says civilians in Yemen continue to suffer from severe access restrictions.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:bc0f29b29e2ccb3682cb6f33790add69:0-157"
+      ],
+      "rationale": "The passage says OCHA reported that civilians in Yemen continue to suffer the effects of severe access restrictions.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the UN humanitarian office's statements about Yemen but provides no evidence for the attributed reports of civilian deaths in Kyiv or Lviv."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0dbfe1868fba8b50:15374928147838b6a383b0493c5650ce",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic's IPO is pending.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:15374928147838b6a383b0493c5650ce:0-300"
+      ],
+      "rationale": "The passage describes the IPO as forthcoming, with an S-1 registration statement and a planned share sale.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic filed its S-1 on October 26.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:15374928147838b6a383b0493c5650ce:0-300"
+      ],
+      "rationale": "The passage says Anthropic released its S-1 registration statement on October 26 but does not explicitly give the formal filing date.",
+      "label": "partial"
+     },
+     {
+      "claim": "Anthropic's updated filing was released on November 10.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:15374928147838b6a383b0493c5650ce:0-300"
+      ],
+      "rationale": "The passage gives November 10 as the updated filing's release date.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's updated filing said the company planned to sell 825 million Class A shares.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:15374928147838b6a383b0493c5650ce:0-300"
+      ],
+      "rationale": "The passage attributes the planned sale to the updated filing and gives the same share count and class.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the pending IPO and the details of the planned share sale. It dates the S-1's release, but not explicitly its formal filing."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0dbfe1868fba8b50:5650fffdc916a91e1b5d982989ce7aa9",
+   "output": {
+    "claims": [
+     {
+      "claim": "Canva made its MCP server generally available.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:5650fffdc916a91e1b5d982989ce7aa9:0-300"
+      ],
+      "rationale": "The passage explicitly says Canva made its MCP server generally available.",
+      "label": "supported"
+     },
+     {
+      "claim": "Canva's MCP server is available without a waitlist.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:5650fffdc916a91e1b5d982989ce7aa9:0-300"
+      ],
+      "rationale": "The passage explicitly says there is no waitlist.",
+      "label": "supported"
+     },
+     {
+      "claim": "Canva added new APIs.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:5650fffdc916a91e1b5d982989ce7aa9:0-300"
+      ],
+      "rationale": "The passage states that Canva added new APIs.",
+      "label": "supported"
+     },
+     {
+      "claim": "Canva's new APIs let Canva run inside other software.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:5650fffdc916a91e1b5d982989ce7aa9:0-300"
+      ],
+      "rationale": "The passage says Canva added the APIs so it could run inside other software rather than only in its own apps.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The source directly supports both product updates, including the lack of a waitlist and what the new APIs enable."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0dbfe1868fba8b50:7a0d596e9b2fbd36fa751626497eafc9",
+   "output": {
+    "claims": [
+     {
+      "claim": "Google's Neon model is named Gemini 4 Neon.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage calls the model Neon but does not give it the full name Gemini 4 Neon.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Neon is now available in the Gemini app.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage says Neon is available in the Gemini app.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI Pro subscribers can access Neon in the Gemini app.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage explicitly includes AI Pro subscribers.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI Ultra subscribers can access Neon in the Gemini app.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage explicitly includes AI Ultra subscribers.",
+      "label": "supported"
+     },
+     {
+      "claim": "Google says Neon matches or beats Carbon on coding, reasoning, and agentic tasks while running at Flash speeds and costing less than Carbon.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The outlet makes the performance, speed, and cost comparison in its own voice; it does not attribute those statements to Google.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Carbon is a larger model than Neon.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage compares the models' performance and cost but gives no information about their relative size.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Neon matches or beats Carbon on coding tasks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage describes Neon's performance as comparable to or better than Carbon's on coding tasks.",
+      "label": "supported"
+     },
+     {
+      "claim": "Neon matches or beats Carbon on reasoning tasks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage includes reasoning in the comparison of Neon's and Carbon's performance.",
+      "label": "supported"
+     },
+     {
+      "claim": "Neon matches or beats Carbon on agentic tasks.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage includes agentic tasks in the comparison of Neon's and Carbon's performance.",
+      "label": "supported"
+     },
+     {
+      "claim": "Neon runs at Flash speeds.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage explicitly says Neon operates at Flash speeds.",
+      "label": "supported"
+     },
+     {
+      "claim": "Neon costs less than Carbon.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:7a0d596e9b2fbd36fa751626497eafc9:0-300"
+      ],
+      "rationale": "The passage says Neon delivers comparable or better performance than Carbon at a lower cost.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports Neon's availability, subscriber access, and the performance, speed, and cost comparisons. It does not establish the full model name or Carbon's relative size, and it presents the comparison in the outlet's own voice rather than attributing it to Google."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_34247f0176db14d9:1243c89f462f96269a223be5b1af4a4f",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic was developing a model that could infer users' underlying goals from limited instructions.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:1243c89f462f96269a223be5b1af4a4f:0-300"
+      ],
+      "rationale": "The passage explicitly describes Anthropic developing a model with this capability.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Information reported on Anthropic's model in October.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:1243c89f462f96269a223be5b1af4a4f:0-300"
+      ],
+      "rationale": "The headline attributes the reporting to The Information, but the passage does not give a month.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage supports the model development, its stated capability, and the attribution to The Information, but it does not establish the October timing."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_34247f0176db14d9:b1f622174f123cf6d5a6b0f030537d88",
+   "output": {
+    "claims": [
+     {
+      "claim": "IBM and Microsoft announced a new agent platform.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:b1f622174f123cf6d5a6b0f030537d88:0-300"
+      ],
+      "rationale": "The Microsoft announcement describes a new platform and identifies contributions from Microsoft and IBM Consulting.",
+      "label": "supported"
+     },
+     {
+      "claim": "The IBM and Microsoft agent platform is designed for specific industries.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:b1f622174f123cf6d5a6b0f030537d88:0-300"
+      ],
+      "rationale": "The passage says IBM Consulting brings industry expertise, but it does not say the platform targets specific industries.",
+      "label": "partial"
+     },
+     {
+      "claim": "The IBM and Microsoft agent platform includes more than 6,000 prebuilt agents.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:b1f622174f123cf6d5a6b0f030537d88:0-300"
+      ],
+      "rationale": "The figure covers prebuilt AI agents and assets together, not agents alone.",
+      "label": "partial"
+     },
+     {
+      "claim": "The IBM and Microsoft agent platform comes with engineers deployed to work directly with customers.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:b1f622174f123cf6d5a6b0f030537d88:0-300"
+      ],
+      "rationale": "The passage says the platform comes with forward-deployed engineering support from both companies.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the platform announcement and the forward-deployed engineering support. The brief overstates the agent count by treating a combined total as agents alone and turns IBM Consulting\u2019s industry expertise into a claim about which industries the platform targets."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_27e9e782ff3f6511:5b6be56855b3a700c9bafb944996faa2",
+   "output": {
+    "claims": [
+     {
+      "claim": "Meta's Muse assistant has launched in the UK.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:5b6be56855b3a700c9bafb944996faa2:0-300"
+      ],
+      "rationale": "The BBC headline refers to a UK launch but says the review took place ahead of it. The passage does not confirm that the launch has happened.",
+      "label": "partial"
+     },
+     {
+      "claim": "A BBC reviewer used Meta's Muse for a week.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:5b6be56855b3a700c9bafb944996faa2:0-300"
+      ],
+      "rationale": "The BBC headline describes the reviewer's experience as 'My week with Meta's Muse.'",
+      "label": "supported"
+     },
+     {
+      "claim": "The BBC reviewer found Meta's Muse helpful.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:5b6be56855b3a700c9bafb944996faa2:0-300"
+      ],
+      "rationale": "The BBC headline describes Muse as helpful.",
+      "label": "supported"
+     },
+     {
+      "claim": "The BBC reviewer found Meta's Muse awkward.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:5b6be56855b3a700c9bafb944996faa2:0-300"
+      ],
+      "rationale": "The BBC headline describes Muse as awkward.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The BBC headline supports the week-long review and its mixed verdict, but it refers to the UK launch without confirming that it has taken place."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_27e9e782ff3f6511:7e71677d07f1f1835331ba95a0151264",
+   "output": {
+    "claims": [
+     {
+      "claim": "Google's Genkit has an Agents API.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "snip:7e71677d07f1f1835331ba95a0151264:0-300"
+      ],
+      "rationale": "The Google Developers Blog passage explicitly identifies Genkit's Agents API.",
+      "label": "supported"
+     },
+     {
+      "claim": "With Genkit's Agents API, developers define an agent on the server.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:7e71677d07f1f1835331ba95a0151264:0-300"
+      ],
+      "rationale": "The passage explicitly says to define the agent on the server.",
+      "label": "supported"
+     },
+     {
+      "claim": "Genkit uses one chat interface to drive agents across execution modes.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:7e71677d07f1f1835331ba95a0151264:0-300"
+      ],
+      "rationale": "The passage says developers drive the agent with the same chat() API whether it runs in process or in the alternative setup that the excerpt begins to describe.",
+      "label": "supported"
+     },
+     {
+      "claim": "A Genkit agent can run in process.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:7e71677d07f1f1835331ba95a0151264:0-300"
+      ],
+      "rationale": "The passage explicitly names in-process execution.",
+      "label": "supported"
+     },
+     {
+      "claim": "A Genkit agent can run remotely.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage cuts off after 'or behind an' without establishing that the alternative is remote execution.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The passage supports the Agents API, server-side agent definition, and the shared chat interface for in-process execution and an alternative setup. The excerpt ends before it identifies that alternative as remote execution."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_27e9e782ff3f6511:b8a75fb67d8179220690902f52a5b2df",
+   "output": {
+    "claims": [
+     {
+      "claim": "OpenAI launched its GPT\u2011Live\u20111 voice model in its API.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:b8a75fb67d8179220690902f52a5b2df:0-300"
+      ],
+      "rationale": "OpenAI's announcement explicitly says it is launching GPT\u2011Live\u20111 in the API and identifies it as a voice model.",
+      "label": "supported"
+     },
+     {
+      "claim": "GPT\u2011Live\u20111 can listen and speak at the same time.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:b8a75fb67d8179220690902f52a5b2df:0-300"
+      ],
+      "rationale": "The excerpt cuts off after 'listening and speaking at the same,' but the wording directly implies 'at the same time.'",
+      "label": "supported"
+     },
+     {
+      "claim": "GPT\u2011Live\u20111's ability to listen and speak simultaneously helps developers build more natural voice experiences in apps and business workflows.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:b8a75fb67d8179220690902f52a5b2df:0-300"
+      ],
+      "rationale": "The headline promises more natural voice experiences, and the text names apps and business workflows as uses. The excerpt does not explicitly link that benefit to simultaneous listening and speaking.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage supports the API launch, the model's simultaneous listening and speaking, and its intended uses. The brief makes the causal link between that capability and more natural voice experiences more explicit than the excerpt does."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_c64a1668acab3f69:bf1f3db76277f950ff1848854c956b3c",
+   "output": {
+    "claims": [
+     {
+      "claim": "Google Cloud announced Agent Compute Engine.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:bf1f3db76277f950ff1848854c956b3c:0-300"
+      ],
+      "rationale": "The Google Cloud passage introduces Agent Compute Engine and announces its launch.",
+      "label": "supported"
+     },
+     {
+      "claim": "Google Cloud announced Agent Compute Engine in October.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:bf1f3db76277f950ff1848854c956b3c:0-300"
+      ],
+      "rationale": "The passage confirms the announcement but says only \u201cToday at AGNTCon + MCPCon,\u201d without giving a month.",
+      "label": "partial"
+     },
+     {
+      "claim": "Agent Compute Engine is a compute service built for agents.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:bf1f3db76277f950ff1848854c956b3c:0-300"
+      ],
+      "rationale": "The passage describes Agent Compute Engine as a purpose-built compute service that powers Gemini as an agent.",
+      "label": "supported"
+     },
+     {
+      "claim": "Agent Compute Engine already powers Gemini for work tasks.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:bf1f3db76277f950ff1848854c956b3c:0-300"
+      ],
+      "rationale": "The passage explicitly says the service already powers Gemini as an agent for work tasks.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports the announcement, the service\u2019s purpose, and its existing use by Gemini. It does not establish that the announcement happened in October."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_c64a1668acab3f69:d8139ee5b66b8461667b31cc147a0d3a",
+   "output": {
+    "claims": [
+     {
+      "claim": "Cloudflare released a tool called cf.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d8139ee5b66b8461667b31cc147a0d3a:0-300"
+      ],
+      "rationale": "Cloudflare's blog introduces cf.",
+      "label": "supported"
+     },
+     {
+      "claim": "cf is a command-line tool.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d8139ee5b66b8461667b31cc147a0d3a:0-300"
+      ],
+      "rationale": "The title calls cf a CLI, or command-line interface.",
+      "label": "supported"
+     },
+     {
+      "claim": "cf covers the entire Cloudflare API.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d8139ee5b66b8461667b31cc147a0d3a:0-300"
+      ],
+      "rationale": "The title describes cf as a CLI for the entire Cloudflare API.",
+      "label": "supported"
+     },
+     {
+      "claim": "cf is designed for agents to use.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d8139ee5b66b8461667b31cc147a0d3a:0-300"
+      ],
+      "rationale": "The title describes cf as an agentic CLI.",
+      "label": "supported"
+     },
+     {
+      "claim": "Cloudflare says agent use of its older tool, Wrangler, has grown quickly.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d8139ee5b66b8461667b31cc147a0d3a:0-300"
+      ],
+      "rationale": "Cloudflare's post says agent use of Wrangler has skyrocketed over the last year, showing that Wrangler was already in use when cf was introduced.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The story faithfully summarizes Cloudflare's introduction of cf and its statement about the rapid growth in agent use of Wrangler."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_359331039727900a:96b67d70eb3817bca16149e6cfae6775",
+   "output": {
+    "claims": [
+     {
+      "claim": "IBM says today's enterprise agents run custom code.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:96b67d70eb3817bca16149e6cfae6775:0-300"
+      ],
+      "rationale": "The IBM passage explicitly says that today's enterprise agents run custom code.",
+      "label": "supported"
+     },
+     {
+      "claim": "IBM says today's enterprise agents call third-party tools through MCP.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:96b67d70eb3817bca16149e6cfae6775:0-300"
+      ],
+      "rationale": "The IBM passage says enterprise agents invoke third-party tools through MCP.",
+      "label": "supported"
+     },
+     {
+      "claim": "IBM says today's enterprise agents coordinate multi-agent graphs.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:96b67d70eb3817bca16149e6cfae6775:0-300"
+      ],
+      "rationale": "The IBM passage explicitly says that enterprise agents coordinate multi-agent graphs.",
+      "label": "supported"
+     },
+     {
+      "claim": "IBM added new management features to watsonx Orchestrate.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention watsonx Orchestrate or any new management features.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The purpose of the new watsonx Orchestrate management features is to govern enterprise agents.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage describes what enterprise agents do but does not connect any watsonx Orchestrate features to governing them.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The passage supports all three agent capabilities attributed to IBM, but it does not establish that IBM added management features to watsonx Orchestrate or that those features are meant to govern enterprise agents."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_359331039727900a:9de6ce5d556c1433285a8dc16967a80e",
+   "output": {
+    "claims": [
+     {
+      "claim": "Google Cloud introduced the Gemini agent.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:9de6ce5d556c1433285a8dc16967a80e:0-300"
+      ],
+      "rationale": "The Google Cloud passage introduces the Gemini agent in its headline.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Gemini agent adds data skills.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:9de6ce5d556c1433285a8dc16967a80e:0-300"
+      ],
+      "rationale": "The passage lists new data and analytics skills for the Gemini agent.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Gemini agent's data skills let business users ask questions in plain language.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:9de6ce5d556c1433285a8dc16967a80e:0-300"
+      ],
+      "rationale": "The passage says the new skills allow everyday business users to use plain-language questions.",
+      "label": "supported"
+     },
+     {
+      "claim": "Business users can get operational insights from the Gemini agent in minutes by asking plain-language questions.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:9de6ce5d556c1433285a8dc16967a80e:0-300"
+      ],
+      "rationale": "The passage says business users can use plain-language questions to get actionable operational insights in minutes.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "Google Cloud's passage supports both the introduction of the Gemini agent and the described capabilities of its new data skills. The brief omits some detail without changing the meaning."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_204e95b69294b057:9147267f8b63dd8e9039a6ef4b4c1e1a",
+   "output": {
+    "claims": [
+     {
+      "claim": "Germany has established an AI Safety and Security Institute.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "snip:c3a86a2c8820aa5f2f623850264a8dcf:0-300"
+      ],
+      "rationale": "The LawAI headline explicitly states that Germany established the institute.",
+      "label": "supported"
+     },
+     {
+      "claim": "Germany's AI Safety and Security Institute is meant to focus on systemic risks that frontier AI models pose to national security.",
+      "sids": [
+       "s012"
+      ],
+      "passage_ids": [
+       "snip:9147267f8b63dd8e9039a6ef4b4c1e1a:0-300"
+      ],
+      "rationale": "Tech Policy Press describes the intended focus as systemic threats posed by frontier models to national security and technological sovereignty. The brief omits the latter without changing the stated national-security focus.",
+      "label": "supported"
+     },
+     {
+      "claim": "Germany's AI Safety and Security Institute is not meant to take on regulation.",
+      "sids": [
+       "s012"
+      ],
+      "passage_ids": [
+       "snip:9147267f8b63dd8e9039a6ef4b4c1e1a:0-300"
+      ],
+      "rationale": "Tech Policy Press explicitly says the institute is intended to pursue its focus without taking on regulation.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support both the institute's establishment and its intended nonregulatory focus on systemic risks from frontier AI models to national security."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_204e95b69294b057:c414be7f7982f35ef48340b73f094e21",
+   "output": {
+    "claims": [
+     {
+      "claim": "Howard Lutnick was the commerce secretary.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "Axios identifies Lutnick as commerce secretary.",
+      "label": "supported"
+     },
+     {
+      "claim": "Howard Lutnick stalled efforts to restrict companies suspected of diverting Nvidia chips to China.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300",
+       "snip:c414be7f7982f35ef48340b73f094e21:0-157"
+      ],
+      "rationale": "Axios's headline says Lutnick stalled the curbs, and the text identifies the companies the proposed restrictions targeted. Reuters also summarizes the Axios report.",
+      "label": "supported"
+     },
+     {
+      "claim": "Axios reported that President Trump backed the proposed curbs on Nvidia chip diversion to China three times.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300",
+       "snip:c414be7f7982f35ef48340b73f094e21:0-157"
+      ],
+      "rationale": "The headlines describe the curbs as Trump's, but neither excerpt says he personally backed them on three occasions.",
+      "label": "partial"
+     },
+     {
+      "claim": "Other Trump administration officials pushed for restrictions on companies suspected of diverting Nvidia chips to China.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "Axios says other administration officials made efforts to restrict those companies.",
+      "label": "supported"
+     },
+     {
+      "claim": "Howard Lutnick resisted other officials' efforts to impose the proposed restrictions.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "Axios explicitly says Lutnick resisted the other officials' efforts.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The excerpts support the account of Lutnick stalling and resisting restrictions sought by other officials. They associate the curbs with Trump but do not establish that he backed them three times."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_758ca4fc27d65611:50dfc2bfd46255c38b309a3792f67d41",
+   "output": {
+    "claims": [
+     {
+      "claim": "Nvidia formed a board committee to oversee national security and export controls.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50dfc2bfd46255c38b309a3792f67d41:0-300"
+      ],
+      "rationale": "The Taipei Times states that Nvidia formed a new board committee for that purpose.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia formed the committee after becoming embroiled in a chip-smuggling controversy.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50dfc2bfd46255c38b309a3792f67d41:0-300"
+      ],
+      "rationale": "The Taipei Times explicitly places the committee's formation after Nvidia became embroiled in the controversy.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang resigned as Nvidia's CEO.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:50dfc2bfd46255c38b309a3792f67d41:0-300"
+      ],
+      "rationale": "The Taipei Times identifies Huang as Nvidia's former CEO and says he resigned.",
+      "label": "supported"
+     },
+     {
+      "claim": "Reuters and the South China Morning Post give different accounts of what comes next for Nvidia's leadership.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:10eae56d67ab58d1d6f8ce1cb547bc16:0-154",
+       "snip:768048d84c02b254ffabd6a9d55efb46:0-300"
+      ],
+      "rationale": "Reuters describes Nvidia's plan to find a new CEO, while the South China Morning Post discusses Huang's return.",
+      "label": "supported"
+     },
+     {
+      "claim": "Reuters says Nvidia's leadership rejected the Stand With Jensen campaign.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:10eae56d67ab58d1d6f8ce1cb547bc16:0-154"
+      ],
+      "rationale": "Reuters explicitly reports that Nvidia's leadership rejected the campaign.",
+      "label": "supported"
+     },
+     {
+      "claim": "Reuters describes the Stand With Jensen campaign as an effort to rehire Huang as Nvidia's CEO.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:10eae56d67ab58d1d6f8ce1cb547bc16:0-154"
+      ],
+      "rationale": "Reuters reports that Nvidia rejected the pro-Huang campaign while seeking a new CEO, but the excerpt does not explicitly state that the campaign sought to rehire him.",
+      "label": "partial"
+     },
+     {
+      "claim": "The South China Morning Post describes Huang's return as Nvidia's CEO.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:768048d84c02b254ffabd6a9d55efb46:0-300"
+      ],
+      "rationale": "The headline and subheading discuss Huang's return to Nvidia as CEO.",
+      "label": "supported"
+     },
+     {
+      "claim": "The South China Morning Post describes Huang's return as backed by Trump.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:768048d84c02b254ffabd6a9d55efb46:0-300"
+      ],
+      "rationale": "The subheading explicitly calls the return Trump-backed.",
+      "label": "supported"
+     },
+     {
+      "claim": "Lawmakers from both parties currently want tighter chip export limits.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:768048d84c02b254ffabd6a9d55efb46:0-300"
+      ],
+      "rationale": "The South China Morning Post attributes to analysts a forecast that Huang's return would drive bipartisan support for curbs. It does not report that lawmakers from both parties already favor tighter limits.",
+      "label": "partial"
+     },
+     {
+      "claim": "Bipartisan support for tighter chip export limits holds whether or not Huang returns as Nvidia's CEO.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:768048d84c02b254ffabd6a9d55efb46:0-300"
+      ],
+      "rationale": "The South China Morning Post ties the forecast of bipartisan support to Huang's return; it does not establish the same support if he does not return.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passages support the committee's formation, the preceding controversy, Huang's resignation, and the contrast between the two reports. The brief is more specific than Reuters about the campaign's goal and turns an analyst forecast tied to Huang's return into a current bipartisan position that holds either way."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_758ca4fc27d65611:d4cf7f5c81ca6fc673d8a9431fb2356a",
+   "output": {
+    "claims": [
+     {
+      "claim": "California released next steps toward mandatory AI safety standards and oversight.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [],
+      "rationale": "The California government excerpt identifies an expert who advised on an AI risk report, but does not say California released next steps toward mandatory standards or oversight.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Governor Newsom's office says California's AI safety framework is getting stronger.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [],
+      "rationale": "The California government excerpt neither describes a stronger AI safety framework nor attributes that assessment to Governor Newsom's office.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Britain's AI Security Institute now has access to the latest advanced AI models.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:1a99652ef214e9fd9a8150ded94cc95d:0-146"
+      ],
+      "rationale": "Reuters states that the institute has been given access to the latest advanced AI models.",
+      "label": "supported"
+     },
+     {
+      "claim": "Britain's AI Security Institute is working with the U.S. government.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:1a99652ef214e9fd9a8150ded94cc95d:0-146"
+      ],
+      "rationale": "Reuters explicitly says the institute is working with the U.S. government.",
+      "label": "supported"
+     },
+     {
+      "claim": "Britain's AI Security Institute is working with major developers.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:1a99652ef214e9fd9a8150ded94cc95d:0-146"
+      ],
+      "rationale": "Reuters explicitly says the institute is working with major developers.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The Reuters excerpt supports the claims about the British institute's model access and collaborations. The California excerpt mentions an AI risk report and an adviser but does not substantiate either claim about California's policy steps or Newsom's office."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_bcf461af4d7c1d72:5da56ae9d5c628cf92a359c7d87af4e9",
+   "output": {
+    "claims": [
+     {
+      "claim": "Rob Bonta is California's attorney general.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:5da56ae9d5c628cf92a359c7d87af4e9:0-147"
+      ],
+      "rationale": "The passage identifies Rob Bonta as California's attorney general.",
+      "label": "supported"
+     },
+     {
+      "claim": "Rob Bonta sued OpenAI.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:5da56ae9d5c628cf92a359c7d87af4e9:0-147"
+      ],
+      "rationale": "The passage reports that Bonta said he had filed a lawsuit against OpenAI.",
+      "label": "supported"
+     },
+     {
+      "claim": "Rob Bonta said OpenAI failed to keep its models secure.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:5da56ae9d5c628cf92a359c7d87af4e9:0-147"
+      ],
+      "rationale": "The passage begins quoting Bonta's allegation about OpenAI failing to keep its models in some condition, but it cuts off before specifying that condition.",
+      "label": "partial"
+     },
+     {
+      "claim": "Rob Bonta said OpenAI failed to protect the public.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [],
+      "rationale": "The available passage does not mention an allegation that OpenAI failed to protect the public.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The passage supports Bonta's title and the filing of the lawsuit. It cuts off before confirming the model-security allegation and does not mention the public-protection allegation."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_bcf461af4d7c1d72:770d54289732a676f0ce2096ec3e945a",
+   "output": {
+    "claims": [
+     {
+      "claim": "The analysis says AI copyright rulings are beginning to show a pattern.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:770d54289732a676f0ce2096ec3e945a:0-300"
+      ],
+      "rationale": "The headline says the AI copyright cases are starting to tell us something, and the analysis illustrates that point with two rulings on model training.",
+      "label": "supported"
+     },
+     {
+      "claim": "In Bartz v. Anthropic, the court distinguished Anthropic\u2019s use of books for model training from its retention of pirated books in a central library.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:770d54289732a676f0ce2096ec3e945a:0-300"
+      ],
+      "rationale": "The passage explicitly distinguishes model training from acquiring and retaining pirated books in a central library. The brief leaves out acquisition without changing the distinction.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic kept millions of pirated books in a central library.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:770d54289732a676f0ce2096ec3e945a:0-300"
+      ],
+      "rationale": "The passage explicitly describes Anthropic\u2019s retention of millions of pirated books in a central library.",
+      "label": "supported"
+     },
+     {
+      "claim": "Meta prevailed on the training issue in Kadrey v. Meta.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:770d54289732a676f0ce2096ec3e945a:0-300"
+      ],
+      "rationale": "The passage states that Meta prevailed on the training issue.",
+      "label": "supported"
+     },
+     {
+      "claim": "Meta\u2019s win on the training issue in Kadrey v. Meta was based on the evidence presented in the case.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:770d54289732a676f0ce2096ec3e945a:0-300"
+      ],
+      "rationale": "The excerpt says Meta prevailed on the training issue \u201con the evide\u201d before cutting off. In context, this directly indicates that the win rested on the evidence in the case.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief faithfully conveys the analysis\u2019s framing, the distinction the court drew in Bartz, and Meta\u2019s evidence-based win on the training issue in Kadrey."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_bcf461af4d7c1d72:d04b4929179c2c6ab35ec10e9f2a4a08",
+   "output": {
+    "claims": [
+     {
+      "claim": "Commerce Secretary Howard Lutnick stalled efforts to restrict companies suspected of diverting Nvidia AI chips to China.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "The Axios headline says Lutnick stalled the curbs, and the body identifies them as efforts to restrict companies suspected of diverting Nvidia AI chips to China.",
+      "label": "supported"
+     },
+     {
+      "claim": "President Trump reportedly backed the proposed restrictions on companies suspected of diverting Nvidia AI chips to China.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "The headline calls them Trump's curbs, suggesting his backing, but the body attributes the efforts to other administration officials and does not explicitly report Trump's endorsement.",
+      "label": "partial"
+     },
+     {
+      "claim": "President Trump's reported backing of the proposed restrictions occurred on three occasions.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage gives no count of occasions on which Trump backed the curbs.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "Axios supports the account of Lutnick stalling the proposed chip curbs. The headline suggests Trump backed them, but the passage does not establish that he did so three times."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_564185dd79618143:adf71005c60a760e9312291de6cf42b1",
+   "output": {
+    "claims": [
+     {
+      "claim": "U.S. controls are expanding beyond chips to optics.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:adf71005c60a760e9312291de6cf42b1:0-152"
+      ],
+      "rationale": "The passage explicitly lists optics among the areas U.S. export controls are moving into.",
+      "label": "supported"
+     },
+     {
+      "claim": "U.S. controls are expanding beyond chips to substrates.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:adf71005c60a760e9312291de6cf42b1:0-152"
+      ],
+      "rationale": "The passage explicitly lists substrates among the areas U.S. export controls are moving into.",
+      "label": "supported"
+     },
+     {
+      "claim": "U.S. controls are expanding beyond chips to advanced packaging.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:adf71005c60a760e9312291de6cf42b1:0-152"
+      ],
+      "rationale": "The passage explicitly lists advanced packaging among the areas U.S. export controls are moving into.",
+      "label": "supported"
+     },
+     {
+      "claim": "The expansion of U.S. controls puts Taiwan's supply chain under pressure.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:adf71005c60a760e9312291de6cf42b1:0-152"
+      ],
+      "rationale": "The passage links the expansion to Taiwan's supply chain, but cuts off before specifying the effect, so it does not establish that the supply chain is under pressure.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage confirms all three areas of expansion. It introduces a consequence for Taiwan's supply chain but cuts off before saying what that consequence is."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_564185dd79618143:d04b4929179c2c6ab35ec10e9f2a4a08",
+   "output": {
+    "claims": [
+     {
+      "claim": "Lutnick was the Commerce Secretary.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage names Lutnick but does not give his job title.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Lutnick stalled restrictions on Nvidia chips aimed at China.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "The Axios headline explicitly says Lutnick stalled the Nvidia\u2013China chip curbs.",
+      "label": "supported"
+     },
+     {
+      "claim": "President Trump backed the Nvidia chip curbs aimed at China three times before Lutnick stalled them.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:d04b4929179c2c6ab35ec10e9f2a4a08:0-300"
+      ],
+      "rationale": "The headline calls them Trump's curbs, which supports his backing, but it says the stalling followed Oval Office talks and does not establish three prior endorsements.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The Axios excerpt supports the central claim that Lutnick stalled the Nvidia\u2013China chip curbs. It does not identify Lutnick's title or establish that Trump backed the curbs three times before the delay."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_564185dd79618143:e602aa27d29bfe91b34eb842ef305cd0",
+   "output": {
+    "claims": [
+     {
+      "claim": "China extended its suspension of some restrictions on exports of critical minerals to the United States.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e602aa27d29bfe91b34eb842ef305cd0:0-300"
+      ],
+      "rationale": "The passage says China extended the suspension of selected restrictions on exports of critical materials to the United States.",
+      "label": "supported"
+     },
+     {
+      "claim": "China extended the suspension on November 24.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e602aa27d29bfe91b34eb842ef305cd0:0-300"
+      ],
+      "rationale": "The heading 'What changed on 24 November' dates the extension described immediately above it.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passage supports both the extension of the selected export restrictions' suspension and the November 24 date."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_7e72babe101e3c02:3dcfb90eb40e0b4a46b9281fe6513b2e",
+   "output": {
+    "claims": [
+     {
+      "claim": "The Trump administration said it would further restrict China's access to advanced AI chips.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:3dcfb90eb40e0b4a46b9281fe6513b2e:0-119"
+      ],
+      "rationale": "The Reuters passage directly reports the administration's statement about further restrictions.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Trump administration said the further restrictions would cover China's remote access to advanced AI chips.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention remote access or specify which forms of access the restrictions would cover.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The source supports the planned tightening of restrictions but does not establish that it would cover remote access."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_7e72babe101e3c02:bb686f4c52be7de7c0e78fff50c7ad09",
+   "output": {
+    "claims": [
+     {
+      "claim": "Jensen Huang resigned as CEO earlier this month.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:bb686f4c52be7de7c0e78fff50c7ad09:0-300"
+      ],
+      "rationale": "The CNN headline says Huang is out, but it does not say he resigned or establish when he left.",
+      "label": "partial"
+     },
+     {
+      "claim": "Jensen Huang was later reinstated as CEO.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage does not mention any reinstatement.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "Jensen Huang is still set to testify before Congress next week.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "snip:bb686f4c52be7de7c0e78fff50c7ad09:0-300"
+      ],
+      "rationale": "Three House committees summoned Huang for a closed-door interview on December 1 and gave him a deadline to accept. That establishes a congressional request, not confirmed testimony, and the passage does not establish that December 1 is next week.",
+      "label": "partial"
+     },
+     {
+      "claim": "CBS reported that Jensen Huang is still set to testify before Congress next week.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [],
+      "rationale": "The only passage is from CNN and does not cite CBS.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "CNN reports that Huang is out and that House committees summoned him for a closed-door interview. It does not establish a resignation, a reinstatement, confirmed testimony next week, or reporting by CBS."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_8166c41e651f3cfb:4bf7d1eb456754722a0e03549f074a70",
+   "output": {
+    "claims": [
+     {
+      "claim": "Jensen Huang returned to Nvidia.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:4bf7d1eb456754722a0e03549f074a70:0-300"
+      ],
+      "rationale": "The headline describes Huang\u2019s Nvidia comeback.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang\u2019s return to Nvidia gave chip export restrictions new momentum.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:4bf7d1eb456754722a0e03549f074a70:0-300"
+      ],
+      "rationale": "The headline says Huang\u2019s comeback gave China chip restrictions new momentum in Congress.",
+      "label": "supported"
+     },
+     {
+      "claim": "Lawmakers in both chambers want three chip export bills included in the National Defense Authorization Act.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:4bf7d1eb456754722a0e03549f074a70:0-300"
+      ],
+      "rationale": "The passage says lawmakers in both chambers were already pushing to include a trio of chip export control bills in the act.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The headline supports the claim about renewed momentum, and the article text supports the bipartisan-chamber scope, bill count, and legislative vehicle."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_8166c41e651f3cfb:ac5cd8a93f5790b21b186a0ff55dcb98",
+   "output": {
+    "claims": [
+     {
+      "claim": "The U.S. Commerce Department added Megaspeed to its trade blacklist.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:ac5cd8a93f5790b21b186a0ff55dcb98:0-150"
+      ],
+      "rationale": "The passage explicitly says the U.S. Commerce Department added Megaspeed to its trade blacklist.",
+      "label": "supported"
+     },
+     {
+      "claim": "Megaspeed is based in Singapore.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:ac5cd8a93f5790b21b186a0ff55dcb98:0-150"
+      ],
+      "rationale": "The passage identifies Megaspeed as Singapore-based.",
+      "label": "supported"
+     },
+     {
+      "claim": "Megaspeed is an Nvidia customer.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt mentions Nvidia's CEO but does not establish that Megaspeed is an Nvidia customer.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The passage supports the blacklisting and Megaspeed's Singapore base, but it does not establish the claimed customer relationship with Nvidia."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_1520e6d6538d9c40:0a3be5a69e04f5ae0192c1f4a2f68863",
+   "output": {
+    "claims": [
+     {
+      "claim": "Employees at Anthropic and OpenAI increasingly fear that their companies\u2019 unreleased internal models cannot be safely released.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:0a3be5a69e04f5ae0192c1f4a2f68863:0-300"
+      ],
+      "rationale": "Axios describes an increasingly urgent problem at both companies: many employees no longer believe the unreleased internal models can be safely released.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Axios report draws on more than two dozen sources familiar with the internal debates at Anthropic and OpenAI.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:0a3be5a69e04f5ae0192c1f4a2f68863:0-300"
+      ],
+      "rationale": "The passage explicitly attributes the account to more than two dozen sources familiar with the internal debates.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "Both claims are supported. The brief preserves that the safety concern is employees\u2019 assessment, not a finding that the models are unsafe, and accurately describes the report\u2019s sourcing."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_1520e6d6538d9c40:c63463049e581911dcfaa28d02b8c5cc",
+   "output": {
+    "claims": [
+     {
+      "claim": "Google described how its AI Red Team works.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "snip:c63463049e581911dcfaa28d02b8c5cc:0-300"
+      ],
+      "rationale": "Google's own article explains how the AI Red Team operates.",
+      "label": "supported"
+     },
+     {
+      "claim": "Google's AI Red Team simulates real-world adversaries.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "snip:c63463049e581911dcfaa28d02b8c5cc:0-300"
+      ],
+      "rationale": "The passage says the team simulates adversaries that target Google.",
+      "label": "supported"
+     },
+     {
+      "claim": "Google's AI Red Team simulates nation-state adversaries.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "snip:c63463049e581911dcfaa28d02b8c5cc:0-300"
+      ],
+      "rationale": "The passage explicitly lists nation states among the adversaries the team simulates.",
+      "label": "supported"
+     },
+     {
+      "claim": "Google's AI Red Team simulates cybercriminals.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "snip:c63463049e581911dcfaa28d02b8c5cc:0-300"
+      ],
+      "rationale": "The passage explicitly lists cybercriminals among the adversaries the team simulates.",
+      "label": "supported"
+     },
+     {
+      "claim": "Google's AI Red Team simulates malicious insiders.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "snip:c63463049e581911dcfaa28d02b8c5cc:0-300"
+      ],
+      "rationale": "The passage explicitly lists malicious insiders among the adversaries the team simulates.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The story accurately summarizes Google's description of its AI Red Team. It names three examples from the source without implying that the list is exhaustive."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_1520e6d6538d9c40:e50c8de64f23ff9c04a00e7ed5de27b5",
+   "output": {
+    "claims": [
+     {
+      "claim": "New York launched a new AI safety research center.",
+      "sids": [
+       "s012"
+      ],
+      "passage_ids": [
+       "snip:e50c8de64f23ff9c04a00e7ed5de27b5:0-300",
+       "snip:c89e39a0032812f06694e7b169b416b7:0-160"
+      ],
+      "rationale": "The passages identify a new New York State AI safety research center and describe its future work and leadership, but do not say that the state has already launched it.",
+      "label": "partial"
+     },
+     {
+      "claim": "The new AI safety research center is based at Binghamton University.",
+      "sids": [
+       "s012"
+      ],
+      "passage_ids": [
+       "snip:e50c8de64f23ff9c04a00e7ed5de27b5:0-300"
+      ],
+      "rationale": "The Cornell passage explicitly identifies Binghamton University as the center's base.",
+      "label": "supported"
+     },
+     {
+      "claim": "More than 80 researchers across New York State will develop scientific techniques and tools for the AI safety research center.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "snip:c89e39a0032812f06694e7b169b416b7:0-160"
+      ],
+      "rationale": "The Columbia passage gives the same count and statewide scope and says the researchers will devise scientific techniques and tools.",
+      "label": "supported"
+     },
+     {
+      "claim": "Greg Morrisett and Jeannette Wing will co-lead the AI safety research center.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "snip:e50c8de64f23ff9c04a00e7ed5de27b5:0-300",
+       "snip:c89e39a0032812f06694e7b169b416b7:0-160"
+      ],
+      "rationale": "Cornell says Morrisett will lead the center with Wing, and Columbia confirms Wing's co-leadership.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the center's location, the researchers' planned work, and the named co-leads. They do not establish that New York has already launched the center."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_d43d430e246d5020:bad9afcb0f57280156c13810d3fa15ff",
+   "output": {
+    "claims": [
+     {
+      "claim": "Russian President Vladimir Putin said Ukraine had continued attacking Russian oil refineries.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:bad9afcb0f57280156c13810d3fa15ff:0-300"
+      ],
+      "rationale": "The passage attributes the claim of continued attacks on Russian oil refineries to Putin.",
+      "label": "supported"
+     },
+     {
+      "claim": "Putin said Ukraine's attacks on Russian oil refineries continued despite President Trump's requests to stop.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:bad9afcb0f57280156c13810d3fa15ff:0-300"
+      ],
+      "rationale": "The passage says Putin described the attacks as continuing despite Trump's requests to refrain.",
+      "label": "supported"
+     },
+     {
+      "claim": "Ukraine has said it will stop striking Russian energy targets only when Russia stops striking Ukrainian energy targets.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:bad9afcb0f57280156c13810d3fa15ff:0-300"
+      ],
+      "rationale": "The passage reports that Ukraine previously stated the same reciprocal condition.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The story preserves both Putin's attribution for the continued attacks and Ukraine's stated condition for stopping its strikes."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_d43d430e246d5020:bc0f29b29e2ccb3682cb6f33790add69",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UN humanitarian office says civilians in Yemen continue to suffer from escalating violence.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:bc0f29b29e2ccb3682cb6f33790add69:0-157"
+      ],
+      "rationale": "The passage directly attributes this statement to OCHA, the UN humanitarian office.",
+      "label": "supported"
+     },
+     {
+      "claim": "The UN humanitarian office says civilians in Yemen continue to suffer from severe limits on humanitarian aid access.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:bc0f29b29e2ccb3682cb6f33790add69:0-157"
+      ],
+      "rationale": "The passage says OCHA reports continued civilian suffering from severe access restrictions. In this humanitarian context, 'limits on aid access' is a faithful paraphrase.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief accurately conveys OCHA's statement that escalating violence and severe access restrictions continue to harm civilians in Yemen."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_5b7c01745aaeb614:3d2b66137b276549c3d6b2f7e047d91b",
+   "output": {
+    "claims": [
+     {
+      "claim": "Uber described how it evaluates agent skill invocations.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "Uber's article introduces its evaluation approach and says it built several systems for evaluating skills.",
+      "label": "supported"
+     },
+     {
+      "claim": "Uber evaluates about a million agent skill invocations a month.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "The headline gives the scale as one million agent skill invocations per month.",
+      "label": "supported"
+     },
+     {
+      "claim": "Uber is moving beyond manual user feedback on skill quality.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "Uber says it needed to move past manual user feedback and built several evaluation systems.",
+      "label": "supported"
+     },
+     {
+      "claim": "Uber is shifting to automated evaluations of agent skills.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "The excerpt says Uber built evaluation systems to move beyond manual feedback, but it does not establish that those systems automate the evaluations.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage supports the monthly scale and the move beyond manual user feedback. It does not confirm that the new evaluations are automated."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_5b7c01745aaeb614:55dfd81c402d99c961ab9aac85307af2",
+   "output": {
+    "claims": [
+     {
+      "claim": "InfoQ examined how to engineer systems around non-deterministic AI outputs.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:55dfd81c402d99c961ab9aac85307af2:0-300"
+      ],
+      "rationale": "The InfoQ excerpt addresses non-deterministic agentic system architecture and explains that LLM outputs are non-deterministic.",
+      "label": "supported"
+     },
+     {
+      "claim": "InfoQ uses evals for AI-drafted reports.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:55dfd81c402d99c961ab9aac85307af2:0-300"
+      ],
+      "rationale": "The excerpt discusses evals for generating high-quality reports, but it does not say that InfoQ itself uses them.",
+      "label": "partial"
+     },
+     {
+      "claim": "InfoQ uses grounding for AI-drafted reports.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt does not mention grounding.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "InfoQ uses release gates for AI-drafted reports.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt does not mention release gates.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "The AI-drafted reports in question are suspicious activity reports.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt discusses report writing generally and does not identify the reports as suspicious activity reports.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The excerpt supports InfoQ\u2019s coverage of non-determinism and evals for report generation. It does not establish that InfoQ uses evals itself or that the work involves grounding, release gates, or suspicious activity reports."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_5b7c01745aaeb614:af840c1ba75ea70e4c43768b102f7b80",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic published a new post revisiting the use of individual neurons to interpret language models.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt is from Anthropic's alignment site and discusses prior research on interpreting models through individual neurons, but it does not establish that the post is new or that it revisits the approach.",
+      "label": "partial"
+     },
+     {
+      "claim": "Anthropic's post answers three common objections to using individual neurons for interpretability.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt says prior research identified three reasons the approach is difficult. It does not show that the post answers those objections or that they are common.",
+      "label": "partial"
+     },
+     {
+      "claim": "One objection to using individual neurons for interpretability is that a single neuron often fires on unrelated inputs.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt explicitly lists a single neuron often firing on several unrelated inputs as one reason the approach is difficult.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The excerpt supports the topic, the count of three difficulties, and the example about unrelated inputs. It does not establish that the post is new or that it answers the objections rather than describing them."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": true
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_82ae8bd811b21332:8a8b558b1de37cbc78172f57ee7df340",
+   "output": {
+    "claims": [
+     {
+      "claim": "AI evals try to put a number on what people want to measure.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:8a8b558b1de37cbc78172f57ee7df340:0-300"
+      ],
+      "rationale": "The passage explicitly describes AI evals this way.",
+      "label": "supported"
+     },
+     {
+      "claim": "Agents are the current frontier in AI evaluation.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:8a8b558b1de37cbc78172f57ee7df340:0-300"
+      ],
+      "rationale": "The passage explicitly calls agents the current frontier.",
+      "label": "supported"
+     },
+     {
+      "claim": "The shift toward evaluating agents makes AI evals harder to build.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "snip:8a8b558b1de37cbc78172f57ee7df340:0-300"
+      ],
+      "rationale": "The headline says evals are getting harder to build, and the excerpt identifies agents as the current frontier, but it does not explicitly connect the two as cause and effect.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The source supports the definition of evals and identifies agents as the current frontier. It also says evals are getting harder to build, but the excerpt does not establish that evaluating agents is why."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_82ae8bd811b21332:e9e890fcfbf1171e7ef488312be3d54b",
+   "output": {
+    "claims": [
+     {
+      "claim": "Microsoft says AI red teaming now goes beyond prompt injection.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e9e890fcfbf1171e7ef488312be3d54b:0-300"
+      ],
+      "rationale": "Microsoft says AI red teaming is no longer just about prompt injection or content safety edge cases.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI red teaming also covers security operations.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e9e890fcfbf1171e7ef488312be3d54b:0-300"
+      ],
+      "rationale": "Microsoft lists security operations among the areas AI red teaming increasingly involves.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI red teaming also covers misuse.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e9e890fcfbf1171e7ef488312be3d54b:0-300"
+      ],
+      "rationale": "Microsoft lists misuse scenarios among the areas AI red teaming increasingly involves.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI red teaming also covers multilingual harms.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e9e890fcfbf1171e7ef488312be3d54b:0-300"
+      ],
+      "rationale": "Microsoft explicitly includes multilingual harms in its description of AI red teaming.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI red teaming also covers alignment failures.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "snip:e9e890fcfbf1171e7ef488312be3d54b:0-300"
+      ],
+      "rationale": "Microsoft explicitly includes alignment failures in its description of AI red teaming.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The story accurately attributes the broader scope of AI red teaming to Microsoft, and the passage explicitly names all four areas the story lists."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_d496635c17c82119:3d2b66137b276549c3d6b2f7e047d91b",
+   "output": {
+    "claims": [
+     {
+      "claim": "Uber described how it evaluates about one million agent skill invocations per month.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "The title gives the monthly volume, and the excerpt discusses Uber's approach to evaluating agent skills.",
+      "label": "supported"
+     },
+     {
+      "claim": "Uber built automated systems for evaluating agent skills.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "Uber says it created several evaluation systems, but the excerpt does not specify that they were automated.",
+      "label": "partial"
+     },
+     {
+      "claim": "Uber built the evaluation systems because manual user feedback could not keep up with the volume of agent skill invocations.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "snip:3d2b66137b276549c3d6b2f7e047d91b:0-300"
+      ],
+      "rationale": "Uber says it needed to move beyond manual user feedback, but it does not explicitly say that the volume of invocations was the reason.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passage supports the reported evaluation volume and the creation of evaluation systems. It does not establish that the systems were automated or that volume was why Uber needed to move beyond manual feedback."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_d496635c17c82119:55dfd81c402d99c961ab9aac85307af2",
+   "output": {
+    "claims": [
+     {
+      "claim": "A ChinaTalk piece explains why AI evaluations are getting harder to build.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [],
+      "rationale": "The only passage is from InfoQ. It does not mention a ChinaTalk piece.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "AI evaluations are getting harder to build.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "snip:55dfd81c402d99c961ab9aac85307af2:0-300"
+      ],
+      "rationale": "The passage identifies two evaluation challenges: LLM outputs are nondeterministic, and report quality is subjective. It does not establish that evaluations are getting harder to build over time.",
+      "label": "partial"
+     },
+     {
+      "claim": "The frontier of AI evaluation has shifted from multiple-choice knowledge tests to agents.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [],
+      "rationale": "The passage discusses evaluating reports in an agentic system, but it does not mention multiple-choice tests or establish a shift in what counts as the evaluation frontier.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The InfoQ passage describes why evaluating LLM-generated reports can be difficult. It does not support the ChinaTalk attribution or establish a broader shift from knowledge tests to agents."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_23fdb6c75cb43e85:55dfd81c402d99c961ab9aac85307af2",
+   "output": {
+    "claims": [
+     {
+      "claim": "InfoQ covered how to handle non-determinism in AI-drafted reports.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "snip:55dfd81c402d99c961ab9aac85307af2:0-300"
+      ],
+      "rationale": "The InfoQ excerpt discusses non-deterministic LLM outputs in report writing and introduces evaluations as a way to address report quality.",
+      "label": "supported"
+     },
+     {
+      "claim": "The AI-drafted reports InfoQ covered were suspicious activity reports.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt discusses report writing generally and does not identify the reports as suspicious activity reports.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "InfoQ's approach to handling non-determinism in AI-drafted reports relies on evaluations.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [
+       "snip:55dfd81c402d99c961ab9aac85307af2:0-300"
+      ],
+      "rationale": "The heading explicitly identifies evaluations as part of generating high-quality reports.",
+      "label": "supported"
+     },
+     {
+      "claim": "InfoQ's approach to handling non-determinism in AI-drafted reports relies on grounding.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt does not mention grounding.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "InfoQ's approach to handling non-determinism in AI-drafted reports relies on release gates.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [],
+      "rationale": "The excerpt does not mention release gates.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The excerpt supports the general topic of non-determinism in AI report writing and the use of evaluations. It does not establish the specific report type or the use of grounding and release gates."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_23fdb6c75cb43e85:af840c1ba75ea70e4c43768b102f7b80",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic published a piece about returning to the study of individual neurons for interpretability.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt comes from Anthropic's alignment site and discusses prior research on studying individual neurons, but it does not establish that the piece is about returning to that approach.",
+      "label": "partial"
+     },
+     {
+      "claim": "Anthropic's piece answers three objections to studying individual neurons for interpretability.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt introduces three reasons why studying individual neurons is difficult, but it does not show that the piece answers them.",
+      "label": "partial"
+     },
+     {
+      "claim": "One objection discussed in Anthropic's piece is that a single neuron often fires on unrelated inputs.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt explicitly says that a single neuron often fires on several unrelated inputs.",
+      "label": "supported"
+     },
+     {
+      "claim": "One objection discussed in Anthropic's piece is that a concept can be represented differently between layers.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "snip:af840c1ba75ea70e4c43768b102f7b80:0-300"
+      ],
+      "rationale": "The excerpt explicitly says that the way a concept is represented can change between two layers of neurons.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The excerpt supports both stated objections and introduces three difficulties in total. It does not establish that the piece is about returning to individual-neuron analysis or that it answers the objections."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  }
+ ],
+ "run_id": "final-b5",
+ "variant": "final",
+ "judge_model": "openai/gpt-6.2-sol",
+ "owners": {
+  "b_7d842006ab31926b": [
+   "sim_kate",
+   "2026-11-24"
+  ],
+  "b_352af24a2166d720": [
+   "sim_kate",
+   "2026-11-25"
+  ],
+  "b_e1c89b6eda066070": [
+   "sim_kate",
+   "2026-11-26"
+  ],
+  "b_21c0d3083bb462bd": [
+   "sim_kate",
+   "2026-11-27"
+  ],
+  "b_65d2fba9b7db1161": [
+   "sim_kate",
+   "2026-11-28"
+  ],
+  "b_45fcb1820fd98cc3": [
+   "sim_kate",
+   "2026-11-29"
+  ],
+  "b_b72fd5ede8190a00": [
+   "sim_t01",
+   "2026-11-24"
+  ],
+  "b_0044179bfc2832a9": [
+   "sim_t01",
+   "2026-11-25"
+  ],
+  "b_de2d39ea285b76f1": [
+   "sim_t01",
+   "2026-11-26"
+  ],
+  "b_f8669c2750e1b8c4": [
+   "sim_t01",
+   "2026-11-27"
+  ],
+  "b_248b7e8e711581ab": [
+   "sim_t01",
+   "2026-11-28"
+  ],
+  "b_bf0feb4503220efc": [
+   "sim_t01",
+   "2026-11-29"
+  ],
+  "b_0dbfe1868fba8b50": [
+   "sim_t03",
+   "2026-11-24"
+  ],
+  "b_34247f0176db14d9": [
+   "sim_t03",
+   "2026-11-25"
+  ],
+  "b_fd115b3981feaade": [
+   "sim_t03",
+   "2026-11-26"
+  ],
+  "b_27e9e782ff3f6511": [
+   "sim_t03",
+   "2026-11-27"
+  ],
+  "b_c64a1668acab3f69": [
+   "sim_t03",
+   "2026-11-28"
+  ],
+  "b_359331039727900a": [
+   "sim_t03",
+   "2026-11-29"
+  ],
+  "b_204e95b69294b057": [
+   "sim_t05",
+   "2026-11-24"
+  ],
+  "b_758ca4fc27d65611": [
+   "sim_t05",
+   "2026-11-25"
+  ],
+  "b_bcf461af4d7c1d72": [
+   "sim_t05",
+   "2026-11-26"
+  ],
+  "b_564185dd79618143": [
+   "sim_t05",
+   "2026-11-27"
+  ],
+  "b_7e72babe101e3c02": [
+   "sim_t05",
+   "2026-11-28"
+  ],
+  "b_8166c41e651f3cfb": [
+   "sim_t05",
+   "2026-11-29"
+  ],
+  "b_1520e6d6538d9c40": [
+   "sim_t10",
+   "2026-11-24"
+  ],
+  "b_d43d430e246d5020": [
+   "sim_t10",
+   "2026-11-25"
+  ],
+  "b_5b7c01745aaeb614": [
+   "sim_t10",
+   "2026-11-26"
+  ],
+  "b_82ae8bd811b21332": [
+   "sim_t10",
+   "2026-11-27"
+  ],
+  "b_d496635c17c82119": [
+   "sim_t10",
+   "2026-11-28"
+  ],
+  "b_23fdb6c75cb43e85": [
+   "sim_t10",
+   "2026-11-29"
+  ]
+ },
+ "sample": {
+  "n": 60,
+  "pool": 133,
+  "per_arm": 60,
+  "seed": 20261205,
+  "unit": "final story",
+  "stratified_by": [
+   "persona",
+   "day"
+  ],
+  "cells": 26,
+  "slots": [
+   "sim_kate|2026-11-24|0a3be5a69e04f5ae0192c1f4a2f68863",
+   "sim_kate|2026-11-24|7862748937ffc599c331e4a4f41f93bc",
+   "sim_kate|2026-11-25|bad9afcb0f57280156c13810d3fa15ff",
+   "sim_kate|2026-11-25|bc0f29b29e2ccb3682cb6f33790add69",
+   "sim_kate|2026-11-27|477d476d70a1c4a243d591e350fa64ff",
+   "sim_kate|2026-11-27|8d6221c72227f7358ea06d7d1761f214",
+   "sim_kate|2026-11-28|24268c53642c974640be7ed6662cba34",
+   "sim_kate|2026-11-28|50e3db278c321cfb4c728fe77874eb42",
+   "sim_kate|2026-11-29|50495d3f63074664f773fc561e78b48f",
+   "sim_kate|2026-11-29|bc0f29b29e2ccb3682cb6f33790add69",
+   "sim_t01|2026-11-24|8a01b6c536279238c72419034e5b06a1",
+   "sim_t01|2026-11-24|df8d84151d25ff7b7973b718c61cd60e",
+   "sim_t01|2026-11-25|09449251b46fefa1bb6088d8e58647cc",
+   "sim_t01|2026-11-25|8674ea44b7632fe7355ecbb4362fa1dc",
+   "sim_t01|2026-11-25|bc0f29b29e2ccb3682cb6f33790add69",
+   "sim_t01|2026-11-27|acf5729590e18d003735184f2125f281",
+   "sim_t01|2026-11-27|d434156ac22559a6773080f5d3c0681e",
+   "sim_t01|2026-11-27|db0e6a8b169a8ed7886d7b95c8936b41",
+   "sim_t01|2026-11-29|50e3db278c321cfb4c728fe77874eb42",
+   "sim_t01|2026-11-29|bc0f29b29e2ccb3682cb6f33790add69",
+   "sim_t03|2026-11-24|15374928147838b6a383b0493c5650ce",
+   "sim_t03|2026-11-24|5650fffdc916a91e1b5d982989ce7aa9",
+   "sim_t03|2026-11-24|7a0d596e9b2fbd36fa751626497eafc9",
+   "sim_t03|2026-11-25|1243c89f462f96269a223be5b1af4a4f",
+   "sim_t03|2026-11-25|b1f622174f123cf6d5a6b0f030537d88",
+   "sim_t03|2026-11-27|5b6be56855b3a700c9bafb944996faa2",
+   "sim_t03|2026-11-27|7e71677d07f1f1835331ba95a0151264",
+   "sim_t03|2026-11-27|b8a75fb67d8179220690902f52a5b2df",
+   "sim_t03|2026-11-28|bf1f3db76277f950ff1848854c956b3c",
+   "sim_t03|2026-11-28|d8139ee5b66b8461667b31cc147a0d3a",
+   "sim_t03|2026-11-29|96b67d70eb3817bca16149e6cfae6775",
+   "sim_t03|2026-11-29|9de6ce5d556c1433285a8dc16967a80e",
+   "sim_t05|2026-11-24|9147267f8b63dd8e9039a6ef4b4c1e1a",
+   "sim_t05|2026-11-24|c414be7f7982f35ef48340b73f094e21",
+   "sim_t05|2026-11-25|50dfc2bfd46255c38b309a3792f67d41",
+   "sim_t05|2026-11-25|d4cf7f5c81ca6fc673d8a9431fb2356a",
+   "sim_t05|2026-11-26|5da56ae9d5c628cf92a359c7d87af4e9",
+   "sim_t05|2026-11-26|770d54289732a676f0ce2096ec3e945a",
+   "sim_t05|2026-11-26|d04b4929179c2c6ab35ec10e9f2a4a08",
+   "sim_t05|2026-11-27|adf71005c60a760e9312291de6cf42b1",
+   "sim_t05|2026-11-27|d04b4929179c2c6ab35ec10e9f2a4a08",
+   "sim_t05|2026-11-27|e602aa27d29bfe91b34eb842ef305cd0",
+   "sim_t05|2026-11-28|3dcfb90eb40e0b4a46b9281fe6513b2e",
+   "sim_t05|2026-11-28|bb686f4c52be7de7c0e78fff50c7ad09",
+   "sim_t05|2026-11-29|4bf7d1eb456754722a0e03549f074a70",
+   "sim_t05|2026-11-29|ac5cd8a93f5790b21b186a0ff55dcb98",
+   "sim_t10|2026-11-24|0a3be5a69e04f5ae0192c1f4a2f68863",
+   "sim_t10|2026-11-24|c63463049e581911dcfaa28d02b8c5cc",
+   "sim_t10|2026-11-24|e50c8de64f23ff9c04a00e7ed5de27b5",
+   "sim_t10|2026-11-25|bad9afcb0f57280156c13810d3fa15ff",
+   "sim_t10|2026-11-25|bc0f29b29e2ccb3682cb6f33790add69",
+   "sim_t10|2026-11-26|3d2b66137b276549c3d6b2f7e047d91b",
+   "sim_t10|2026-11-26|55dfd81c402d99c961ab9aac85307af2",
+   "sim_t10|2026-11-26|af840c1ba75ea70e4c43768b102f7b80",
+   "sim_t10|2026-11-27|8a8b558b1de37cbc78172f57ee7df340",
+   "sim_t10|2026-11-27|e9e890fcfbf1171e7ef488312be3d54b",
+   "sim_t10|2026-11-28|3d2b66137b276549c3d6b2f7e047d91b",
+   "sim_t10|2026-11-28|55dfd81c402d99c961ab9aac85307af2",
+   "sim_t10|2026-11-29|55dfd81c402d99c961ab9aac85307af2",
+   "sim_t10|2026-11-29|af840c1ba75ea70e4c43768b102f7b80"
+  ]
+ },
+ "rates": {
+  "unsupported": {
+   "mean": 0.6166666666666667,
+   "lo": 0.38333333333333336,
+   "hi": 0.8666666666666667,
+   "n": 60
+  },
+  "partial": {
+   "mean": 0.5833333333333334,
+   "lo": 0.4,
+   "hi": 0.7833333333333333,
+   "n": 60
+  },
+  "any_unsupported": {
+   "mean": 0.35,
+   "lo": 0.23333333333333334,
+   "hi": 0.4666666666666667,
+   "n": 60
+  },
+  "any_not_supported": {
+   "mean": 0.65,
+   "lo": 0.5166666666666667,
+   "hi": 0.7666666666666667,
+   "n": 60
+  },
+  "supported_rate": {
+   "mean": 0.6808315295815296,
+   "lo": 0.6012463924963924,
+   "hi": 0.7558676046176046,
+   "n": 60
+  }
+ }
+}
