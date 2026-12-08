@@ -1,0 +1,155 @@
+{
+ "n_slots": 6,
+ "dropped_without_replacement": 0,
+ "replaced_by_reserve": 0,
+ "final_minus_pre": {
+  "unsupported": {
+   "mean": 0.16666666666666666,
+   "lo": 0.0,
+   "hi": 0.5,
+   "n": 6
+  },
+  "any_unsupported": {
+   "mean": 0.16666666666666666,
+   "lo": 0.0,
+   "hi": 0.5,
+   "n": 6
+  },
+  "any_not_supported": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 6
+  }
+ },
+ "by_status": {
+  "kept": {
+   "n": 4,
+   "pre_any_unsupported": 0.0,
+   "final_any_unsupported": 0.0
+  },
+  "repaired": {
+   "n": 2,
+   "pre_any_unsupported": 0.0,
+   "final_any_unsupported": 0.5
+  }
+ },
+ "pairs": [
+  {
+   "slot": "sim_kate|2026-11-27|ai-2540d2151fc2",
+   "c8_status": "kept",
+   "final_ref": "ai-2540d2151fc2",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9411764705882353
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9411764705882353
+   }
+  },
+  {
+   "slot": "sim_kate|2026-11-27|ai-59574f95bd1c",
+   "c8_status": "repaired",
+   "final_ref": "ai-59574f95bd1c",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 2.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.75
+   },
+   "final": {
+    "unsupported": 1.0,
+    "partial": 2.0,
+    "any_unsupported": 1.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.7857142857142857
+   }
+  },
+  {
+   "slot": "sim_kate|2026-11-27|ai-5bb80aaf0e40",
+   "c8_status": "repaired",
+   "final_ref": "ai-5bb80aaf0e40",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 2.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.7777777777777778
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.875
+   }
+  },
+  {
+   "slot": "sim_kate|2026-11-27|ai-88942110e199",
+   "c8_status": "kept",
+   "final_ref": "ai-88942110e199",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 3.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.6666666666666666
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 3.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.6666666666666666
+   }
+  },
+  {
+   "slot": "sim_kate|2026-11-27|ai-b33d786b2650",
+   "c8_status": "kept",
+   "final_ref": "ai-b33d786b2650",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9285714285714286
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9285714285714286
+   }
+  },
+  {
+   "slot": "sim_kate|2026-11-27|ai-d7e1e68620bf",
+   "c8_status": "kept",
+   "final_ref": "ai-d7e1e68620bf",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9333333333333333
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9333333333333333
+   }
+  }
+ ],
+ "run_id": "check-full",
+ "judge_model": "openai/gpt-6.2-sol"
+}

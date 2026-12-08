@@ -11,7 +11,7 @@
 #     4. checks, then tables into report/tables/ (numbers only, no prose)
 #   T3 spoken answers (eval.voice_eval.t3): both arms on all questions -> eval/runs/final-t3/, graded by
 #     the qa judge -> report/tables/t3_answers.md
-#   T4 conversation control (eval.voice_eval.t4): the 17 scenarios 3 times (the voice model varies run
+#   T4 conversation control (eval.voice_eval.t4): all scenarios (28 on eval-final) 3 times (the voice model varies run
 #     to run) -> eval/runs/final-t4-r{1,2,3}/, pass rate per scenario across the runs ->
 #     report/tables/t4_control.md
 #
@@ -150,7 +150,7 @@ else
     || { tail -30 "$RUNS/logs/final-t3-grade.log"; fail "T3 grade"; }
   fi
   x t3_table || fail "T3 table"
-  echo "== T4 conversation control: ${#T4_RUNS[@]} runs of the 17 scenarios"
+  echo "== T4 conversation control: ${#T4_RUNS[@]} runs of the T4 scenarios"
   t4_dirs=()
   for i in "${T4_RUNS[@]}"; do
     d="$RUNS/final-t4-r$i"; t4_dirs+=("$d")

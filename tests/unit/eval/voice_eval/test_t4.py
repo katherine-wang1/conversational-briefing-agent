@@ -170,6 +170,12 @@ def test_scenarios_cover_the_plan() -> None:
     assert len(ids) == len(set(ids)) == 28  # 17 from the plan + 11 Option A state scenarios
 
 
+
+def test_eval_check_takes_the_scenario_count_from_t4() -> None:
+    # The quick check once hardcoded 17 and failed a clean 28-scenario run.
+    script = (Path(__file__).resolve().parents[4] / "scripts" / "eval_check.sh").read_text()
+    assert "len(scenarios())" in script and "len(sc) == 17" not in script
+
 def test_t4_25_is_an_interest_change_not_a_request_for_more_now() -> None:
     sc = next(s for s in t4.scenarios() if s.id == "T4-25")
     text = t4.INT_MORE_PHRASINGS[0]

@@ -1,0 +1,1034 @@
+{
+ "level": "story",
+ "brief_ids": [
+  "b_241c6534279d93b3"
+ ],
+ "claims": 72,
+ "supported": 62,
+ "partial": 10,
+ "unsupported": 0,
+ "supported_rate": 0.8611111111111112,
+ "story_mean_supported_rate": 0.8329209461562402,
+ "per_story": {
+  "b_241c6534279d93b3:ai-2540d2151fc2": {
+   "claims": 17,
+   "supported": 16,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9411764705882353
+  },
+  "b_241c6534279d93b3:ai-88942110e199": {
+   "claims": 9,
+   "supported": 6,
+   "partial": 3,
+   "unsupported": 0,
+   "supported_rate": 0.6666666666666666
+  },
+  "b_241c6534279d93b3:ai-b33d786b2650": {
+   "claims": 14,
+   "supported": 13,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9285714285714286
+  },
+  "b_241c6534279d93b3:ai-d7e1e68620bf": {
+   "claims": 15,
+   "supported": 14,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9333333333333333
+  },
+  "b_241c6534279d93b3:ai-59574f95bd1c": {
+   "claims": 8,
+   "supported": 6,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.75
+  },
+  "b_241c6534279d93b3:ai-5bb80aaf0e40": {
+   "claims": 9,
+   "supported": 7,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.7777777777777778
+  }
+ },
+ "flagged_sids": [
+  "b_241c6534279d93b3:s029",
+  "b_241c6534279d93b3:s014",
+  "b_241c6534279d93b3:s015",
+  "b_241c6534279d93b3:s017",
+  "b_241c6534279d93b3:s009",
+  "b_241c6534279d93b3:s025",
+  "b_241c6534279d93b3:s026",
+  "b_241c6534279d93b3:s003",
+  "b_241c6534279d93b3:s004"
+ ],
+ "results": [
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-2540d2151fc2",
+   "output": {
+    "claims": [
+     {
+      "claim": "Jensen Huang returned as Nvidia's chief executive.",
+      "sids": [
+       "s028"
+      ],
+      "passage_ids": [
+       "bb0040b22690969203871284cac6c511:1265-1395"
+      ],
+      "rationale": "The passage says Nvidia's directors reinstated their CEO.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang was away from the Nvidia CEO role for eleven days.",
+      "sids": [
+       "s028"
+      ],
+      "passage_ids": [
+       "bb0040b22690969203871284cac6c511:436-710",
+       "bb0040b22690969203871284cac6c511:711-830",
+       "n:ai-2540d2151fc2:f4",
+       "n:ai-2540d2151fc2:f2"
+      ],
+      "rationale": "The passages place the resignation on November 12 and the reinstatement on November 23, eleven days apart.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board accepted Jensen Huang's resignation.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f0"
+      ],
+      "rationale": "Nvidia announced that its board had accepted Huang's resignation.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board accepted Jensen Huang's resignation on November 12.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f0"
+      ],
+      "rationale": "November 12 is explicitly the date Nvidia announced that the board had accepted the resignation; the passage does not separately date the board's action.",
+      "label": "partial"
+     },
+     {
+      "claim": "The board accepted Jensen Huang's resignation after reports about his private life.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f0"
+      ],
+      "rationale": "The passage explicitly places the acceptance after reports about Huang's private life.",
+      "label": "supported"
+     },
+     {
+      "claim": "The board accepted Jensen Huang's resignation after reports about a foreign intelligence operation aimed at him.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f0"
+      ],
+      "rationale": "The passage gives the same sequence and describes the operation as the subject of reports.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board chair said the board did not intend to reinstate Jensen Huang.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f4"
+      ],
+      "rationale": "The passage attributes that statement to chair Harvey Jones.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board chair made the statement about not reinstating Jensen Huang five days after the November 12 resignation announcement.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "bb0040b22690969203871284cac6c511:436-710",
+       "bb0040b22690969203871284cac6c511:711-830"
+      ],
+      "rationale": "Fortune dates the announcement to November 12 and places the chair's statement five days later.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's directors voted to reinstate Jensen Huang.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f2"
+      ],
+      "rationale": "The passage says the directors voted to bring Huang back.",
+      "label": "supported"
+     },
+     {
+      "claim": "The vote to reinstate Jensen Huang took place on November 23.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f2"
+      ],
+      "rationale": "The passage explicitly dates the vote to November 23.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's directors voted unanimously to reinstate Jensen Huang.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f2"
+      ],
+      "rationale": "The passage describes the reinstatement vote as unanimous.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's directors cited input from senior levels of the U.S. government when voting to reinstate Jensen Huang.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f2"
+      ],
+      "rationale": "In reporting the vote, the passage says the directors stated that they had received input from senior levels of the U.S. government.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia shares jumped about 30 percent on news of Jensen Huang's return.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f5"
+      ],
+      "rationale": "The passage gives the same approximate gain and links it to news of Huang's return.",
+      "label": "supported"
+     },
+     {
+      "claim": "Markets in Japan swung sharply.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f6"
+      ],
+      "rationale": "The passage identifies Japan as one of the markets that swung sharply.",
+      "label": "supported"
+     },
+     {
+      "claim": "Markets in South Korea swung sharply.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f6"
+      ],
+      "rationale": "The passage identifies South Korea as one of the markets that swung sharply.",
+      "label": "supported"
+     },
+     {
+      "claim": "Markets in Taiwan swung sharply.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "n:ai-2540d2151fc2:f6"
+      ],
+      "rationale": "The passage identifies Taiwan as one of the markets that swung sharply.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board's own investigation is still open.",
+      "sids": [
+       "s032"
+      ],
+      "passage_ids": [
+       "bb0040b22690969203871284cac6c511:1265-1395"
+      ],
+      "rationale": "The passage explicitly says the board's own investigation is still open.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief faithfully reports Huang's return, the board's statements and vote, the market moves, and the ongoing investigation. The one precision issue is that November 12 is explicitly the date Nvidia announced the board had accepted the resignation, not necessarily the date the board acted."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-88942110e199",
+   "output": {
+    "claims": [
+     {
+      "claim": "OpenAI says it fixed a billing mistake.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:0-149",
+       "n:ai-88942110e199:f0"
+      ],
+      "rationale": "The report and the fact note both say OpenAI confirmed the fix.",
+      "label": "supported"
+     },
+     {
+      "claim": "The billing mistake incorrectly discounted usage of OpenAI's GPT-6.2 Astra and Sol models for most users.",
+      "sids": [
+       "s011"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:150-324",
+       "d496f70949f557019bb782addfffdf2e:537-677"
+      ],
+      "rationale": "Sottiaux identified both models and said the error discounted usage for most users.",
+      "label": "supported"
+     },
+     {
+      "claim": "The same work on GPT-6.2 Astra and Sol now consumes more of a plan's usage allowance.",
+      "sids": [
+       "s012"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:435-541",
+       "d496f70949f557019bb782addfffdf2e:0-249"
+      ],
+      "rationale": "Sottiaux explicitly said the same work would use more of the plan's allowance after the fix.",
+      "label": "supported"
+     },
+     {
+      "claim": "Users will reach their GPT-6.2 Astra usage limits 40 percent faster than last week.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:542-645",
+       "d496f70949f557019bb782addfffdf2e:250-536"
+      ],
+      "rationale": "The passages give the same percentage and comparison period for Astra.",
+      "label": "supported"
+     },
+     {
+      "claim": "Users will reach their GPT-6.2 Sol usage limits 25 percent faster than last week.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:542-645",
+       "d496f70949f557019bb782addfffdf2e:250-536"
+      ],
+      "rationale": "The passages give the same percentage and comparison period for Sol.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI won't charge anyone for past usage of GPT-6.2 Astra and Sol.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:775-906",
+       "n:ai-88942110e199:f5"
+      ],
+      "rationale": "OpenAI said it would not retroactively charge for the difference caused by the mistake, not that all past usage would go uncharged.",
+      "label": "partial"
+     },
+     {
+      "claim": "OpenAI is adding one banked usage reset for Go, Plus, Pro, and Business subscribers.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:965-1106",
+       "n:ai-88942110e199:f6"
+      ],
+      "rationale": "Sottiaux announced one banked reset for everyone on the four named plans.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI hasn't said what caused the incorrect usage discount.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:1282-1526"
+      ],
+      "rationale": "The passage says Sottiaux's post did not explain the cause; it does not establish that OpenAI has not explained it elsewhere.",
+      "label": "partial"
+     },
+     {
+      "claim": "OpenAI hasn't said what the corrected usage-metering rates are.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:1282-1526"
+      ],
+      "rationale": "The passage says Sottiaux's post omitted the corrected metering rates, but does not address other OpenAI disclosures.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The story accurately reports the fix, its effect on allowances, the model-specific figures, and the banked reset. It broadens OpenAI's promise not to back-bill the undercounted difference and treats omissions from Sottiaux's post as company-wide nondisclosure."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-b33d786b2650",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic shares trade under the ticker ANT.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "749ed50e285be63f13ed963f7d105dff:0-189"
+      ],
+      "rationale": "The passage explicitly identifies ANT as Anthropic's ticker.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares trade on Nasdaq.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "749ed50e285be63f13ed963f7d105dff:0-189"
+      ],
+      "rationale": "The passage identifies the listing as NASDAQ:ANT.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares fell below their IPO price.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "749ed50e285be63f13ed963f7d105dff:190-443"
+      ],
+      "rationale": "The passage explicitly says the stock dropped below its IPO price.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares fell below their IPO price within days of the offering.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "749ed50e285be63f13ed963f7d105dff:190-443"
+      ],
+      "rationale": "The passage places the drop below the IPO price three trading days after the debut.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's IPO was the largest public offering ever.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:105-221",
+       "749ed50e285be63f13ed963f7d105dff:0-189"
+      ],
+      "rationale": "The passages establish a record among initial public offerings, not among all public offerings.",
+      "label": "partial"
+     },
+     {
+      "claim": "Anthropic's IPO priced at $83 per share.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:303-459"
+      ],
+      "rationale": "The passage gives the IPO price as $83 per share.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares opened their first trading day at about $111.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:303-459"
+      ],
+      "rationale": "The passage gives a first-day opening price of $111.50, consistent with the brief's approximation.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares closed their first trading day near $97.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:303-459"
+      ],
+      "rationale": "The passage gives a first-day closing price of $97.17.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares subsequently fell to around $77.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:303-459"
+      ],
+      "rationale": "The passage reports that the stock later fell to $77.40.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares fell to roughly 7% below their offering price.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:460-577"
+      ],
+      "rationale": "The passage explicitly describes the decline from the IPO price as 7%.",
+      "label": "supported"
+     },
+     {
+      "claim": "A writer published on Yahoo Finance notes that tech IPO stocks have historically fallen about 14% after six months.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "749ed50e285be63f13ed963f7d105dff:1344-1577"
+      ],
+      "rationale": "The writer cites research showing an average six-month decline of 14% for tech IPO stocks.",
+      "label": "supported"
+     },
+     {
+      "claim": "The writer published on Yahoo Finance advises investors to wait before buying Anthropic shares.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "749ed50e285be63f13ed963f7d105dff:777-1039",
+       "749ed50e285be63f13ed963f7d105dff:1344-1577"
+      ],
+      "rationale": "The writer advises even investors who intend to buy the stock to wait and recommends waiting six months.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's revenue is growing at a staggering pace.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:1632-1846"
+      ],
+      "rationale": "The passage reports 1,200% year-over-year growth in trailing-12-month revenue and describes that growth as staggering.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic has spending commitments of around $900 billion.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "46fd4b69f19ffad575fd9db16a76c994:2151-2277"
+      ],
+      "rationale": "The passage reports spending agreements totaling around $900 billion.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the stock's trading details, the writer's advice, and the figures on revenue growth and spending. The only overstatement is the offering record: the sources establish the largest IPO ever, not the largest public offering of any kind."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-d7e1e68620bf",
+   "output": {
+    "claims": [
+     {
+      "claim": "Sierra is an AI customer service company.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "1f63fc1a79bf0caecc9e8ebf713883f3:742-849",
+       "n:ai-d7e1e68620bf:f7",
+       "n:ai-d7e1e68620bf:ctx"
+      ],
+      "rationale": "The passages describe Sierra as an AI customer experience startup that builds AI-powered customer service agents.",
+      "label": "supported"
+     },
+     {
+      "claim": "Bret Taylor co-founded Sierra.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:0-191"
+      ],
+      "rationale": "The passage identifies Taylor as a Sierra co-founder.",
+      "label": "supported"
+     },
+     {
+      "claim": "Bret Taylor is a former Salesforce co-CEO.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:0-191"
+      ],
+      "rationale": "The passage explicitly identifies Taylor as a former Salesforce co-CEO.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra raised $1.75 billion.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "1f63fc1a79bf0caecc9e8ebf713883f3:742-849"
+      ],
+      "rationale": "The passage gives the same funding amount.",
+      "label": "supported"
+     },
+     {
+      "claim": "The funding round valued Sierra at $30 billion.",
+      "sids": [
+       "s006"
+      ],
+      "passage_ids": [
+       "1f63fc1a79bf0caecc9e8ebf713883f3:742-849"
+      ],
+      "rationale": "The passage gives the same valuation.",
+      "label": "supported"
+     },
+     {
+      "claim": "The latest round doubled Sierra's valuation compared with the previous round.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:0-191",
+       "eb1f05f8a13f87158cd7ac97d86064f0:192-276"
+      ],
+      "rationale": "The passages describe a doubling and give valuations of $30 billion and $15 billion for the two rounds.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra's previous funding round was less than six months before the latest round.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:192-276"
+      ],
+      "rationale": "The passage explicitly gives this interval.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says it serves nearly half of the Fortune 50 companies.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:414-622"
+      ],
+      "rationale": "The passage attributes the same customer reach figure to Sierra.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its run-rate revenue doubled.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:414-622"
+      ],
+      "rationale": "The passage reports the doubling as Sierra's claim.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its run-rate revenue reached $400 million.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:414-622"
+      ],
+      "rationale": "The passage gives $400 million as the run-rate revenue Sierra reported.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its run-rate revenue doubled in five months.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:414-622"
+      ],
+      "rationale": "The passage gives five months as the period over which Sierra says its run-rate revenue doubled.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its outcome-based pricing helped double its run-rate revenue.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:414-622"
+      ],
+      "rationale": "The passage attributes the same explanation for the revenue growth to Sierra.",
+      "label": "supported"
+     },
+     {
+      "claim": "Clay Bavor is a co-founder of Sierra.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:981-1105"
+      ],
+      "rationale": "The passage identifies Bavor as a Sierra co-founder.",
+      "label": "supported"
+     },
+     {
+      "claim": "Clay Bavor argues that most Sierra customers are reassigning contact center staff rather than replacing them.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:981-1105"
+      ],
+      "rationale": "The passage attributes this exact distinction to Bavor and limits it to Sierra customers.",
+      "label": "supported"
+     },
+     {
+      "claim": "Whether AI customer service tools lead businesses to reassign or replace contact center staff is the central unresolved question across the market.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:981-1105",
+       "n:ai-d7e1e68620bf:ctx"
+      ],
+      "rationale": "Bavor discusses reassignment versus replacement at Sierra customers, and the background notes that these tools change workers' roles. Neither establishes that this is the central unresolved question across the entire market.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passages support the funding, valuation, company-reported customer and revenue figures, and Bavor's attributed view. The closing line goes beyond the sources by casting reassignment versus replacement as the defining question for the whole market."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-59574f95bd1c",
+   "output": {
+    "claims": [
+     {
+      "claim": "JERA is Japan's largest electricity producer.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:0-208"
+      ],
+      "rationale": "The passage identifies JERA as Japan's largest electricity producer.",
+      "label": "supported"
+     },
+     {
+      "claim": "JERA has entered talks with Anthropic, Meta and other U.S. tech giants.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:0-208"
+      ],
+      "rationale": "The passage confirms the talks and names the same companies.",
+      "label": "supported"
+     },
+     {
+      "claim": "The talks concern building data centers next to power plants in the Tokyo area.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:0-208"
+      ],
+      "rationale": "The passage gives the same purpose and location for the talks.",
+      "label": "supported"
+     },
+     {
+      "claim": "JERA's talks with the tech companies involve behind-the-meter setups.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:209-288"
+      ],
+      "rationale": "The passage describes the talks as concerning behind-the-meter setups in Tokyo.",
+      "label": "supported"
+     },
+     {
+      "claim": "JERA's chief told Nikkei that the talks involve behind-the-meter setups.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:0-208",
+       "7afe8ca0d76b75a00c21d9ec07412c93:209-288"
+      ],
+      "rationale": "Nikkei attributes the account of talks about siting data centers next to power plants to JERA's chief and describes those same talks as concerning behind-the-meter setups.",
+      "label": "supported"
+     },
+     {
+      "claim": "In the behind-the-meter setups under discussion, computing would be located next to the power source.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:0-208",
+       "7afe8ca0d76b75a00c21d9ec07412c93:209-288"
+      ],
+      "rationale": "Nikkei describes the setups as placing data centers next to power plants.",
+      "label": "supported"
+     },
+     {
+      "claim": "JERA plans to build a data center at its Chiba Thermal Power Station.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:289-358"
+      ],
+      "rationale": "The passage confirms JERA's plan to build a data center at the station but does not identify the station as JERA's.",
+      "label": "partial"
+     },
+     {
+      "claim": "JERA's data center talks and plans are a sign that the race for AI capacity increasingly depends on finding electricity.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "7afe8ca0d76b75a00c21d9ec07412c93:0-208",
+       "7afe8ca0d76b75a00c21d9ec07412c93:289-358"
+      ],
+      "rationale": "The passages show interest in siting data centers at or near power plants, but they do not connect these projects to a broader race for AI capacity or show that electricity is becoming more important in that race.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passages support the Tokyo-area talks, the behind-the-meter description, and JERA's plan to build at Chiba Thermal Power Station. They do not establish that the station is JERA's or substantiate the broader trend asserted about electricity and AI capacity."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-5bb80aaf0e40",
+   "output": {
+    "claims": [
+     {
+      "claim": "Nvidia reportedly told its manufacturing partners to pause AI server shipments to Singapore, Thailand, Malaysia and Indonesia.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "n:ai-5bb80aaf0e40:f0",
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The reports describe Nvidia's directive and name all four destinations.",
+      "label": "supported"
+     },
+     {
+      "claim": "Dell and Supermicro were among the manufacturing partners Nvidia reportedly told to pause shipments.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The report explicitly names both companies as recipients of Nvidia's directive.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Nvidia shipment pause is for an unspecified period.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The report explicitly says the duration is unspecified.",
+      "label": "supported"
+     },
+     {
+      "claim": "During the shipment pause, Nvidia is checking whether its regional partners are meeting U.S. export requirements.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The report says the pause is in place while Nvidia assesses its regional partners' compliance.",
+      "label": "supported"
+     },
+     {
+      "claim": "The U.S. Commerce Department closed the remote-access loophole earlier this month.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:387-590"
+      ],
+      "rationale": "The passage gives both the agency that closed the loophole and the timing.",
+      "label": "supported"
+     },
+     {
+      "claim": "The loophole let Chinese companies remotely rent computing power from Nvidia chips in data centers in Singapore, Thailand, Malaysia and Indonesia.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386",
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:387-590",
+       "n:ai-5bb80aaf0e40:f4"
+      ],
+      "rationale": "The passages identify the four countries and explain that Chinese companies remotely rented computing power from Nvidia chips in data centers there.",
+      "label": "supported"
+     },
+     {
+      "claim": "The closure of the remote-access loophole was the reason Nvidia paused AI server shipments to the four countries.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "def376c575f0b284439e95afc27e45c1:410-626",
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:387-590",
+       "n:ai-5bb80aaf0e40:ctx"
+      ],
+      "rationale": "The passages link the pause to the closure and explain why the four countries were singled out, but they do not establish the closure as the definitive reason for the pause.",
+      "label": "partial"
+     },
+     {
+      "claim": "The Institute for Progress estimates that remote data centers like those in the four countries supply about 24 percent of China's AI computing power.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:591-740"
+      ],
+      "rationale": "The passage gives the same estimate and attributes it to the Institute for Progress.",
+      "label": "supported"
+     },
+     {
+      "claim": "Because remote data centers like these supply about 24 percent of China's AI computing power, Nvidia's shipment pause could hurt a large number of customers.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:591-740",
+       "n:ai-5bb80aaf0e40:ctx"
+      ],
+      "rationale": "The background supports possible disruption to regional data centers and Chinese labs, but the estimate measures computing power, not how many customers the pause could affect.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The sources support the reported shipment pause, its scope and compliance review, the loophole closure, and the computing-power estimate. The brief makes the causal link to the closure more definite than the sources do and uses the compute share to imply a customer count the sources do not establish."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  }
+ ],
+ "run_id": "check-full",
+ "variant": "pre_c8",
+ "judge_model": "openai/gpt-6.2-sol",
+ "owners": {
+  "b_241c6534279d93b3": [
+   "sim_kate",
+   "2026-11-27"
+  ]
+ },
+ "sample": {
+  "n": 6,
+  "pool": 6,
+  "per_arm": 60,
+  "seed": 20261205,
+  "unit": "story slot entering C8",
+  "stratified_by": [
+   "persona",
+   "day"
+  ],
+  "cells": 1,
+  "slots": [
+   "sim_kate|2026-11-27|ai-2540d2151fc2",
+   "sim_kate|2026-11-27|ai-59574f95bd1c",
+   "sim_kate|2026-11-27|ai-5bb80aaf0e40",
+   "sim_kate|2026-11-27|ai-88942110e199",
+   "sim_kate|2026-11-27|ai-b33d786b2650",
+   "sim_kate|2026-11-27|ai-d7e1e68620bf"
+  ],
+  "reused_from_final": 4,
+  "judged": 2
+ },
+ "rates": {
+  "unsupported": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 6
+  },
+  "partial": {
+   "mean": 1.6666666666666667,
+   "lo": 1.1666666666666667,
+   "hi": 2.3333333333333335,
+   "n": 6
+  },
+  "any_unsupported": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 6
+  },
+  "any_not_supported": {
+   "mean": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 6
+  },
+  "supported_rate": {
+   "mean": 0.8329209461562402,
+   "lo": 0.7453703703703703,
+   "hi": 0.909228135698724,
+   "n": 6
+  }
+ }
+}
