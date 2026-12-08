@@ -1,0 +1,840 @@
+{
+ "id": "br_01m94t3qgp4x1z7wrc4vatvnap",
+ "local_date": "2026-12-05",
+ "status": "ready",
+ "script": {
+  "arm": "full",
+  "stories": [
+   {
+    "slot": "big_news",
+    "aliases": [
+     "Anthropic",
+     "OpenAI",
+     "NSA",
+     "NIST"
+    ],
+    "why_tag": "big news",
+    "headline": "Anthropic and OpenAI confirm their models found weaknesses in internet cryptography, accelerate post-quantum migration to H1 2027",
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Cognition AI"
+    ],
+    "why_tag": "for you",
+    "headline": "Cognition raises over $3B at $78B valuation",
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Jeff Dean",
+     "Discovery Loop",
+     "Radical"
+    ],
+    "why_tag": "for you",
+    "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Jensen Huang",
+     "Nvidia",
+     "Alice Huang",
+     "House",
+     "Senate Banking Committee",
+     "Trump"
+    ],
+    "why_tag": "for you",
+    "headline": "Jensen Huang's congressional testimony deepens Nvidia's chip-smuggling and China scrutiny",
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "slot": "for_you",
+    "aliases": [
+     "Cognition",
+     "Devin"
+    ],
+    "why_tag": "for you",
+    "headline": "Cognition Valuation Climbs as Devin Security Work Surges",
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "slot": "outside_usual",
+    "aliases": [
+     "China",
+     "Zhuhai Airshow"
+    ],
+    "why_tag": "outside your usual",
+    "headline": "China unveils humanoid 'robot soldier' commanding robot wolves ahead of Zhuhai air show",
+    "story_ref": "physical_ai-3d30cdd036c8"
+   }
+  ],
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "brief_id": "br_01m94t3qgp4x1z7wrc4vatvnap",
+  "sentences": [
+   {
+    "sid": "s000",
+    "kind": "intro",
+    "text": "Good morning.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s001",
+    "kind": "intro",
+    "text": "Six stories this morning, starting with AI labs finding weaknesses in internet cryptography, then big funding rounds for Cognition and Jeff Dean's Discovery Loop, and Nvidia's chief before Congress.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300",
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287"
+    ],
+    "story_ref": null
+   },
+   {
+    "sid": "s002",
+    "kind": "story",
+    "text": "Anthropic and OpenAI say researchers at each company, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "93a73f8c941cd123445bb05201fae266:171-354",
+     "93a73f8c941cd123445bb05201fae266:355-584",
+     "93a73f8c941cd123445bb05201fae266:662-844",
+     "93a73f8c941cd123445bb05201fae266:1102-1290",
+     "93a73f8c941cd123445bb05201fae266:1724-1884",
+     "4f74d0be62886077cb1d859622bdec2c:0-170",
+     "4f74d0be62886077cb1d859622bdec2c:171-354",
+     "4f74d0be62886077cb1d859622bdec2c:355-584",
+     "4f74d0be62886077cb1d859622bdec2c:685-890",
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+     "n:ai-fc950ddc705f:f0",
+     "n:ai-fc950ddc705f:f1",
+     "n:ai-fc950ddc705f:f2",
+     "n:ai-fc950ddc705f:f3",
+     "n:ai-fc950ddc705f:f4",
+     "n:ai-fc950ddc705f:f5",
+     "n:ai-fc950ddc705f:f6",
+     "n:ai-fc950ddc705f:f7",
+     "n:ai-fc950ddc705f:ctx"
+    ],
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "sid": "s003",
+    "kind": "story",
+    "text": "The flaws are in the underlying mathematics and have always existed.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "93a73f8c941cd123445bb05201fae266:171-354",
+     "93a73f8c941cd123445bb05201fae266:355-584",
+     "93a73f8c941cd123445bb05201fae266:662-844",
+     "93a73f8c941cd123445bb05201fae266:1102-1290",
+     "93a73f8c941cd123445bb05201fae266:1724-1884",
+     "4f74d0be62886077cb1d859622bdec2c:0-170",
+     "4f74d0be62886077cb1d859622bdec2c:171-354",
+     "4f74d0be62886077cb1d859622bdec2c:355-584",
+     "4f74d0be62886077cb1d859622bdec2c:685-890",
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+     "n:ai-fc950ddc705f:f0",
+     "n:ai-fc950ddc705f:f1",
+     "n:ai-fc950ddc705f:f2",
+     "n:ai-fc950ddc705f:f3",
+     "n:ai-fc950ddc705f:f4",
+     "n:ai-fc950ddc705f:f5",
+     "n:ai-fc950ddc705f:f6",
+     "n:ai-fc950ddc705f:f7",
+     "n:ai-fc950ddc705f:ctx"
+    ],
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "sid": "s004",
+    "kind": "story",
+    "text": "The companies say they don't affect the new post-quantum standards from NIST and aren't an immediate threat to the public.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "93a73f8c941cd123445bb05201fae266:171-354",
+     "93a73f8c941cd123445bb05201fae266:355-584",
+     "93a73f8c941cd123445bb05201fae266:662-844",
+     "93a73f8c941cd123445bb05201fae266:1102-1290",
+     "93a73f8c941cd123445bb05201fae266:1724-1884",
+     "4f74d0be62886077cb1d859622bdec2c:0-170",
+     "4f74d0be62886077cb1d859622bdec2c:171-354",
+     "4f74d0be62886077cb1d859622bdec2c:355-584",
+     "4f74d0be62886077cb1d859622bdec2c:685-890",
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+     "n:ai-fc950ddc705f:f0",
+     "n:ai-fc950ddc705f:f1",
+     "n:ai-fc950ddc705f:f2",
+     "n:ai-fc950ddc705f:f3",
+     "n:ai-fc950ddc705f:f4",
+     "n:ai-fc950ddc705f:f5",
+     "n:ai-fc950ddc705f:f6",
+     "n:ai-fc950ddc705f:f7",
+     "n:ai-fc950ddc705f:ctx"
+    ],
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "sid": "s005",
+    "kind": "story",
+    "text": "They reported the findings promptly to the US government, and they're holding back their methods.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "93a73f8c941cd123445bb05201fae266:171-354",
+     "93a73f8c941cd123445bb05201fae266:355-584",
+     "93a73f8c941cd123445bb05201fae266:662-844",
+     "93a73f8c941cd123445bb05201fae266:1102-1290",
+     "93a73f8c941cd123445bb05201fae266:1724-1884",
+     "4f74d0be62886077cb1d859622bdec2c:0-170",
+     "4f74d0be62886077cb1d859622bdec2c:171-354",
+     "4f74d0be62886077cb1d859622bdec2c:355-584",
+     "4f74d0be62886077cb1d859622bdec2c:685-890",
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+     "n:ai-fc950ddc705f:f0",
+     "n:ai-fc950ddc705f:f1",
+     "n:ai-fc950ddc705f:f2",
+     "n:ai-fc950ddc705f:f3",
+     "n:ai-fc950ddc705f:f4",
+     "n:ai-fc950ddc705f:f5",
+     "n:ai-fc950ddc705f:f6",
+     "n:ai-fc950ddc705f:f7",
+     "n:ai-fc950ddc705f:ctx"
+    ],
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "sid": "s006",
+    "kind": "story",
+    "text": "Both are now pulling their own migration to post-quantum cryptography forward to the first half of 2027, from several years out.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "93a73f8c941cd123445bb05201fae266:171-354",
+     "93a73f8c941cd123445bb05201fae266:355-584",
+     "93a73f8c941cd123445bb05201fae266:662-844",
+     "93a73f8c941cd123445bb05201fae266:1102-1290",
+     "93a73f8c941cd123445bb05201fae266:1724-1884",
+     "4f74d0be62886077cb1d859622bdec2c:0-170",
+     "4f74d0be62886077cb1d859622bdec2c:171-354",
+     "4f74d0be62886077cb1d859622bdec2c:355-584",
+     "4f74d0be62886077cb1d859622bdec2c:685-890",
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+     "n:ai-fc950ddc705f:f0",
+     "n:ai-fc950ddc705f:f1",
+     "n:ai-fc950ddc705f:f2",
+     "n:ai-fc950ddc705f:f3",
+     "n:ai-fc950ddc705f:f4",
+     "n:ai-fc950ddc705f:f5",
+     "n:ai-fc950ddc705f:f6",
+     "n:ai-fc950ddc705f:f7",
+     "n:ai-fc950ddc705f:ctx"
+    ],
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "sid": "s007",
+    "kind": "story",
+    "text": "The NSA has said the discoveries could pose a significant threat to online security.",
+    "cites": [
+     "93a73f8c941cd123445bb05201fae266:0-170",
+     "93a73f8c941cd123445bb05201fae266:171-354",
+     "93a73f8c941cd123445bb05201fae266:355-584",
+     "93a73f8c941cd123445bb05201fae266:662-844",
+     "93a73f8c941cd123445bb05201fae266:1102-1290",
+     "93a73f8c941cd123445bb05201fae266:1724-1884",
+     "4f74d0be62886077cb1d859622bdec2c:0-170",
+     "4f74d0be62886077cb1d859622bdec2c:171-354",
+     "4f74d0be62886077cb1d859622bdec2c:355-584",
+     "4f74d0be62886077cb1d859622bdec2c:685-890",
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+     "n:ai-fc950ddc705f:f0",
+     "n:ai-fc950ddc705f:f1",
+     "n:ai-fc950ddc705f:f2",
+     "n:ai-fc950ddc705f:f3",
+     "n:ai-fc950ddc705f:f4",
+     "n:ai-fc950ddc705f:f5",
+     "n:ai-fc950ddc705f:f6",
+     "n:ai-fc950ddc705f:f7",
+     "n:ai-fc950ddc705f:ctx"
+    ],
+    "story_ref": "ai-fc950ddc705f"
+   },
+   {
+    "sid": "s008",
+    "kind": "transition",
+    "text": "Next, a big funding round for an AI coding startup.",
+    "cites": [],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s009",
+    "kind": "story",
+    "text": "Cognition, the San Francisco company building AI tools that help developers write and manage code, has raised more than three billion dollars at a valuation of seventy-eight billion, according to Bloomberg.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "800a535010c64c37a609d56c65e2fca2:0-94",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s010",
+    "kind": "story",
+    "text": "The round was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners, and was set to be announced Thursday.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "800a535010c64c37a609d56c65e2fca2:0-94",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s011",
+    "kind": "story",
+    "text": "A valuation is the estimated worth of a company, usually set by what investors pay for shares in a round, and in this case the figure includes the new money.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "800a535010c64c37a609d56c65e2fca2:0-94",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s012",
+    "kind": "story",
+    "text": "Bloomberg says the round places Cognition among the most valuable startups.",
+    "cites": [
+     "609c597253a6ff1deb25689d51a69510:0-94",
+     "609c597253a6ff1deb25689d51a69510:95-205",
+     "800a535010c64c37a609d56c65e2fca2:0-94",
+     "n:ai-3970de638ce6:f0",
+     "n:ai-3970de638ce6:f1",
+     "n:ai-3970de638ce6:f2",
+     "n:ai-3970de638ce6:f3",
+     "n:ai-3970de638ce6:ctx"
+    ],
+    "story_ref": "ai-3970de638ce6"
+   },
+   {
+    "sid": "s013",
+    "kind": "transition",
+    "text": "Now, another giant round, this one for a new company from a Google veteran.",
+    "cites": [],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s014",
+    "kind": "story",
+    "text": "Discovery Loop, the startup led by former Google chief scientist Jeff Dean, has closed a one point two billion dollar seed round.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:0-80",
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s015",
+    "kind": "story",
+    "text": "Radical Ventures and Khosla Ventures led it.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:0-80",
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s016",
+    "kind": "story",
+    "text": "Dean founded the company in August with three colleagues, and says its stated aim is to bring the benefits of science and technology to the world much faster.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:0-80",
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s017",
+    "kind": "story",
+    "text": "The team is already 43 people, and the company says AI agents have run more than five thousand automated improvement loops on its models and infrastructure.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:0-80",
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s018",
+    "kind": "story",
+    "text": "Dean claims the team is at least ten times as productive per person as anything he has seen elsewhere.",
+    "cites": [
+     "603259eee4ef2355884208a2d61facea:0-80",
+     "603259eee4ef2355884208a2d61facea:469-643",
+     "603259eee4ef2355884208a2d61facea:1346-1440",
+     "603259eee4ef2355884208a2d61facea:2681-2875",
+     "4668a19045596de1bc8f5aa02e991b06:0-97",
+     "n:ai-ce8bbd3ba31b:f0",
+     "n:ai-ce8bbd3ba31b:f1",
+     "n:ai-ce8bbd3ba31b:f2",
+     "n:ai-ce8bbd3ba31b:f3",
+     "n:ai-ce8bbd3ba31b:f4",
+     "n:ai-ce8bbd3ba31b:f5",
+     "n:ai-ce8bbd3ba31b:f6",
+     "n:ai-ce8bbd3ba31b:f7",
+     "n:ai-ce8bbd3ba31b:ctx"
+    ],
+    "story_ref": "ai-ce8bbd3ba31b"
+   },
+   {
+    "sid": "s019",
+    "kind": "transition",
+    "text": "Next, to Washington, where Nvidia's chief faced hard questions from Congress.",
+    "cites": [],
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "sid": "s020",
+    "kind": "story",
+    "text": "Nvidia's top lawyer, Tim Teter, contradicted CEO Jensen Huang during closed-door questioning in Congress, according to lawmakers.",
+    "cites": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:554-692",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1912-2048",
+     "0924b22abc76a465bdcc9765360cfa5f:847-1070",
+     "0924b22abc76a465bdcc9765360cfa5f:1071-1248",
+     "0924b22abc76a465bdcc9765360cfa5f:1264-1434",
+     "0924b22abc76a465bdcc9765360cfa5f:1435-1678",
+     "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+     "0924b22abc76a465bdcc9765360cfa5f:2660-2857",
+     "n:ai-29c0f32acdfe:f0",
+     "n:ai-29c0f32acdfe:f1",
+     "n:ai-29c0f32acdfe:f2",
+     "n:ai-29c0f32acdfe:f3",
+     "n:ai-29c0f32acdfe:f4",
+     "n:ai-29c0f32acdfe:f5",
+     "n:ai-29c0f32acdfe:f6",
+     "n:ai-29c0f32acdfe:f7",
+     "n:ai-29c0f32acdfe:ctx"
+    ],
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "sid": "s021",
+    "kind": "story",
+    "text": "House Foreign Affairs chair Brian Mast said answers like I don't know or I don't recall should not have come from the CEO, while Teter knew the answers to almost all the same questions.",
+    "cites": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:554-692",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1912-2048",
+     "0924b22abc76a465bdcc9765360cfa5f:847-1070",
+     "0924b22abc76a465bdcc9765360cfa5f:1071-1248",
+     "0924b22abc76a465bdcc9765360cfa5f:1264-1434",
+     "0924b22abc76a465bdcc9765360cfa5f:1435-1678",
+     "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+     "0924b22abc76a465bdcc9765360cfa5f:2660-2857",
+     "n:ai-29c0f32acdfe:f0",
+     "n:ai-29c0f32acdfe:f1",
+     "n:ai-29c0f32acdfe:f2",
+     "n:ai-29c0f32acdfe:f3",
+     "n:ai-29c0f32acdfe:f4",
+     "n:ai-29c0f32acdfe:f5",
+     "n:ai-29c0f32acdfe:f6",
+     "n:ai-29c0f32acdfe:f7",
+     "n:ai-29c0f32acdfe:ctx"
+    ],
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "sid": "s022",
+    "kind": "story",
+    "text": "Lawmakers are also concerned Huang dodged questions about his affair with a woman suspected of being a Chinese spy, which China denies.",
+    "cites": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:554-692",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1912-2048",
+     "0924b22abc76a465bdcc9765360cfa5f:847-1070",
+     "0924b22abc76a465bdcc9765360cfa5f:1071-1248",
+     "0924b22abc76a465bdcc9765360cfa5f:1264-1434",
+     "0924b22abc76a465bdcc9765360cfa5f:1435-1678",
+     "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+     "0924b22abc76a465bdcc9765360cfa5f:2660-2857",
+     "n:ai-29c0f32acdfe:f0",
+     "n:ai-29c0f32acdfe:f1",
+     "n:ai-29c0f32acdfe:f2",
+     "n:ai-29c0f32acdfe:f3",
+     "n:ai-29c0f32acdfe:f4",
+     "n:ai-29c0f32acdfe:f5",
+     "n:ai-29c0f32acdfe:f6",
+     "n:ai-29c0f32acdfe:f7",
+     "n:ai-29c0f32acdfe:ctx"
+    ],
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "sid": "s023",
+    "kind": "story",
+    "text": "TechCrunch says Huang essentially admitted he doesn't know where Nvidia's chips end up.",
+    "cites": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:554-692",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1912-2048",
+     "0924b22abc76a465bdcc9765360cfa5f:847-1070",
+     "0924b22abc76a465bdcc9765360cfa5f:1071-1248",
+     "0924b22abc76a465bdcc9765360cfa5f:1264-1434",
+     "0924b22abc76a465bdcc9765360cfa5f:1435-1678",
+     "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+     "0924b22abc76a465bdcc9765360cfa5f:2660-2857",
+     "n:ai-29c0f32acdfe:f0",
+     "n:ai-29c0f32acdfe:f1",
+     "n:ai-29c0f32acdfe:f2",
+     "n:ai-29c0f32acdfe:f3",
+     "n:ai-29c0f32acdfe:f4",
+     "n:ai-29c0f32acdfe:f5",
+     "n:ai-29c0f32acdfe:f6",
+     "n:ai-29c0f32acdfe:f7",
+     "n:ai-29c0f32acdfe:ctx"
+    ],
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "sid": "s024",
+    "kind": "story",
+    "text": "Expect more document requests, subpoenas and hearings.",
+    "cites": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:554-692",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1912-2048",
+     "0924b22abc76a465bdcc9765360cfa5f:847-1070",
+     "0924b22abc76a465bdcc9765360cfa5f:1071-1248",
+     "0924b22abc76a465bdcc9765360cfa5f:1264-1434",
+     "0924b22abc76a465bdcc9765360cfa5f:1435-1678",
+     "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+     "0924b22abc76a465bdcc9765360cfa5f:2660-2857",
+     "n:ai-29c0f32acdfe:f0",
+     "n:ai-29c0f32acdfe:f1",
+     "n:ai-29c0f32acdfe:f2",
+     "n:ai-29c0f32acdfe:f3",
+     "n:ai-29c0f32acdfe:f4",
+     "n:ai-29c0f32acdfe:f5",
+     "n:ai-29c0f32acdfe:f6",
+     "n:ai-29c0f32acdfe:f7",
+     "n:ai-29c0f32acdfe:ctx"
+    ],
+    "story_ref": "ai-29c0f32acdfe"
+   },
+   {
+    "sid": "s025",
+    "kind": "transition",
+    "text": "And back to Cognition, with a look at its government work.",
+    "cites": [],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s026",
+    "kind": "story",
+    "text": "Cognition's Devin, its AI software engineering agent, is now part of a federal offering.",
+    "cites": [
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300"
+    ],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s027",
+    "kind": "story",
+    "text": "For a listener new to this, Devin is software that does programming tasks on its own, the kind of work usually handed to human engineers.",
+    "cites": [
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300"
+    ],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s028",
+    "kind": "story",
+    "text": "According to GovConWire, the company says fleets of Devins running in parallel can finish legacy software upgrades five to forty times faster than human engineers.",
+    "cites": [
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300"
+    ],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s029",
+    "kind": "story",
+    "text": "That claim comes from Cognition itself.",
+    "cites": [
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300"
+    ],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s030",
+    "kind": "story",
+    "text": "The federal deployment runs on AWS GovCloud through a dedicated enterprise portal, which is how government customers would reach it.",
+    "cites": [
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300"
+    ],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s031",
+    "kind": "story",
+    "text": "What to watch is whether agencies adopt it for their aging systems.",
+    "cites": [
+     "snip:735528de88c039636c8b8fd805e8bce1:0-300"
+    ],
+    "story_ref": "u:cd079120e30b"
+   },
+   {
+    "sid": "s032",
+    "kind": "transition",
+    "text": "And finally, a story about robots and the military.",
+    "cites": [],
+    "story_ref": "physical_ai-3d30cdd036c8"
+   },
+   {
+    "sid": "s033",
+    "kind": "story",
+    "text": "China has shown off humanoid robot soldiers carrying out simulated combat missions alongside four-legged robotic wolves, ahead of Airshow China in Zhuhai.",
+    "cites": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287",
+     "5032b0f8bad23c703f1ddb22c9944b1d:468-827",
+     "5032b0f8bad23c703f1ddb22c9944b1d:828-1024",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778",
+     "f7d8b937e2019172f0a23deba18199d4:0-154",
+     "f7d8b937e2019172f0a23deba18199d4:498-635",
+     "f7d8b937e2019172f0a23deba18199d4:636-758",
+     "f7d8b937e2019172f0a23deba18199d4:1000-1106",
+     "f7d8b937e2019172f0a23deba18199d4:1107-1254",
+     "f7d8b937e2019172f0a23deba18199d4:1674-1833",
+     "n:physical_ai-3d30cdd036c8:f0",
+     "n:physical_ai-3d30cdd036c8:f1",
+     "n:physical_ai-3d30cdd036c8:f2",
+     "n:physical_ai-3d30cdd036c8:f3",
+     "n:physical_ai-3d30cdd036c8:f4",
+     "n:physical_ai-3d30cdd036c8:f5",
+     "n:physical_ai-3d30cdd036c8:f6",
+     "n:physical_ai-3d30cdd036c8:f7",
+     "n:physical_ai-3d30cdd036c8:ctx"
+    ],
+    "story_ref": "physical_ai-3d30cdd036c8"
+   },
+   {
+    "sid": "s034",
+    "kind": "story",
+    "text": "In demonstrations the robots handled tactical communications, crawled to plant explosives and entered buildings in urban combat.",
+    "cites": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287",
+     "5032b0f8bad23c703f1ddb22c9944b1d:468-827",
+     "5032b0f8bad23c703f1ddb22c9944b1d:828-1024",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778",
+     "f7d8b937e2019172f0a23deba18199d4:0-154",
+     "f7d8b937e2019172f0a23deba18199d4:498-635",
+     "f7d8b937e2019172f0a23deba18199d4:636-758",
+     "f7d8b937e2019172f0a23deba18199d4:1000-1106",
+     "f7d8b937e2019172f0a23deba18199d4:1107-1254",
+     "f7d8b937e2019172f0a23deba18199d4:1674-1833",
+     "n:physical_ai-3d30cdd036c8:f0",
+     "n:physical_ai-3d30cdd036c8:f1",
+     "n:physical_ai-3d30cdd036c8:f2",
+     "n:physical_ai-3d30cdd036c8:f3",
+     "n:physical_ai-3d30cdd036c8:f4",
+     "n:physical_ai-3d30cdd036c8:f5",
+     "n:physical_ai-3d30cdd036c8:f6",
+     "n:physical_ai-3d30cdd036c8:f7",
+     "n:physical_ai-3d30cdd036c8:ctx"
+    ],
+    "story_ref": "physical_ai-3d30cdd036c8"
+   },
+   {
+    "sid": "s035",
+    "kind": "story",
+    "text": "Three prototypes cover engineering, chemical defence and reconnaissance.",
+    "cites": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287",
+     "5032b0f8bad23c703f1ddb22c9944b1d:468-827",
+     "5032b0f8bad23c703f1ddb22c9944b1d:828-1024",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778",
+     "f7d8b937e2019172f0a23deba18199d4:0-154",
+     "f7d8b937e2019172f0a23deba18199d4:498-635",
+     "f7d8b937e2019172f0a23deba18199d4:636-758",
+     "f7d8b937e2019172f0a23deba18199d4:1000-1106",
+     "f7d8b937e2019172f0a23deba18199d4:1107-1254",
+     "f7d8b937e2019172f0a23deba18199d4:1674-1833",
+     "n:physical_ai-3d30cdd036c8:f0",
+     "n:physical_ai-3d30cdd036c8:f1",
+     "n:physical_ai-3d30cdd036c8:f2",
+     "n:physical_ai-3d30cdd036c8:f3",
+     "n:physical_ai-3d30cdd036c8:f4",
+     "n:physical_ai-3d30cdd036c8:f5",
+     "n:physical_ai-3d30cdd036c8:f6",
+     "n:physical_ai-3d30cdd036c8:f7",
+     "n:physical_ai-3d30cdd036c8:ctx"
+    ],
+    "story_ref": "physical_ai-3d30cdd036c8"
+   },
+   {
+    "sid": "s036",
+    "kind": "story",
+    "text": "The state-backed weapons maker Norinco says they're meant to reduce risk to soldiers.",
+    "cites": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287",
+     "5032b0f8bad23c703f1ddb22c9944b1d:468-827",
+     "5032b0f8bad23c703f1ddb22c9944b1d:828-1024",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778",
+     "f7d8b937e2019172f0a23deba18199d4:0-154",
+     "f7d8b937e2019172f0a23deba18199d4:498-635",
+     "f7d8b937e2019172f0a23deba18199d4:636-758",
+     "f7d8b937e2019172f0a23deba18199d4:1000-1106",
+     "f7d8b937e2019172f0a23deba18199d4:1107-1254",
+     "f7d8b937e2019172f0a23deba18199d4:1674-1833",
+     "n:physical_ai-3d30cdd036c8:f0",
+     "n:physical_ai-3d30cdd036c8:f1",
+     "n:physical_ai-3d30cdd036c8:f2",
+     "n:physical_ai-3d30cdd036c8:f3",
+     "n:physical_ai-3d30cdd036c8:f4",
+     "n:physical_ai-3d30cdd036c8:f5",
+     "n:physical_ai-3d30cdd036c8:f6",
+     "n:physical_ai-3d30cdd036c8:f7",
+     "n:physical_ai-3d30cdd036c8:ctx"
+    ],
+    "story_ref": "physical_ai-3d30cdd036c8"
+   },
+   {
+    "sid": "s037",
+    "kind": "story",
+    "text": "But a military expert quoted by Global Times says the robot still appears to need human control, so it's not yet fully autonomous.",
+    "cites": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287",
+     "5032b0f8bad23c703f1ddb22c9944b1d:468-827",
+     "5032b0f8bad23c703f1ddb22c9944b1d:828-1024",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166",
+     "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778",
+     "f7d8b937e2019172f0a23deba18199d4:0-154",
+     "f7d8b937e2019172f0a23deba18199d4:498-635",
+     "f7d8b937e2019172f0a23deba18199d4:636-758",
+     "f7d8b937e2019172f0a23deba18199d4:1000-1106",
+     "f7d8b937e2019172f0a23deba18199d4:1107-1254",
+     "f7d8b937e2019172f0a23deba18199d4:1674-1833",
+     "n:physical_ai-3d30cdd036c8:f0",
+     "n:physical_ai-3d30cdd036c8:f1",
+     "n:physical_ai-3d30cdd036c8:f2",
+     "n:physical_ai-3d30cdd036c8:f3",
+     "n:physical_ai-3d30cdd036c8:f4",
+     "n:physical_ai-3d30cdd036c8:f5",
+     "n:physical_ai-3d30cdd036c8:f6",
+     "n:physical_ai-3d30cdd036c8:f7",
+     "n:physical_ai-3d30cdd036c8:ctx"
+    ],
+    "story_ref": "physical_ai-3d30cdd036c8"
+   },
+   {
+    "sid": "s038",
+    "kind": "outro",
+    "text": "That's the brief.",
+    "cites": [],
+    "story_ref": null
+   },
+   {
+    "sid": "s039",
+    "kind": "outro",
+    "text": "What would you like to dig into?",
+    "cites": [],
+    "story_ref": null
+   }
+  ],
+  "local_date": "2026-12-05",
+  "est_duration_s": 270
+ },
+ "trace_uri": "var/traces/cos/br_01m94t3qgp4x1z7wrc4vatvnap.json"
+}
