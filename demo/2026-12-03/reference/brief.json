@@ -1,0 +1,2704 @@
+{
+ "brief": {
+  "id": "br_01m8ytwqwmck2dc2sxbwydsp1d",
+  "local_date": "2026-12-03",
+  "arm": "full",
+  "status": "ready",
+  "script": {
+   "arm": "full",
+   "stories": [
+    {
+     "slot": "big_news",
+     "aliases": [
+      "NSA",
+      "Anthropic",
+      "OpenAI",
+      "Apple",
+      "Amazon",
+      "Google",
+      "Microsoft"
+     ],
+     "why_tag": "big news",
+     "headline": "Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others back US guidance urging rapid move to post-quantum encryption",
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "slot": "for_you",
+     "aliases": [
+      "Jeff Dean",
+      "Discovery Loop"
+     ],
+     "why_tag": "for you",
+     "headline": "Jeff Dean's startup Discovery Loop raises $1.2B seed round",
+     "story_ref": "ai-d1a0ebb81dc9"
+    },
+    {
+     "slot": "for_you",
+     "aliases": [
+      "Motional",
+      "Uber",
+      "Hyundai"
+     ],
+     "why_tag": "for you",
+     "headline": "Motional and Uber launch fully driverless Ioniq 5 robotaxi service in Las Vegas",
+     "story_ref": "physical_ai-84af54ad4abc"
+    },
+    {
+     "slot": "for_you",
+     "aliases": [
+      "Cognition AI"
+     ],
+     "why_tag": "for you",
+     "headline": "Cognition raises over $3B at $78B valuation",
+     "story_ref": "ai-3970de638ce6"
+    },
+    {
+     "slot": "for_you",
+     "aliases": [
+      "Jensen Huang",
+      "Nvidia",
+      "Elizabeth Warren",
+      "Megaspeed"
+     ],
+     "why_tag": "for you",
+     "headline": "Nvidia CEO Jensen Huang faces bruising Senate Banking hearing over chip smuggling and affair with alleged Chinese spy",
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "slot": "outside_usual",
+     "aliases": [
+      "DeepSeek"
+     ],
+     "why_tag": "outside your usual",
+     "headline": "DeepSeek says it may withhold its most advanced models from open-source release, citing safety risks",
+     "story_ref": "ai-13c7c10c22c5"
+    }
+   ],
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "brief_id": "br_01m8ytwqwmck2dc2sxbwydsp1d",
+   "sentences": [
+    {
+     "sid": "s000",
+     "kind": "intro",
+     "text": "Good morning.",
+     "cites": [],
+     "story_ref": null
+    },
+    {
+     "sid": "s001",
+     "kind": "intro",
+     "text": "Six stories this morning, starting with Tech giants backing quantum-safe encryption, then Jeff Dean's startup and its seed round and Driverless robotaxis arrive on Uber in Las Vegas.",
+     "cites": [
+      "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "8d75332e331fc0b042e3cb1d80694647:0-186",
+      "36c23e22205f5917779675d060123715:0-238"
+     ],
+     "story_ref": null
+    },
+    {
+     "sid": "s002",
+     "kind": "intro",
+     "text": "I'll start with the answer to your question about Cognition, then move on to the rest.",
+     "cites": [],
+     "story_ref": null
+    },
+    {
+     "sid": "s003",
+     "kind": "followup_answer",
+     "text": "Cognition's Devin is described as the viral product that helped kick off the race to build coding agents, and the company has now launched Devin Bots, which are some of the first agents designed specifically for software development.",
+     "cites": [
+      "043122506c249392a7a777f462c72de8:40-163",
+      "043122506c249392a7a777f462c72de8:789-887"
+     ],
+     "story_ref": null
+    },
+    {
+     "sid": "s004",
+     "kind": "followup_answer",
+     "text": "Early-access usage of Devin Bots across customers including Decagon, Fireworks AI and Reducto reportedly grew tenfold in two weeks, and a Bot can join a team's Slack, remember context across weeks and escalate when blocked.",
+     "cites": [
+      "043122506c249392a7a777f462c72de8:4191-4332",
+      "043122506c249392a7a777f462c72de8:3079-3247"
+     ],
+     "story_ref": null
+    },
+    {
+     "sid": "s005",
+     "kind": "followup_answer",
+     "text": "Enterprise traction is the main source of enthusiasm: Citigroup has 14,000 engineers using Devin, and CEO Jane Fraser said it made in-house development more efficient, with tech vendor spend down 30% year over year.",
+     "cites": [
+      "043122506c249392a7a777f462c72de8:4333-4545",
+      "043122506c249392a7a777f462c72de8:4546-4719"
+     ],
+     "story_ref": null
+    },
+    {
+     "sid": "s006",
+     "kind": "story",
+     "text": "Cognition, the San Francisco company that builds AI tools to help software developers write and manage code, has raised more than three billion dollars at a seventy-eight billion dollar valuation, Bloomberg reports.",
+     "cites": [
+      "609c597253a6ff1deb25689d51a69510:0-94",
+      "609c597253a6ff1deb25689d51a69510:95-205",
+      "n:ai-3970de638ce6:f0",
+      "n:ai-3970de638ce6:f1",
+      "n:ai-3970de638ce6:f2",
+      "n:ai-3970de638ce6:f3",
+      "n:ai-3970de638ce6:ctx"
+     ],
+     "story_ref": "ai-3970de638ce6"
+    },
+    {
+     "sid": "s007",
+     "kind": "story",
+     "text": "A valuation is the estimated worth of a company, usually set by the price investors pay for shares, and this one includes the new money.",
+     "cites": [
+      "609c597253a6ff1deb25689d51a69510:0-94",
+      "609c597253a6ff1deb25689d51a69510:95-205",
+      "n:ai-3970de638ce6:f0",
+      "n:ai-3970de638ce6:f1",
+      "n:ai-3970de638ce6:f2",
+      "n:ai-3970de638ce6:f3",
+      "n:ai-3970de638ce6:ctx"
+     ],
+     "story_ref": "ai-3970de638ce6"
+    },
+    {
+     "sid": "s008",
+     "kind": "story",
+     "text": "The round was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed, and was set to be announced Thursday.",
+     "cites": [
+      "609c597253a6ff1deb25689d51a69510:0-94",
+      "609c597253a6ff1deb25689d51a69510:95-205",
+      "n:ai-3970de638ce6:f0",
+      "n:ai-3970de638ce6:f1",
+      "n:ai-3970de638ce6:f2",
+      "n:ai-3970de638ce6:f3",
+      "n:ai-3970de638ce6:ctx"
+     ],
+     "story_ref": "ai-3970de638ce6"
+    },
+    {
+     "sid": "s009",
+     "kind": "story",
+     "text": "It puts Cognition among the most valuable startups anywhere, and shows how hard investors are betting on AI coding.",
+     "cites": [
+      "609c597253a6ff1deb25689d51a69510:0-94",
+      "609c597253a6ff1deb25689d51a69510:95-205",
+      "n:ai-3970de638ce6:f0",
+      "n:ai-3970de638ce6:f1",
+      "n:ai-3970de638ce6:f2",
+      "n:ai-3970de638ce6:f3",
+      "n:ai-3970de638ce6:ctx"
+     ],
+     "story_ref": "ai-3970de638ce6"
+    },
+    {
+     "sid": "s010",
+     "kind": "transition",
+     "text": "Next, to Washington, where Nvidia's chief faced the Senate.",
+     "cites": [],
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "sid": "s011",
+     "kind": "story",
+     "text": "Nvidia's chief executive, Jensen Huang, had a rough Senate Banking Committee hearing on Thursday.",
+     "cites": [
+      "991d19fe20c17a4341309969c07e91bf:0-250",
+      "991d19fe20c17a4341309969c07e91bf:480-510",
+      "991d19fe20c17a4341309969c07e91bf:910-1091",
+      "991d19fe20c17a4341309969c07e91bf:1092-1226",
+      "991d19fe20c17a4341309969c07e91bf:1300-1377",
+      "991d19fe20c17a4341309969c07e91bf:1378-1494",
+      "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+      "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+      "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+      "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+      "b40d859905b8dd26f79213c68eeb6ee7:2727-2931",
+      "n:ai-4541b205def5:f0",
+      "n:ai-4541b205def5:f1",
+      "n:ai-4541b205def5:f2",
+      "n:ai-4541b205def5:f3",
+      "n:ai-4541b205def5:f4",
+      "n:ai-4541b205def5:f5",
+      "n:ai-4541b205def5:f6",
+      "n:ai-4541b205def5:f7",
+      "n:ai-4541b205def5:ctx"
+     ],
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "sid": "s012",
+     "kind": "story",
+     "text": "Under questioning, he admitted an affair with a senior employee, and said that was why he resigned on November 12.",
+     "cites": [
+      "991d19fe20c17a4341309969c07e91bf:0-250",
+      "991d19fe20c17a4341309969c07e91bf:480-510",
+      "991d19fe20c17a4341309969c07e91bf:910-1091",
+      "991d19fe20c17a4341309969c07e91bf:1092-1226",
+      "991d19fe20c17a4341309969c07e91bf:1300-1377",
+      "991d19fe20c17a4341309969c07e91bf:1378-1494",
+      "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+      "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+      "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+      "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+      "b40d859905b8dd26f79213c68eeb6ee7:2727-2931",
+      "n:ai-4541b205def5:f0",
+      "n:ai-4541b205def5:f1",
+      "n:ai-4541b205def5:f2",
+      "n:ai-4541b205def5:f3",
+      "n:ai-4541b205def5:f4",
+      "n:ai-4541b205def5:f5",
+      "n:ai-4541b205def5:f6",
+      "n:ai-4541b205def5:f7",
+      "n:ai-4541b205def5:ctx"
+     ],
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "sid": "s013",
+     "kind": "story",
+     "text": "He said the board never asked him to leave, and that it reinstated him eleven days later after employees, partners and the industry urged him back.",
+     "cites": [
+      "991d19fe20c17a4341309969c07e91bf:0-250",
+      "991d19fe20c17a4341309969c07e91bf:480-510",
+      "991d19fe20c17a4341309969c07e91bf:910-1091",
+      "991d19fe20c17a4341309969c07e91bf:1092-1226",
+      "991d19fe20c17a4341309969c07e91bf:1300-1377",
+      "991d19fe20c17a4341309969c07e91bf:1378-1494",
+      "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+      "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+      "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+      "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+      "b40d859905b8dd26f79213c68eeb6ee7:2727-2931",
+      "n:ai-4541b205def5:f0",
+      "n:ai-4541b205def5:f1",
+      "n:ai-4541b205def5:f2",
+      "n:ai-4541b205def5:f3",
+      "n:ai-4541b205def5:f4",
+      "n:ai-4541b205def5:f5",
+      "n:ai-4541b205def5:f6",
+      "n:ai-4541b205def5:f7",
+      "n:ai-4541b205def5:ctx"
+     ],
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "sid": "s014",
+     "kind": "story",
+     "text": "But Senator Elizabeth Warren said the real issue was national security.",
+     "cites": [
+      "991d19fe20c17a4341309969c07e91bf:0-250",
+      "991d19fe20c17a4341309969c07e91bf:480-510",
+      "991d19fe20c17a4341309969c07e91bf:910-1091",
+      "991d19fe20c17a4341309969c07e91bf:1092-1226",
+      "991d19fe20c17a4341309969c07e91bf:1300-1377",
+      "991d19fe20c17a4341309969c07e91bf:1378-1494",
+      "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+      "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+      "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+      "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+      "b40d859905b8dd26f79213c68eeb6ee7:2727-2931",
+      "n:ai-4541b205def5:f0",
+      "n:ai-4541b205def5:f1",
+      "n:ai-4541b205def5:f2",
+      "n:ai-4541b205def5:f3",
+      "n:ai-4541b205def5:f4",
+      "n:ai-4541b205def5:f5",
+      "n:ai-4541b205def5:f6",
+      "n:ai-4541b205def5:f7",
+      "n:ai-4541b205def5:ctx"
+     ],
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "sid": "s015",
+     "kind": "story",
+     "text": "She accused him of repeatedly lying about chip sales to China, which she said included nearly a million advanced chips going to Chinese military companies.",
+     "cites": [
+      "991d19fe20c17a4341309969c07e91bf:0-250",
+      "991d19fe20c17a4341309969c07e91bf:480-510",
+      "991d19fe20c17a4341309969c07e91bf:910-1091",
+      "991d19fe20c17a4341309969c07e91bf:1092-1226",
+      "991d19fe20c17a4341309969c07e91bf:1300-1377",
+      "991d19fe20c17a4341309969c07e91bf:1378-1494",
+      "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+      "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+      "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+      "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+      "b40d859905b8dd26f79213c68eeb6ee7:2727-2931",
+      "n:ai-4541b205def5:f0",
+      "n:ai-4541b205def5:f1",
+      "n:ai-4541b205def5:f2",
+      "n:ai-4541b205def5:f3",
+      "n:ai-4541b205def5:f4",
+      "n:ai-4541b205def5:f5",
+      "n:ai-4541b205def5:f6",
+      "n:ai-4541b205def5:f7",
+      "n:ai-4541b205def5:ctx"
+     ],
+     "story_ref": "ai-4541b205def5"
+    },
+    {
+     "sid": "s016",
+     "kind": "transition",
+     "text": "Now, a shift in how one Chinese lab shares its models.",
+     "cites": [],
+     "story_ref": "ai-13c7c10c22c5"
+    },
+    {
+     "sid": "s017",
+     "kind": "story",
+     "text": "DeepSeek, the Chinese AI startup, says it may stop releasing its most advanced models as open source.",
+     "cites": [
+      "36e581945a76a8673d5e3c4f4b78783a:0-82",
+      "n:ai-13c7c10c22c5:f0",
+      "n:ai-13c7c10c22c5:f1",
+      "n:ai-13c7c10c22c5:f2",
+      "n:ai-13c7c10c22c5:f3",
+      "n:ai-13c7c10c22c5:f4",
+      "n:ai-13c7c10c22c5:ctx"
+     ],
+     "story_ref": "ai-13c7c10c22c5"
+    },
+    {
+     "sid": "s018",
+     "kind": "story",
+     "text": "Reuters reports that on Thursday the company set out the conditions under which it would withhold top models from public download.",
+     "cites": [
+      "36e581945a76a8673d5e3c4f4b78783a:0-82",
+      "n:ai-13c7c10c22c5:f0",
+      "n:ai-13c7c10c22c5:f1",
+      "n:ai-13c7c10c22c5:f2",
+      "n:ai-13c7c10c22c5:f3",
+      "n:ai-13c7c10c22c5:f4",
+      "n:ai-13c7c10c22c5:ctx"
+     ],
+     "story_ref": "ai-13c7c10c22c5"
+    },
+    {
+     "sid": "s019",
+     "kind": "story",
+     "text": "It cited safety concerns, including cyberattacks, chemical or biological risks, and manipulation.",
+     "cites": [
+      "36e581945a76a8673d5e3c4f4b78783a:0-82",
+      "n:ai-13c7c10c22c5:f0",
+      "n:ai-13c7c10c22c5:f1",
+      "n:ai-13c7c10c22c5:f2",
+      "n:ai-13c7c10c22c5:f3",
+      "n:ai-13c7c10c22c5:f4",
+      "n:ai-13c7c10c22c5:ctx"
+     ],
+     "story_ref": "ai-13c7c10c22c5"
+    },
+    {
+     "sid": "s020",
+     "kind": "story",
+     "text": "Open release means anyone can download and run a model, so if DeepSeek follows through, outside developers and researchers who rely on its work would lose access to its best systems.",
+     "cites": [
+      "36e581945a76a8673d5e3c4f4b78783a:0-82",
+      "n:ai-13c7c10c22c5:f0",
+      "n:ai-13c7c10c22c5:f1",
+      "n:ai-13c7c10c22c5:f2",
+      "n:ai-13c7c10c22c5:f3",
+      "n:ai-13c7c10c22c5:f4",
+      "n:ai-13c7c10c22c5:ctx"
+     ],
+     "story_ref": "ai-13c7c10c22c5"
+    },
+    {
+     "sid": "s021",
+     "kind": "transition",
+     "text": "Next, a follow-up on the encryption warning.",
+     "cites": [],
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "sid": "s022",
+     "kind": "story",
+     "text": "Since the NSA's warning about encryption, eight companies, including Amazon, Anthropic, Apple, Google, Microsoft and OpenAI, have issued a joint statement.",
+     "cites": [
+      "4c2c7dfad467dffbb2ecd4b45340a367:0-99",
+      "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+      "174ece61e48f945acfd0f819050a0a2b:12-135",
+      "174ece61e48f945acfd0f819050a0a2b:136-353",
+      "174ece61e48f945acfd0f819050a0a2b:354-583",
+      "174ece61e48f945acfd0f819050a0a2b:584-660",
+      "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+      "174ece61e48f945acfd0f819050a0a2b:2004-2110",
+      "n:ai-ff842852b034:f0",
+      "n:ai-ff842852b034:f1",
+      "n:ai-ff842852b034:f2",
+      "n:ai-ff842852b034:f3",
+      "n:ai-ff842852b034:f4",
+      "n:ai-ff842852b034:f5",
+      "n:ai-ff842852b034:f6",
+      "n:ai-ff842852b034:f7",
+      "n:ai-ff842852b034:ctx"
+     ],
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "sid": "s023",
+     "kind": "story",
+     "text": "They back US guidance to move to the new post-quantum encryption standards, and to do it as soon as possible.",
+     "cites": [
+      "4c2c7dfad467dffbb2ecd4b45340a367:0-99",
+      "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+      "174ece61e48f945acfd0f819050a0a2b:12-135",
+      "174ece61e48f945acfd0f819050a0a2b:136-353",
+      "174ece61e48f945acfd0f819050a0a2b:354-583",
+      "174ece61e48f945acfd0f819050a0a2b:584-660",
+      "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+      "174ece61e48f945acfd0f819050a0a2b:2004-2110",
+      "n:ai-ff842852b034:f0",
+      "n:ai-ff842852b034:f1",
+      "n:ai-ff842852b034:f2",
+      "n:ai-ff842852b034:f3",
+      "n:ai-ff842852b034:f4",
+      "n:ai-ff842852b034:f5",
+      "n:ai-ff842852b034:f6",
+      "n:ai-ff842852b034:f7",
+      "n:ai-ff842852b034:ctx"
+     ],
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "sid": "s024",
+     "kind": "story",
+     "text": "The warning cited undisclosed discoveries by leading AI companies, and neither the companies nor the agency have said what was found.",
+     "cites": [
+      "4c2c7dfad467dffbb2ecd4b45340a367:0-99",
+      "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+      "174ece61e48f945acfd0f819050a0a2b:12-135",
+      "174ece61e48f945acfd0f819050a0a2b:136-353",
+      "174ece61e48f945acfd0f819050a0a2b:354-583",
+      "174ece61e48f945acfd0f819050a0a2b:584-660",
+      "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+      "174ece61e48f945acfd0f819050a0a2b:2004-2110",
+      "n:ai-ff842852b034:f0",
+      "n:ai-ff842852b034:f1",
+      "n:ai-ff842852b034:f2",
+      "n:ai-ff842852b034:f3",
+      "n:ai-ff842852b034:f4",
+      "n:ai-ff842852b034:f5",
+      "n:ai-ff842852b034:f6",
+      "n:ai-ff842852b034:f7",
+      "n:ai-ff842852b034:ctx"
+     ],
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "sid": "s025",
+     "kind": "story",
+     "text": "The NSA stressed it was not an immediate, widespread threat, and its deadline of the end of 2030 hasn't moved.",
+     "cites": [
+      "4c2c7dfad467dffbb2ecd4b45340a367:0-99",
+      "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+      "174ece61e48f945acfd0f819050a0a2b:12-135",
+      "174ece61e48f945acfd0f819050a0a2b:136-353",
+      "174ece61e48f945acfd0f819050a0a2b:354-583",
+      "174ece61e48f945acfd0f819050a0a2b:584-660",
+      "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+      "174ece61e48f945acfd0f819050a0a2b:2004-2110",
+      "n:ai-ff842852b034:f0",
+      "n:ai-ff842852b034:f1",
+      "n:ai-ff842852b034:f2",
+      "n:ai-ff842852b034:f3",
+      "n:ai-ff842852b034:f4",
+      "n:ai-ff842852b034:f5",
+      "n:ai-ff842852b034:f6",
+      "n:ai-ff842852b034:f7",
+      "n:ai-ff842852b034:ctx"
+     ],
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "sid": "s026",
+     "kind": "story",
+     "text": "Bitcoin still fell nearly fourteen percent at one stage.",
+     "cites": [
+      "4c2c7dfad467dffbb2ecd4b45340a367:0-99",
+      "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+      "174ece61e48f945acfd0f819050a0a2b:12-135",
+      "174ece61e48f945acfd0f819050a0a2b:136-353",
+      "174ece61e48f945acfd0f819050a0a2b:354-583",
+      "174ece61e48f945acfd0f819050a0a2b:584-660",
+      "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+      "174ece61e48f945acfd0f819050a0a2b:2004-2110",
+      "n:ai-ff842852b034:f0",
+      "n:ai-ff842852b034:f1",
+      "n:ai-ff842852b034:f2",
+      "n:ai-ff842852b034:f3",
+      "n:ai-ff842852b034:f4",
+      "n:ai-ff842852b034:f5",
+      "n:ai-ff842852b034:f6",
+      "n:ai-ff842852b034:f7",
+      "n:ai-ff842852b034:ctx"
+     ],
+     "story_ref": "ai-ff842852b034"
+    },
+    {
+     "sid": "s027",
+     "kind": "transition",
+     "text": "And now, news from Jeff Dean's startup.",
+     "cites": [],
+     "story_ref": "ai-d1a0ebb81dc9"
+    },
+    {
+     "sid": "s028",
+     "kind": "story",
+     "text": "Discovery Loop, the startup Jeff Dean co-founded after leaving Google in August, has closed a one point two billion dollar seed round led by Radical Ventures and Khosla Ventures.",
+     "cites": [
+      "8d75332e331fc0b042e3cb1d80694647:0-186",
+      "8d75332e331fc0b042e3cb1d80694647:308-449",
+      "8d75332e331fc0b042e3cb1d80694647:450-558",
+      "8d75332e331fc0b042e3cb1d80694647:677-888",
+      "8d75332e331fc0b042e3cb1d80694647:889-943",
+      "acb0b93218687ac17cb696dc1d8590a5:17-149",
+      "acb0b93218687ac17cb696dc1d8590a5:152-302",
+      "acb0b93218687ac17cb696dc1d8590a5:305-419",
+      "009d7d65552430397a6c47ff09a5fa5d:0-174",
+      "009d7d65552430397a6c47ff09a5fa5d:175-308",
+      "009d7d65552430397a6c47ff09a5fa5d:309-367",
+      "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+      "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+      "009d7d65552430397a6c47ff09a5fa5d:1630-1783",
+      "n:ai-d1a0ebb81dc9:f0",
+      "n:ai-d1a0ebb81dc9:f1",
+      "n:ai-d1a0ebb81dc9:f2",
+      "n:ai-d1a0ebb81dc9:f3",
+      "n:ai-d1a0ebb81dc9:f4",
+      "n:ai-d1a0ebb81dc9:f5",
+      "n:ai-d1a0ebb81dc9:f6",
+      "n:ai-d1a0ebb81dc9:f7",
+      "n:ai-d1a0ebb81dc9:ctx"
+     ],
+     "story_ref": "ai-d1a0ebb81dc9"
+    },
+    {
+     "sid": "s029",
+     "kind": "story",
+     "text": "Alphabet joined in, along with more than two hundred individual investors.",
+     "cites": [
+      "8d75332e331fc0b042e3cb1d80694647:0-186",
+      "8d75332e331fc0b042e3cb1d80694647:308-449",
+      "8d75332e331fc0b042e3cb1d80694647:450-558",
+      "8d75332e331fc0b042e3cb1d80694647:677-888",
+      "8d75332e331fc0b042e3cb1d80694647:889-943",
+      "acb0b93218687ac17cb696dc1d8590a5:17-149",
+      "acb0b93218687ac17cb696dc1d8590a5:152-302",
+      "acb0b93218687ac17cb696dc1d8590a5:305-419",
+      "009d7d65552430397a6c47ff09a5fa5d:0-174",
+      "009d7d65552430397a6c47ff09a5fa5d:175-308",
+      "009d7d65552430397a6c47ff09a5fa5d:309-367",
+      "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+      "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+      "009d7d65552430397a6c47ff09a5fa5d:1630-1783",
+      "n:ai-d1a0ebb81dc9:f0",
+      "n:ai-d1a0ebb81dc9:f1",
+      "n:ai-d1a0ebb81dc9:f2",
+      "n:ai-d1a0ebb81dc9:f3",
+      "n:ai-d1a0ebb81dc9:f4",
+      "n:ai-d1a0ebb81dc9:f5",
+      "n:ai-d1a0ebb81dc9:f6",
+      "n:ai-d1a0ebb81dc9:f7",
+      "n:ai-d1a0ebb81dc9:ctx"
+     ],
+     "story_ref": "ai-d1a0ebb81dc9"
+    },
+    {
+     "sid": "s030",
+     "kind": "story",
+     "text": "What's new is the first look at progress: the company says it has run more than five thousand automated loops in which AI agents improve its models and infrastructure, and it's sharing early results with a small group of companies.",
+     "cites": [
+      "8d75332e331fc0b042e3cb1d80694647:0-186",
+      "8d75332e331fc0b042e3cb1d80694647:308-449",
+      "8d75332e331fc0b042e3cb1d80694647:450-558",
+      "8d75332e331fc0b042e3cb1d80694647:677-888",
+      "8d75332e331fc0b042e3cb1d80694647:889-943",
+      "acb0b93218687ac17cb696dc1d8590a5:17-149",
+      "acb0b93218687ac17cb696dc1d8590a5:152-302",
+      "acb0b93218687ac17cb696dc1d8590a5:305-419",
+      "009d7d65552430397a6c47ff09a5fa5d:0-174",
+      "009d7d65552430397a6c47ff09a5fa5d:175-308",
+      "009d7d65552430397a6c47ff09a5fa5d:309-367",
+      "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+      "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+      "009d7d65552430397a6c47ff09a5fa5d:1630-1783",
+      "n:ai-d1a0ebb81dc9:f0",
+      "n:ai-d1a0ebb81dc9:f1",
+      "n:ai-d1a0ebb81dc9:f2",
+      "n:ai-d1a0ebb81dc9:f3",
+      "n:ai-d1a0ebb81dc9:f4",
+      "n:ai-d1a0ebb81dc9:f5",
+      "n:ai-d1a0ebb81dc9:f6",
+      "n:ai-d1a0ebb81dc9:f7",
+      "n:ai-d1a0ebb81dc9:ctx"
+     ],
+     "story_ref": "ai-d1a0ebb81dc9"
+    },
+    {
+     "sid": "s031",
+     "kind": "story",
+     "text": "Its team is only forty-three people, and Dean claims they are at least ten times as productive per person as what he has seen elsewhere.",
+     "cites": [
+      "8d75332e331fc0b042e3cb1d80694647:0-186",
+      "8d75332e331fc0b042e3cb1d80694647:308-449",
+      "8d75332e331fc0b042e3cb1d80694647:450-558",
+      "8d75332e331fc0b042e3cb1d80694647:677-888",
+      "8d75332e331fc0b042e3cb1d80694647:889-943",
+      "acb0b93218687ac17cb696dc1d8590a5:17-149",
+      "acb0b93218687ac17cb696dc1d8590a5:152-302",
+      "acb0b93218687ac17cb696dc1d8590a5:305-419",
+      "009d7d65552430397a6c47ff09a5fa5d:0-174",
+      "009d7d65552430397a6c47ff09a5fa5d:175-308",
+      "009d7d65552430397a6c47ff09a5fa5d:309-367",
+      "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+      "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+      "009d7d65552430397a6c47ff09a5fa5d:1630-1783",
+      "n:ai-d1a0ebb81dc9:f0",
+      "n:ai-d1a0ebb81dc9:f1",
+      "n:ai-d1a0ebb81dc9:f2",
+      "n:ai-d1a0ebb81dc9:f3",
+      "n:ai-d1a0ebb81dc9:f4",
+      "n:ai-d1a0ebb81dc9:f5",
+      "n:ai-d1a0ebb81dc9:f6",
+      "n:ai-d1a0ebb81dc9:f7",
+      "n:ai-d1a0ebb81dc9:ctx"
+     ],
+     "story_ref": "ai-d1a0ebb81dc9"
+    },
+    {
+     "sid": "s032",
+     "kind": "transition",
+     "text": "And finally, driverless cars in Las Vegas.",
+     "cites": [],
+     "story_ref": "physical_ai-84af54ad4abc"
+    },
+    {
+     "sid": "s033",
+     "kind": "story",
+     "text": "Motional and Uber have moved from testing to a real driverless service in Las Vegas.",
+     "cites": [
+      "36c23e22205f5917779675d060123715:0-238",
+      "36c23e22205f5917779675d060123715:239-469",
+      "36c23e22205f5917779675d060123715:929-1105",
+      "36c23e22205f5917779675d060123715:1106-1372",
+      "36c23e22205f5917779675d060123715:1373-1579",
+      "9df684dad8937264840b0d92700f05ac:148-351",
+      "9df684dad8937264840b0d92700f05ac:651-913",
+      "9df684dad8937264840b0d92700f05ac:1716-1837",
+      "9df684dad8937264840b0d92700f05ac:1965-2363",
+      "n:physical_ai-84af54ad4abc:f0",
+      "n:physical_ai-84af54ad4abc:f1",
+      "n:physical_ai-84af54ad4abc:f2",
+      "n:physical_ai-84af54ad4abc:f3",
+      "n:physical_ai-84af54ad4abc:f4",
+      "n:physical_ai-84af54ad4abc:f5",
+      "n:physical_ai-84af54ad4abc:f6",
+      "n:physical_ai-84af54ad4abc:f7",
+      "n:physical_ai-84af54ad4abc:ctx"
+     ],
+     "story_ref": "physical_ai-84af54ad4abc"
+    },
+    {
+     "sid": "s034",
+     "kind": "story",
+     "text": "Riders can now be matched through the Uber app with an Ioniq 5 robotaxi that has no safety driver, at no extra cost, or choose a regular ride instead.",
+     "cites": [
+      "36c23e22205f5917779675d060123715:0-238",
+      "36c23e22205f5917779675d060123715:239-469",
+      "36c23e22205f5917779675d060123715:929-1105",
+      "36c23e22205f5917779675d060123715:1106-1372",
+      "36c23e22205f5917779675d060123715:1373-1579",
+      "9df684dad8937264840b0d92700f05ac:148-351",
+      "9df684dad8937264840b0d92700f05ac:651-913",
+      "9df684dad8937264840b0d92700f05ac:1716-1837",
+      "9df684dad8937264840b0d92700f05ac:1965-2363",
+      "n:physical_ai-84af54ad4abc:f0",
+      "n:physical_ai-84af54ad4abc:f1",
+      "n:physical_ai-84af54ad4abc:f2",
+      "n:physical_ai-84af54ad4abc:f3",
+      "n:physical_ai-84af54ad4abc:f4",
+      "n:physical_ai-84af54ad4abc:f5",
+      "n:physical_ai-84af54ad4abc:f6",
+      "n:physical_ai-84af54ad4abc:f7",
+      "n:physical_ai-84af54ad4abc:ctx"
+     ],
+     "story_ref": "physical_ai-84af54ad4abc"
+    },
+    {
+     "sid": "s035",
+     "kind": "story",
+     "text": "Hyundai says it's the first public driverless service it and Uber have offered, after supervised tests since 2022.",
+     "cites": [
+      "36c23e22205f5917779675d060123715:0-238",
+      "36c23e22205f5917779675d060123715:239-469",
+      "36c23e22205f5917779675d060123715:929-1105",
+      "36c23e22205f5917779675d060123715:1106-1372",
+      "36c23e22205f5917779675d060123715:1373-1579",
+      "9df684dad8937264840b0d92700f05ac:148-351",
+      "9df684dad8937264840b0d92700f05ac:651-913",
+      "9df684dad8937264840b0d92700f05ac:1716-1837",
+      "9df684dad8937264840b0d92700f05ac:1965-2363",
+      "n:physical_ai-84af54ad4abc:f0",
+      "n:physical_ai-84af54ad4abc:f1",
+      "n:physical_ai-84af54ad4abc:f2",
+      "n:physical_ai-84af54ad4abc:f3",
+      "n:physical_ai-84af54ad4abc:f4",
+      "n:physical_ai-84af54ad4abc:f5",
+      "n:physical_ai-84af54ad4abc:f6",
+      "n:physical_ai-84af54ad4abc:f7",
+      "n:physical_ai-84af54ad4abc:ctx"
+     ],
+     "story_ref": "physical_ai-84af54ad4abc"
+    },
+    {
+     "sid": "s036",
+     "kind": "story",
+     "text": "Uber's Andrew Macdonald thinks autonomous rides could eventually be more profitable than human-driven ones, but says human drivers remain essential in severe weather.",
+     "cites": [
+      "36c23e22205f5917779675d060123715:0-238",
+      "36c23e22205f5917779675d060123715:239-469",
+      "36c23e22205f5917779675d060123715:929-1105",
+      "36c23e22205f5917779675d060123715:1106-1372",
+      "36c23e22205f5917779675d060123715:1373-1579",
+      "9df684dad8937264840b0d92700f05ac:148-351",
+      "9df684dad8937264840b0d92700f05ac:651-913",
+      "9df684dad8937264840b0d92700f05ac:1716-1837",
+      "9df684dad8937264840b0d92700f05ac:1965-2363",
+      "n:physical_ai-84af54ad4abc:f0",
+      "n:physical_ai-84af54ad4abc:f1",
+      "n:physical_ai-84af54ad4abc:f2",
+      "n:physical_ai-84af54ad4abc:f3",
+      "n:physical_ai-84af54ad4abc:f4",
+      "n:physical_ai-84af54ad4abc:f5",
+      "n:physical_ai-84af54ad4abc:f6",
+      "n:physical_ai-84af54ad4abc:f7",
+      "n:physical_ai-84af54ad4abc:ctx"
+     ],
+     "story_ref": "physical_ai-84af54ad4abc"
+    },
+    {
+     "sid": "s037",
+     "kind": "outro",
+     "text": "That's the brief.",
+     "cites": [],
+     "story_ref": null
+    },
+    {
+     "sid": "s038",
+     "kind": "outro",
+     "text": "What would you like to dig into?",
+     "cites": [],
+     "story_ref": null
+    }
+   ],
+   "local_date": "2026-12-03",
+   "est_duration_s": 304
+  },
+  "story_set": {
+   "stories": [
+    {
+     "why": [
+      "for you",
+      "i_c5dbb62b06",
+      "i_d8274f650b",
+      "i_7e0f2efb89"
+     ],
+     "beat": "ai",
+     "rank": 1,
+     "urls": [
+      "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+      "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5"
+     ],
+     "summary": "The AI coding startup raised a large new round.",
+     "headline": "Cognition raises over $3B at $78B valuation",
+     "in_brief": true,
+     "relevance": 0.85,
+     "story_ref": "ai-3970de638ce6",
+     "importance": 70.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "i_473e6556a6",
+      "i_d8274f650b"
+     ],
+     "beat": "ai",
+     "rank": 2,
+     "urls": [
+      "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "https://axios.com/2026/12/03/jensen-huang-hearing",
+      "https://bloomberg.com/news/articles/2026-12-03/nvidia-ceo-says-alice-huang-affair-lasted-till-around-early-2026",
+      "https://bloomberg.com/news/videos/2026-12-03/sen-scott-our-national-security-was-jeopardized-video"
+     ],
+     "summary": "Huang conceded Nvidia chips were smuggled via a complicated supply chain and answered questions on his affair with a former Megaspeed executive; Warren accused him of lying.",
+     "headline": "Nvidia CEO Jensen Huang faces bruising Senate Banking hearing over chip smuggling and affair with alleged Chinese spy",
+     "in_brief": true,
+     "relevance": 0.5,
+     "story_ref": "ai-4541b205def5",
+     "importance": 95.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "outside your usual",
+      "i_d33d3ae42c",
+      "i_473e6556a6"
+     ],
+     "beat": "ai",
+     "rank": 3,
+     "urls": [
+      "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues",
+      "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03",
+      "https://wsj.com/tech/ai/deepseek-could-limit-its-most-powerful-models-citing-cyberattacks-7ba7c756?mod=rss_Technology",
+      "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQcXlDRWNMRTJvT0pVdTZCVjl3ZjgxV0lOLUtrZnFhdnNHYlJjZTYtZm1Zc3k1VktSSHFnaFhpMUxFX0pEVjBBS2NpN0ZFbTV1TlEyQVc1M1dqSnNXUkV5SXBxRlI2aG13QUdZbjNLb05wWFN1VE5rXzBIUTd6bXY2YWdkUURYWmZxMXVCcHIxRTdCcUFmM3JhLVhFcXBJSlJYNmtqQ09acDBIQ0N4VVlrUV8wZDhmVUcyNzYyeE8xMEtkT0x0LXNqRkpQLTVPbTVBblZyUF9Ma1NLR2g5UGo1RzVuN1dza1U?oc=5",
+      "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYWZZSlVwSTNxVmNIUHRySEdVY2R6cEJqUXlxZjZJeWpYZUItQXlYaEtxX2Y3X2V3am0yYmdnNXoyVTRWUWRZMEF5ZE0ySks3ZHZ0OGMxWDhPZkV5QUJla09PRTdWUVlDUjJJS3Z1ay1zUlNPYVpJR2xWb1RfZC1MNGxRcmFCRGlUNGNWSkR6d0F3RmhuWkFtMUhTak5xMTd1TXAtLXVDVjZodEZXRE5TR2d3b3ZfSXFaRmxFblBjWDlNdU15QXdKVFo2Vm0?oc=5"
+     ],
+     "summary": "The Chinese lab set conditions under which it would not publish top models, citing cyberattacks, chemical/biological risks and manipulation.",
+     "headline": "DeepSeek says it may withhold its most advanced models from open-source release, citing safety risks",
+     "in_brief": true,
+     "relevance": 0.5,
+     "story_ref": "ai-13c7c10c22c5",
+     "importance": 86.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "big news",
+      "i_7e0f2efb89"
+     ],
+     "beat": "ai",
+     "rank": 4,
+     "urls": [
+      "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+      "https://theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+      "https://theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security"
+     ],
+     "summary": "A coalition of major tech firms backed NSA/US government guidance to adopt post-quantum cryptography quickly, citing recent AI discoveries as a significant threat to encryption. The warning hit crypto markets and lifted cybersecurity stocks.",
+     "headline": "Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others back US guidance urging rapid move to post-quantum encryption",
+     "in_brief": true,
+     "relevance": 0.35,
+     "story_ref": "ai-ff842852b034",
+     "importance": 97.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "i_6e37229caf",
+      "i_7e0f2efb89",
+      "i_c5dbb62b06"
+     ],
+     "beat": "ai",
+     "rank": 5,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQjVaY3Zadk9LUkYwS244bTBBWlJVM2RqRUZQMkltUXViRUVQYm55LXhlV01JTUNQc0JGNldhOUVzS18zM0hMNXBMOFhGVE1TY25jaFJ6dWZ2bDhIeW5RRzllNWZyd0N5OVNwVnF4WjFpS2VOenNuTENHdFhjaF9XQ3M1N2xCaGE1NFlIS0VCUnk0bFQ3ai04YUFxbkszcWtmTlRYYmlOTmdxS20tSjU4OTExdnBXTEx4WnRZQ3lubVBhd3FSYWdudm1kLUxadGV4TGNJRjVZUWwtNXBGRllMT0pKWFQ?oc=5",
+      "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5",
+      "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSXhoTVh2T2U2bVp0R3hfdFZLSGdQQ19NanZSZVJqd281b3ZaRlpJZXBkbnVheC01LXVIN0h3cjF4YXJFRU1qVXZGZFJmamhQU0FJcDRRcGtkRXctVW9ubDd2MUxZNTg0UGNzUWVSbFN4cHdTRS12clRPTUZib1h5cnQ1dUF4WFZEQUc0dFdpM2FxQVpXOWFhTk42eHlrVUl2bGxkOGNSUHg5ZlJYS0NoZA?oc=5",
+      "https://news.google.com/rss/articles/CBMickFVX3lxTE81VGRSUzIxSW55ZndxZGNQbDV4M090QS1kRG9CcVlxaldBS2N5WnlNNVBKQlBFellJWGFobzhDSXNzU3hnVE9YaFhtVVlUb25fdkpveHMzSHpEX3RNcGdnWGJROFVITUNkaDZkSC1zR1RqZw?oc=5",
+      "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed"
+     ],
+     "summary": "Ex-Google chief scientist's new AI startup raised $1.2 billion.",
+     "headline": "Jeff Dean's startup Discovery Loop raises $1.2B seed round",
+     "in_brief": true,
+     "relevance": 0.9,
+     "story_ref": "ai-d1a0ebb81dc9",
+     "importance": 70.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 6,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNDk4TjE1TGo3UDN4QmJVVmF5SnN4UkFFd2tybnI3YmF1eUtwVGFDYVBVMkxMQ29kc1o0bTFjUW5kMmxkNVBhTjBMbWJnSUNLemJRYVEycWw3cF83NWJubzQ1ZGl3SkMyclM2VEhlcURQSHFsQ2JrYm84N21najg2bVJSellSQVdfS0x0YWtvY0xWRWRIR1hESDE3WVc3RlFmWkdfVl9XeDdYZWlUN0EyMHByVUNvR0tTUHp5VWxibVJtYk9SektlUGllUThqbmk2Y0tNYUFlVVJhcjZvbWRUVW13?oc=5",
+      "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5",
+      "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BdklRcmN5YlVFRTVkTzBrbnM5bVNEWnBGMlJUcUJHbnNrLVBTeVh5bFFTLUs5SzltMTZJVzJVbzJfY3V3akRoVVNHX0JUaGZhLVdxQkZzR1pFSFVHeW1McnU0aDhGaFVMcXc?oc=5",
+      "https://news.google.com/rss/articles/CBMidkFVX3lxTE5qWG1IRGx4aG8zb2YtUXg4UU1wbnowYVBSaUU1TE4wcHlLZEhmVFhYYTZLUG1nZm5JODlPUldsWG9zR1gxOTdKNEdUaVM1b0NPcVFrNDNvT090c0ZsWTZnRU12bFBUVFlhdWFYMXd4dko3WmdnM0E?oc=5",
+      "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZW9jNEQ2S1pUQjF6Z2xOdjh5eVNVc1haUHZIV2ZZYmxyZ2dEb3A3WXVmcmY4d3BxSjhTV2kwMFEzZllrbTc3SFNuVkhLOVB3NnNzcjY3SFp1ZlVybmk2b1JHWm93bXI4X2JlTUQ4X0tRd1c4XzdFd1BROUhBNVJ4Zw?oc=5"
+     ],
+     "summary": "Motional removed safety drivers and began offering fully driverless Hyundai Ioniq 5 rides through Uber in Las Vegas.",
+     "headline": "Motional and Uber launch fully driverless Ioniq 5 robotaxi service in Las Vegas",
+     "in_brief": true,
+     "relevance": 0.65,
+     "story_ref": "physical_ai-84af54ad4abc",
+     "importance": 78.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 7,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMijwFBVV95cUxNazZsVTd5RmlTMWtOMDZzR3h5U3FtRXBFWEpVd0dFa0M0RUI5cTJCMjlDRHA3bl9MLXFBcGtiR0hMd0psVV9jM19mamo0eFRCSkE1VTlWbnh2Y2hrZmpsRlZkb29zOE9TRFVFWmFzS0E0bG45UlZwT1FpWFBzT1V2dTJacXliV2ZJUjNOZldIRQ?oc=5",
+      "https://news.google.com/rss/articles/CBMimgFBVV95cUxOY3kxQ2xJRldnZURFWmlGMzgwdGd1X3poeTVrbWVXSTVNZk9sZDl5Q0dBRWJ2aFR2Z0dQWFhOb1FmNHdPOWpaR0R4WGtWTG9PQjZON2Qycm9maXVxUWUwY3gtOTB2MmozcTN4X1dRUUdfd3d1Z1UxMEpLRWxMNTlBQkl5WGZYMU5NVVd0Um5EUk05dWtsZDBxMWJB?oc=5",
+      "https://news.google.com/rss/articles/CBMiswFBVV95cUxQa0RKbUNvOVVGMkxfNXNPNDdMbmFTMWRUb0FjakQ0MmgzX3E1YUhEb1NiZWhqRGNqc0tMSVZqYTlnVDhkQU9IWFUzUkpIdWQ1bUhCUUxZclJ2TWMzRFZSOWd2ZFFUSlRLbU9FRXFQR2k1Q0ZQbXFJNE8wQ2tPVXYwQklTYk1FUTZ6dkFEeGUxZDMyOEdoNWQ3NTlLUXdfYkp6YmtjYVpYNzJZSF9WRHhCUTF3MA?oc=5",
+      "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTmU4aWk3VnMyQVBwYW9wQ1RMd28zaWtSYjZ4U0ZQVHFvV2pxclNRQUVQNEV6clc2cGM1a0lWQXhZZVhMQmR5OEtKMnBwdDlUWHM0elpYdlRHNzk1WDJwWVRVWHRpSlZjTURBRmtUYXBnb2c3THc1ZUdFZVdxNzVvdjFGRDlJTDFnV3BxT2h4WkttcFNsT3hqaHJ2dGJQTEQ4Uk9ya1dCYjI5OHZSSzdZY213MDBzVTVfNWhqMGRCd3lKdVVvbGdlRVRxdXhGTkx2OG9R?oc=5"
+     ],
+     "summary": "Tesla reportedly cancelled its AI4.5 vehicle chip, leaving a gap in its hardware roadmap.",
+     "headline": "Tesla scraps AI4.5 self-driving chip over memory bandwidth issues, The Information reports",
+     "in_brief": false,
+     "relevance": 0.7,
+     "story_ref": "physical_ai-48010148009c",
+     "importance": 70.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "personal",
+      "i_6e37229caf",
+      "i_c5dbb62b06"
+     ],
+     "beat": "ai",
+     "rank": 8,
+     "urls": [
+      "https://www.bloomberg.com/news/articles/2026-12-02/former-google-ai-scientist-dean-raises-1-2-billion-ft-says"
+     ],
+     "summary": "Radical Ventures and Khosla Ventures co-led the financing, with participation from Lightspeed Venture Partners, Kleiner Perkins and Alphabet, according to a company blog post. Discovery Loop did not disclose a valuation. [...] # Ex-Google AI Scientist Jeff Dean Raises $1.2 Billion for Startup Jeff",
+     "headline": "Former Google AI Chief Jeff Dean Raises $1.2 Billion for Discovery Loop Startup - Bloomberg",
+     "in_brief": false,
+     "relevance": 0.9,
+     "story_ref": "u:4aa26fc7e640",
+     "importance": 65.0,
+     "note_status": "per_user"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 9,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObm1UODRSNnRWTjNTaFUtTEotYXVPMElDRTJLWG5VVU9aTGxhSnk1Ylpod3dQUTBJVUdaN0lCTVVvWENiQ0xyUVVlRV9TeTBxd2RlSVJaeUNEdTVXV1BqLWhqcEF0VEs5dGF3QWhPZFIzYUpFM0czUm5TNUFRQUt3OHk5WGpyalkwbWxUWTZKS3JmX3hXbm5lUjBIVG9hU0E0QlVNMDc1cE55a2RGWUxjYmFfUEEyNndrWnNRdUhxa0x3NzBYZjBHVXhYc1VlUlg4a2x2OWJZMmFPQWdGb2tyXw?oc=5",
+      "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4zcG9SaGVoUmVHQ0dFbktLdzYyM1lCNGVRdVlnQ1R6Q1BycC1DNUkxQmh3RlJGWE1UR0ZoMGN3d1A3RTVZMVczeEtmTWdRcU04WGwxbVRkaGhEcllzOWJNbVd3?oc=5",
+      "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ETWFpbG5ZNWNCNWd1WDNkNHN4RWhWREUtSGdDeDZNZkpjS0NmcjZXajRVOUpxSldHd2VyOVlRUm9hMThBb1lnNmF3Zm8zRGlGMFRmV041VnRUTE1BcW1nLUh3?oc=5",
+      "https://news.google.com/rss/articles/CBMibEFVX3lxTFBjMWwzZmQzYkFYUlp0dGtMaTJTUjAyd19yYkdfc1NMelhyMTRNa2pTSXl0WGtVRm8yaEgzam5LUE52QTJJREhFQ1hXZS1RQ0drLWt3dkJ2UXBDalU1RmFhTkx2bmZkTlpVdm1RVA?oc=5",
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaWgtdllMOXU0eWJDU0RPMGxDQWxtTzQxWUUta194enRadHVpQ0gwVTVDdTBKcDNHcEF4bTRNMHNIY2VhaXA0SDNTUXhQNG5MVGtJMmVkbDhCTVBRSFlYSWVmc0pQTjF4cHpuc0hMdG9zd19RV0wtNEE4cTd3czRiWEVGV2s?oc=5"
+     ],
+     "summary": "Chinese media and Reuters report a humanoid 'robot soldier' shown publicly before the Zhuhai air show, with video of it mirroring an operator.",
+     "headline": "China unveils life-size humanoid combat-support robot ahead of Zhuhai Airshow China 2026",
+     "in_brief": false,
+     "relevance": 0.6,
+     "story_ref": "physical_ai-fdeb21773726",
+     "importance": 80.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_c5dbb62b06",
+      "i_473e6556a6"
+     ],
+     "beat": "ai",
+     "rank": 10,
+     "urls": [
+      "https://bloomberg.com/news/articles/2026-12-03/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances"
+     ],
+     "summary": "Bloomberg sources say the neocloud pushed its IPO, likely to March, amid wavering investor confidence.",
+     "headline": "Nscale delays IPO to 2027 as it needs $30B+ for Anthropic data center",
+     "in_brief": false,
+     "relevance": 0.7,
+     "story_ref": "ai-42c5b7f68945",
+     "importance": 58.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_24936a86c1",
+      "i_c5dbb62b06"
+     ],
+     "beat": "physical_ai",
+     "rank": 11,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMinAFBVV95cUxOY01uT3BDV042TnBpWnR1M2JGQlpIZk4tZFZQNzVFeEZYMkdpZEtsc0JPMk10d0NPMWpMc2psaXBSY3NBeEJFbFdzc2ZZWDZ1d0RyVkFoWHVEaVdfOEpyamdRVGpYZGJGbl9tWDNXN0w4dFAtdFFsdTJCRXNPeW1iV2RpaTRncWp3YXBuMmhFN08xRkoxWHZVb0F1alA?oc=5"
+     ],
+     "summary": "Dyna Robotics is reportedly in talks for a $300M round.",
+     "headline": "Dyna Robotics in talks to raise $300 million",
+     "in_brief": false,
+     "relevance": 0.7,
+     "story_ref": "physical_ai-13a280eea035",
+     "importance": 50.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "personal",
+      "i_6e37229caf",
+      "i_c5dbb62b06"
+     ],
+     "beat": "ai",
+     "rank": 12,
+     "urls": [
+      "https://en.koreadaily.com/discovery-loop-jeff-dean-funding"
+     ],
+     "summary": "According to Discovery Loop’s announcement on the 2nd (local time), this investment round was co-led by Radical Ventures and Khosla Ventures, with participation from major Silicon Valley venture capital firms including Lightspeed and Google parent company Alphabet. Prominent researchers, including A",
+     "headline": "Discovery Loop — Ex-Google Legend Jeff Dean Secures $1.2B Seed Funding",
+     "in_brief": false,
+     "relevance": 0.9,
+     "story_ref": "u:4a42bda69f11",
+     "importance": 60.0,
+     "note_status": "per_user"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 13,
+     "urls": [
+      "https://techcrunch.com/2026/12/03/ford-rethinks-hands-free-driving-from-the-chip-up-starting-with-its-fathom-electric-truck",
+      "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUEo5aWhnNGxIQTR3ZURwc2UzaDZ3VkxpUjBPUDh4QUVOZjQzcmtyUi1nZjA5Z0V1bDFPWHRFLTRRQm5qZUpJR1I4QUwzbV9zX2JrTHVUZ084akF4LTFjS1NEY21XMjl5MDNBSFFxdERNd29uZE5US09wbzdLeHI1Ymw4ZzRzR0lXMXlvanlYeUEtLU9DVy1na0VGcHpkZ0hrcGlURk52OEgzTTZ2X3BqemJhZEJvUmV4eXlPTlFTNmRiamwzRi1CdzJGSnpmVUlFaEYtMA?oc=5",
+      "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWHRuODlmUTgxTnR5aGFXMEUxVVJTZ3NMUFNpZldNbE56dkZVa2lqUDktVUpWdzdMMl9US1dma2U5azJPY3k0MUtVLVQ0T2k0OHBNSGQzOXU0Wnc1U1RRQzZmWkFZTDloT1AyVFdrWFlwVC1TSEhNb3k3ZnBmN2FEWFNIclY3YjNsSzFvbzNfQXZldkxaZm4zUEVFQnB2NEFScWRxTHluQl9JRmtuamJ2aDdNVVFLckNwa21KWHREcnBTWE5TMk9sUkFDUzk2WGdIZ0E2VVZQQTBpbjBHVWY4?oc=5",
+      "https://news.google.com/rss/articles/CBMikwFBVV95cUxPNDBDbkFDdkJtV0tlUFJZdTRQOGlTVDFJRmFHUGFCWkRKeVNUQnM0ajVOQy14ejFfdVlpb0JIeEc3UVAtSWl2U285bDVhUkdUOEFYbEppeG81WS1NTmltR2tOeTgwX0RJQnhYdDRHNmszdkdXZ2NlWXU4aHBxUVZ2WjBTM1QwVmp4enZ3Ukl4b2VhQWc?oc=5",
+      "https://news.google.com/rss/articles/CBMivwFBVV95cUxPV2J2cU5BUXhoSHlQa0hLS1FRazNSd3hoS0xVLXZSdk84NWt0emNabkNhNFM2MGFUa3dLRXVOMzlSdjh5S1hCV3pCMzZwNWpMREVzVTFDdmF2TDFyckFvUk1WQUtXd2tKMC0wRUJEMlVVQnh0ZVRNekZ6RHVZajEtbjl4VklyanYwWGluNTRMOVNZaVhiOUJYLTBMbTRGQnRVX2RfQnJyLVhjU3pfQ3ZJZXZtZTY0cDdib0NMRjdQWQ?oc=5"
+     ],
+     "summary": "Ford said the in-house driving system is cheap enough to be standard on all Fathom vehicles.",
+     "headline": "Ford puts hands-free driving hardware on every Fathom electric truck, priced from $28,350",
+     "in_brief": false,
+     "relevance": 0.6,
+     "story_ref": "physical_ai-aa5d1f772b0e",
+     "importance": 68.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 14,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOaU9JSFVMSURDRGF1RVVlZTltZzRjRExhaVN5Um1HSUc2Y3F1VkFNZnlUbXc0bVppX3NnUjNRczZUX3JSWDY5TmZJdHNZSkdneFVxbkpEcWU1SHBpRFBVdHROV2owNnNFQnRYLUowRXFUOXMxbzFSQ1ZmMUdvWnoyWlZJNzFfbmlnR2lON2ozcHZpYk90Vk01eW1tczRUd3UtWW5iUF9fb0daSTlqRWQzT1FxM3A0bXpVZDFYZzlTN2VsTlR1WXgtNmVhTjcyd01tRm01UkdLYkM?oc=5",
+      "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNRjlKN0p6TWxtQjY5QVUxcHJ6MmVrQno1UUlWMTZybHM3NkV2dEcta25vQWxnczVIdFlxNzA1MVpwY1RobDZ5TV9LVFpDOFRMeEo4RzV6Y1p1VmR5ZktkNk5qY1JhQTVIbGc5Qkh5a0ZOaVV2OVJ1bVFfUjZ2RmxyWGwxWTkzb2hYMC1vZzQ2UTIwWlRCQXBEOU9qaDktMXhacUtoODgxRUFKMU9Kd3ZHZjBadTk0aTU0M1ZCZ21RME5jUGpubWp5YzRncVRSaF9NbC1taldwbXRpSndRZjFieQ?oc=5",
+      "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPSHlodlpTUXhxZnhKNVhDOC1Pckt1SWJaVndEZzl1Qmg5dnM3bzJmV25XLXZ3MGxiVjVySHB4X0p5MVVVRHNMRndqa3VFTkxzS1drX3lRS2hodU5naEFoRmNfRU01S0MyUjhYZjgwaFljUzVPQ2FUNzJaYnJZQU1RVWY3anpCRFpKRUo0QXB5SzMxLXI5ZUhZX2oteGpLaXI4MW1malRxVF9WZlpZWGtFT2JEUWJ6azF4MXNuUnFaNlFtejVxbmZDV2htOGJqUGh2UldtVC1aT0E2SUdURG1remVCVQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5HMXVxS2lPdUxfbVNQWnFDVDNtalVPODRGd1E0aUJJLXhza2RFWEQ0c1ZRUjRDdFRyb0RQN2NtX1dmcGN6N1hrVzlGbkhxVkFkc29YQzFYajZBUmIyZDRjeHA5WmRvYXRU?oc=5",
+      "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZnN2ZlRZZE1yeWY4UWVpV0tWV1YzMkdmQnY1dGQwbG5LQW53aGp1a2JWWVQ5aENDcGlvam4zTDliUzNsY1ZxVzNCSjdkSm1wT3R0by1VdzJIQXAxaFFWT2ZyaGc2ZUNibHJjb0dncG1oMEplc3A4RUs0NmU1X3hvZDR3R3R3VW85M3pBU19hYjVtT05kQlNGdWFR?oc=5"
+     ],
+     "summary": "AMD and Waymo announced a multiyear partnership; AMD shares jumped on the news.",
+     "headline": "Waymo picks AMD x86 embedded chips in multiyear deal for autonomous driving compute",
+     "in_brief": false,
+     "relevance": 0.6,
+     "story_ref": "physical_ai-1d0d31e447a0",
+     "importance": 74.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "digest",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 15,
+     "urls": [
+      "https://news.google.com/rss/articles/CBMifEFVX3lxTE5vU0ZVNFcwT1BWQWNNMnV3VllmanRfWFFNQzdXNjA2VVNSc3VDV3FqQ3hqZjBXaFRIZ0M5T0NhVlZweDBsZzNXeE1OOWptZU8zSGFkM3FZWVRiUW5vYWNyUjlKSk1IeF82UXRNc3dmVEhQVTJrWWR4OVltNEo?oc=5",
+      "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTFZLSkRrREZaRXc1a2tLdkpET2dxX0xacXFZTWNPel82X0VJYy1xZXplOTZwSG1JaEwwLWszTllkZG1SR0VGQ05wa25helJkaXM3ZTFSSFUzSEpjLVlpZm8yN0NNUG1NbG9ZbUU5OXRZNHQ1NXhQQlRHT29ma2ZOM3F2X0dhOXpH?oc=5",
+      "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSE9TVEEzT1UzYTh2cndjcmJZY3lSZWpaUEVxNDVxWTlOVHplUkdKT1FzVndEbDJ1VWhwa0wyN3FyZDFsTlBza1BBNUsydVQ4Zm05SzQtcFNWLUpPVXpIUDZkNjFZX0RRTFEtTFF4cWNCSUo2Ynp3Umk1YlVCSXBOVlh3TEFWTDJGYXc?oc=5",
+      "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQ0RYdzhTdDhUTGRIcVh2d0NIbUliOFlRX2RUOVJLUEp6bTBSSWphX0U0SE5yVGhLNHVmOG11cExEVUpVWTVtTllneWhNcGJGbURUREJQejk3WmJTN1pGNlNNeHQ5LXRiUzNfZVRfZ2ROQ0JtU1lHb2tsZDVJc2Jtb0Z0NFdEeU5RLVFSSUJ2M3o1TFl2QkowTEVCMGtObTA?oc=5"
+     ],
+     "summary": "He Xiaopeng said the Iron humanoid will cost over RMB300,000 with margins possibly reaching 50%.",
+     "headline": "XPeng CEO prices humanoid robot above $44,000, sees 50% margin",
+     "in_brief": false,
+     "relevance": 0.65,
+     "story_ref": "physical_ai-abdccf07dced",
+     "importance": 66.0,
+     "note_status": "shared"
+    },
+    {
+     "why": [
+      "for you",
+      "personal",
+      "i_d8274f650b",
+      "i_e6dc4a7eca"
+     ],
+     "beat": "ai",
+     "rank": 16,
+     "urls": [
+      "https://www.businesswire.com/news/home/20261202212928/en/Cognition-Launches-Devin-in-AWS-Transform-to-Help-Enterprises-Modernize-More-Software-at-Scale"
+     ],
+     "summary": "Cognition, the AI lab building the future of software engineering, today announced Devin in AWS Transform, an integration built with Amazon Web Services",
+     "headline": "Cognition Launches Devin in AWS Transform to Help Enterprises Modernize More Software at Scale",
+     "in_brief": false,
+     "relevance": 0.6,
+     "story_ref": "u:74921cfac329",
+     "importance": 45.0,
+     "note_status": "per_user"
+    },
+    {
+     "why": [
+      "for you",
+      "adjacent",
+      "i_e6dc4a7eca",
+      "i_d33d3ae42c"
+     ],
+     "beat": "ai",
+     "rank": 17,
+     "urls": [
+      "https://beinsure.com/news/amazon-launches-ergo"
+     ],
+     "summary": "| Benchmark | Ergo | Fable 5.2 | Opus 5.5 | GPT-6 Astra | GPT-5.5 | Opus 4.8 | --------- | AI SWE | 65.4 | 78.7 | 85.3 | 80.8 | 55.3 | 40.8 | | Ultra Long Horizon | 20.5 | 72.6 | 60.1 | 44.9 | 7.3 | 5.7 | | Code Quality | 32.1 | 51.6 | 49.6 | 45.2 | 22.4 | 16.7 | | DeepSWE | 74.2 | 75.2 | 71.3 | 71.",
+     "headline": "Amazon launches Ergo, an US open-weights AI model for coding and agents",
+     "in_brief": false,
+     "relevance": 0.5,
+     "story_ref": "u:38b921491298",
+     "importance": 50.0,
+     "note_status": "per_user"
+    },
+    {
+     "why": [
+      "for you",
+      "adjacent",
+      "i_8b0a8ba3ab",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 18,
+     "urls": [
+      "https://www.techtarget.com/news/startup-emerges-from-stealth-to-build-robot-brains/876101"
+     ],
+     "summary": "Lian Jye Su, an analyst at Omdia, a division of Informa TechTarget, said internet-scale video to pretrain world models has seen increased uptake over the past year, with applications spanning simulation, rendering, action generation and prediction. However, he cautioned that the approach does not b",
+     "headline": "Startup emerges from stealth to build robot brains | TechTarget",
+     "in_brief": false,
+     "relevance": 0.5,
+     "story_ref": "u:efce52a7c75b",
+     "importance": 30.0,
+     "note_status": "per_user"
+    },
+    {
+     "why": [
+      "for you",
+      "adjacent",
+      "i_24936a86c1"
+     ],
+     "beat": "physical_ai",
+     "rank": 19,
+     "urls": [
+      "https://techxplore.com/news/2026-12-million-virtual-robots-ai-real.html"
+     ],
+     "summary": "\"OmniAct achieves this by training on a wide range of automatically generated embodiments (1 million in total), providing the model with a scene-grounded kinematic graph that describes the robot's spatial and physical information, and putting it in hundreds of thousands of randomly generated environ",
+     "headline": "Trained on a million virtual robots, an AI can control real arms it has never seen",
+     "in_brief": false,
+     "relevance": 0.45,
+     "story_ref": "u:63705e993542",
+     "importance": 40.0,
+     "note_status": "per_user"
+    },
+    {
+     "why": [
+      "for you",
+      "personal",
+      "i_c456e7d3e8"
+     ],
+     "beat": "ai",
+     "rank": 20,
+     "urls": [
+      "https://www.foxnews.com/politics/congress-turns-heat-nvidia-top-lawyer-faces-questions-suspected-chinese-spy-ties"
+     ],
+     "summary": "Lawmakers in the U.S. House of Representatives are slated to question Nvidia General Counsel Tim Teter on Wednesday as the House Foreign Affairs, Intelligence and the Select Committee on the Strategic Competition between the United States and the Chinese Communist Party further probe the company’s l",
+     "headline": "Congress turns up heat on Nvidia as top lawyer faces questions over suspected Chinese spy ties - Fox News",
+     "in_brief": false,
+     "relevance": 0.4,
+     "story_ref": "u:ec10193a1c87",
+     "importance": 65.0,
+     "note_status": "per_user"
+    }
+   ],
+   "user_id": "00000000-0000-4000-8000-000000000001",
+   "brief_id": "br_01m8ytwqwmck2dc2sxbwydsp1d",
+   "created_at": "2026-12-03T20:52:47.627250Z",
+   "local_date": "2026-12-03"
+  },
+  "created_at": "2026-12-03 12:54:19.969165-08:00"
+ },
+ "interests": [
+  {
+   "label": "Cognition",
+   "subtopic": "business-and-funding",
+   "weight": 1.0999999999999999
+  },
+  {
+   "label": "forward deployed engineering",
+   "subtopic": "other",
+   "weight": 0.7499999999999999
+  },
+  {
+   "label": "physical AI",
+   "subtopic": "robotics-business",
+   "weight": 0.72
+  },
+  {
+   "label": "AI agents",
+   "subtopic": "agents-and-tools",
+   "weight": 0.6749999999999999
+  },
+  {
+   "label": "AI transformation",
+   "subtopic": "business-and-funding",
+   "weight": 0.645
+  },
+  {
+   "label": "Discovery Loop",
+   "subtopic": "business-and-funding",
+   "weight": 0.645
+  },
+  {
+   "label": "Enterprise AI startups",
+   "subtopic": "business-and-funding",
+   "weight": 0.6
+  },
+  {
+   "label": "big AI labs such as Anthropic and OpenAI",
+   "subtopic": "frontier-models",
+   "weight": 0.545
+  },
+  {
+   "label": "world models",
+   "subtopic": "simulation-world-models",
+   "weight": 0.5
+  },
+  {
+   "label": "Mistral",
+   "subtopic": "frontier-models",
+   "weight": 0.5
+  },
+  {
+   "label": "agent memory research",
+   "subtopic": "agents-and-tools",
+   "weight": 0.2903846153846154
+  },
+  {
+   "label": "Nvidia governance and congressional testimony",
+   "subtopic": "policy-and-regulation",
+   "weight": 0.27
+  },
+  {
+   "label": "open-weight models",
+   "subtopic": "open-models",
+   "weight": 0.2675
+  }
+ ],
+ "source_packs": [
+  {
+   "story_id": "ai-13c7c10c22c5",
+   "pack": {
+    "depth": "standard",
+    "facts": [
+     {
+      "text": "The article is titled \"China's DeepSeek sets limits on open-source models as global AI safety fears mount.\"",
+      "passage_ids": [
+       "36e581945a76a8673d5e3c4f4b78783a:0-82"
+      ]
+     }
+    ],
+    "related": [],
+    "headline": "DeepSeek says it may withhold its most advanced models from open-source release, citing safety risks",
+    "passages": [
+     {
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQcXlDRWNMRTJvT0pVdTZCVjl3ZjgxV0lOLUtrZnFhdnNHYlJjZTYtZm1Zc3k1VktSSHFnaFhpMUxFX0pEVjBBS2NpN0ZFbTV1TlEyQVc1M1dqSnNXUkV5SXBxRlI2aG13QUdZbjNLb05wWFN1VE5rXzBIUTd6bXY2YWdkUURYWmZxMXVCcHIxRTdCcUFmM3JhLVhFcXBJSlJYNmtqQ09acDBIQ0N4VVlrUV8wZDhmVUcyNzYyeE8xMEtkT0x0LXNqRkpQLTVPbTVBblZyUF9Ma1NLR2g5UGo1RzVuN1dza1U?oc=5",
+      "kind": null,
+      "doc_id": "36e581945a76a8673d5e3c4f4b78783a",
+      "source": "tradingview.com",
+      "char_end": 82,
+      "char_start": 0,
+      "passage_id": "36e581945a76a8673d5e3c4f4b78783a:0-82",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues",
+      "kind": "note_fact",
+      "doc_id": "note:ai-13c7c10c22c5",
+      "source": "Bloomberg",
+      "char_end": 89,
+      "char_start": 0,
+      "passage_id": "n:ai-13c7c10c22c5:f0",
+      "published_at": null
+     },
+     {
+      "url": "https://bloomberg.com/news/articles/2026-12-03/deepseek-may-limit-open-source-releases-citing-safety-issues",
+      "kind": "note_fact",
+      "doc_id": "note:ai-13c7c10c22c5",
+      "source": "Bloomberg",
+      "char_end": 72,
+      "char_start": 0,
+      "passage_id": "n:ai-13c7c10c22c5:f1",
+      "published_at": null
+     },
+     {
+      "url": "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03",
+      "kind": "note_fact",
+      "doc_id": "note:ai-13c7c10c22c5",
+      "source": "Reuters",
+      "char_end": 84,
+      "char_start": 0,
+      "passage_id": "n:ai-13c7c10c22c5:f2",
+      "published_at": null
+     },
+     {
+      "url": "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03",
+      "kind": "note_fact",
+      "doc_id": "note:ai-13c7c10c22c5",
+      "source": "Reuters",
+      "char_end": 118,
+      "char_start": 0,
+      "passage_id": "n:ai-13c7c10c22c5:f3",
+      "published_at": null
+     },
+     {
+      "url": "https://reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03",
+      "kind": "note_fact",
+      "doc_id": "note:ai-13c7c10c22c5",
+      "source": "Reuters",
+      "char_end": 160,
+      "char_start": 0,
+      "passage_id": "n:ai-13c7c10c22c5:f4",
+      "published_at": null
+     },
+     {
+      "url": "https://tradingview.com/news/reuters.com,2026:newsml_L8N47E1GL:0-china-s-deepseek-sets-limits-on-open-source-models-as-global-ai-safety-fears-mount",
+      "kind": "note_context",
+      "doc_id": "note:ai-13c7c10c22c5",
+      "source": "background",
+      "char_end": 452,
+      "char_start": 0,
+      "passage_id": "n:ai-13c7c10c22c5:ctx",
+      "published_at": null
+     }
+    ],
+    "reaction": null,
+    "story_ref": "ai-13c7c10c22c5",
+    "reaction_passage_ids": []
+   }
+  },
+  {
+   "story_id": "ai-3970de638ce6",
+   "pack": {
+    "depth": "deep",
+    "facts": [
+     {
+      "text": "AI startup Cognition raised more than $3 billion at a $78 billion valuation, according to a Bloomberg News headline.",
+      "passage_ids": [
+       "609c597253a6ff1deb25689d51a69510:0-94"
+      ]
+     }
+    ],
+    "related": [],
+    "headline": "Cognition raises over $3B at $78B valuation",
+    "passages": [
+     {
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5",
+      "kind": null,
+      "doc_id": "609c597253a6ff1deb25689d51a69510",
+      "source": "tradingview.com",
+      "char_end": 94,
+      "char_start": 0,
+      "passage_id": "609c597253a6ff1deb25689d51a69510:0-94",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5",
+      "kind": null,
+      "doc_id": "609c597253a6ff1deb25689d51a69510",
+      "source": "tradingview.com",
+      "char_end": 205,
+      "char_start": 95,
+      "passage_id": "609c597253a6ff1deb25689d51a69510:95-205",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-3970de638ce6",
+      "source": "Bloomberg",
+      "char_end": 95,
+      "char_start": 0,
+      "passage_id": "n:ai-3970de638ce6:f0",
+      "published_at": null
+     },
+     {
+      "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-3970de638ce6",
+      "source": "Bloomberg",
+      "char_end": 128,
+      "char_start": 0,
+      "passage_id": "n:ai-3970de638ce6:f1",
+      "published_at": null
+     },
+     {
+      "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-3970de638ce6",
+      "source": "Bloomberg",
+      "char_end": 64,
+      "char_start": 0,
+      "passage_id": "n:ai-3970de638ce6:f2",
+      "published_at": null
+     },
+     {
+      "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-3970de638ce6",
+      "source": "Bloomberg",
+      "char_end": 58,
+      "char_start": 0,
+      "passage_id": "n:ai-3970de638ce6:f3",
+      "published_at": null
+     },
+     {
+      "url": "https://tradingview.com/news/reuters.com,2026:newsml_FWN47E26C:0-ai-startup-cognition-raises-more-than-3-billion-in-new-78-billion-valuation-bloomberg-news",
+      "kind": "note_context",
+      "doc_id": "note:ai-3970de638ce6",
+      "source": "background",
+      "char_end": 445,
+      "char_start": 0,
+      "passage_id": "n:ai-3970de638ce6:ctx",
+      "published_at": null
+     }
+    ],
+    "reaction": null,
+    "story_ref": "ai-3970de638ce6",
+    "reaction_passage_ids": []
+   }
+  },
+  {
+   "story_id": "ai-4541b205def5",
+   "pack": {
+    "depth": "standard",
+    "facts": [
+     {
+      "text": "Jensen Huang said he resigned as Nvidia CEO because he violated the code of conduct by having an affair with a senior employee.",
+      "passage_ids": [
+       "991d19fe20c17a4341309969c07e91bf:0-250",
+       "991d19fe20c17a4341309969c07e91bf:910-1091",
+       "991d19fe20c17a4341309969c07e91bf:1092-1226"
+      ]
+     },
+     {
+      "text": "Huang said the decision to resign was his own and the board did not ask him to leave.",
+      "passage_ids": [
+       "991d19fe20c17a4341309969c07e91bf:910-1091",
+       "991d19fe20c17a4341309969c07e91bf:1092-1226"
+      ]
+     },
+     {
+      "text": "Huang said he resigned on November 12.",
+      "passage_ids": [
+       "991d19fe20c17a4341309969c07e91bf:910-1091"
+      ]
+     },
+     {
+      "text": "The board reinstated Huang 11 days after his resignation.",
+      "passage_ids": [
+       "991d19fe20c17a4341309969c07e91bf:1300-1377"
+      ]
+     },
+     {
+      "text": "Huang said employees, partners, and the industry encouraged him to return.",
+      "passage_ids": [
+       "991d19fe20c17a4341309969c07e91bf:1378-1494"
+      ]
+     },
+     {
+      "text": "Sen. Elizabeth Warren opened the hearing with Nvidia CEO Jensen Huang with a speech accusing him of prioritizing profits over national security.",
+      "passage_ids": [
+       "b40d859905b8dd26f79213c68eeb6ee7:0-349"
+      ]
+     },
+     {
+      "text": "Warren argued that Huang put national security at risk to boost company profits and that the government allowed it.",
+      "passage_ids": [
+       "b40d859905b8dd26f79213c68eeb6ee7:881-1198"
+      ]
+     },
+     {
+      "text": "Warren accused Huang of repeatedly lying about chip sales to China and chip smuggling.",
+      "passage_ids": [
+       "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+       "b40d859905b8dd26f79213c68eeb6ee7:2166-2391"
+      ]
+     },
+     {
+      "text": "Warren alleged that Nvidia sold nearly a million advanced chips to China, including to Chinese military companies.",
+      "passage_ids": [
+       "b40d859905b8dd26f79213c68eeb6ee7:1799-2165"
+      ]
+     }
+    ],
+    "related": [],
+    "headline": "Nvidia CEO Jensen Huang faces bruising Senate Banking hearing over chip smuggling and affair with alleged Chinese spy",
+    "passages": [
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": null,
+      "doc_id": "991d19fe20c17a4341309969c07e91bf",
+      "source": "techcrunch.com",
+      "char_end": 250,
+      "char_start": 0,
+      "passage_id": "991d19fe20c17a4341309969c07e91bf:0-250",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": null,
+      "doc_id": "991d19fe20c17a4341309969c07e91bf",
+      "source": "techcrunch.com",
+      "char_end": 510,
+      "char_start": 480,
+      "passage_id": "991d19fe20c17a4341309969c07e91bf:480-510",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": null,
+      "doc_id": "991d19fe20c17a4341309969c07e91bf",
+      "source": "techcrunch.com",
+      "char_end": 1091,
+      "char_start": 910,
+      "passage_id": "991d19fe20c17a4341309969c07e91bf:910-1091",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": null,
+      "doc_id": "991d19fe20c17a4341309969c07e91bf",
+      "source": "techcrunch.com",
+      "char_end": 1226,
+      "char_start": 1092,
+      "passage_id": "991d19fe20c17a4341309969c07e91bf:1092-1226",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": null,
+      "doc_id": "991d19fe20c17a4341309969c07e91bf",
+      "source": "techcrunch.com",
+      "char_end": 1377,
+      "char_start": 1300,
+      "passage_id": "991d19fe20c17a4341309969c07e91bf:1300-1377",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": null,
+      "doc_id": "991d19fe20c17a4341309969c07e91bf",
+      "source": "techcrunch.com",
+      "char_end": 1494,
+      "char_start": 1378,
+      "passage_id": "991d19fe20c17a4341309969c07e91bf:1378-1494",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": null,
+      "doc_id": "b40d859905b8dd26f79213c68eeb6ee7",
+      "source": "techcrunch.com",
+      "char_end": 349,
+      "char_start": 0,
+      "passage_id": "b40d859905b8dd26f79213c68eeb6ee7:0-349",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": null,
+      "doc_id": "b40d859905b8dd26f79213c68eeb6ee7",
+      "source": "techcrunch.com",
+      "char_end": 1198,
+      "char_start": 881,
+      "passage_id": "b40d859905b8dd26f79213c68eeb6ee7:881-1198",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": null,
+      "doc_id": "b40d859905b8dd26f79213c68eeb6ee7",
+      "source": "techcrunch.com",
+      "char_end": 2165,
+      "char_start": 1799,
+      "passage_id": "b40d859905b8dd26f79213c68eeb6ee7:1799-2165",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": null,
+      "doc_id": "b40d859905b8dd26f79213c68eeb6ee7",
+      "source": "techcrunch.com",
+      "char_end": 2391,
+      "char_start": 2166,
+      "passage_id": "b40d859905b8dd26f79213c68eeb6ee7:2166-2391",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": null,
+      "doc_id": "b40d859905b8dd26f79213c68eeb6ee7",
+      "source": "techcrunch.com",
+      "char_end": 2931,
+      "char_start": 2727,
+      "passage_id": "b40d859905b8dd26f79213c68eeb6ee7:2727-2931",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 71,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f0",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 120,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f1",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 133,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f2",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 137,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f3",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 123,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f4",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 112,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f5",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 142,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f6",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": "note_fact",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "techcrunch.com",
+      "char_end": 50,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:f7",
+      "published_at": null
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
+      "kind": "note_context",
+      "doc_id": "note:ai-4541b205def5",
+      "source": "background",
+      "char_end": 653,
+      "char_start": 0,
+      "passage_id": "n:ai-4541b205def5:ctx",
+      "published_at": null
+     }
+    ],
+    "reaction": null,
+    "story_ref": "ai-4541b205def5",
+    "reaction_passage_ids": []
+   }
+  },
+  {
+   "story_id": "ai-d1a0ebb81dc9",
+   "pack": {
+    "depth": "deep",
+    "facts": [
+     {
+      "text": "Discovery Loop closed a US$1.2-billion seed round led by Radical Ventures and Khosla Ventures.",
+      "passage_ids": [
+       "8d75332e331fc0b042e3cb1d80694647:0-186"
+      ]
+     },
+     {
+      "text": "Discovery Loop has run more than 5,000 automated improvement loops in which AI agents work to improve its models and infrastructure.",
+      "passage_ids": [
+       "8d75332e331fc0b042e3cb1d80694647:308-449"
+      ]
+     },
+     {
+      "text": "Discovery Loop has started sharing early results with a small group of companies.",
+      "passage_ids": [
+       "8d75332e331fc0b042e3cb1d80694647:450-558"
+      ]
+     },
+     {
+      "text": "Jeff Dean co-founded Discovery Loop with Sanjay Ghemawat, Oriol Vinyals and Quoc Le after leaving Google.",
+      "passage_ids": [
+       "8d75332e331fc0b042e3cb1d80694647:677-888"
+      ]
+     },
+     {
+      "text": "The Discovery Loop founding team has 43 people.",
+      "passage_ids": [
+       "8d75332e331fc0b042e3cb1d80694647:889-943"
+      ]
+     },
+     {
+      "text": "Discovery Loop aims to build AI solutions that automatically solve important problems in machine learning, science, and engineering.",
+      "passage_ids": [
+       "acb0b93218687ac17cb696dc1d8590a5:17-149"
+      ]
+     },
+     {
+      "text": "The funding round was led by Radical Ventures and Khosla Ventures.",
+      "passage_ids": [
+       "acb0b93218687ac17cb696dc1d8590a5:152-302"
+      ]
+     },
+     {
+      "text": "Alphabet and more than 200 individual investors also participated in the round.",
+      "passage_ids": [
+       "acb0b93218687ac17cb696dc1d8590a5:152-302"
+      ]
+     },
+     {
+      "text": "Dean spent 27 years at Google.",
+      "passage_ids": [
+       "acb0b93218687ac17cb696dc1d8590a5:305-419"
+      ]
+     },
+     {
+      "text": "Dean helped build tensor processing units, Gemini models, TensorFlow, and Google Brain.",
+      "passage_ids": [
+       "acb0b93218687ac17cb696dc1d8590a5:305-419"
+      ]
+     },
+     {
+      "text": "Jeff Dean left Google in August and launched the startup Discovery Loop.",
+      "passage_ids": [
+       "009d7d65552430397a6c47ff09a5fa5d:0-174"
+      ]
+     },
+     {
+      "text": "Discovery Loop raised a $1.2 billion seed round.",
+      "passage_ids": [
+       "009d7d65552430397a6c47ff09a5fa5d:175-308"
+      ]
+     },
+     {
+      "text": "The seed round was led by Radical Ventures and Khosla Ventures.",
+      "passage_ids": [
+       "009d7d65552430397a6c47ff09a5fa5d:309-367"
+      ]
+     },
+     {
+      "text": "Discovery Loop has 43 staff members after 400 interviews.",
+      "passage_ids": [
+       "009d7d65552430397a6c47ff09a5fa5d:1249-1345"
+      ]
+     },
+     {
+      "text": "Dean says Discovery Loop is at least 10x as productive per person as elsewhere, based on various metrics.",
+      "passage_ids": [
+       "009d7d65552430397a6c47ff09a5fa5d:2491-2608"
+      ]
+     },
+     {
+      "text": "Discovery Loop is a public benefit corporation that aims to bring the benefits of science and technology to the world much faster.",
+      "passage_ids": [
+       "009d7d65552430397a6c47ff09a5fa5d:1630-1783"
+      ]
+     }
+    ],
+    "related": [
+     {
+      "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+      "shown_on": "2026-12-02",
+      "story_ref": "ai-ce8bbd3ba31b"
+     }
+    ],
+    "headline": "Jeff Dean's startup Discovery Loop raises $1.2B seed round",
+    "passages": [
+     {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5",
+      "kind": null,
+      "doc_id": "8d75332e331fc0b042e3cb1d80694647",
+      "source": "bnnbloomberg.ca",
+      "char_end": 186,
+      "char_start": 0,
+      "passage_id": "8d75332e331fc0b042e3cb1d80694647:0-186",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5",
+      "kind": null,
+      "doc_id": "8d75332e331fc0b042e3cb1d80694647",
+      "source": "bnnbloomberg.ca",
+      "char_end": 449,
+      "char_start": 308,
+      "passage_id": "8d75332e331fc0b042e3cb1d80694647:308-449",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5",
+      "kind": null,
+      "doc_id": "8d75332e331fc0b042e3cb1d80694647",
+      "source": "bnnbloomberg.ca",
+      "char_end": 558,
+      "char_start": 450,
+      "passage_id": "8d75332e331fc0b042e3cb1d80694647:450-558",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5",
+      "kind": null,
+      "doc_id": "8d75332e331fc0b042e3cb1d80694647",
+      "source": "bnnbloomberg.ca",
+      "char_end": 888,
+      "char_start": 677,
+      "passage_id": "8d75332e331fc0b042e3cb1d80694647:677-888",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYTNpT3VyTmNWSUpFRnRnWXIyZEMwbGRPa3k4NEpSVXFUTjJwSmxkTTZkRUd1SFo2V29XOGpSeXI4eW52alRYcU15dTBWOUR6YXhGWnRMZGZWVEhQcGRZaGJJN01OSTZYeG1Ec3BYcnZVRmJqaVIxRVQ2YXJwT0JjTXYxNkNTTVBjZC1kSHJjYTFfQndraEtUakk4ZjJ4OWw0RElLbGVYVm5pdzhBcGh2d2NhNTdLd2lKTHhIN1I1WjhrOEhOdUpEZ05qaHR2R242N0xtRURYT0tlOFl4ZEhEenpWdWlZNE1oeURuVnhYcw?oc=5",
+      "kind": null,
+      "doc_id": "8d75332e331fc0b042e3cb1d80694647",
+      "source": "bnnbloomberg.ca",
+      "char_end": 943,
+      "char_start": 889,
+      "passage_id": "8d75332e331fc0b042e3cb1d80694647:889-943",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSXhoTVh2T2U2bVp0R3hfdFZLSGdQQ19NanZSZVJqd281b3ZaRlpJZXBkbnVheC01LXVIN0h3cjF4YXJFRU1qVXZGZFJmamhQU0FJcDRRcGtkRXctVW9ubDd2MUxZNTg0UGNzUWVSbFN4cHdTRS12clRPTUZib1h5cnQ1dUF4WFZEQUc0dFdpM2FxQVpXOWFhTk42eHlrVUl2bGxkOGNSUHg5ZlJYS0NoZA?oc=5",
+      "kind": null,
+      "doc_id": "acb0b93218687ac17cb696dc1d8590a5",
+      "source": "seekingalpha.com",
+      "char_end": 149,
+      "char_start": 17,
+      "passage_id": "acb0b93218687ac17cb696dc1d8590a5:17-149",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSXhoTVh2T2U2bVp0R3hfdFZLSGdQQ19NanZSZVJqd281b3ZaRlpJZXBkbnVheC01LXVIN0h3cjF4YXJFRU1qVXZGZFJmamhQU0FJcDRRcGtkRXctVW9ubDd2MUxZNTg0UGNzUWVSbFN4cHdTRS12clRPTUZib1h5cnQ1dUF4WFZEQUc0dFdpM2FxQVpXOWFhTk42eHlrVUl2bGxkOGNSUHg5ZlJYS0NoZA?oc=5",
+      "kind": null,
+      "doc_id": "acb0b93218687ac17cb696dc1d8590a5",
+      "source": "seekingalpha.com",
+      "char_end": 302,
+      "char_start": 152,
+      "passage_id": "acb0b93218687ac17cb696dc1d8590a5:152-302",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSXhoTVh2T2U2bVp0R3hfdFZLSGdQQ19NanZSZVJqd281b3ZaRlpJZXBkbnVheC01LXVIN0h3cjF4YXJFRU1qVXZGZFJmamhQU0FJcDRRcGtkRXctVW9ubDd2MUxZNTg0UGNzUWVSbFN4cHdTRS12clRPTUZib1h5cnQ1dUF4WFZEQUc0dFdpM2FxQVpXOWFhTk42eHlrVUl2bGxkOGNSUHg5ZlJYS0NoZA?oc=5",
+      "kind": null,
+      "doc_id": "acb0b93218687ac17cb696dc1d8590a5",
+      "source": "seekingalpha.com",
+      "char_end": 419,
+      "char_start": 305,
+      "passage_id": "acb0b93218687ac17cb696dc1d8590a5:305-419",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "kind": null,
+      "doc_id": "009d7d65552430397a6c47ff09a5fa5d",
+      "source": "techcrunch.com",
+      "char_end": 174,
+      "char_start": 0,
+      "passage_id": "009d7d65552430397a6c47ff09a5fa5d:0-174",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "kind": null,
+      "doc_id": "009d7d65552430397a6c47ff09a5fa5d",
+      "source": "techcrunch.com",
+      "char_end": 308,
+      "char_start": 175,
+      "passage_id": "009d7d65552430397a6c47ff09a5fa5d:175-308",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "kind": null,
+      "doc_id": "009d7d65552430397a6c47ff09a5fa5d",
+      "source": "techcrunch.com",
+      "char_end": 367,
+      "char_start": 309,
+      "passage_id": "009d7d65552430397a6c47ff09a5fa5d:309-367",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "kind": null,
+      "doc_id": "009d7d65552430397a6c47ff09a5fa5d",
+      "source": "techcrunch.com",
+      "char_end": 1345,
+      "char_start": 1249,
+      "passage_id": "009d7d65552430397a6c47ff09a5fa5d:1249-1345",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "kind": null,
+      "doc_id": "009d7d65552430397a6c47ff09a5fa5d",
+      "source": "techcrunch.com",
+      "char_end": 2608,
+      "char_start": 2491,
+      "passage_id": "009d7d65552430397a6c47ff09a5fa5d:2491-2608",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+      "kind": null,
+      "doc_id": "009d7d65552430397a6c47ff09a5fa5d",
+      "source": "techcrunch.com",
+      "char_end": 1783,
+      "char_start": 1630,
+      "passage_id": "009d7d65552430397a6c47ff09a5fa5d:1630-1783",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 114,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f0",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 63,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f1",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 134,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f2",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 140,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f3",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 119,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f4",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 138,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f5",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 121,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f6",
+      "published_at": null
+     },
+     {
+      "url": "https://bnnbloomberg.ca/business/company-news/2026/12/02/ex-google-chief-scientist-jeff-deans-ai-startup-discovery-loop-raises-us12-billion-in-seed-round",
+      "kind": "note_fact",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "bnnbloomberg.ca",
+      "char_end": 54,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:f7",
+      "published_at": null
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQjVaY3Zadk9LUkYwS244bTBBWlJVM2RqRUZQMkltUXViRUVQYm55LXhlV01JTUNQc0JGNldhOUVzS18zM0hMNXBMOFhGVE1TY25jaFJ6dWZ2bDhIeW5RRzllNWZyd0N5OVNwVnF4WjFpS2VOenNuTENHdFhjaF9XQ3M1N2xCaGE1NFlIS0VCUnk0bFQ3ai04YUFxbkszcWtmTlRYYmlOTmdxS20tSjU4OTExdnBXTEx4WnRZQ3lubVBhd3FSYWdudm1kLUxadGV4TGNJRjVZUWwtNXBGRllMT0pKWFQ?oc=5",
+      "kind": "note_context",
+      "doc_id": "note:ai-d1a0ebb81dc9",
+      "source": "background",
+      "char_end": 593,
+      "char_start": 0,
+      "passage_id": "n:ai-d1a0ebb81dc9:ctx",
+      "published_at": null
+     }
+    ],
+    "reaction": null,
+    "story_ref": "ai-d1a0ebb81dc9",
+    "reaction_passage_ids": []
+   }
+  },
+  {
+   "story_id": "ai-ff842852b034",
+   "pack": {
+    "depth": "standard",
+    "facts": [
+     {
+      "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement.",
+      "passage_ids": [
+       "4c2c7dfad467dffbb2ecd4b45340a367:0-99"
+      ]
+     },
+     {
+      "text": "The signatories strongly support U.S. government guidance urging organizations to move to NIST Post-Quantum Cryptography standards.",
+      "passage_ids": [
+       "4c2c7dfad467dffbb2ecd4b45340a367:100-365"
+      ]
+     },
+     {
+      "text": "The signatories urge organizations to accelerate migration to post-quantum cryptography as soon as possible.",
+      "passage_ids": [
+       "4c2c7dfad467dffbb2ecd4b45340a367:100-365"
+      ]
+     },
+     {
+      "text": "The signatories are working to support organizations and governments in implementing this change across the internet.",
+      "passage_ids": [
+       "4c2c7dfad467dffbb2ecd4b45340a367:366-470"
+      ]
+     },
+     {
+      "text": "OpenAI, Anthropic, Microsoft and Google are among eight major tech firms calling for stronger encryption standards.",
+      "passage_ids": [
+       "174ece61e48f945acfd0f819050a0a2b:136-353"
+      ]
+     },
+     {
+      "text": "The US NSA warned that recent but undisclosed discoveries by leading AI companies could pose a significant threat to encryption systems.",
+      "passage_ids": [
+       "174ece61e48f945acfd0f819050a0a2b:354-583"
+      ]
+     },
+     {
+      "text": "The NSA said the findings did not pose an immediate and widespread threat.",
+      "passage_ids": [
+       "174ece61e48f945acfd0f819050a0a2b:584-660"
+      ]
+     },
+     {
+      "text": "The companies have not revealed what was discovered or how it could undermine existing encryption.",
+      "passage_ids": [
+       "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+       "174ece61e48f945acfd0f819050a0a2b:2004-2110"
+      ]
+     }
+    ],
+    "related": [
+     {
+      "headline": "NSA urges immediate shift to post-quantum cryptography after AI firms' private warnings; Anthropic, OpenAI, Google, Microsoft and others back the call",
+      "shown_on": "2026-12-02",
+      "story_ref": "ai-3c4954e1b676"
+     }
+    ],
+    "headline": "Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others back US guidance urging rapid move to post-quantum encryption",
+    "passages": [
+     {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "kind": null,
+      "doc_id": "4c2c7dfad467dffbb2ecd4b45340a367",
+      "source": "anthropic.com",
+      "char_end": 99,
+      "char_start": 0,
+      "passage_id": "4c2c7dfad467dffbb2ecd4b45340a367:0-99",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "kind": null,
+      "doc_id": "4c2c7dfad467dffbb2ecd4b45340a367",
+      "source": "anthropic.com",
+      "char_end": 365,
+      "char_start": 100,
+      "passage_id": "4c2c7dfad467dffbb2ecd4b45340a367:100-365",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "kind": null,
+      "doc_id": "4c2c7dfad467dffbb2ecd4b45340a367",
+      "source": "anthropic.com",
+      "char_end": 470,
+      "char_start": 366,
+      "passage_id": "4c2c7dfad467dffbb2ecd4b45340a367:366-470",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": null,
+      "doc_id": "174ece61e48f945acfd0f819050a0a2b",
+      "source": "bbc.co.uk",
+      "char_end": 135,
+      "char_start": 12,
+      "passage_id": "174ece61e48f945acfd0f819050a0a2b:12-135",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": null,
+      "doc_id": "174ece61e48f945acfd0f819050a0a2b",
+      "source": "bbc.co.uk",
+      "char_end": 353,
+      "char_start": 136,
+      "passage_id": "174ece61e48f945acfd0f819050a0a2b:136-353",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": null,
+      "doc_id": "174ece61e48f945acfd0f819050a0a2b",
+      "source": "bbc.co.uk",
+      "char_end": 583,
+      "char_start": 354,
+      "passage_id": "174ece61e48f945acfd0f819050a0a2b:354-583",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": null,
+      "doc_id": "174ece61e48f945acfd0f819050a0a2b",
+      "source": "bbc.co.uk",
+      "char_end": 660,
+      "char_start": 584,
+      "passage_id": "174ece61e48f945acfd0f819050a0a2b:584-660",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": null,
+      "doc_id": "174ece61e48f945acfd0f819050a0a2b",
+      "source": "bbc.co.uk",
+      "char_end": 1847,
+      "char_start": 1715,
+      "passage_id": "174ece61e48f945acfd0f819050a0a2b:1715-1847",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": null,
+      "doc_id": "174ece61e48f945acfd0f819050a0a2b",
+      "source": "bbc.co.uk",
+      "char_end": 2110,
+      "char_start": 2004,
+      "passage_id": "174ece61e48f945acfd0f819050a0a2b:2004-2110",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "anthropic.com",
+      "char_end": 168,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f0",
+      "published_at": null
+     },
+     {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "anthropic.com",
+      "char_end": 122,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f1",
+      "published_at": null
+     },
+     {
+      "url": "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "theguardian.com",
+      "char_end": 133,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f2",
+      "published_at": null
+     },
+     {
+      "url": "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "theguardian.com",
+      "char_end": 106,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f3",
+      "published_at": null
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "bbc.co.uk",
+      "char_end": 188,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f4",
+      "published_at": null
+     },
+     {
+      "url": "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "theguardian.com",
+      "char_end": 94,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f5",
+      "published_at": null
+     },
+     {
+      "url": "https://bbc.co.uk/news/articles/cm9w9xrkqk5no",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "bbc.co.uk",
+      "char_end": 120,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f6",
+      "published_at": null
+     },
+     {
+      "url": "https://theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption",
+      "kind": "note_fact",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "theguardian.com",
+      "char_end": 109,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:f7",
+      "published_at": null
+     },
+     {
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "kind": "note_context",
+      "doc_id": "note:ai-ff842852b034",
+      "source": "background",
+      "char_end": 572,
+      "char_start": 0,
+      "passage_id": "n:ai-ff842852b034:ctx",
+      "published_at": null
+     }
+    ],
+    "reaction": null,
+    "story_ref": "ai-ff842852b034",
+    "reaction_passage_ids": []
+   }
+  },
+  {
+   "story_id": "followup:q_01m8ypbvaptm2dc6cn8payfx8d",
+   "pack": {
+    "depth": "light",
+    "facts": [],
+    "related": [],
+    "headline": "What are people most excited about for Cognition right now, including its product and reception beyond the funding round?",
+    "passages": [
+     {
+      "url": "https://fortune.com/2026/11/17/exclusive-cognition-bets-on-devin-bots-coding-agents-in-challenge-to-anthropics-duet-and-openais-dots",
+      "kind": null,
+      "doc_id": "043122506c249392a7a777f462c72de8",
+      "source": "fortune.com",
+      "char_end": 163,
+      "char_start": 40,
+      "passage_id": "043122506c249392a7a777f462c72de8:40-163",
+      "published_at": "2026-11-17T00:00:00Z"
+     },
+     {
+      "url": "https://fortune.com/2026/11/17/exclusive-cognition-bets-on-devin-bots-coding-agents-in-challenge-to-anthropics-duet-and-openais-dots",
+      "kind": null,
+      "doc_id": "043122506c249392a7a777f462c72de8",
+      "source": "fortune.com",
+      "char_end": 887,
+      "char_start": 789,
+      "passage_id": "043122506c249392a7a777f462c72de8:789-887",
+      "published_at": "2026-11-17T00:00:00Z"
+     },
+     {
+      "url": "https://fortune.com/2026/11/17/exclusive-cognition-bets-on-devin-bots-coding-agents-in-challenge-to-anthropics-duet-and-openais-dots",
+      "kind": null,
+      "doc_id": "043122506c249392a7a777f462c72de8",
+      "source": "fortune.com",
+      "char_end": 4332,
+      "char_start": 4191,
+      "passage_id": "043122506c249392a7a777f462c72de8:4191-4332",
+      "published_at": "2026-11-17T00:00:00Z"
+     },
+     {
+      "url": "https://fortune.com/2026/11/17/exclusive-cognition-bets-on-devin-bots-coding-agents-in-challenge-to-anthropics-duet-and-openais-dots",
+      "kind": null,
+      "doc_id": "043122506c249392a7a777f462c72de8",
+      "source": "fortune.com",
+      "char_end": 4545,
+      "char_start": 4333,
+      "passage_id": "043122506c249392a7a777f462c72de8:4333-4545",
+      "published_at": "2026-11-17T00:00:00Z"
+     },
+     {
+      "url": "https://fortune.com/2026/11/17/exclusive-cognition-bets-on-devin-bots-coding-agents-in-challenge-to-anthropics-duet-and-openais-dots",
+      "kind": null,
+      "doc_id": "043122506c249392a7a777f462c72de8",
+      "source": "fortune.com",
+      "char_end": 4719,
+      "char_start": 4546,
+      "passage_id": "043122506c249392a7a777f462c72de8:4546-4719",
+      "published_at": "2026-11-17T00:00:00Z"
+     },
+     {
+      "url": "https://fortune.com/2026/11/17/exclusive-cognition-bets-on-devin-bots-coding-agents-in-challenge-to-anthropics-duet-and-openais-dots",
+      "kind": null,
+      "doc_id": "043122506c249392a7a777f462c72de8",
+      "source": "fortune.com",
+      "char_end": 3247,
+      "char_start": 3079,
+      "passage_id": "043122506c249392a7a777f462c72de8:3079-3247",
+      "published_at": "2026-11-17T00:00:00Z"
+     }
+    ],
+    "reaction": null,
+    "story_ref": "followup:q_01m8ypbvaptm2dc6cn8payfx8d",
+    "reaction_passage_ids": []
+   }
+  },
+  {
+   "story_id": "physical_ai-84af54ad4abc",
+   "pack": {
+    "depth": "standard",
+    "facts": [
+     {
+      "text": "Motional launched a fully driverless commercial robotaxi service in Las Vegas in partnership with Uber.",
+      "passage_ids": [
+       "36c23e22205f5917779675d060123715:0-238"
+      ]
+     },
+     {
+      "text": "Uber customers can use Motional's Ioniq 5 robotaxis without human safety drivers to reach destinations such as casinos, entertainment venues and shopping districts.",
+      "passage_ids": [
+       "36c23e22205f5917779675d060123715:239-469"
+      ]
+     },
+     {
+      "text": "Uber customers may be matched with a robotaxi at no additional cost or choose a conventional ride.",
+      "passage_ids": [
+       "36c23e22205f5917779675d060123715:929-1105"
+      ]
+     },
+     {
+      "text": "Motional and Uber first launched a supervised autonomous vehicle pilot in Las Vegas in 2022.",
+      "passage_ids": [
+       "36c23e22205f5917779675d060123715:1106-1372"
+      ]
+     },
+     {
+      "text": "The Ioniq 5 robotaxi is capable of Level 4 autonomous driving.",
+      "passage_ids": [
+       "36c23e22205f5917779675d060123715:1373-1579"
+      ]
+     },
+     {
+      "text": "Hyundai launched driverless robotaxi operations through the Uber app in Las Vegas, Nevada, with its subsidiary Motional, announced on December 2nd.",
+      "passage_ids": [
+       "9df684dad8937264840b0d92700f05ac:148-351"
+      ]
+     },
+     {
+      "text": "The service uses Hyundai Ioniq 5 electric vehicles equipped with Motional's autonomous driving technology.",
+      "passage_ids": [
+       "9df684dad8937264840b0d92700f05ac:148-351"
+      ]
+     },
+     {
+      "text": "Uber and Motional had test-run autonomous vehicles with safety drivers in Las Vegas since 2022 before this launch.",
+      "passage_ids": [
+       "9df684dad8937264840b0d92700f05ac:651-913"
+      ]
+     },
+     {
+      "text": "This is the first public driverless service by Hyundai and Uber with no safety driver behind the wheel.",
+      "passage_ids": [
+       "9df684dad8937264840b0d92700f05ac:651-913"
+      ]
+     },
+     {
+      "text": "Uber's Andrew Macdonald said autonomous vehicles could potentially be more profitable than human-driven ride-hailing in the long run.",
+      "passage_ids": [
+       "9df684dad8937264840b0d92700f05ac:1965-2363"
+      ]
+     },
+     {
+      "text": "Macdonald emphasized that human drivers remain essential during conditions such as severe weather that challenge autonomous operation.",
+      "passage_ids": [
+       "9df684dad8937264840b0d92700f05ac:1965-2363"
+      ]
+     }
+    ],
+    "related": [
+     {
+      "headline": "Motional launches fully driverless robotaxi service on Uber in Las Vegas",
+      "shown_on": "2026-12-02",
+      "story_ref": "physical_ai-a71847cd2c5f"
+     }
+    ],
+    "headline": "Motional and Uber launch fully driverless Ioniq 5 robotaxi service in Las Vegas",
+    "passages": [
+     {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5",
+      "kind": null,
+      "doc_id": "36c23e22205f5917779675d060123715",
+      "source": "koreaherald.com",
+      "char_end": 238,
+      "char_start": 0,
+      "passage_id": "36c23e22205f5917779675d060123715:0-238",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5",
+      "kind": null,
+      "doc_id": "36c23e22205f5917779675d060123715",
+      "source": "koreaherald.com",
+      "char_end": 469,
+      "char_start": 239,
+      "passage_id": "36c23e22205f5917779675d060123715:239-469",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5",
+      "kind": null,
+      "doc_id": "36c23e22205f5917779675d060123715",
+      "source": "koreaherald.com",
+      "char_end": 1105,
+      "char_start": 929,
+      "passage_id": "36c23e22205f5917779675d060123715:929-1105",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5",
+      "kind": null,
+      "doc_id": "36c23e22205f5917779675d060123715",
+      "source": "koreaherald.com",
+      "char_end": 1372,
+      "char_start": 1106,
+      "passage_id": "36c23e22205f5917779675d060123715:1106-1372",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBrMy1lOTlWTGI5NUJlQWJZMzd4YU5RRjd6RjVnS1RJWE5fZVA3TUk4S2tCNkotbGdlRkRkeUVrT2twQ2xvd2wtSW9DUEt3czNhRFQtdXE5dw?oc=5",
+      "kind": null,
+      "doc_id": "36c23e22205f5917779675d060123715",
+      "source": "koreaherald.com",
+      "char_end": 1579,
+      "char_start": 1373,
+      "passage_id": "36c23e22205f5917779675d060123715:1373-1579",
+      "published_at": "2026-12-02T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BdklRcmN5YlVFRTVkTzBrbnM5bVNEWnBGMlJUcUJHbnNrLVBTeVh5bFFTLUs5SzltMTZJVzJVbzJfY3V3akRoVVNHX0JUaGZhLVdxQkZzR1pFSFVHeW1McnU0aDhGaFVMcXc?oc=5",
+      "kind": null,
+      "doc_id": "9df684dad8937264840b0d92700f05ac",
+      "source": "en.koreadaily.com",
+      "char_end": 351,
+      "char_start": 148,
+      "passage_id": "9df684dad8937264840b0d92700f05ac:148-351",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BdklRcmN5YlVFRTVkTzBrbnM5bVNEWnBGMlJUcUJHbnNrLVBTeVh5bFFTLUs5SzltMTZJVzJVbzJfY3V3akRoVVNHX0JUaGZhLVdxQkZzR1pFSFVHeW1McnU0aDhGaFVMcXc?oc=5",
+      "kind": null,
+      "doc_id": "9df684dad8937264840b0d92700f05ac",
+      "source": "en.koreadaily.com",
+      "char_end": 913,
+      "char_start": 651,
+      "passage_id": "9df684dad8937264840b0d92700f05ac:651-913",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BdklRcmN5YlVFRTVkTzBrbnM5bVNEWnBGMlJUcUJHbnNrLVBTeVh5bFFTLUs5SzltMTZJVzJVbzJfY3V3akRoVVNHX0JUaGZhLVdxQkZzR1pFSFVHeW1McnU0aDhGaFVMcXc?oc=5",
+      "kind": null,
+      "doc_id": "9df684dad8937264840b0d92700f05ac",
+      "source": "en.koreadaily.com",
+      "char_end": 1837,
+      "char_start": 1716,
+      "passage_id": "9df684dad8937264840b0d92700f05ac:1716-1837",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BdklRcmN5YlVFRTVkTzBrbnM5bVNEWnBGMlJUcUJHbnNrLVBTeVh5bFFTLUs5SzltMTZJVzJVbzJfY3V3akRoVVNHX0JUaGZhLVdxQkZzR1pFSFVHeW1McnU0aDhGaFVMcXc?oc=5",
+      "kind": null,
+      "doc_id": "9df684dad8937264840b0d92700f05ac",
+      "source": "en.koreadaily.com",
+      "char_end": 2363,
+      "char_start": 1965,
+      "passage_id": "9df684dad8937264840b0d92700f05ac:1965-2363",
+      "published_at": "2026-12-01T16:00:00-08:00"
+     },
+     {
+      "url": "https://koreaherald.com/article/10957596",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "koreaherald.com",
+      "char_end": 145,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f0",
+      "published_at": null
+     },
+     {
+      "url": "https://koreaherald.com/article/10957596",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "koreaherald.com",
+      "char_end": 159,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f1",
+      "published_at": null
+     },
+     {
+      "url": "https://en.koreadaily.com/hyundai-robotaxi-las-vegas-uber",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "en.koreadaily.com",
+      "char_end": 111,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f2",
+      "published_at": null
+     },
+     {
+      "url": "https://en.koreadaily.com/hyundai-robotaxi-las-vegas-uber",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "en.koreadaily.com",
+      "char_end": 126,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f3",
+      "published_at": null
+     },
+     {
+      "url": "https://koreaherald.com/article/10957596",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "koreaherald.com",
+      "char_end": 142,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f4",
+      "published_at": null
+     },
+     {
+      "url": "https://koreaherald.com/article/10957596",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "koreaherald.com",
+      "char_end": 147,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f5",
+      "published_at": null
+     },
+     {
+      "url": "https://koreaherald.com/article/10957596",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "koreaherald.com",
+      "char_end": 153,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f6",
+      "published_at": null
+     },
+     {
+      "url": "https://koreaherald.com/article/10957596",
+      "kind": "note_fact",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "koreaherald.com",
+      "char_end": 154,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:f7",
+      "published_at": null
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQNDk4TjE1TGo3UDN4QmJVVmF5SnN4UkFFd2tybnI3YmF1eUtwVGFDYVBVMkxMQ29kc1o0bTFjUW5kMmxkNVBhTjBMbWJnSUNLemJRYVEycWw3cF83NWJubzQ1ZGl3SkMyclM2VEhlcURQSHFsQ2JrYm84N21najg2bVJSellSQVdfS0x0YWtvY0xWRWRIR1hESDE3WVc3RlFmWkdfVl9XeDdYZWlUN0EyMHByVUNvR0tTUHp5VWxibVJtYk9SektlUGllUThqbmk2Y0tNYUFlVVJhcjZvbWRUVW13?oc=5",
+      "kind": "note_context",
+      "doc_id": "note:physical_ai-84af54ad4abc",
+      "source": "background",
+      "char_end": 620,
+      "char_start": 0,
+      "passage_id": "n:physical_ai-84af54ad4abc:ctx",
+      "published_at": null
+     }
+    ],
+    "reaction": null,
+    "story_ref": "physical_ai-84af54ad4abc",
+    "reaction_passage_ids": []
+   }
+  }
+ ]
+}
