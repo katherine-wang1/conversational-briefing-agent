@@ -1,0 +1,197 @@
+{
+ "interests": [
+  {
+   "id": "i_e6dc4a7eca",
+   "label": "AI agents",
+   "subtopic": "agents-and-tools",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2903846153846154,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T13:39:43.796515-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8srez7axbgnrvba6daewv7c",
+    "t_01m8srgnwtg63nfddgnh4ffqfk"
+   ]
+  },
+  {
+   "id": "i_d33d3ae42c",
+   "label": "open-weight models",
+   "subtopic": "open-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2225,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sja8k2absxh5b4ry6md7vau",
+    "t_01m8sjcwca3fbbpsxhsbq75t9eu",
+    "t_01m8sjdgs94g1y0455dn9prmp2",
+    "t_01m8sjeqzae5s5cxfcw79np36bu",
+    "se_01m8srez7axbgnrvba6daewv7c"
+   ]
+  },
+  {
+   "id": "i_8891910bfc",
+   "label": "agent memory research",
+   "subtopic": "agents-and-tools",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2903846153846154,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-11-28T10:46:42.731312-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8hq7vtteksam37f7b2fysx0",
+    "t_01m8hqa13bg61kgdzdea30e2jfu"
+   ]
+  },
+  {
+   "id": "i_f6f9eb58fc",
+   "label": "Claude Ship",
+   "subtopic": "products-and-apps",
+   "entity": "Anthropic",
+   "kind": "entity",
+   "weight": 0.075,
+   "confidence": 0.2,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-11-28T10:46:42.731312-08:00",
+   "source": "implicit",
+   "evidence": [
+    "se_01m8hq7vtteksam37f7b2fysx0",
+    "t_01m8hqe3gj477hr9zt3p6jjddw"
+   ]
+  },
+  {
+   "id": "i_c5dbb62b06",
+   "label": "Enterprise AI startups",
+   "subtopic": "business-and-funding",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.5595911780527165,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T13:37:37.650208-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjt1jm1hawzt7tsznqpnbxu",
+    "se_01m8srez7axbgnrvba6daewv7c"
+   ]
+  },
+  {
+   "id": "i_c456e7d3e8",
+   "label": "forward deployed engineering",
+   "subtopic": "other",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.3,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjtfjb4q5d3tpcaat9rnrzu"
+   ]
+  },
+  {
+   "id": "i_7e0f2efb89",
+   "label": "AI transformation",
+   "subtopic": "business-and-funding",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2595911780527165,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjtfjb4q5d3tpcaat9rnrzu"
+   ]
+  },
+  {
+   "id": "i_473e6556a6",
+   "label": "big AI labs such as Anthropic and OpenAI",
+   "subtopic": "frontier-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.5,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T13:37:37.650208-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8srez7axbgnrvba6daewv7c"
+   ]
+  },
+  {
+   "id": "i_8b0a8ba3ab",
+   "label": "world models",
+   "subtopic": "simulation-world-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.5,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T13:38:04.841167-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8srez7axbgnrvba6daewv7c"
+   ]
+  },
+  {
+   "id": "i_24936a86c1",
+   "label": "physical AI",
+   "subtopic": "robotics-business",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.575,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T13:39:43.796515-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8srez7axbgnrvba6daewv7c",
+    "t_01m8srj6v4wtk1mweykh0wt3mt",
+    "t_01m8srk623y06n3yx79ffw1w9v"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "question": "Sierra: what is the news behind the reported doubling of its valuation to about 30 billion dollars? Confirm the date, investors and round size.",
+   "status": "answered"
+  }
+ ]
+}

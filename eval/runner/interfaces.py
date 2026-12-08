@@ -46,6 +46,10 @@ class DailyBrief(BaseModel):
     packs: list[SourcePack] = []
     candidates: list[Candidate] = []
     selection: list[SelectedStory] = []
+    # What the chief of staff's trace says about this brief that the brief itself doesn't keep: the
+    # story-level claim check (C8: checked / repaired / dropped / replaced stories), thin-source swaps
+    # (C6) and the slot targets (C5). Filled by the real adapter (eval/runner/real.py `trace_summary`).
+    cos: dict[str, Any] = {}
 
 
 @dataclass

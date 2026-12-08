@@ -1,0 +1,162 @@
+{
+ "interests": [
+  {
+   "id": "i_e6dc4a7eca",
+   "label": "AI agents",
+   "subtopic": "agents-and-tools",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2153846153846154,
+   "confidence": 0.3,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-11-28T10:29:52.260997-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding"
+   ]
+  },
+  {
+   "id": "i_8891910bfc",
+   "label": "agent memory research",
+   "subtopic": "agents-and-tools",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2903846153846154,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-11-28T10:46:42.731312-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8hq7vtteksam37f7b2fysx0",
+    "t_01m8hqa13bg61kgdzdea30e2jfu"
+   ]
+  },
+  {
+   "id": "i_d33d3ae42c",
+   "label": "open-weight models",
+   "subtopic": "open-models",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.445,
+   "confidence": 0.35,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "onboarding",
+   "evidence": [
+    "onboarding",
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sja8k2absxh5b4ry6md7vau",
+    "t_01m8sjcwca3fbbpsxhsbq75t9eu",
+    "t_01m8sjdgs94g1y0455dn9prmp2",
+    "t_01m8sjeqzae5s5cxfcw79np36bu"
+   ]
+  },
+  {
+   "id": "i_3113c38b02",
+   "label": "OpenAI vs Apple dispute",
+   "subtopic": "business-and-funding",
+   "entity": "OpenAI",
+   "kind": "entity",
+   "weight": 0.19469338353953736,
+   "confidence": 0.3,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "implicit",
+   "evidence": [
+    "se_01m8hq7vtteksam37f7b2fysx0",
+    "t_01m8hq89w927weechr2gq7ny6bu",
+    "se_01m8j46ynb0n8y6pzwsfar5t9v",
+    "t_01m8j47jq2rtxhj266c0sj3jvz",
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjfts6107nngnjs5s2ddrgu"
+   ]
+  },
+  {
+   "id": "i_f6f9eb58fc",
+   "label": "Claude Ship",
+   "subtopic": "products-and-apps",
+   "entity": "Anthropic",
+   "kind": "entity",
+   "weight": 0.075,
+   "confidence": 0.2,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-11-28T10:46:42.731312-08:00",
+   "source": "implicit",
+   "evidence": [
+    "se_01m8hq7vtteksam37f7b2fysx0",
+    "t_01m8hqe3gj477hr9zt3p6jjddw"
+   ]
+  },
+  {
+   "id": "i_c5dbb62b06",
+   "label": "Enterprise AI startups",
+   "subtopic": "business-and-funding",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2595911780527165,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjt1jm1hawzt7tsznqpnbxu"
+   ]
+  },
+  {
+   "id": "i_7e0f2efb89",
+   "label": "AI transformation",
+   "subtopic": "business-and-funding",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.2595911780527165,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjtfjb4q5d3tpcaat9rnrzu"
+   ]
+  },
+  {
+   "id": "i_c456e7d3e8",
+   "label": "forward deployed engineering",
+   "subtopic": "other",
+   "entity": null,
+   "kind": "topic",
+   "weight": 0.3,
+   "confidence": 0.8,
+   "explicit_pin": false,
+   "shown_n": 0,
+   "engaged_n": 0,
+   "last_reinforced_at": "2026-12-01T11:57:05.794707-08:00",
+   "source": "explicit",
+   "evidence": [
+    "se_01m8sj0ybc7h7399t5008c2adh",
+    "t_01m8sjtfjb4q5d3tpcaat9rnrzu"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "question": "Sierra: what is the news behind the reported doubling of its valuation to about 30 billion dollars? Confirm the date, investors and round size.",
+   "status": "answered"
+  }
+ ]
+}

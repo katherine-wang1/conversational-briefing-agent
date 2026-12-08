@@ -69,6 +69,9 @@ class LabelRow(BaseModel):
     important_hn: bool = False
     subtopics: list[str] = []
     entities: list[str] = []
+    # coverage_labels rule v2: domain count of the same cluster, and its independent publisher hosts
+    n_domains_raw: int | None = None
+    publishers: list[str] = []
 
 
 def story_rows(

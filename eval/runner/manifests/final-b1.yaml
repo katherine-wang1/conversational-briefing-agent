@@ -1,0 +1,13 @@
+# Final evaluation, arm `b1_importance_only` (docs/eval-plan.md T1): the newsroom's top stories, no
+# personalisation. Same users and days as final-full; reuses its digests (run final-full first).
+run_id: final-b1
+experiment: b1_importance_only
+seed: 1
+window: {start: 2026-11-24, days: 6, slice: test}
+users: [sim_kate, sim_t01, sim_t03, sim_t05, sim_t10]
+panel_split: all
+beats: [ai]
+concurrency: 5
+newsroom_hour_utc: 14
+brief_time_utc: "15:00"
+reuse: {digests_from: final-full-digests}

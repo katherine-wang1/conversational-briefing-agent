@@ -13,6 +13,7 @@ CS329Z final project (Fall 2026). Midpoint prototype.
 - [Architecture tour](#architecture)
 - [Manual setup](#manual-setup) (the same steps by hand, or with the hot-reloading web dev server)
 - [Troubleshooting](#troubleshooting)
+- [Reproducing the evaluation](#reproducing-the-evaluation)
 
 ---
 
@@ -268,6 +269,33 @@ cd web && BACKEND_URL=http://localhost:8000 npm run dev
 Then open **http://localhost:5173**. The dev server forwards `/api`, `/ws` and `/media` to the
 backend, so the app and the API share an origin. Then follow [What to try](#what-to-try). You can
 onboard right away: the first brief waits for today's news by itself.
+
+---
+
+## Reproducing the evaluation
+
+The evaluation replays collected news days (`eval/days/`) through the real agent with simulated users,
+then grades the runs. The full plan, arms and status are in [`docs/eval-plan.md`](docs/eval-plan.md).
+
+**One example, no API key:** grade the committed evaluation run (one simulated user-day) with the
+same graders as the paper's tables:
+
+```bash
+scripts/eval_quickstart.sh grade
+```
+
+**One example on the real agent** (needs `OPENROUTER_API_KEY`; about 4 minutes and $0.20): run one
+simulated user through one collected day (newsroom, brief, a simulated spoken session, memory update),
+then grade it:
+
+```bash
+scripts/eval_quickstart.sh run
+```
+
+The run's files (brief, simulated conversation, per-turn tool use, memory snapshot) are in
+`eval/runs/quickstart-full/`. The whole evaluation (every arm, the judges, the tables in
+`report/tables/`) is `scripts/eval_suite.sh`; `scripts/eval_check.sh` is a ~10-minute check that the
+harness still runs on the current agent.
 
 ---
 

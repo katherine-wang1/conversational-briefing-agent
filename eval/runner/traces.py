@@ -46,6 +46,7 @@ class DayRecord(BaseModel):
     snapshot: MemorySnapshot | None = None
     followups: list[dict[str, Any]] = []
     reused: dict[str, str] = {}  # which parts were reused from which run
+    cos: dict[str, Any] = {}  # chief-of-staff trace summary (C5 slots, C6 swaps, C8 story check)
 
 
 class TraceWriter:
