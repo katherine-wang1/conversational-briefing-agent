@@ -1,0 +1,141 @@
+OK: frozen paths match eval-final
+== 1/5 arm full (newsroom + notes for Nov 24-29, then 5 personas x 6 days)
+== 2/5 arms b1, b5 (in parallel)
+== pilot: T2 judges on 10 stories per arm (openai/gpt-6.2-sol google/gemini-4-hydrogen), then stop
+final-full [final] 10 of 176 slots judged by openai/gpt-6.2-sol: unsupported/story 0.100 [0.000, 0.300], any unsupported 0.100 [0.000, 0.300], supported rate 0.965 [0.938, 0.992]
+final-full [pre_c8] 10 of 176 slots judged by openai/gpt-6.2-sol: unsupported/story 0.100 [0.000, 0.300], any unsupported 0.100 [0.000, 0.300], supported rate 0.954 [0.924, 0.983]
+final-full C8 effect (openai/gpt-6.2-sol): final − pre, unsupported claims/story 0.000 [0.000, 0.000], stories with any unsupported 0.000 [0.000, 0.000]; 0 dropped, 0 replaced
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/conversational-briefing-agent/eval/analysis/judge_runs.py", line 546, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/user/conversational-briefing-agent/eval/analysis/judge_runs.py", line 510, in main
+    res = asyncio.run(
+        judge_run(
+    ...<8 lines>...
+        )
+    )
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/user/conversational-briefing-agent/eval/analysis/judge_runs.py", line 338, in judge_run
+    fin, fin_results = await _grade(client, fin_items, fin_owner, concurrency)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/eval/analysis/judge_runs.py", line 239, in _grade
+    results = await run_many(
+              ^^^^^^^^^^^^^^^
+        client, jspecs.FAITHFULNESS_STORY, items, concurrency=concurrency, cache_namespace="judge-v1"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/conversational-briefing-agent/eval/graders/judges/base.py", line 151, in run_many
+    return list(await asyncio.gather(*(one(i, it) for i, it in items)))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/eval/graders/judges/base.py", line 149, in one
+    return await run_judge(client, spec, it, item_id=iid, cache_namespace=cache_namespace)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/eval/graders/judges/base.py", line 114, in run_judge
+    out, resp = await call_structured(
+                ^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "/home/user/conversational-briefing-agent/eval/runner/modelcall.py", line 116, in call_structured
+    resp = await client.chat(req)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/app/llm/router.py", line 245, in chat
+    return await self.router.chat_with(req, self.model_role)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/app/llm/router.py", line 182, in chat_with
+    resp = await self._call(req, mr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/app/llm/router.py", line 144, in _call
+    resp = await provider.complete(req, mr.model, dict(mr.params))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/app/llm/openrouter.py", line 140, in complete
+    return await super().complete(req, model, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/app/llm/openai_compat.py", line 224, in complete
+    data = await self._post(payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/app/llm/openai_compat.py", line 165, in _post
+    r = await self.http.post(url, json=payload, headers=self.headers())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1859, in post
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_async/connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_async/http_proxy.py", line 343, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 135, in handle_async_request
+    await self._response_closed()
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 250, in _response_closed
+    await self.aclose()
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_async/http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/httpcore/_backends/anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/anyio/streams/tls.py", line 262, in aclose
+    await self.transport_stream.aclose()
+  File "/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1499, in aclose
+    self._transport.abort()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 832, in abort
+    self._force_close(None)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 904, in _force_close
+    self._loop.call_soon(self._call_connection_lost, exc)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 834, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 557, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+<sys>:0: RuntimeWarning: coroutine 'connect_tcp.<locals>.try_connect' was never awaited
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+EVAL SUITE FAILED: pilot judging

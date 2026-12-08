@@ -1,0 +1,28 @@
+/home/user/conversational-briefing-agent/.venv/lib/python3.13/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+{
+  "run_id": "check-full",
+  "experiment": "full",
+  "seed": 1,
+  "users": [
+    {
+      "profile_id": "sim_kate",
+      "user_id": "check-full:sim_kate",
+      "days_ok": 1,
+      "days_failed": 0
+    }
+  ],
+  "days_ok": 1,
+  "days_failed": 0,
+  "wall_s": 178.0,
+  "replay": {
+    "searches": 20,
+    "search_cache_hits": 0,
+    "hits_kept": 29,
+    "hits_dropped_later": 1,
+    "hits_dropped_undated": 16,
+    "fetches": 72,
+    "fetches_dated": 55,
+    "fetches_newer_than_sim": 2
+  }
+}
