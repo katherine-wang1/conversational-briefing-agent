@@ -71,9 +71,18 @@ run_arm() {  # run_arm <manifest-stem> <run_id>
     --sim-client eval.runner.real:sim_client > "$RUNS/logs/$2.log" 2>&1
 }
 
+search_alive() {  # search_alive <run_id>: fail if every live search came back empty (dead search key)
+  x $PY -c "import json, sys
+r = json.load(open('$RUNS/$1/summary.json')).get('replay') or {}
+live = (r.get('searches') or 0) - (r.get('search_cache_hits') or 0)
+got = sum(r.get(k) or 0 for k in ('hits_kept', 'hits_dropped_later', 'hits_dropped_undated'))
+sys.exit(f'$1: {live} live searches, no hits at all (search key over its limit?)' if live > 0 and got == 0 else 0)"
+}
+
 # ---- T1 / T2 ------------------------------------------------------------------------------------
 echo "== 1/5 arm full (newsroom + notes for Nov 24-29, then 5 personas x 6 days)"
 run_arm final-full final-full || { tail -30 "$RUNS/logs/final-full.log"; fail "final-full"; }
+search_alive final-full || fail "search returned nothing in final-full"
 
 echo "== 2/5 arms b1, b5 (in parallel)"
 pids=()
@@ -82,6 +91,7 @@ rc=0
 for i in 0 1; do wait "${pids[$i]}" || { rc=1; echo "   arm ${i} failed"; }; done
 for a in b1 b5; do [ -n "$EVAL_DRY_RUN" ] || [ -f "$RUNS/final-$a/summary.json" ] || echo "   see $RUNS/logs/final-$a.log"; done
 [ "$rc" = 0 ] || fail "an arm failed (logs in $RUNS/logs/)"
+for a in b1 b5; do search_alive "final-$a" || fail "search returned nothing in final-$a"; done
 
 STORY_JUDGE=$(role_model judge.faithfulness_story) || fail "judge.faithfulness_story role"
 T2_JUDGES=("$STORY_JUDGE"); [ -z "$T2_SECOND_JUDGE" ] || T2_JUDGES+=("$T2_SECOND_JUDGE")

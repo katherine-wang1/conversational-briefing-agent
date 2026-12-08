@@ -3,7 +3,7 @@
     python -m eval.analysis.check_run --runs-dir eval/runs --run final-full [--judged] [--min-stories 4]
 
 Fails (exit 1, one line per problem) when a run would silently produce empty or broken tables: failed
-user-days, missing day records, briefs without stories or packs, story sentences missing, no C8 record
+user-days, live searches that all came back empty, missing day records, briefs without stories or packs, story sentences missing, no C8 record
 on an arm that checks claims, a session with no exchange at all, or (with --judged) a missing or empty
 story-level judgement. Prints a short summary either way.
 """
@@ -28,6 +28,11 @@ def check(
         return [f"{run_id}: no summary.json (the run did not finish)"], info
     if summ.get("days_failed"):
         problems.append(f"{run_id}: {summ['days_failed']} user-day(s) failed")
+    rep = summ.get("replay") or {}
+    live = (rep.get("searches") or 0) - (rep.get("search_cache_hits") or 0)
+    got = sum(rep.get(k) or 0 for k in ("hits_kept", "hits_dropped_later", "hits_dropped_undated"))
+    if live > 0 and got == 0:  # e.g. the search key over its plan limit: every call errors, days still "ok"
+        problems.append(f"{run_id}: {live} live search(es) returned no hits at all (search key or provider down?)")
     if (d / "failures.jsonl").exists():
         for line in (d / "failures.jsonl").read_text().splitlines()[:5]:
             problems.append(f"{run_id}: failure {line[:300]}")
