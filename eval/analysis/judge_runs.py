@@ -504,9 +504,11 @@ def main(argv: list[str] | None = None) -> int:
     failed = 0
     for i, model in enumerate(models):
         assert_not_agent_family(model)
-        client = judge_client(model if a.models else None)
         suffix = "" if i == 0 else "." + model.replace("/", "_")
         for r in a.runs:
+            # A fresh client per asyncio.run: an httpx pool from a closed loop crashes on reuse
+            # ("Event loop is closed" on the second run, 2026-12-08).
+            client = judge_client(model if a.models else None)
             res = asyncio.run(
                 judge_run(
                     client,
