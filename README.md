@@ -51,17 +51,26 @@ database and schema; creates `.env` from `.env.example` with local settings and 
 checks the OpenRouter key; builds the web app; starts the API server and the background worker,
 with one combined live log (also saved to `var/logs/`).
 
-### Demo day: frozen news, OpenRouter key only
+### Two ways to run it
 
-> Work in progress: the mechanism is in place, but no demo day is shipped in `demo/` yet. What is
+| | **Demo day** (recommended to try it) | **Live** (the full system) |
+|---|---|---|
+| Command | `./scripts/dev.sh --demo` | `./scripts/dev.sh` |
+| Keys | OpenRouter | OpenRouter, plus Tavily (optional) for web search |
+| News | one shipped day ([`demo/`](demo/README.md)), the same news as the paper | today's live feeds |
+| First brief | about 1–2 minutes after onboarding | about 4 minutes (gathers today's news first) |
+
+> Work in progress: the demo-day mechanism is in place, but no day is shipped in `demo/` yet. What is
 > left before submission: [`docs/reproducibility-checklist.md`](docs/reproducibility-checklist.md).
 
-`./scripts/dev.sh --demo` loads one day of news shipped in [`demo/`](demo/README.md): each beat's
-digest, the shared story notes, and the articles the agent read that day. The app then *lives on that
-day*. It gathers no news, builds your brief from the shipped digests, reads the shipped articles, and
-answers questions by searching them. You need only an OpenRouter key (no Tavily key), the brief is
-ready about 1–2 minutes after onboarding, and you get the same news as the paper whenever you run it.
-`--demo=demo/<date>` picks a day; a plain `./scripts/dev.sh` is back on live news.
+**Demo day.** `--demo` loads one day of news from `demo/<date>/`: each beat's digest, the shared story
+notes, and the list of articles the agent read that day (links, not the articles themselves). It then
+fetches those articles with the agent's own fetch tool and prints how many it got, e.g. *"articles: 60
+of 81 available; 21 could not be fetched (paywalled, moved or offline)"*. From then on the app *lives
+on that day*: it gathers no news, builds your brief from that day's digests, and answers questions by
+searching that day's articles, never later news. Paywalled or removed articles are skipped, as they
+would be in a live run; the story notes still carry their facts. `--demo=demo/<date>` picks a day; a
+plain `./scripts/dev.sh` is back on live news.
 
 ### What to try
 

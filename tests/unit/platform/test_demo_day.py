@@ -154,9 +154,9 @@ def test_export_then_load_round_trip(pgdb: TestDatabase, target_db: TestDatabase
     seed_day(pgdb.owner_dsn)
     monkeypatch.setattr(demo_day, "DEMO_DIR", tmp_path)
     monkeypatch.setattr(demo_day, "ROOT", tmp_path)
-    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None)
+    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None, text="full")
     m = json.loads((out / "manifest.json").read_text())
-    assert m["date"] == "2026-12-03"
+    assert m["date"] == "2026-12-03" and m["text"] == "full"
     assert {b: v["digest_id"] for b, v in m["beats"].items()} == {"ai": "dg-ai-1", "energy": "dg-en-1"}
     assert m["counts"]["documents"] == 2  # today's + the old one a digest links to
     # DEMO_AT: the latest thing shipped (the notes, 3 h before the freeze time)
@@ -179,6 +179,67 @@ def test_export_then_load_round_trip(pgdb: TestDatabase, target_db: TestDatabase
     }
     assert bytes(emb) == b"\x00\x01\xff"
     assert urls == {"https://example.com/a", "https://example.com/old-but-linked"}
+
+
+ARTICLE_HTML = (
+    "<html><head><title>Battery storage</title></head><body><article><h1>Battery storage</h1>"
+    + "<p>Grid batteries are being installed at record pace across the country this year. " * 6
+    + "</p></article></body></html>"
+)
+
+
+def test_links_mode_ships_no_article_text_and_fetches_on_load(
+    pgdb: TestDatabase, target_db: TestDatabase, tmp_path, monkeypatch
+):
+    import httpx
+
+    seed_day(pgdb.owner_dsn)
+    monkeypatch.setattr(demo_day, "DEMO_DIR", tmp_path)
+    monkeypatch.setattr(demo_day, "ROOT", tmp_path)
+    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None)  # links is the default
+    m = json.loads((out / "manifest.json").read_text())
+    assert m["text"] == "links" and m["counts"]["articles"] == 2
+    assert not (out / "tables" / "documents.jsonl.gz").exists()
+    assert not (out / "tables" / "passages.jsonl.gz").exists()
+    articles = demo_day.read_articles(out)
+    assert {a["url"] for a in articles} == {"https://example.com/a", "https://example.com/old-but-linked"}
+    assert all("text" not in a and a["text_len"] > 0 and a["text_sha"] for a in articles)
+
+    seen = []
+
+    def serve(req: httpx.Request) -> httpx.Response:
+        seen.append(str(req.url))
+        if req.url.path == "/a":
+            return httpx.Response(200, html=ARTICLE_HTML)
+        return httpx.Response(404)  # the old article has gone away
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(serve), follow_redirects=True)
+    demo_day.load(out, target_db.owner_dsn, http_client=client)
+    report = json.loads((tmp_path / "var" / "demo-fetch-2026-12-03.json").read_text())
+    assert list(report["failed"]) == ["https://example.com/old-but-linked"]  # a 404 is reported, not fatal
+    assert report["same"] + report["changed"] == ["https://example.com/a"]
+    with psycopg.connect(target_db.owner_dsn) as c:
+        row = c.execute("select text, available_at, fetched_at from documents").fetchall()
+    assert len(row) == 1 and "Grid batteries" in row[0][0]
+    assert row[0][1] == AT - timedelta(hours=5)  # available as it was that day: the demo search finds it
+    assert row[0][2] > AT  # fetched now (the real time stays real)
+
+    # a rerun fetches only what is still missing
+    seen.clear()
+    demo_day.load(out, target_db.owner_dsn, http_client=client)
+    assert seen == ["https://example.com/old-but-linked"]
+    # --no-fetch loads the tables only
+    seen.clear()
+    demo_day.load(out, target_db.owner_dsn, fetch=False, http_client=client)
+    assert seen == []
+
+
+def test_strip_passage_text():
+    packs = [
+        {"story_id": "s", "pack": {"passages": [{"id": "p1", "text": "verbatim", "url": "u"}], "facts": []}}
+    ]
+    assert demo_day.strip_passage_text(packs)[0]["pack"]["passages"] == [{"id": "p1", "url": "u"}]
+    assert packs[0]["pack"]["passages"][0]["text"] == "verbatim"  # the input is left alone
 
 
 def test_export_refuses_a_freeze_time_on_another_day(tmp_path):
@@ -215,3 +276,14 @@ async def test_demo_day_search_ignores_a_live_search_key(db: Database):
     assert isinstance(demo["search"].live.provider, StoredDocumentsSearch)
     no_db = build_tools(Settings(search_provider="", demo_at="2026-12-03T13:00:00Z"))
     assert no_db["search"].live.provider is None  # no database: nothing to search
+
+
+def test_article_row_keeps_a_fingerprint_not_the_text_and_the_publisher_url():
+    gn = "https://news.google.com/rss/articles/CBMiabc"
+    row = demo_day.article_row(
+        {"url_hash": "h", "url": gn, "canonical_url": "https://pub.example/story", "text": "body text"}
+    )
+    assert "text" not in row and row["text_len"] == 9 and row["text_sha"] == demo_day._sha("body text")
+    assert row["fetch_url"] == "https://pub.example/story"  # fetched directly on load, not via Google News
+    plain = demo_day.article_row({"url_hash": "h", "url": "https://pub.example/a", "text": ""})
+    assert "fetch_url" not in plain and plain["text_sha"] is None

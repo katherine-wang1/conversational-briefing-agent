@@ -10,7 +10,7 @@ Plan: three ways in, from least to most effort.
 | Tier | Keys | What the reader does | Status |
 |---|---|---|---|
 | A. Paper tables | none | rebuild every table and figure from committed run records | not started |
-| B. Demo day (main quick start) | OpenRouter | `./scripts/dev.sh --demo`: onboard, brief, questions on a shipped day | mechanism done, no day shipped |
+| B. Demo day (main quick start) | OpenRouter | `./scripts/dev.sh --demo`: onboard, brief, questions on a shipped day (links; articles fetched on load) | mechanism done, no day shipped |
 | C. Live | OpenRouter (+ Tavily, optional) | `./scripts/dev.sh`: today's news | works |
 
 Plus a one-command **single eval instance** (one panel profile × one day) that prints its grader
@@ -25,6 +25,15 @@ scores next to the paper's number for that cell.
       (digests, entries, stories, notes, documents, passages; optional reference brief).
 - [x] `./scripts/dev.sh --demo[=demo/<date>]`: loads the day, skips the Tavily prompt, starts in demo mode.
 - [x] Tests: `tests/unit/platform/test_demo_day.py` (clock, scheduler, export→load round trip, search).
+- [x] **Links, not article text** (2026-12-08, after the TA's advice: public repo → be careful with
+      copyright; keep the demo close to the real agent). `export` ships article links with a length +
+      hash fingerprint (`articles.jsonl.gz`); `load` fetches them with the agent's own `FetchTool` and
+      reports how many it got and how many changed. Google News links ship as the publisher URL.
+      `export --text full` keeps the old behaviour (ship the text) for a private repo.
+- [x] Fetch probe on the real 2026-12-03 links (from `docs/feedback/2026-12-03-run5`), from a cloud
+      container, five days later: **19 of 23** articles the brief cited and **60 of 81** links overall
+      fetched, in 18 s. Failures: HTTP 401/403 from paywalled or bot-blocking sites (Reuters, FT,
+      Axios) and Google News redirect links (now shipped as publisher URLs, so this should improve).
 - [x] Smoke-tested with a synthetic day and placeholder agents: onboarding → brief dated the demo day,
       built from the shipped digests, with no newsroom job queued. **Not yet run with real models on a
       real exported day.**
@@ -37,11 +46,13 @@ scores next to the paper's number for that cell.
 - [ ] **Docker path for non-Mac/Linux graders.** `docker-compose.yml` only runs Postgres and `dev.sh` is
       bash-only. Add `app` + `worker` services (the `Dockerfile` exists) so `docker compose up` works on
       Windows; or document WSL.
-- [ ] **Decide on shipping article text.** A demo day ships full article bodies (`documents.text`) for
-      the articles the agent read. Options: (a) keep the repo private and add the instructors;
-      (b) ship only the passages the brief cites plus headline and URL, and accept that uncached fetches
-      go to the live web; (c) ship as is under a research-use note. Whichever we pick goes in the paper's
-      Safety & Ethics section.
+- [ ] **Dry run on 2026-12-03 now** (Kate's laptop, if its database still has that day):
+      `scripts/demo_day.py export --date 2026-12-03 --reference-user 00000000-0000-4000-8000-000000000001`,
+      then `./scripts/dev.sh --demo --reset` with only the OpenRouter key and compare to
+      `demo/2026-12-03/reference/brief.md`. Tests the whole path with real models before the final day.
+- [ ] **Audit article text already committed.** `docs/feedback/*/source_packs.json` and some
+      `docs/smoke/` files contain verbatim passages (short excerpts, but many of them). Decide: remove
+      the passage text from those, or move them out of the public repo, before submission.
 - [ ] **Single-instance eval command.** Something like
       `python -m eval.runner --manifest eval/runner/manifests/quickstart.yaml`: one profile, one day, the
       demo day's data, prints grader scores. Ideally it reuses the demo day so it needs only OpenRouter.
@@ -75,8 +86,12 @@ scores next to the paper's number for that cell.
        what to do if OpenRouter retires one (which role, which fallback).
 8. [ ] **Tag the submission** (e.g. `v1.0-submission`) and link the tag from the README and the paper, so
        the code the graders run matches the paper.
-9. [ ] **Paper**: Environment & Data describes the demo day and the eval days; Safety & Ethics covers the
-       shipped article text (item above), data from live feeds, and what actions the agent can take.
+9. [ ] **Paper**: Environment & Data describes the demo day and the eval days; Safety & Ethics covers
+       copyright (we ship links and our own summaries, not article text), data from live feeds, and what
+       actions the agent can take.
+10. [ ] **Re-run the fetch probe on the final day** just before submission
+       (`demo_day.py load ... --dsn <scratch db>`) and put the "N of M articles" number in the README.
+       If too many fail, fall back to a private repo + `--text full`.
 
 ## Known limits of demo mode (to mention in the README or paper)
 
@@ -84,5 +99,7 @@ scores next to the paper's number for that cell.
   grounding, not word for word.
 - The date is pinned in UTC (`DEMO_AT`'s date). For time zones far east of UTC the local date can roll
   to the next day late in the UTC day; Americas and Europe are fine.
+- Articles are fetched live on load: paywalled, removed or edited pages differ from what the agent read
+  that day (the load reports how many). The story notes keep their facts either way.
 - An article that wasn't shipped (a link the agent finds but never fetched that day) is fetched live.
 - Row timestamps the database stamps itself (`created_at`) stay real; only "what day is it" is pinned.
