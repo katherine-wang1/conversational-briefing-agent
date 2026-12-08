@@ -125,6 +125,17 @@ def article_row(doc: dict[str, Any]) -> dict[str, Any]:
     return row
 
 
+def strip_note_source_text(notes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Story notes without the article snippets their sources kept (`sources[].text`). The brief and
+    voice agents use a note's facts, context and source links, never this text."""
+    out = []
+    for row in notes:
+        note = dict(row.get("note_json") or {})
+        note["sources"] = [{**s, "text": None} for s in note.get("sources") or []]
+        out.append({**row, "note_json": note})
+    return out
+
+
 def strip_passage_text(packs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Reference source packs without the verbatim article passages."""
     out = []
@@ -196,6 +207,7 @@ def export(
     stamps += [_ts(n["created_at"]) for n in tables["story_notes"]]
     stamps += [_ts(d.get("available_at") or d["fetched_at"]) for d in tables["documents"]]
     demo_at = max(s for s in stamps if s is not None)
+    tables["story_notes"] = strip_note_source_text(tables["story_notes"])
     for t in TABLES:
         _write_table(out / "tables", t, tables.get(t, []))
     articles = [article_row(d) for d in tables["documents"] if d.get("text")]

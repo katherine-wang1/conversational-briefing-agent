@@ -48,10 +48,16 @@ scores next to the paper's number for that cell.
 - [ ] **Docker path for non-Mac/Linux graders.** `docker-compose.yml` only runs Postgres and `dev.sh` is
       bash-only. Add `app` + `worker` services (the `Dockerfile` exists) so `docker compose up` works on
       Windows; or document WSL.
-- [ ] **Dry run on 2026-12-03 now** (Kate's laptop, if its database still has that day):
-      `scripts/demo_day.py export --date 2026-12-03 --reference-user 00000000-0000-4000-8000-000000000001`,
-      then `./scripts/dev.sh --demo` with only the OpenRouter key (its own database: the live one is untouched) and compare to
-      `demo/2026-12-03/reference/brief.md`. Tests the whole path with real models before the final day.
+- [x] **2026-12-03 exported** (Kate's laptop, 2026-12-08) and checked from a cloud container: 3 digests
+      (80 stories), 96 notes, 385 article links, reference brief; 440 KB. No article text: article
+      rows hold links + fingerprints, reference passages are empty, and note source snippets were
+      stripped (export now does this too). Load + fetch: **348 of 385** articles in 51 s (37 failed: 24
+      HTTP 403, 13 timeouts/connection errors); **11 of 12** articles the reference brief cited. At
+      DEMO_AT the app sees all three digests and search returns that day's articles (now de-duplicated:
+      a Google News link and its publisher URL used to show up twice).
+- [ ] **Dry run with real models on 2026-12-03** (Kate's laptop): `git pull`, then `./scripts/dev.sh --demo`
+      (its own database: the live one is untouched), onboard with the reference interests, and compare the
+      brief to `demo/2026-12-03/reference/brief.md`. Tests the whole path with real models.
 - [x] **Article text stripped from committed docs** (2026-12-08): 1,595 values in 74 files under `docs/`
       set to "" (article passages in source packs and answers, story-note source snippets, publisher RSS
       snippets, per-user story summaries copied from articles, EventRegistry article bodies). Kept: our

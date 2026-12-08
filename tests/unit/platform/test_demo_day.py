@@ -280,3 +280,29 @@ def test_article_row_keeps_a_fingerprint_not_the_text_and_the_publisher_url():
     assert row["fetch_url"] == "https://pub.example/story"  # fetched directly on load, not via Google News
     plain = demo_day.article_row({"url_hash": "h", "url": "https://pub.example/a", "text": ""})
     assert "fetch_url" not in plain and plain["text_sha"] is None
+
+
+def test_strip_note_source_text():
+    notes = [
+        {
+            "story_id": "s",
+            "note_json": {"facts": [{"text": "ours"}], "sources": [{"url": "u", "text": "snip"}]},
+        }
+    ]
+    out = demo_day.strip_note_source_text(notes)
+    assert out[0]["note_json"]["sources"] == [{"url": "u", "text": None}]
+    assert out[0]["note_json"]["facts"] == [{"text": "ours"}]
+    assert notes[0]["note_json"]["sources"][0]["text"] == "snip"  # the input is left alone
+
+
+async def test_stored_documents_search_returns_each_article_once(pgdb: TestDatabase, db: Database):
+    seed_day(pgdb.owner_dsn)
+    gn = "https://news.google.com/rss/articles/CBMiabc"
+    with psycopg.connect(pgdb.owner_dsn, autocommit=True) as c:  # the same text under its Google News link
+        c.execute(
+            "insert into documents (url_hash, url, title, source, available_at, fetched_at, text)"
+            " select %s, %s, title, source, available_at, fetched_at, text from documents where url = %s",
+            [url_hash(gn), gn, "https://example.com/a"],
+        )
+    hits = await StoredDocumentsSearch(db, now=lambda: AT).search(SearchArgs(query="grid batteries"))
+    assert [h.url for h in hits] == ["https://example.com/a"]  # the publisher URL, once
