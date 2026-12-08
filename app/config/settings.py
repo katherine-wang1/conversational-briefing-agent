@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     app_env: Literal["dev", "test", "prod"] = "dev"
     app_mode: Literal["live", "replay"] = "live"
     public_base_url: str = ""  # e.g. https://briefing.up.railway.app (for ws_url); derived if empty
+    # Demo day (app/common/clock.py, scripts/demo_day.py): the app lives on this shipped day. Set by
+    # `./scripts/dev.sh --demo`; empty = the real date. No newsroom runs are scheduled while it is set.
+    demo_at: str = ""
 
     # database
     database_url: str = "postgresql://app_rw:app_rw@localhost:5432/briefing"

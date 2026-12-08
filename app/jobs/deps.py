@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 
+from app.common import clock
 from app.config.settings import Settings, get_settings
 from app.contracts.common import TokenBudget, TraceCtx
 from app.contracts.llm import ModelClient
@@ -18,7 +19,7 @@ from app.speech import AudioStorage, TTSProvider, build_storage, build_tts
 
 
 def _now() -> datetime:
-    return datetime.now(UTC)
+    return clock.now()  # the wall clock, or the demo day's (DEMO_AT)
 
 
 @dataclass

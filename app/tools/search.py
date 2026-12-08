@@ -317,6 +317,56 @@ class AnthropicSearchProvider:
         return hits[: args.max_results]
 
 
+class StoredDocumentsSearch:
+    """Demo-day search (no API key): Postgres full-text search over the shared `documents` table.
+
+    On a demo day (`DEMO_AT`, scripts/demo_day.py) that table holds the articles the agent fetched that
+    day, shipped with the repo, so follow-up questions can still search without a live provider. Ranked by
+    ts_rank_cd over title + text, any query term matching; never returns a document stored after `now`.
+    """
+
+    name = "stored_documents"
+
+    def __init__(self, db: Any, now: Any = None):  # noqa: ANN401 - app.db.pool.Database, () -> datetime
+        self.db = db
+        self.now = now or (lambda: datetime.now(UTC))
+
+    @staticmethod
+    def tsquery(q: str) -> str:
+        terms = [t for t in re.findall(r"[a-z0-9]+", q.lower()) if len(t) > 1]
+        return " | ".join(dict.fromkeys(terms[:16]))
+
+    async def search(self, args: SearchArgs) -> list[SearchHit]:
+        q = self.tsquery(args.query)
+        if not q:
+            return []
+        sql = """
+            with d as (
+              select url, title, source, published_at, text,
+                     to_tsvector('english', coalesce(title, '') || ' ' || text) as v
+              from documents
+              where text <> '' and coalesce(available_at, fetched_at) <= %(now)s
+                and (%(since)s::timestamptz is null or published_at is null or published_at >= %(since)s)
+                and (%(until)s::timestamptz is null or published_at is null or published_at <= %(until)s)
+            )
+            select url, title, source, published_at,
+                   ts_headline('english', text, to_tsquery('english', %(q)s),
+                               'MaxFragments=1, MaxWords=45, MinWords=20, StartSel="", StopSel=""') as snip
+            from d where v @@ to_tsquery('english', %(q)s)
+            order by ts_rank_cd(v, to_tsquery('english', %(q)s)) desc
+            limit %(k)s
+        """
+        params = {"q": q, "now": self.now(), "since": args.since, "until": args.until, "k": args.max_results}
+        async with self.db.system_scope() as s:
+            rows = await s.fetch_all(sql, params)
+        return [
+            _hit(r["url"], r["title"], r["snip"], None, r["source"]).model_copy(
+                update={"published_at": r["published_at"]}
+            )
+            for r in rows
+        ]
+
+
 PROVIDERS: dict[str, type] = {
     "tavily": TavilyProvider,
     "exa": ExaProvider,

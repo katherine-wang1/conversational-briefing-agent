@@ -32,7 +32,7 @@ from app.tools.headlines import (
     ReplayHnComments,
     register_source_adapter,
 )
-from app.tools.search import LiveSearch, ReplaySearch, SearchTool, build_provider
+from app.tools.search import LiveSearch, ReplaySearch, SearchTool, StoredDocumentsSearch, build_provider
 from app.tools.untrusted import render_for_model, sanitize_text, wrap_untrusted
 
 __all__ = [
@@ -80,6 +80,12 @@ def build_tools(
             "ledger": ledger,
         }
     provider = build_provider(provider_name, key, client=http_client, **options)
+    if db is not None and getattr(settings, "demo_at", ""):
+        # Demo day: search only the day's shipped articles, even with a search key (live search would
+        # return news from after the demo day). No key needed.
+        from app.common import clock
+
+        provider = StoredDocumentsSearch(db, now=clock.now)
     cache = doc_cache or (DbDocumentCache(db) if db is not None else InMemoryDocumentCache())
     # Google News links: decoded / batchexecute; the search fallback uses the same provider (if any).
     # A caller-supplied http_client (tests) gets an in-memory resolution cache: no file writes.

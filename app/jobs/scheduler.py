@@ -5,6 +5,7 @@ repeated ticks (and several workers ticking at once) enqueue each job exactly on
 - per beat: `newsroom_run` at each `refresh_live_utc` slot (only the latest slot passed, within 3 h);
   a beat with no digest in the last 24 h (a fresh deploy) gets one for its latest slot at once
 - `spend_guard` hourly, `cleanup` daily
+- demo day (`DEMO_AT`, app/common/clock.py): no `newsroom_run` at all; the shipped day's digests are the news
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ import logging
 from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
+from app.common import clock
 from app.config import loader
 from app.db.pool import Database
 from app.jobs.queue import JobQueue
@@ -87,7 +89,8 @@ async def tick(db: Database, queue: JobQueue, now: datetime | None = None) -> li
                 )
             )
 
-    for beat in loader.beats().values():
+    # On a demo day the news is the shipped, frozen digests: never gather live news over them.
+    for beat in [] if clock.in_demo() else loader.beats().values():
         slot = latest_slot(now, beat.refresh_live_utc)
         async with db.system_scope() as s:
             # Placeholder digests (StubAgents, e.g. a worker started without a model key) don't count.

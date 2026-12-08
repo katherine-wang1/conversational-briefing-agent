@@ -14,10 +14,11 @@ from __future__ import annotations
 import hashlib
 import importlib
 import logging
-from datetime import UTC, date, datetime
+from datetime import date, datetime
 from typing import Any, Protocol
 from uuid import UUID
 
+from app.common import clock
 from app.contracts.agent_io import (
     MemoryUpdateReport,
     OpenQuestion,
@@ -197,7 +198,7 @@ class StubAgents:
                         weight=0.4,
                         confidence=0.3,
                         source="onboarding",
-                        last_reinforced_at=datetime.now(UTC),
+                        last_reinforced_at=clock.now(),
                     )
                 )
         return out
@@ -222,7 +223,7 @@ def _experiment(arm: str, flags: Any) -> Any:
 
 def user_context(user_ctx: UserCtx) -> UserContext:
     settings = user_ctx.get("settings") or {}
-    now = user_ctx.get("now") or datetime.now(UTC)
+    now = user_ctx.get("now") or clock.now()
     return UserContext(
         user_id=str(user_ctx["user_id"]),
         local_date=user_ctx["local_date"],
@@ -294,7 +295,7 @@ class RealAgents:
             model_client=self._need(model_client),
             flags=flags,
             prior_sessions=list(prior_sessions),
-            now=now or datetime.now(UTC),
+            now=now or clock.now(),
             run_id=memory.run_id,
             job_id=job_id,
             suppressed=list(suppressed),
@@ -303,7 +304,7 @@ class RealAgents:
 
     async def extract_onboarding(self, user_id, text, model_client):  # noqa: ANN001
         snap, _trace = await self.memory.extract_onboarding(
-            text, user_id=str(user_id), now=datetime.now(UTC), model_client=self._need(model_client)
+            text, user_id=str(user_id), now=clock.now(), model_client=self._need(model_client)
         )
         return list(snap.interests)
 
@@ -318,7 +319,7 @@ class RealAgents:
             status="researching",
             created_at=question["created_at"],
         )
-        now = datetime.now(UTC)
+        now = clock.now()
         uc = UserContext(
             user_id=str(question["user_id"]),
             local_date=now.date(),
