@@ -29,7 +29,9 @@ scores next to the paper's number for that cell.
       copyright; keep the demo close to the real agent). `export` ships article links with a length +
       hash fingerprint (`articles.jsonl.gz`); `load` fetches them with the agent's own `FetchTool` and
       reports how many it got and how many changed. Google News links ship as the publisher URL.
-      `export --text full` keeps the old behaviour (ship the text) for a private repo.
+      Decided: the repo stays public, and no article text ships (no private-repo variant).
+- [x] Demo mode runs in its own database (`briefing_demo`) and audio folder, so it never touches the
+      live `briefing` database; `--demo --reset` wipes only the demo database.
 - [x] Fetch probe on the real 2026-12-03 links (from `docs/feedback/2026-12-03-run5`), from a cloud
       container, five days later: **19 of 23** articles the brief cited and **60 of 81** links overall
       fetched, in 18 s. Failures: HTTP 401/403 from paywalled or bot-blocking sites (Reuters, FT,
@@ -48,7 +50,7 @@ scores next to the paper's number for that cell.
       Windows; or document WSL.
 - [ ] **Dry run on 2026-12-03 now** (Kate's laptop, if its database still has that day):
       `scripts/demo_day.py export --date 2026-12-03 --reference-user 00000000-0000-4000-8000-000000000001`,
-      then `./scripts/dev.sh --demo --reset` with only the OpenRouter key and compare to
+      then `./scripts/dev.sh --demo` with only the OpenRouter key (its own database: the live one is untouched) and compare to
       `demo/2026-12-03/reference/brief.md`. Tests the whole path with real models before the final day.
 - [ ] **Audit article text already committed.** `docs/feedback/*/source_packs.json` and some
       `docs/smoke/` files contain verbatim passages (short excerpts, but many of them). Decide: remove
@@ -91,7 +93,7 @@ scores next to the paper's number for that cell.
        actions the agent can take.
 10. [ ] **Re-run the fetch probe on the final day** just before submission
        (`demo_day.py load ... --dsn <scratch db>`) and put the "N of M articles" number in the README.
-       If too many fail, fall back to a private repo + `--text full`.
+       If too many fail, pick another eval day whose sources are less paywalled.
 
 ## Known limits of demo mode (to mention in the README or paper)
 

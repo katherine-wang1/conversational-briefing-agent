@@ -28,9 +28,9 @@ the date is always the demo date, and the time is never earlier than the last sh
 `newsroom_run` is scheduled, article fetches hit the stored articles, and `search` looks only in that
 day's articles (`StoredDocumentsSearch`), even when a search key is set.
 
-**Private repository instead.** `export --text full` ships the article text too (`documents`,
-`passages`), so loading needs no fetching and nothing can go missing. Use it only if the repository is
-private and shared with course staff.
+**Separate database.** `./scripts/dev.sh --demo` runs in its own database (`briefing_demo`) and audio
+folder (`var/audio-demo`), so it never touches the live `briefing` database, and `--demo --reset` wipes
+only the demo one.
 
 **Making one** (on the machine that ran the agent that day, after the newsroom and a test account's
 brief have finished):

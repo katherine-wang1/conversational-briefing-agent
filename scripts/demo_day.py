@@ -6,21 +6,19 @@ and run with `DEMO_AT` set (app/common/clock.py), the app lives on that day: no 
 newsroom runs), briefs are built from the shipped digests, and questions search that day's articles. A
 reader then needs only an OpenRouter key, and gets the news the paper describes, whenever they run it.
 
-Article text: by default (`--text links`) a demo day ships **links, not article text** (copyright: the
-repository is public). `load` then fetches each article with the agent's own fetch tool (`FetchTool`,
-the same code a live run uses) and reports how many still match what the agent read that day. With
-`--text full` the article text itself ships (documents + passages): only for a private repository.
+Article text: a demo day ships **links, not article text** (copyright: the repository is public).
+`load` fetches each article with the agent's own fetch tool (`FetchTool`, the same code a live run
+uses) and reports how many still match what the agent read that day.
 
     # On a machine that ran the agent that day (writes demo/<date>/):
     .venv/bin/python scripts/demo_day.py export --date 2026-12-03 [--at 2026-12-03T16:00:00Z]
         [--reference-user <uuid>]      # also save that user's brief for the day, for comparison
-        [--text links|full]
     # Load it and fetch its articles (./scripts/dev.sh --demo does this for you):
     .venv/bin/python scripts/demo_day.py load demo/2026-12-03 [--dsn postgresql://...] [--no-fetch]
     .venv/bin/python scripts/demo_day.py info demo/2026-12-03   # prints DEMO_AT and what's inside
 
-Files: demo/<date>/manifest.json (date, demo_at, text mode, counts, beats),
-demo/<date>/tables/<table>.jsonl.gz (one row per line, as `to_jsonb(row)`) and, in links mode,
+Files: demo/<date>/manifest.json (date, demo_at, counts, beats),
+demo/<date>/tables/<table>.jsonl.gz (one row per line, as `to_jsonb(row)`) and
 demo/<date>/articles.jsonl.gz (url, title, dates, and the length and hash of the text read that day).
 Loading is idempotent. No user data is exported, except the optional reference brief (reference/),
 which is the exporting user's own brief: export it only for a test or demo account.
@@ -46,9 +44,9 @@ from app.tools.urls import url_hash  # noqa: E402
 DEMO_DIR = ROOT / "demo"
 FORMAT = 1
 
-# Load order matters (passages reference documents). Identity columns are left to the database.
-TABLES = ["stories", "digests", "digest_entries", "story_notes", "documents", "passages"]
-TEXT_TABLES = {"documents", "passages"}  # article text: shipped only with --text full
+# Shipped tables, in load order (no article text: articles ship as links, articles.jsonl.gz).
+# Identity columns are left to the database.
+TABLES = ["stories", "digests", "digest_entries", "story_notes"]
 SKIP_COLUMNS = {"story_notes": {"id"}}
 ARTICLE_FIELDS = ("url_hash", "url", "canonical_url", "title", "source", "published_at", "available_at")
 FETCH_CONCURRENCY = 8
@@ -128,7 +126,7 @@ def article_row(doc: dict[str, Any]) -> dict[str, Any]:
 
 
 def strip_passage_text(packs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Reference source packs without the verbatim article passages (links mode)."""
+    """Reference source packs without the verbatim article passages."""
     out = []
     for row in packs:
         pack = dict(row.get("pack") or {})
@@ -154,10 +152,7 @@ def export(
     doc_days: int,
     reference_user: str | None,
     out_dir: Path | None = None,
-    text: str = "links",
 ) -> Path:
-    if text not in ("links", "full"):
-        raise SystemExit(f"--text {text}: expected links or full")
     at = at or min(datetime.combine(day, time(23, 59, 59), UTC), datetime.now(UTC))
     if at.astimezone(UTC).date() != day:
         raise SystemExit(f"--at {_iso(at)} is not on {day} (UTC)")
@@ -194,8 +189,6 @@ def export(
             "coalesce(available_at, fetched_at) <= %s and (fetched_at >= %s or url_hash = any(%s))",
             [at, at - timedelta(days=doc_days), linked],
         )
-        hashes = [d["url_hash"] for d in tables["documents"]]
-        tables["passages"] = _rows(conn, "passages", "url_hash = any(%s)", [hashes])
         ref = _reference(conn, reference_user, day) if reference_user else None
 
     # DEMO_AT: the earliest moment at which everything shipped already existed.
@@ -203,16 +196,14 @@ def export(
     stamps += [_ts(n["created_at"]) for n in tables["story_notes"]]
     stamps += [_ts(d.get("available_at") or d["fetched_at"]) for d in tables["documents"]]
     demo_at = max(s for s in stamps if s is not None)
-    shipped = [t for t in TABLES if text == "full" or t not in TEXT_TABLES]
-    for t in shipped:
+    for t in TABLES:
         _write_table(out / "tables", t, tables.get(t, []))
     articles = [article_row(d) for d in tables["documents"] if d.get("text")]
-    if text == "links":
-        with gzip.open(out / "articles.jsonl.gz", "wt", encoding="utf-8") as f:
-            for a in sorted(articles, key=lambda a: a["url"]):
-                f.write(json.dumps(a, ensure_ascii=False, sort_keys=True) + "\n")
-        if ref:
-            ref["source_packs"] = strip_passage_text(ref["source_packs"])
+    with gzip.open(out / "articles.jsonl.gz", "wt", encoding="utf-8") as f:
+        for a in sorted(articles, key=lambda a: a["url"]):
+            f.write(json.dumps(a, ensure_ascii=False, sort_keys=True) + "\n")
+    if ref:
+        ref["source_packs"] = strip_passage_text(ref["source_packs"])
     if ref:
         (out / "reference").mkdir(parents=True, exist_ok=True)
         (out / "reference" / "brief.json").write_text(json.dumps(ref, indent=1, ensure_ascii=False))
@@ -222,9 +213,8 @@ def export(
         "date": day.isoformat(),
         "demo_at": _iso(demo_at),
         "exported_at": _iso(datetime.now(UTC)),
-        "text": text,
         "beats": {d["beat"]: {"digest_id": d["id"], "at": d["at"]} for d in digests},
-        "counts": {t: len(tables.get(t, [])) for t in shipped} | {"articles": len(articles)},
+        "counts": {t: len(tables.get(t, [])) for t in TABLES} | {"articles": len(articles)},
         "reference_brief": bool(ref),
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
@@ -276,7 +266,7 @@ def _brief_md(ref: dict[str, Any]) -> str:
 def load(src: Path, dsn: str, *, fetch: bool = True, http_client: Any = None) -> dict[str, Any]:
     manifest = info(src, quiet=True)
     load_tables(src, dsn)
-    if manifest.get("text", "full") == "links" and fetch:
+    if fetch:
         report = asyncio.run(fetch_articles(src, dsn, http_client=http_client))
         print(report.summary())
     return manifest
@@ -497,24 +487,18 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--doc-days", type=int, default=2, help="ship articles fetched up to N days before")
     e.add_argument("--reference-user", help="also save this user's brief for the day (test accounts only)")
     e.add_argument("--out", type=Path, help="write <out>/<date>/ instead of demo/<date>/")
-    e.add_argument(
-        "--text",
-        choices=["links", "full"],
-        default="links",
-        help="links (default): ship article links, fetched on load; full: ship the text (private repos only)",
-    )
     e.add_argument("--dsn")
     lo = sub.add_parser("load", help="load a demo day into the database")
     lo.add_argument("dir", nargs="?", type=Path)
     lo.add_argument("--dsn")
-    lo.add_argument("--no-fetch", action="store_true", help="links mode: don't fetch the articles")
+    lo.add_argument("--no-fetch", action="store_true", help="load the tables only; don't fetch the articles")
     i = sub.add_parser("info", help="print a demo day's manifest")
     i.add_argument("dir", nargs="?", type=Path)
     i.add_argument("--demo-at", action="store_true", help="print only DEMO_AT")
     a = ap.parse_args(argv)
 
     if a.cmd == "export":
-        export(a.date, a.at, a.dsn or _default_dsn(), a.doc_days, a.reference_user, a.out, a.text)
+        export(a.date, a.at, a.dsn or _default_dsn(), a.doc_days, a.reference_user, a.out)
         return 0
     src = a.dir or latest_demo_dir()
     if src is None:

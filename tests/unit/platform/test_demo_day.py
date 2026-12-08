@@ -154,31 +154,24 @@ def test_export_then_load_round_trip(pgdb: TestDatabase, target_db: TestDatabase
     seed_day(pgdb.owner_dsn)
     monkeypatch.setattr(demo_day, "DEMO_DIR", tmp_path)
     monkeypatch.setattr(demo_day, "ROOT", tmp_path)
-    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None, text="full")
+    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None)
     m = json.loads((out / "manifest.json").read_text())
-    assert m["date"] == "2026-12-03" and m["text"] == "full"
+    assert m["date"] == "2026-12-03"
     assert {b: v["digest_id"] for b, v in m["beats"].items()} == {"ai": "dg-ai-1", "energy": "dg-en-1"}
-    assert m["counts"]["documents"] == 2  # today's + the old one a digest links to
-    # DEMO_AT: the latest thing shipped (the notes, 3 h before the freeze time)
+    assert m["counts"]["articles"] == 2  # today's + the old one a digest links to
+    # DEMO_AT: the latest thing read that day (the notes, 3 h before the freeze time)
     assert m["demo_at"] == "2026-12-03T13:00:00Z"
 
-    m2 = demo_day.load(out, target_db.owner_dsn)
-    demo_day.load(out, target_db.owner_dsn)  # idempotent
+    m2 = demo_day.load(out, target_db.owner_dsn, fetch=False)
+    demo_day.load(out, target_db.owner_dsn, fetch=False)  # idempotent
     assert m2 == m
     with psycopg.connect(target_db.owner_dsn) as c:
         counts = {t: c.execute(f"select count(*) from {t}").fetchone()[0] for t in demo_day.TABLES}
         emb = c.execute("select embedding from stories where id = 'st-ai'").fetchone()[0]
-        urls = {r[0] for r in c.execute("select url from documents")}
-    assert counts == {
-        "stories": 2,
-        "digests": 2,
-        "digest_entries": 2,
-        "story_notes": 2,
-        "documents": 2,
-        "passages": 1,
-    }
+        docs = c.execute("select count(*) from documents").fetchone()[0]
+    assert counts == {"stories": 2, "digests": 2, "digest_entries": 2, "story_notes": 2}
     assert bytes(emb) == b"\x00\x01\xff"
-    assert urls == {"https://example.com/a", "https://example.com/old-but-linked"}
+    assert docs == 0  # no article text ships; articles are fetched on load
 
 
 ARTICLE_HTML = (
@@ -188,7 +181,7 @@ ARTICLE_HTML = (
 )
 
 
-def test_links_mode_ships_no_article_text_and_fetches_on_load(
+def test_ships_no_article_text_and_fetches_articles_on_load(
     pgdb: TestDatabase, target_db: TestDatabase, tmp_path, monkeypatch
 ):
     import httpx
@@ -196,9 +189,9 @@ def test_links_mode_ships_no_article_text_and_fetches_on_load(
     seed_day(pgdb.owner_dsn)
     monkeypatch.setattr(demo_day, "DEMO_DIR", tmp_path)
     monkeypatch.setattr(demo_day, "ROOT", tmp_path)
-    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None)  # links is the default
+    out = demo_day.export(DAY, AT, pgdb.owner_dsn, doc_days=2, reference_user=None)
     m = json.loads((out / "manifest.json").read_text())
-    assert m["text"] == "links" and m["counts"]["articles"] == 2
+    assert m["counts"]["articles"] == 2
     assert not (out / "tables" / "documents.jsonl.gz").exists()
     assert not (out / "tables" / "passages.jsonl.gz").exists()
     articles = demo_day.read_articles(out)

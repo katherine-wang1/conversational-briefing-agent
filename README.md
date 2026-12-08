@@ -69,8 +69,9 @@ fetches those articles with the agent's own fetch tool and prints how many it go
 of 81 available; 21 could not be fetched (paywalled, moved or offline)"*. From then on the app *lives
 on that day*: it gathers no news, builds your brief from that day's digests, and answers questions by
 searching that day's articles, never later news. Paywalled or removed articles are skipped, as they
-would be in a live run; the story notes still carry their facts. `--demo=demo/<date>` picks a day; a
-plain `./scripts/dev.sh` is back on live news.
+would be in a live run; the story notes still carry their facts. `--demo=demo/<date>` picks a day. The demo runs in a
+database of its own (`briefing_demo`), so it never touches your live data, and `--demo --reset` wipes
+only the demo database. A plain `./scripts/dev.sh` is back on live news.
 
 ### What to try
 
