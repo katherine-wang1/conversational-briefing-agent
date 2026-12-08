@@ -25,7 +25,10 @@ final per slot, by C8 status). Each judged file is the pooled `FaithfulnessGrade
 (brief_id -> [profile, day]), the judge model, and `sample` (n, pool size, seed, slots).
 `eval/analysis/compare_arms.py` reads them (`<run>:pre_c8` names the pre-C8 variant). With two
 `--models`, the first writes the files above and the second writes `*.<model slug>.json` next to them.
-Judge calls are cached by model, prompt and input, so a re-run pays only for what is missing. The judge
+Judge calls are cached by model, prompt and input, so a re-run pays only for what is missing. A pre-C8
+draft identical to its final story (C8 kept it unchanged) is not judged again: its final grade is reused
+(`sample.reused_from_final` in the pre-C8 file). A smaller --per-arm sample is a subset of a larger one
+(same seed), so a pilot's judge calls are reused by the full run through the cache. The judge
 model must not be Anthropic (the agent's family) or a Tinker model.
 """
 
@@ -45,7 +48,7 @@ from typing import Any
 from app.contracts.brief import BriefSentence, SourcePack
 from eval.graders import brief as gbrief
 from eval.graders.judges import specs as jspecs
-from eval.graders.judges.base import run_many
+from eval.graders.judges.base import JudgeResult, run_many
 from eval.runner.traces import RUNS_DIR, DayRecord, load_day_records
 
 JUDGED = "judged/faithfulness_story.json"
@@ -226,13 +229,40 @@ def plan(
 
 
 async def _grade(
-    client: Any, items: list[tuple[str, Any]], owners: dict[str, tuple[str, str]], concurrency: int
-) -> gbrief.FaithfulnessGrade:
+    client: Any,
+    items: list[tuple[str, Any]],
+    owners: dict[str, tuple[str, str]],
+    concurrency: int,
+    reused: list[JudgeResult[Any]] | None = None,
+) -> tuple[gbrief.FaithfulnessGrade, list[JudgeResult[Any]]]:
+    """Judge `items` and aggregate them with `reused` (results already in hand, not judged again)."""
     results = await run_many(
         client, jspecs.FAITHFULNESS_STORY, items, concurrency=concurrency, cache_namespace="judge-v1"
     )
+    results = [*(reused or []), *results]
     brief_ids = sorted({b for b, _ in owners.values()})
-    return gbrief._aggregate("story", brief_ids, owners, results)
+    return gbrief._aggregate("story", brief_ids, owners, results), results
+
+
+def same_story(a: jspecs.StoryFaithfulnessInput, b: jspecs.StoryFaithfulnessInput) -> bool:
+    """The judge would see the same story: same sentence texts in order and the same passages. Sentence
+    ids are ignored (they only label the sentences)."""
+    return [t for _, t in a.sentences] == [t for _, t in b.sentences] and a.passages == b.passages
+
+
+def reuse_result(
+    res: JudgeResult[Any],
+    item_id: str,
+    src: jspecs.StoryFaithfulnessInput,
+    dst: jspecs.StoryFaithfulnessInput,
+) -> JudgeResult[Any]:
+    """`res` (judged on `src`) as the result for the identical story `dst`; sentence ids mapped by
+    position."""
+    sid_map = {a: b for (a, _), (b, _) in zip(src.sentences, dst.sentences, strict=True)}
+    claims = [c.model_copy(update={"sids": [sid_map.get(x, x) for x in c.sids]}) for c in res.output.claims]
+    return res.model_copy(
+        update={"item_id": item_id, "output": res.output.model_copy(update={"claims": claims})}
+    )
 
 
 def _story_values(per_story: dict[str, dict[str, Any]], key: str) -> dict[str, float] | None:
@@ -305,7 +335,7 @@ async def judge_run(
         iid = f"{s.brief_id}:{s.final_ref}"
         fin_items.append((iid, final_input(recs[(s.profile, s.day)], s.final_ref)))
         fin_owner[iid] = (s.brief_id, s.final_ref)
-    fin = await _grade(client, fin_items, fin_owner, concurrency)
+    fin, fin_results = await _grade(client, fin_items, fin_owner, concurrency)
     out = fin.model_dump(mode="json")
     out |= {"run_id": run_id, "variant": "final", "judge_model": model, "owners": owners}
     out["sample"] = sample_info
@@ -317,15 +347,24 @@ async def judge_run(
     if not use_pre:
         return result
 
-    pre_items, pre_owner = [], {}
+    # A story C8 left unchanged is the same story before and after: its final grade is reused, so the
+    # paired C8 effect compares only stories C8 changed (no judge noise on identical text) and costs less.
+    fin_by_id = {r.item_id: r for r in fin_results}
+    fin_inputs = dict(fin_items)
+    pre_items, pre_owner, reused = [], {}, []
     for s in sample:
         iid = f"{s.brief_id}:{s.ref}"
-        pre_items.append((iid, pre_input(recs[(s.profile, s.day)], s.ref)))
+        x = pre_input(recs[(s.profile, s.day)], s.ref)
         pre_owner[iid] = (s.brief_id, s.ref)
-    pre = await _grade(client, pre_items, pre_owner, concurrency)
+        fid = f"{s.brief_id}:{s.final_ref}" if s.final_ref == s.ref else None
+        if fid in fin_by_id and same_story(x, fin_inputs[fid]):
+            reused.append(reuse_result(fin_by_id[fid], iid, fin_inputs[fid], x))
+        else:
+            pre_items.append((iid, x))
+    pre, _ = await _grade(client, pre_items, pre_owner, concurrency, reused)
     pout = pre.model_dump(mode="json")
     pout |= {"run_id": run_id, "variant": "pre_c8", "judge_model": model, "owners": owners}
-    pout["sample"] = sample_info
+    pout["sample"] = sample_info | {"reused_from_final": len(reused), "judged": len(pre_items)}
     pout["rates"] = rates(pout["per_story"], list(pre_owner))
     name(JUDGED_PRE).write_text(json.dumps(pout, indent=1))
     result["pre_c8"] = pout
@@ -373,6 +412,42 @@ def c8_effect(
     }
 
 
+def ledger_spend(path: Path, offset: int = 0) -> dict[str, dict[str, float]]:
+    """{model: {"usd", "calls"}} from the judge ledger's lines after byte `offset` (cache hits cost 0)."""
+    out: dict[str, dict[str, float]] = defaultdict(lambda: {"usd": 0.0, "calls": 0.0})
+    if not path.exists():
+        return {}
+    with path.open("rb") as f:
+        f.seek(offset)
+        for line in f.read().decode("utf-8", "replace").splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            m = out[str(r.get("model") or "?")]
+            m["usd"] += float(r.get("cost_usd") or 0)
+            m["calls"] += r.get("kind") != "cache_hit"
+    return dict(out)
+
+
+def projection(spend: dict[str, dict[str, float]], pilot: int, targets: list[int]) -> str:
+    """Measured pilot spend and its linear projection to larger --per-arm samples (a pilot is a subset of
+    them, stratified the same way, so its stories are representative and its calls are reused)."""
+    usd = sum(v["usd"] for v in spend.values())
+    lines = [f"T2 pilot: {pilot} stories per arm, measured ${usd:.2f}"]
+    lines += [f"   {m}: ${v['usd']:.2f} over {int(v['calls'])} calls" for m, v in sorted(spend.items())]
+    for n in targets:
+        lines.append(
+            f"   projected at --per-arm {n}: ${usd * n / pilot:.2f} in all "
+            f"(${usd * (n - pilot) / pilot:.2f} still to spend)"
+        )
+    if usd == 0:
+        lines.append(
+            "   (nothing spent: the pilot's calls were cached already; the projection is not meaningful)"
+        )
+    return "\n".join(lines)
+
+
 def _fmt(r: dict[str, Any]) -> str:
     if r.get("mean") is None:
         return "—"
@@ -398,6 +473,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--dry-run", action="store_true", help="print the sample sizes; no model calls")
+    ap.add_argument(
+        "--project-to",
+        type=int,
+        nargs="+",
+        default=None,
+        help="pilot mode: after judging, print the measured spend and project it to these --per-arm sizes",
+    )
     a = ap.parse_args(argv)
     if a.dry_run:
         models = a.models or [resolved_judge_model(None)]
@@ -417,6 +499,8 @@ def main(argv: list[str] | None = None) -> int:
             )
         return 0
     models = a.models or [resolved_judge_model(None)]
+    ledger = Path(os.environ.get("EVAL_LEDGER_DIR") or RUNS_DIR) / "judge_ledger.jsonl"
+    offset = ledger.stat().st_size if ledger.exists() else 0
     failed = 0
     for i, model in enumerate(models):
         assert_not_agent_family(model)
@@ -453,6 +537,8 @@ def main(argv: list[str] | None = None) -> int:
                     f"{_fmt(rt['any_unsupported'])}, supported rate {_fmt(rt['supported_rate'])}"
                 )
                 failed += len(out["per_story"]) == 0
+    if a.project_to:
+        print(projection(ledger_spend(ledger, offset), a.per_arm, a.project_to))
     return 1 if failed else 0
 
 

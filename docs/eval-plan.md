@@ -217,7 +217,8 @@ sentence (filler rule as in T3; median and p90 in the tables) in each run.
 
 ## Out of scope (state in the report)
 
-Memory learning against hidden weights (circular with a simulator that states preferences; T4 covers
+Option B (planner/speaker voice, branch `claude/voice-planner-speaker-1796426798`; its design doc keeps
+the single-model voice), memory learning against hidden weights (circular with a simulator that states preferences; T4 covers
 voice edits instead), prompt injection, follow-up research, ablations `a1`–`a3`, `b2`, `b3`, `b4`,
 voice latency arms (real latency is quoted from Kate's live logs, descriptively), multiple seeds,
 model bake-off, the Aug–Oct Wayback replay, energy and physical-AI beats.
@@ -265,6 +266,10 @@ per judged story with prompt v2: sol $0.017, gemini $0.031 at effort medium).
 | **Final suite (`scripts/eval_suite.sh`)** | **~$23** |
 | Spent so far: quick checks, judge calibration (2026-12-04: $2.05), rubric v2 rerun ($1.93) | ~$5 |
 
+The T2 judge figure is an upper bound: pre-C8 drafts C8 left unchanged reuse the final story's grade
+(about 2 in 3 stories kept in the 2026-12-04 check), and `b5_naive` stories are 1–2 sentences. Measure it
+first: `EVAL_STAGE=pilot scripts/eval_suite.sh` runs the arms, judges 10 stories per arm with both judges,
+prints the measured spend projected to 40 and 60 per arm, and stops; the full run reuses the pilot's calls.
 With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cuts the T2 judges to ~$5.8.
 
 ## Freeze
@@ -293,7 +298,8 @@ With one T2 judge (the role's, sol) the suite is ~$17.5; `EVAL_T2_PER_ARM=40` cu
 | F-7 | T4 scripted conversation suite | Claude | open |
 | F-8 | One command for the whole suite (`scripts/eval_suite.sh`) and the quick check (`scripts/eval_check.sh`); trial run on the current agent | Claude | done (`docs/smoke/2026-12-04/eval_check/results.md`) |
 | K-1 | Rank L-importance, at least Nov 27, 26, 28 (~10 min a day); optionally adjudicate the 15 v2 judge disagreements (~15 min) | Kate | done: all 6 days + Dec 1 ranked (`labels_importance_kate.jsonl`); optional judge adjudication not in the repo |
-| K-2 | Last agent change, merge, tag `eval-final` (Sat Dec 5 evening) | Kate | open |
+| K-2 | Last agent change, merge, tag `eval-final` | Kate | done 2026-12-08 (Option A; Option B's branch not merged) |
+| F-14 | T2 judge savings: reuse the final grade for pre-C8 drafts C8 left unchanged; pilot stage (`EVAL_STAGE=pilot`) measures judge cost on 10 stories per arm before choosing the sample size | Claude | done |
 | F-9 | Two-judge calibration (sol + gemini-4-hydrogen) | Claude | done: T2 both judges (κ 0.40), T3 sol (κ 0.70) |
 | F-9c | T2 judge disagreements: causes, rubric v2, rerun | Claude | done: agreement 0.89, κ 0.36; both judges, gemini headline (`judge_disagreement_analysis.md`) |
 | F-9b | Importance agreement and k from Kate's tiers | Claude | done: k = 3 best vs Top (F1 0.48), k = 2 kept pending Kate's call (`importance_agreement.md`, `importance_skip_analysis.md`) |

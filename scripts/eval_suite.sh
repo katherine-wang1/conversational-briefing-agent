@@ -19,6 +19,9 @@
 #   EVAL_TAG=eval-final scripts/eval_suite.sh   # also refuse to run if frozen paths differ from the tag
 #   EVAL_SKIP_VOICE=1 scripts/eval_suite.sh     # T1/T2 only
 #   EVAL_DRY_RUN=1 scripts/eval_suite.sh        # print the commands and the projected cost, spend nothing
+#   EVAL_STAGE=pilot scripts/eval_suite.sh      # the arms, then T2 judges on 10 stories per arm
+#                                               # (EVAL_PILOT_PER_ARM): measured judge cost, projected to
+#                                               # 40 and 60 per arm; stop. Then rerun without EVAL_STAGE.
 #   EVAL_T2_SECOND_JUDGE= scripts/eval_suite.sh  # T2 with one judge only (the role's)
 #
 # Judges: the `judge.faithfulness_story` (T2) and `judge.qa` (T3) roles in config/models.yaml
@@ -82,6 +85,17 @@ for a in b1 b5; do [ -n "$EVAL_DRY_RUN" ] || [ -f "$RUNS/final-$a/summary.json" 
 
 STORY_JUDGE=$(role_model judge.faithfulness_story) || fail "judge.faithfulness_story role"
 T2_JUDGES=("$STORY_JUDGE"); [ -z "$T2_SECOND_JUDGE" ] || T2_JUDGES+=("$T2_SECOND_JUDGE")
+if [ "${EVAL_STAGE:-}" = "pilot" ]; then
+  # Measure what judging really costs before committing to a sample size: judge a small sample (a subset
+  # of every larger one, same seed), print the measured spend and its projection, and stop. The full run
+  # reuses the pilot's judge calls through the cache, so the pilot is not paid twice.
+  PILOT="${EVAL_PILOT_PER_ARM:-10}"
+  echo "== pilot: T2 judges on $PILOT stories per arm (${T2_JUDGES[*]}), then stop"
+  x $RUN -m eval.analysis.judge_runs --runs final-full final-b5 --models "${T2_JUDGES[@]}" --per-arm "$PILOT" \
+    --project-to 40 60 || fail "pilot judging"
+  echo "Pilot done. Pick EVAL_T2_PER_ARM, then run the suite again without EVAL_STAGE (the arms are not rerun)."
+  exit 0
+fi
 echo "== 3/5 judge: story-level faithfulness on $T2_PER_ARM sampled stories per arm (${T2_JUDGES[*]})"
 x $RUN -m eval.analysis.judge_runs --runs final-full final-b5 --models "${T2_JUDGES[@]}" --per-arm "$T2_PER_ARM" \
   || fail "judging"

@@ -187,3 +187,105 @@ def test_judge_run_pre_and_post_c8(tmp_path):
     )
     assert res2["pre_c8"]["sample"]["n"] == 2 and res2["pre_c8"]["sample"]["cells"] == 2
     assert (tmp_path / "p-full" / "judged" / "faithfulness_story.x.json").exists()
+
+
+def test_smaller_sample_is_subset_of_larger():
+    """A pilot (--per-arm 10) judges a subset of the full sample, so the full run reuses its calls."""
+    pool = _slots(5, 6, 6)
+    for small, big in ((10, 40), (10, 60), (40, 60)):
+        a = {x.key for x in jr.sample_slots(pool, small, seed=jr.SEED)}
+        b = {x.key for x in jr.sample_slots(pool, big, seed=jr.SEED)}
+        assert len(a) == small and a <= b
+
+
+def test_unchanged_story_reuses_final_grade(tmp_path):
+    from eval.runner.fakes import FakeAgent, scripted_sim_client
+    from eval.runner.manifest import RunManifest
+    from eval.runner.runner import run_manifest
+
+    m = RunManifest(
+        run_id="p-kept",
+        experiment="full",
+        seed=1,
+        window={"start": "2026-11-24", "days": 1, "slice": "test"},
+        users=["sim_t01"],
+        panel_split="all",
+        concurrency=1,
+        brief_time_utc="15:00",
+    )
+    asyncio.run(run_manifest(m, FakeAgent(), scripted_sim_client(), tmp_path))
+    tp = next((tmp_path / "p-kept" / "traces").glob("sim_t01.jsonl"))
+    rows = [json.loads(x) for x in tp.read_text().splitlines()]
+    for r in rows:
+        by: dict[str, list] = {}
+        for s in r["brief"]["sentences"]:
+            if s["kind"] == "story" and s["story_ref"]:
+                by.setdefault(s["story_ref"], []).append(s)
+        refs = list(by)
+        assert len(refs) >= 2
+        packs = {p["story_ref"]: p for p in r["packs"]}
+        # first story changed by C8 (a draft); the rest identical text under other sentence ids
+        stories = {
+            ref: {
+                "sentences": (
+                    [{"sid": "s900", "text": f"DRAFT claim about {ref}."}]
+                    if i == 0
+                    else [{"sid": f"p{j}", "text": s["text"]} for j, s in enumerate(by[ref])]
+                ),
+                "pack": packs.get(ref),
+            }
+            for i, ref in enumerate(refs)
+        }
+        r["cos"] = {
+            "c8_pre": {"check": True, "order": refs, "stories": stories},
+            "c8": {"stories": {x: {"status": "repaired" if i == 0 else "kept"} for i, x in enumerate(refs)}},
+        }
+    tp.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    n_stories = len(refs)
+
+    calls = {"n": 0}
+
+    def story(req):  # noqa: ANN001, ANN202
+        calls["n"] += 1
+        text = req.messages[-1].content
+        sids = [t.split("]")[0][1:] for t in text.split("\n") if t.startswith("[") and "]" in t]
+        bad = "DRAFT" in text
+        return {"claims": [{"claim": "c", "sids": sids[:1], "label": "unsupported" if bad else "supported"}]}
+
+    res = asyncio.run(
+        jr.judge_run(
+            FakeModelClient({"judge.faithfulness_story": story}),
+            "p-kept",
+            runs_dir=tmp_path,
+            model="fake",
+            per_arm=60,
+        )
+    )
+    pre = res["pre_c8"]
+    assert pre["sample"]["reused_from_final"] == n_stories - 1 and pre["sample"]["judged"] == 1
+    assert calls["n"] == n_stories + 1  # finals, plus only the changed draft
+    assert len(pre["per_story"]) == n_stories
+    # reused results carry the pre-C8 sentence ids
+    reused_sids = {x for r in pre["results"] for c in r["output"]["claims"] for x in c["sids"]}
+    assert any(x.startswith("p") for x in reused_sids)
+    eff = res["c8_effect"]
+    assert (
+        eff["by_status"]["kept"]["pre_any_unsupported"]
+        == eff["by_status"]["kept"]["final_any_unsupported"]
+        == 0.0
+    )
+    assert eff["by_status"]["repaired"]["pre_any_unsupported"] == 1.0
+
+
+def test_projection_from_ledger(tmp_path):
+    p = tmp_path / "judge_ledger.jsonl"
+    p.write_text('{"model": "old", "cost_usd": 5}\n')
+    off = p.stat().st_size
+    with p.open("a") as f:
+        f.write('{"model": "a/x", "cost_usd": 0.2, "kind": "call"}\n')
+        f.write('{"model": "a/x", "cost_usd": 0, "kind": "cache_hit"}\n')
+        f.write('{"model": "b/y", "cost_usd": 0.3, "kind": "call"}\n')
+    sp = jr.ledger_spend(p, off)
+    assert sp == {"a/x": {"usd": 0.2, "calls": 1.0}, "b/y": {"usd": 0.3, "calls": 1.0}}
+    out = jr.projection(sp, 10, [60])
+    assert "measured $0.50" in out and "--per-arm 60: $3.00" in out
