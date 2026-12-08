@@ -1,0 +1,1658 @@
+{
+ "digest_id": "ai-20261128T1400Z-0b39d113",
+ "run_id": "final-full-digests-ai",
+ "beat": "ai",
+ "at": "2026-11-28T14:00:00Z",
+ "version": "74c6441c235ba9ee",
+ "entries": [
+  {
+   "story_id": "ai-89031dfd3ebd",
+   "headline": "OpenAI countersues Apple, alleging trade secret theft via a former employee and pressure on suppliers",
+   "summary": "OpenAI filed a countersuit accusing Apple of stealing trade secrets about its AI devices through a former employee and of coercing shared suppliers. Apple has responded, according to 9to5Mac.",
+   "subtopics": [
+    "business-and-funding",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "OpenAI",
+    "Apple"
+   ],
+   "importance": 90,
+   "evidence": [
+    "covered by Reuters, FT, CNN, BBC",
+    "many outlets"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 50.0,
+   "features": {
+    "n_items": 24,
+    "n_independent_domains": 24,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 24,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://bbc.co.uk/news/articles/cm15ekqvlezeo",
+    "https://news.google.com/rss/articles/CBMickFVX3lxTFBfdE02Z0NlMGNqS3VHVVF1N0JrUHhmRy0yay1wNDhhamdXdF95UkVndjh0akw4cF9uUU15TmVNd3NVdGU3UlpXNnFfUm83dkhPbWM4eEpEcTJOS3p1U2swandyMGtDMWRWc0FXWHZVQjc1dw?oc=5",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxONk1vYzhDV09XM1F6bDRVLVBTZHMwazZaMkEwWS1CVkhHY3B3MUJ1NXNaLTFsTjhhYkE0SUg5Z1Q2dkw3dno1MnliUFZQU1FUenJNOFJ6Rjdyc3ZHUjUzbENTOXNSdklIVU1MaDFxUXNXVko2QXJBUno4MjEzN3QwdVRn?oc=5",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxQOEVla3J3WEZiTHJkbFdpNnN0STJ5eWljb0hEc21KNzVOYWtLaDBwS19ZeVp4UmN3SFhqeTZOXzZvci00MWsyWDRCZFRpRmRYeVJhenF1cVFfRTJaQmdyeHEyNWFoeWxZQnpBTzZkQnFsOTVidlNJMmg0ZnRkbVZLSjhB?oc=5",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdGs0X3QtXzRPNktlOGc2LUd1NkRrNEpFSnJtb3p3WGdBNGNsZUxZUTg1V3hCdXVuX1BhSTFaUlE2RnJoRnRzNkFGN0FQb19pTl96SGlSYTdQSUtRTUZ1VV9sUm45Y1dNVHBxVDRDNUNmeE1CdTE1TlRqX0ctMDJtVnlJQjlxSUU?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxONmJXZ0VsaDNFSmhXQzcxZkpLaTRwb29aTTR3RTVrSTFMNnJ0aS12WlNpZFZ1TTFOenFCeE9rSWFBWk0wbTJRWHVSZVJuWXFUV3QxOGMza0Q0ZmxzRTBEdnZmX0ZOdWRKQjlNV1VTa003R0FEMTZYLW0yT1pMQnp2WUI4M1VVejZMTUFXdA?oc=5",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdkFxUUZOYm1oekRBNjNiMkM1UjAwYzdvNmJHMHprUndRTVBJMnpPZUh4QzExU3JFTWxnZXZoWkdxRjk2Q2FhYkpKa1BKSDNHMURIeTVWdU1tcGVlMmdyMXB0SnpXcWtRVWZuYjlKaGZFR2JVRTBNRVFfeEdHMFpGd0lka1BBelpVSDBDc25B?oc=5",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMWNSNTRXUWJXYkhKTHlXdU84dzlpRlJBT2VKMk5pT0ZQRUktMlF2QVE1dGhUWHp2VjJfS1IxZFFWY1BNQlJocmlaSlZlQUNoOG1sNW44cTVuTEhoTThiQ0JjS3U1bE9hM2tqME5weGRsUWVVLXJ2LWtaenVMZ2wtQmt2RWkyM1p1V2FVU3Q2dUFxN3pzWWZr?oc=5",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxPR3BGRmZta0pkNnVhX2lxSDNvalVtX212U2xIbVUtYmtlX0JlRzVUQUdOMm40alZ1WlFITEE3Ri1WYkR4MUJOQndaM001b2pHWGd1OEZNRElzRWE5SUdTRmhEUDB3MnRoWlNvRnJOb3g1X0huYkxXb2RZWTA4SnBEOTZiRWVrZW96QlI4VWczb1JJWDkyNGJN?oc=5",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWmROekpXeTBPR2Fqd2xTbjhkTWRQcm5LZVEtcFJjZlRhMGloQXFBY1ctTW5lX1JEODloRnRKYTJuSVRnRU9PQ1RlRjdlOFI3eWJBSFBmaTdnNXN5VUZ6VVhRX1h6cTF0S3VTMFVFazVGN21FVzVrUFNRa3c3U2szS3FpTmxWVlhHaEJnaFI0eVc1djdPY0Zz?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX3FiOEtHMXhvNzJzUmVNUUZVMEUtWGZoWThRUG1jWmJWMVduTk5sekljODZnSEtiYlh0ckw4VHhva3ZXeVNwLTByVllEU2tYNDZzZ0FObF9UYU9qTTN2NGZtNVRnUHJNc3lYOXhaeWM3bW1tZDRnZkh0b3dKSmxhd1hPRG9lNnRMci0wWmdpWVJzMXNfWkI3YnNTZ0k1N1l5?oc=5",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYW0xejdFRnF6QzVGc0pRcUNKRXI3Q2luOXBHN2hiakdjWWxwOGxJWjlmRjNCZXJrVzlxTTRyQk5FMFUzZHFBYUc0QXpac0xvMk9oakprN3c5azlTbms5YktkYVRaQU9xSmJkcW13TngzRG00NU0yX0w4ZE92Z1lLUG9oY2RDcDVWcUwyTlh2WnVMVzFzZHRKel9Qd1pWRTloOXpn?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZzh2Tm5VUGRFa3N6RVZncTFpbnhRYWkwa3BaQ3JUaG5FZnNscmVQYzJEa2cyZzY0UmRUU2wzM0dpNllId1pSN3Y0endBWVYxRU5GTmp4ZExLWXN0UzhSRllULWhrc2FQTS1Nb0hzUTZLZHJ1OXZZUjQwSjJTNGJkWllxcEpvajM4ekJZaXVvTXJjdVFQWEtvWWlWVDZqQV9PVDVxRXI0ako?oc=5",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxON1UyNzVUM1VWYllDUVB5Rl9LVDYwZExiMWt2WFp4eWVUckVjdDhqbFFfSXR1b2NiRm9LbFZQZ2xlZTNkRmtaSkZnb2M4ekJwVkVxbE1jdmNlazc2QUMxallwb1JpTWRvVk9ZOW12SVM5MTZ4RS1CQkNGcW5qZlMySWJZTjBkNXBtZXByR0NuVWdJZWVXWW8zcWRsTUF1ZUJXMlNVNWxEM2l0VThn0gGyAUFVX3lxTE16T05QbEdEbTdCUklBU3kyX05YX2RxaTZrVl9yWTEtWDF4dThXOFAyODNDTjFHTy1LRmJkZEJpd1E0eTBOaWxkS0NXV1BIWFo0V1ZTU01JMzd5bVpkMHFWTEhSNEVBT3E1cXd1NVJFbEJtSXFURGpxMzlKOWtNTXg1amFKZDhEOWttUlhkU1Y2UmVnSUgwRWZqWmJmTzdRaVBNM01pczFxTnh0RzYxRk02MFE?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRG9nQl9TdkRvTE1uUDVQYWFSUUh6REFsNUh1dFJ0UXZuN2VEZHp3dlI2RVRPeUJPbk5HcGRMVHpEREJreXI5M3ppMTVRZWhCeEdKV3JmRDdLS2xmQTExUEJJN0QzNU1JT0hNN3lGMkxIX1ZreTV1eDNBTnBxeEwzUlJ0bmNMZ2JuNjR6YlBsZzBsakJrUHNQeFFYVE1EWXkwU19yd0Q2TmRNckIwNGdzcnpfZk8?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWlhMTDRJVFkxUlpiQmJ5cjNjaWZ2SXRfRmYtWkt2R0ptMWJPS3REdFZLWUw1VC1kY2ZfLUhSaVlaTktpN2h6UHB1c2U3NEx3dGFRWnUwUFhuUGVTb2g0SG5obmF6a3EzLU90SURIYVctcXpIeG9CdGJHYUx6Q1c0YmpMX3Zzc3hSV29laExNLTZmMHpsYjhMN3dBanNadEhORC05RWFuMmZqU042TDRYY01rd01hd9IBuwFBVV95cUxQaFJ3M3RqUmRfYURwY2JyMTBtTVltanVwRG91S1o5b01hT2ttUmc1TjJqYUhJVTlWcmlZbzFEVjJRWWF1d3dpUDIwREhtODZ5bnNpSFhSM3k3ajV2d1JvSWJsS1BYenJvSk9fM1pheDM4bVJpcERZTmF6a0dyYjFKZ2Fmb2JYSUNZU1BvckV1TFYtbkRyVk1zanNiaDJ4cUJnU0lrMENld3NNMnhSYWRhRUtsTGo2bXl3eVNn?oc=5",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQUpfSnBiS0ptOWFOeFBFM2E0THJiRnpMMm5ydktKbnR3R1lVXzZUNGxiaVpyM2FUbkJPNENqaFRPMnk3dzFsVXZHeTlTYUN1bEpNS05EeDJOSF95SFNMOHAwQWZZLVpFQmJfNS1MQ1Rrcl9sZm1KTGNjcEpzajByNTM2TmlydkRlYm5BdTNnbUt0Q1o4QTZ4WWRyRHExQlFEVERvWTNiTnZLS292WU1nd0F1M1NiOC1ROVE?oc=5",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNW14dzN0R2xYSXZxOXNmVXI5VHFwSUJQZG1GQTJON1BBRjl4MWxMejFqNFI4YnE1SmFlR0FwR1hXal9rZndYSHRIX29yRnlVaV9rbHJxX2lCYkdRU1Z1eVdNNWU3S0ZsbTU1aUtXYzZEQTY4LW43SVdLcUZObDktWlpMSFA5STJRU0o1cU0tNDV4ZTk0MXd4VGxNYUh1Yzk3SXJtcW9xV3p3Q20xdURmZWRXUnN0MzVJOVRn?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQckYzRzJmajliZEhqVkdyMDhTMUFLQVpBd1RJbnQ5eXdQSWUtNHB1ZkpRQ2NkbHJENFRsY2lZbzJOZG93aDBXb2dxemVra2pNOE5oM2JDaG1DVXFPS0ZqUnNKU3FZX3pPbXBMYUdLSHhMYzVpN2g5ZEg2VFROT2pRM3N5T1RFVlVydGxHWjVaTVZZSnU3SFNlSVh0ZHk1MzA0Q20wdjNmalNqeWhOalFfM1pwM2NsWkNDYWxkdjJEOA?oc=5",
+    "https://news.google.com/rss/articles/CBMiywFBVV95cUxNakJJeWpjeTI0aVFXOERLZG9VVHRHc28wSGZFaGlQVTk5RmVLamk4VG00ZFJSck5VTGNoM3M5ZXo1cExfNlhCbm1zbWpCa3pfM3BBdjlqeUg1ZWJPMVMxR09acDQzaHlyZVNmVGVDRm1uV1RDdUdZa2t1RWxyd1N2aDVrc2F3d1Rxb0tGLVoxQ1BXZVpNZDlvY0JHa1BMQWEzTFhxa3Z2aG5MQW5VUjJIelloaDdOSm5OdExkc29xNmVWSlpYZWFpa1ZQMA?oc=5",
+    "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWWtSYXpreWt3bVN4NXBiZVRGbzAwSzY4RkFuRERDSVg1emNjWGt3YUFpUkVoZi1Qc284bjFDZXZmeGtiTHNzb0tRNmJKTVlOWE1EZGp1M21oTjBTSEp0ODBTd2JMTDFGQnhtWVFnMU5QOTZ2WDVIRHk4UnpBak0yT2ZjclIzd0FILV9KUHdsc0Uya0pPUHI2NUNpTV9LVXVLYXp5YWxyVlJrRGw2cVBDanMzbkVLVWEtM3dUYmZvQVdfNDdhSXBUdk95WGTSAdIBQVVfeXFMUFB6eUtNUjBLQmtBQ1o3WFBnUTFmQWNXcC1HUURQMmtpX3duTlRtUjhTeU96aFJFSzdvbGwxZWozQlVWdGdyWWx1WVFnMEZGTlZKUmlpNFRjeXhzendkb3hVVDcteGFBN0VGOEItYVg2X0VoVXJzWEFUWVVqSmltVEdtNkxwVE1VVUZQeXZueGZVNXNoZU84SnNLZEs4T0xjaTZWTHlMa2Y1bF9QQkRtNzNrZS0yYWY2ejVISDFKUlVfQVZzOXFEY1JoSTZSMzBvS3Z3?oc=5",
+    "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdFVDU1Z5QUdjQzlCaGlwdnEyWTZQc214X1BwSkxPN2FnbnQ5MDlYb3NxY3d2ZS1oVXR0aFNBUm9vVHFnQXlscG9HTEJvT1B5SWJWQnozUkNwd2ZIMFhuQmxEckRsX3M1cEVuZXo2VG1oUGJZYmdZb2Fkd1hYUlBMaEZKVzdWTjM4R25XREIxNjVxN1haUlBKUFg1M0RuTmJWSWNHZWxsQ1h6Q3BiZWs1M3dVSEJhMzZrc09MbWN3cUw4Yk9WaUJIOWNQNDMzdw?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0FibW0xZFFBUlJ2MGJkd0NEcWZtRzkzUkdWcFl1VnlRN2dRMkpjWHpKVXlIekttSno1b1RMeWxJN2dtU0ZlS085Y1ZqTkpfM2Jaci13RUdMNFVPOWtqRldaazVrX25mMExUSkU0SmJRcHJsdnZxMWJXU05MNXFzc211YzlXNzMwRTVUM1k1MW5RQTdHbnRpU1p6Y2hQMFE0UnVBSk45eHg?oc=5",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxNaFNnMVlYZkZkOXB1Sk41M093UXdVMnBDZFZQMFFKQXhWeFVYZnlDYjVfNlJ1NFBvYnA4YWp2YjdTeWxEcGlad2RRb3pCd0JLVU5HNVZxRmlYTlVBNXVzSlk5TURYYXpBZERNMmUzTUZLVFF4ZDhyY3E2emE3MWtMZEZIY3A?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://bbc.co.uk/news/articles/cm15ekqvlezeo",
+     "outlet": "the BBC",
+     "title": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+     "snippet": "The ChatGPT-maker alleges that tech giant Apple stole trade secrets through a former employee.",
+     "published_at": "2026-11-28T11:35:34Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBfdE02Z0NlMGNqS3VHVVF1N0JrUHhmRy0yay1wNDhhamdXdF95UkVndjh0akw4cF9uUU15TmVNd3NVdGU3UlpXNnFfUm83dkhPbWM4eEpEcTJOS3p1U2swandyMGtDMWRWc0FXWHZVQjc1dw?oc=5",
+     "outlet": "CNN",
+     "title": "OpenAI countersues Apple in ongoing trade secrets fight",
+     "snippet": "",
+     "published_at": "2026-11-27T19:58:31Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONk1vYzhDV09XM1F6bDRVLVBTZHMwazZaMkEwWS1CVkhHY3B3MUJ1NXNaLTFsTjhhYkE0SUg5Z1Q2dkw3dno1MnliUFZQU1FUenJNOFJ6Rjdyc3ZHUjUzbENTOXNSdklIVU1MaDFxUXNXVko2QXJBUno4MjEzN3QwdVRn?oc=5",
+     "outlet": "Decrypt",
+     "title": "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims",
+     "snippet": "",
+     "published_at": "2026-11-27T21:46:03Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQOEVla3J3WEZiTHJkbFdpNnN0STJ5eWljb0hEc21KNzVOYWtLaDBwS19ZeVp4UmN3SFhqeTZOXzZvci00MWsyWDRCZFRpRmRYeVJhenF1cVFfRTJaQmdyeHEyNWFoeWxZQnpBTzZkQnFsOTVidlNJMmg0ZnRkbVZLSjhB?oc=5",
+     "outlet": "CBS News",
+     "title": "OpenAI countersues Apple over allegations of stealing trade secrets",
+     "snippet": "",
+     "published_at": "2026-11-27T21:18:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdGs0X3QtXzRPNktlOGc2LUd1NkRrNEpFSnJtb3p3WGdBNGNsZUxZUTg1V3hCdXVuX1BhSTFaUlE2RnJoRnRzNkFGN0FQb19pTl96SGlSYTdQSUtRTUZ1VV9sUm45Y1dNVHBxVDRDNUNmeE1CdTE1TlRqX0ctMDJtVnlJQjlxSUU?oc=5",
+     "outlet": "www.trendingtopics.eu",
+     "title": "OpenAI Sues Apple Over Stolen Secrets and Supplier Pressure",
+     "snippet": "",
+     "published_at": "2026-11-28T12:51:30Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-be32a17c60e0",
+   "headline": "Jensen Huang returns as Nvidia CEO after Trump says he pushed the board; faces congressional testimony Dec. 1 and 3",
+   "summary": "Trump says he talked Nvidia's board into reinstating Huang amid reports of affairs, drawing GOP backlash. Huang is due to face Congress over the affairs and China chip sales.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Jensen Huang",
+    "Nvidia",
+    "Donald Trump",
+    "Congress"
+   ],
+   "importance": 88,
+   "evidence": [
+    "NPR, Fortune, Al Jazeera, NY Post",
+    "broad coverage"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 39.5,
+   "features": {
+    "n_items": 18,
+    "n_independent_domains": 14,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 18,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTHJrVWlPZktPTkdwVUlxT1laSWxoVUo5dlhJRExESTdfeTRRS3FYUVdWbkhwVVpJWFVyWVdybndDci1PeEhqa2c2RlNKcWxSZGZVbFY4U3l1ejFidVZKZ2h2eEQ3YkFJNERQdjFRZ1E1NW9SNXh6TmJLbnpZSndRQmpGT3h3MWhJMXZHZXN3Z0N0UllHNHFsMGc4X3BoczhvcDN3WXNfbGd2UkNEc3dxZjZqVHc1aG5PRVBNTmh2QWQ1Nng5dU5zX2VlX2V5dTd5TkE?oc=5",
+    "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOLXRieWlpNzJqdWQ3RVRNQk5WUXBUSUY5WE5oNHdRNXNCekJFc1pWcEViZE95RFRzbDFKWTdDc29VbXNRTTBobDVGQnFnOXg0NFVLRzQ4NUVTeHFmT2NNRkM2WjFVYmxvQTg1UnpRU0R4OGNjbGZIUVpTT2R2VU5DdzFyb1RUYkY4VTBXM0NaTmpGM2h4OUMwVkZiRVFWaS12eEhLUGRrQVVkVDcyODl4ZlQ5dElBRDd6U3ROa2hzS3ZJNm9semJQZkk5ajBsUGVGbnhKajR6ZE1xdUtZ?oc=5",
+    "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcDI0WjBFNUFYc25wYjlUMUU5UHZJOTBjQ1VacUIyb0pVeWJnbTJ5ZFZNcklqQTA5amJ2RmZ5MmZPQ1N3ZkxJQjBDVFYwUWN5NmdYZkp1VlV4c3dBOTdmRVUyYW9ZbHhnRTU0QVhROE50ZWZ5TUNxQzRfZUlaS3lyVGh5ckhmejVuMkdQYVY3ckhtZWxydEdvelRXNHFpeHpFanRHVHhXRlRXRlBmSUFSVy1memFfZnIzRTQ2aGNUMmpQRFhUZWlCUkwySDlmWEczRVRVZ3d5YjBfQzBUX1E?oc=5",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IUGZwamk5YzVkaDZIa0JBTTY3RVZ6WXpQbi1jX2hEZE5nRVVkVTliQWdWZl80YlhfNUZSZW1pOEFhNVpCVUk4OE9pb0tPTl9mbVk3bFVYSHRpaUtzamF2bklubXBMQ2hsX0JfUndpQ1VFREYxT3c?oc=5",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTFByYmdLMURnTXFsSTdqaUtDN3pkcVpNckk1ZjBTTlcybnlYdkNxWm44d1c2cUp3MmNhdkRiQjk5ZXB3WjlYa2tRUU9kMlpJQ3U4VWtpdVhpdUdudkx5Uml6VXNxUTFNTW53bkJoZUtTRURMZ3Q2N2MzcnNB?oc=5",
+    "https://news.google.com/rss/articles/CBMifEFVX3lxTE8yUGROWE8ySDgyM2dHbm5WRFFqbTRtODRJdVpibVdFZHdrMjEwZG96SVRXMEFwOWxJMVZjNUhzQmdhY3ZLbGRncUFObS03Yjh0MUpUblNreDJ0aEFhdEtaaHpFekdBcUQ0WGFBbnhLcUk4RjFJcXNObjBqZDM?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUHphY0d5djEwa2psR3RWeUtzSU54Y1c5RlRNV2JSV2J6M3F2bEZZS2VOMC13d2wyaUN6SmVxWG1na1czQS1nZHB1RVhFREE1OGtpODJKVFhrNUM4OVhpMVp3amxCZDM0UWNVU1c1dDVDUXR3enNVNVRNU0dPVnl4d3hpNFc2YURBVzFGdg?oc=5",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaXhCU0JSVk9nU0hfMTFwNEVXd3V0ZDRNREo5VlM1ZUdCQWZlZ0tEVFlMY1J5MkhPczdmVjdXWElpdHpScTVsMFhrOWV5Qk0tVnBFSzZKb3gzX00wNVBRVHlQajFaYy00YjItYVpFSG1ZX1Z4aTB3UmtRM0lGMHoyS25nSlQzYUxCSGx1aWJsVTM2bHBJMjBz?oc=5",
+    "https://news.google.com/rss/articles/CBMingFBVV95cUxQQ2lteVJUME04eGU3Y1hzOGJ6aUJTeENUelBJU19jRDc4UnllZ09JUmN4My1qZ21TRXJpLUw0amJQUDd5ZmNLajZDWW5qYTNmb3NrOWF2UmZnX0s0cXVMOGVqYm9URXVrdUJ3bTVnUWNuNGNfRmlrTlZPQXlIRENna0FMbE0xMVFSUi1nMmNSa2Zhb0RFTEFjdDhyNXlfZw?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMDNfY2pRT3JyRldIdnNQN2NpV0xmc3dkMGdwUFFJcWozVlg3TFREclE0ckFaMEZSUlpCZGVZQVV5OHZuWnpzSEoya1ZqNDA1SnRZS3R6cVFZc1BTN2pfY0dqVjdtU08weERYT01MdG5pMFp3QVpDVVBrelBoWE12VHk2dUN6bWNlU1dZal9LNUs1cXkyaDRLVlZKbnVDR3YybFE?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNDVXVW9BWWlnVmxYLVVNQTgzRmRQOUpqOUllV3BZMDBDNTlOX21nQlZIel9RVE9ySVVHU2lITS01cW9BUkJrdVhobU84QU5DY0tJTVE0cHB6TTZFZkc4ZGV2SGhXcjhETlh4MkVhaHRuTHdHUjl1S1dkTlpobjhRcGhmLURTazVLeVdwYTZoZVFwWGJCR0VFYVFnc0hDYmgtSUVxVg?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWEdlM3FlT09EY1cxTklwcFIxZG1WT01hcjNFbkZ5WlF0bXlWN0E2UlhrcHZ5ZmFYeGg2cEhleGswbzBFemQxbGZRVmY2cWV0clEtTDlqOWZ2QldnREFvUlJJeUdNRlo4QmxiaVZOUUJ6dldGcHo3Vzc1U2FteVE0ZzVGb2YtUkwwUXVaMkt3OGFvYm93QklnNkoxdGxreWhqM0NjSXNMeTN4S2NqV0ZwZ2hiTFTSAboBQVVfeXFMUDVQZXUtZklkM3FaOEk0Y0hJMHFwOTlBd1hCaUMyQkJjX3N4N01oWi1VZjFQOS1TcTZ5dzdwS3FaZzBKSXIwRWd3cWFNdHAyOHJFS0tzTG9udEZ0WUF1WHh1aVUxWVllLVJDWG5xUFJmeUVVY3dxNlljOGxGV3hlckZSa2tKNy1Nc2VLbDFWdzJqdkVOX044WG9QR3hpQ2RDM2dYcTN4cHFMNkpPejRlOWlSdzBZVGdmbU1R?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxPV1YyRGhiNE1hY3o3VXB2NHRYTHo4eUZWQ013T19MOXJuVTVUWm9wb25HZnc0bExORy1BR2dzZi1RZFgtNHB4ZWpUR2k0X1p6OXJEQkllQnc5b1I0cGV1ak15enpHcEhjZWp1Rmd4WHM2aEZQNXRLVUl3Z0hJU1c4WDA3czBkZVkwOVpjRmZTUFNuNnRSa3AwcHEybmhRN1VBVGxlaWV6NWFwaV9VcG1ScHdLTm5rQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxPa3ZkYXRPcVRZeUswdTZ6ZHhQNWptc3I5S3VIZm1qc0plRWlQcVNuYm03Nl9YbEpXZHBiczhZdkdhcTBEMG0zRnA3VmY3dEVwdzdHMU5WaGJseUwyYWxNUnJqUkVwejRZeEZaRFhLeTI5Y2dEZS1mVFllN3RKVzU3ZW1DSWFkOUVwQng3a2dHdS1faV9tazMwNHV2QmZaM2lIQU1rdUhYaS13MkhvcDR6Qi1PZTJydw?oc=5",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcUNzbnhnVDRJSUFPaGdBdHFCMmVxZXE4UTI5cDlNRVYxVVpzSEtmOGo0d1FpOHRiOGNZcnRZS0tncnBBV2NJazdvZlp0Y1hjMXZmUG4tWlZRREVMZmg1UGZvU2k2M3hhZEJ5T1VGTEltREs2SnMxcW94U2xIVXR1WjMyYmozQVdTblU5RV92V3dFcm9DU0JmMkxScnFicW1BMWRxOG1NdVRBWVFBRVhQcTd0ci02TDg?oc=5",
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlZtX1Z0VXp4M0NDNjN5QU5PdUh6OXVGMUQxWF9xN2l4OFp0NzNnSkI3bHk3eE44VkNLM2I4N3VBMkcwU2tfSTJoUXZaQUNuSVBReWVzM1pxNFNrNnZ3OXZnNjg3eFNzcFQ0SXpmWURzLWk1RnV2LVAzZVozcFFEUEdCLUV1NEFYcGpteVRtWHo4MGc2YlpvZXRBZ29SMmZKWFBtY2xEeDNDMkU0ajNRTjQ0akpKVnNOc2hmdw?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxQelpFVGo2SFNlYWg4ZmVuZU1iSmZsQVZaUnNFWjZTUUdfRlktM0RXYXU5LTB0V2xtZjI4UFB3bjVPUUVlbVk0T19iV01ialoxV1lZWDJIckhDUU1CQ1IwTFlOOEtOcEFaMFhPT0ljLVlFMUhKVldqTWR3dXNaS2FxWkg0RW9PXzZDNkVvWkVDYjQ0RTRyZzc4X05mTFQ3ZmtVUkJWZ0FhSTAyZE82a3lXN2ViSnVvRG4tcGhKX0ZROA?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdGpCLVpoQ2RnUWFwZUE4dWVmM240U2pCZ1l0WUZ5Z05tcVhhUXBvcEprMGQtUTR5YmR3VTdlYmhtZ19QOW11N1V0WndfQjhsVGZhYUl6Y0puYUFZNEtBS0MzSzFyWFB6NkJIeVFBY1paUVFHOG9LOVVtckVvU3VETHgwc1c1YTdRODZ4cGxZMU1Va2RKZGZFcHM2Wm84Q1dPNlBQYTNMUHQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTHJrVWlPZktPTkdwVUlxT1laSWxoVUo5dlhJRExESTdfeTRRS3FYUVdWbkhwVVpJWFVyWVdybndDci1PeEhqa2c2RlNKcWxSZGZVbFY4U3l1ejFidVZKZ2h2eEQ3YkFJNERQdjFRZ1E1NW9SNXh6TmJLbnpZSndRQmpGT3h3MWhJMXZHZXN3Z0N0UllHNHFsMGc4X3BoczhvcDN3WXNfbGd2UkNEc3dxZjZqVHc1aG5PRVBNTmh2QWQ1Nng5dU5zX2VlX2V5dTd5TkE?oc=5",
+     "outlet": "Center for American Progress",
+     "title": "Trump’s Strong-Arming To Return Jensen Huang as Nvidia CEO Demonstrates a Rigged System at Work",
+     "snippet": "",
+     "published_at": "2026-11-27T14:18:22Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOLXRieWlpNzJqdWQ3RVRNQk5WUXBUSUY5WE5oNHdRNXNCekJFc1pWcEViZE95RFRzbDFKWTdDc29VbXNRTTBobDVGQnFnOXg0NFVLRzQ4NUVTeHFmT2NNRkM2WjFVYmxvQTg1UnpRU0R4OGNjbGZIUVpTT2R2VU5DdzFyb1RUYkY4VTBXM0NaTmpGM2h4OUMwVkZiRVFWaS12eEhLUGRrQVVkVDcyODl4ZlQ5dElBRDd6U3ROa2hzS3ZJNm9semJQZkk5ajBsUGVGbnhKajR6ZE1xdUtZ?oc=5",
+     "outlet": "The Motley Fool",
+     "title": "Should You Buy Nvidia Stock Before CEO Jensen Huang Testifies in Front of Congress on Dec. 1 and Dec. 3?",
+     "snippet": "",
+     "published_at": "2026-11-27T19:28:09Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcDI0WjBFNUFYc25wYjlUMUU5UHZJOTBjQ1VacUIyb0pVeWJnbTJ5ZFZNcklqQTA5amJ2RmZ5MmZPQ1N3ZkxJQjBDVFYwUWN5NmdYZkp1VlV4c3dBOTdmRVUyYW9ZbHhnRTU0QVhROE50ZWZ5TUNxQzRfZUlaS3lyVGh5ckhmejVuMkdQYVY3ckhtZWxydEdvelRXNHFpeHpFanRHVHhXRlRXRlBmSUFSVy1memFfZnIzRTQ2aGNUMmpQRFhUZWlCUkwySDlmWEczRVRVZ3d5YjBfQzBUX1E?oc=5",
+     "outlet": "MS NOW",
+     "title": "‘VERY DANGEROUS’: Economist on the message Trump’s reinstatement of Nvidia CEO sends to companies",
+     "snippet": "",
+     "published_at": "2026-11-28T13:35:21Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IUGZwamk5YzVkaDZIa0JBTTY3RVZ6WXpQbi1jX2hEZE5nRVVkVTliQWdWZl80YlhfNUZSZW1pOEFhNVpCVUk4OE9pb0tPTl9mbVk3bFVYSHRpaUtzamF2bklubXBMQ2hsX0JfUndpQ1VFREYxT3c?oc=5",
+     "outlet": "BigGo Finance",
+     "title": "Jensen Huang to Testify Before U.S. Senate Next Week; Analyst Warns Nvidia Stock Could Swing Sharply as the World Watches",
+     "snippet": "",
+     "published_at": "2026-11-28T13:25:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFByYmdLMURnTXFsSTdqaUtDN3pkcVpNckk1ZjBTTlcybnlYdkNxWm44d1c2cUp3MmNhdkRiQjk5ZXB3WjlYa2tRUU9kMlpJQ3U4VWtpdVhpdUdudkx5Uml6VXNxUTFNTW53bkJoZUtTRURMZ3Q2N2MzcnNB?oc=5",
+     "outlet": "Fortune",
+     "title": "Trump says he talked Nvidia’s board into reinstating Jensen Huang. It’s not the first company he’s stepped into",
+     "snippet": "",
+     "published_at": "2026-11-28T08:32:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-d4a22b63487d",
+   "headline": "Anthropic shares jump back above IPO price after volatile first week as a public company",
+   "summary": "Anthropic stock rose about 11% Friday, its best day since the IPO, as tech stocks rebounded. A share unlock is due Dec. 15.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Anthropic",
+    "ARK"
+   ],
+   "importance": 84,
+   "evidence": [
+    "Bloomberg, Forbes, CNBC, IBD"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 39.5,
+   "features": {
+    "n_items": 15,
+    "n_independent_domains": 10,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 15,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQ1BzYXZzWHpwQkFqSTFVbnVYSEtrVldCbGh1MXo3ZXJaM3VvaU5IMWp2T2g0ZHJ3dkJjLWJaMU9lUGVGSGxxRnl0ajczb2t0WHVWT3Q0R1R2R1JuQzVHUEV5N3hmTHF0bG83VW5JODFKMlRPM0lsdXJUYmVFSS1vcEZxQm5uUy1TSko4NEFMWHFUbXhTRFNtZkJUYmhGZjFWUk9fak9OYURrc20xV2hPNmVPallnWW5Sd2x5LUxuamxQb3p5UnByNThpUWZDOHUwQ21IVQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQclYxel8yMTAzRC1hZkxuOTllbXk0bS15RlBqWjBDTnBxc0ZmbkJfNlA1QlJYS3I3SWdIRURTWlFkNlI5aGh5ZnVmT2VIdDl2Q2JuQURUeGZLVXpKcFVxRTE0QTJleGUyWWhScm1ha2N0TXNaaEJmaFVvZWtiQnlGWmJURnM2RG5tMjNR?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMVJ0Tmk1eV9RM09JclM0Z0xxUnNvZGN2bjVrYnlsNGNrTVZYSnRqVHNFOXlITnZiMmkxREpEcHN4cTN1eUh6NmpYby1GSkV4Y0FpSVo3NWpBaUZjS080NjBrSE8tVV94NFZ2djdQUmhZZUw1cHA4SExXVlBXNU5FTFN1M3Z6amtUNjFQMnpOSQ?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSTU2XzF5SkNxQ0g4RGtyakpjOHJ2anE1bnFaaTVzdDN1d1dWTWxra3M0YTR3VmpRR0JKdC1IY0ZHWjU5OTN6UC1FRDNvbWRZTWhTSHZiZVBWaVZ6ZWo3WGhMOXh6S2tUZk0zY1NMTm9NYlA1NmlOeVVIWU1tcWk5aEhZWXhjTzB1WG1xUjdPcDFQek1l?oc=5",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeW4tTWszM09YN2pmTl9ib2RndDFBODJEV0x6d2xOaGZCUW1mc09MR1RjWTZTUHdRNDBPUjJpTGFrQlRiU210bHZMRW9acVBlVnY0Qi1YbmxhMnJqeDlRVEIyNVdoRFppVjhvSXduV1puSjBTa1ZGOVBseVNEY0hQN0tXa181Y2tXV3ExUHNCcGZLdzI2T2owZUx5cTc?oc=5",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZGhzSmwtLUJUZllPUXpKclYtb20yUXNrY2w4eEdpZzJPdXB6Ynh0NjFpbXdnZ2hBdDEwRk0zdkc0NjZmRDRHbFNHd3I2N0huSWlONjZWRWRiaGpObjAyT1BoUU54RzhzMElzQXB2RjEzcVdkenRsbUtBd25FeUVmMF9QaDItZk4zRDdfYlh2RmJWNTd5LUd0Mlg0Z3ZWTW8?oc=5",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbEh4UGZwaXpkaFpYRWN0amxqd1ljX3Atd2VkZEx2c3dkWjNUMUlfa19hdlEwYTc0MG44dkItdnFzNHZuUmtnRHlyOFpwNXVkWDlfUzV3cUljU0diT0I3Qm1NWEtBT0lVaFNpS2VfNC1VVWV1OVUzQ2VpV3Z6VXo1SHZFNjZyb0dhMGtWOXhkVUdEX1dPT19aenV1TmQ2QjQ?oc=5",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxOX0tBaVVMMEhVcW8xV0hHZkMtTHdtcmd6QXBGTnhnd1NobXRYa0hwcThnR3hjTGFoWHZRaDhYeVIzc0RacTN2WExzVHQ5MWFidmtRbkNwQkNCMDYwcnZsTE9ka01uMG1XMVA3NTRZcUIwT2hiWkczRVJnNG50NDlPOGo0VllVUGpCM0ZxQzNZZS15Q0VIOEVFbWhQeTF6cW8?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNb21MeGpmMEZZNndhbHFpQktBSFhqWDB6cy1Zd3lSVmV0NjhLaGJwcE9WTHhDUWVyNGhEOEZuOUw0aDFmclh0SUxUbDBYQl9SSDhIUmU5eFdsaS1lVEZ0Y2gyQzJBS0ZNMXA0Ni1fTHktbS1tN2hDYTNBVzVNeU83NkhpdTVTVkdHWFdnOHhyakF5NkduQ3ZTb2puaW9hQXp1WXc?oc=5",
+    "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQmlDc1hSVEU4UnM1ZFBHQ20yWmtWUS1TQnZndzdEZU9yUEVhV1dTZmdLZnM3bDVkUnZNMjh3bEhZSW55emZraEdZTjZwbHRVMkpsOHBSVkF2RFFjc250VUpIdlNrbENxd1FuUERFNVk5eEMweGwyNnQ5Q3Y0WDFvVFlmWHRWZTJJYklER3F2VE9oWVVyUzZvd2czVkUtdEtzb1FiU3lB?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUUFVSXRJUXZTbUUtZjBMVVpFTGFzeno1b2lDbUlONFlxb0FVaWZVa29aMFNwNkQ5VWQ2NlN0UmIxV2p5M0dMNndvS29tMGxHRHVlX2FtWlRYWU9IRkctSE9lSTZiQm5NdklmMFhCVnJEVDUwTVpGVnlVRnhNOTlrcFdUVlRDOVUwTHpfcUtBVWhTVHhoQUVLdlV4V3hUQ3A3aTRvNExYcnpBZw?oc=5",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUzh5NUptNDliZ294VXBOai1hYjFialZTSEdkTnFfRjYwU0VaX1AzaUZ4b3UyWnhGRUd3c0RETFBncFF5UDhZWmZ5WVJadWRUaHJub2hQMklpOU5KY3VzUmJkUG9CZTlPXzhkdUZtS3pwR0RpUmJnUEJGNUlsSFd2NC1jcGJ1b0VlOWhZWUlyT2NzMFhsclhPVzB4SmFnc19CeDV1RGs4bkRyLW5kM2VBbTIzOVZjOXhacXIw?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWDE4dV9UUkRiQlFuZkVQOGRlT0JIV2NDSGpmclByUGM2enN5SkZyTmpXb1dFZ2JjNURrUlMzX05BX0FZVEthSGZrd2hieFM3T1QxYlV1ZWhVaEloR1pIUUxRUF9yZnloMWhOZk84Z2pyNUtwTTFHU2ZtVWxuVDRiSjIyU0xsTkp1UThHLV9sOC0wOW9ZUFdzWmdEWnAwajBPaDlzNVdHOWRZenVCUElXejVVVjdQSjVjOXpmTnl0dw?oc=5",
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mbEc0WGNCdmFyMHpucHVpbS05ZjVTNWxaRHdvM1BrMXNFaWJJYUlpYTR5VkhQLXloS1kxWmZ2TTVfQnpUbWYweVhjN2dXS20zVHVmS016WWtBZERIU2hnVUthUmxmOXJfTWFWOXM5Q1V2b044?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSGVqenZQM2JzRHFPVmVDWElvMUlUTXdHVFVlT2VOYWc3ZU5KM0czVlBfUGhNNWU0ekFjYU13YWdRS243RE10VEVHYW9DRzdmUmF4MndvQ2dnUmVxY1ZJZER0WnpZay12cUJqTE0tRUlGSlluYkgwem1wTG51d1FrdHF5SWtqa2F3MkNOaFN1Z0RrejFJOXdSLTFGZnJWTDk0emw4dlN0bVlRalJ0elIxdzAxUm9Idw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOQ1BzYXZzWHpwQkFqSTFVbnVYSEtrVldCbGh1MXo3ZXJaM3VvaU5IMWp2T2g0ZHJ3dkJjLWJaMU9lUGVGSGxxRnl0ajczb2t0WHVWT3Q0R1R2R1JuQzVHUEV5N3hmTHF0bG83VW5JODFKMlRPM0lsdXJUYmVFSS1vcEZxQm5uUy1TSko4NEFMWHFUbXhTRFNtZkJUYmhGZjFWUk9fak9OYURrc20xV2hPNmVPallnWW5Sd2x5LUxuamxQb3p5UnByNThpUWZDOHUwQ21IVQ?oc=5",
+     "outlet": "The Motley Fool",
+     "title": "Anthropic Stock Is Up 11% From Its IPO Price, and One Analyst Still Sees 63% Upside. Should You Buy?",
+     "snippet": "",
+     "published_at": "2026-11-27T21:03:36Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQclYxel8yMTAzRC1hZkxuOTllbXk0bS15RlBqWjBDTnBxc0ZmbkJfNlA1QlJYS3I3SWdIRURTWlFkNlI5aGh5ZnVmT2VIdDl2Q2JuQURUeGZLVXpKcFVxRTE0QTJleGUyWWhScm1ha2N0TXNaaEJmaFVvZWtiQnlGWmJURnM2RG5tMjNR?oc=5",
+     "outlet": "Investor's Business Daily",
+     "title": "Anthropic Jumps Back Above Its IPO Price As AI Stocks Rebound",
+     "snippet": "",
+     "published_at": "2026-11-27T17:49:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMVJ0Tmk1eV9RM09JclM0Z0xxUnNvZGN2bjVrYnlsNGNrTVZYSnRqVHNFOXlITnZiMmkxREpEcHN4cTN1eUh6NmpYby1GSkV4Y0FpSVo3NWpBaUZjS080NjBrSE8tVV94NFZ2djdQUmhZZUw1cHA4SExXVlBXNU5FTFN1M3Z6amtUNjFQMnpOSQ?oc=5",
+     "outlet": "Forbes Australia",
+     "title": "Anthropic shares surge 11% in best day since IPO",
+     "snippet": "",
+     "published_at": "2026-11-27T18:44:57Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSTU2XzF5SkNxQ0g4RGtyakpjOHJ2anE1bnFaaTVzdDN1d1dWTWxra3M0YTR3VmpRR0JKdC1IY0ZHWjU5OTN6UC1FRDNvbWRZTWhTSHZiZVBWaVZ6ZWo3WGhMOXh6S2tUZk0zY1NMTm9NYlA1NmlOeVVIWU1tcWk5aEhZWXhjTzB1WG1xUjdPcDFQek1l?oc=5",
+     "outlet": "Yahoo Finance",
+     "title": "Anthropic Stocks Jump 8.49% Back Above IPO Price as ARK Keeps Buying",
+     "snippet": "",
+     "published_at": "2026-11-27T19:51:11Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeW4tTWszM09YN2pmTl9ib2RndDFBODJEV0x6d2xOaGZCUW1mc09MR1RjWTZTUHdRNDBPUjJpTGFrQlRiU210bHZMRW9acVBlVnY0Qi1YbmxhMnJqeDlRVEIyNVdoRFppVjhvSXduV1puSjBTa1ZGOVBseVNEY0hQN0tXa181Y2tXV3ExUHNCcGZLdzI2T2owZUx5cTc?oc=5",
+     "outlet": "Forbes",
+     "title": "Anthropic Jumps 11% As Tech Stocks Rebound",
+     "snippet": "",
+     "published_at": "2026-11-27T18:44:57Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-c31c480c904d",
+   "headline": "Banned Nvidia Blackwell chips found at Shanghai data center linked to Alice Huang",
+   "summary": "Bloomberg reports restricted Nvidia Blackwell chips turned up at a Chinese site tied to Alice Huang. Other reports link her to Chinese firms with smuggled chips, and NY Post says chips sell for $3M in China.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Nvidia",
+    "Alice Huang",
+    "Bloomberg"
+   ],
+   "importance": 80,
+   "evidence": [
+    "Bloomberg, Engadget, SiliconANGLE"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 28.25,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 5,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQS0puVFFobWNIaE5UVjBQR2ctd0VEWVBYRXFXU2VzLXVBWnZ4MnlTSmN2VC1JMnM2X0Z6SDFYZXF2SW5kOFN5UGlZSGFVaFo2ZGNJS29BQmhzbVFGeDBuaEZHSDVnZjBEaW51N1BGWUVKR0JCTjRKZGhONVpIXzI2RkdIUFlOTFhIdjRVdGo3c2dtZnZQTmdmdXE0dEFEejhtV3o0cmtnU21lWjgzS3AwN3VReVdZb1o5eDloMXpRbUI2eTdIVjM0bFJZbHlfQ2FQWWZKQw?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaFV6aVo5bU5LLWJhdkZoZ1EzMUZVQ0g0Rjg1d3p3QTNBbmxrWGxIeDRUb3p5cktxdDRGMzRYX1BXWXk0Qlg4MllOVGpKSVhZT0lKN05hMFZ2Z3B4Vnd5eEpybTRsTVZ3akJ4ekZ4TFAyQTBWUXk1TVo2cnZXcHE5M2NGU21zZHZISnZhZG5Hb1ltRWNEb1QtdVRVN2FjWHhSZVhXbVktem4?oc=5",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOWtYOThKWWFkTmR1eF9BUnF5OXhjU0hGZDh0NDNDOTNESWtYNWtxWVBEb1BLN21OLVBVYkRGcTlzenVOM2lkRkE2TzlBeE5IR1lCZjJ0bjdoam1CaklfTEJKY3ZKakhrelI2eDFlQXZONktnNWpXdWZCRkNSTXZxX1BpeTF1d29MN2VMeHBhaFNCaUJ3d3I3dU1xNlp5VVpuMEhGWVVTcUxxMHhDMDJzbGFfSEdETlRVT0xJ?oc=5",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxOX3BIOFZPRFhScXRuZl90aWgta3FTSDJJLXdpT01UWmVrQ01aVWs3emY3SWxfN3gzVTdrWXVaYTIwNldnUmxfM1dkQTk2QWFiczBDR09oVjhuQkxWelY1eEphLVh4RGhlUEVTSUdIaXNWM2c5MTlQZ0JkcVkyS0xFUXp4R2lua1F2MDhhVVVGMVZQaF9pRXg5Y2xlSnRvR2s4b2VnOUkyX01GWmFMZ3FfNjVGT0dhMVF0bjZCNkk1N1RvZ2xXQ25Z?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxOajRDYnpkT2kwWEdlR2REeG93cnBZdkdsYmo3dTFmaVp3enZYN3Jid0RYVWZwNXJvcE00OG5FNjdwd0MzQXpFV1gzeUxkdnhxTVNoaGVNRmpnRllMTGY4emNtNW9VYnc4RWZVX0I2WExQNy1Ha21aV0FNWWVUb0FacnFLM01rUWRudjBCdGJpbGxCVUx3dl9KMEtZb0pyYURCTG1iWW5xUmNpaDlnc0lsMVpldmV6QQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQS0puVFFobWNIaE5UVjBQR2ctd0VEWVBYRXFXU2VzLXVBWnZ4MnlTSmN2VC1JMnM2X0Z6SDFYZXF2SW5kOFN5UGlZSGFVaFo2ZGNJS29BQmhzbVFGeDBuaEZHSDVnZjBEaW51N1BGWUVKR0JCTjRKZGhONVpIXzI2RkdIUFlOTFhIdjRVdGo3c2dtZnZQTmdmdXE0dEFEejhtV3o0cmtnU21lWjgzS3AwN3VReVdZb1o5eDloMXpRbUI2eTdIVjM0bFJZbHlfQ2FQWWZKQw?oc=5",
+     "outlet": "New York Post",
+     "title": "Exclusive | Nvidia chips on sale for $3M in China — as Jensen Huang scandal and US crackdown chokes supply",
+     "snippet": "",
+     "published_at": "2026-11-27T21:18:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaFV6aVo5bU5LLWJhdkZoZ1EzMUZVQ0g0Rjg1d3p3QTNBbmxrWGxIeDRUb3p5cktxdDRGMzRYX1BXWXk0Qlg4MllOVGpKSVhZT0lKN05hMFZ2Z3B4Vnd5eEpybTRsTVZ3akJ4ekZ4TFAyQTBWUXk1TVo2cnZXcHE5M2NGU21zZHZISnZhZG5Hb1ltRWNEb1QtdVRVN2FjWHhSZVhXbVktem4?oc=5",
+     "outlet": "SiliconANGLE",
+     "title": "Report links Alice Huang to Chinese firms with smuggled Nvidia chips",
+     "snippet": "",
+     "published_at": "2026-11-28T00:13:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOWtYOThKWWFkTmR1eF9BUnF5OXhjU0hGZDh0NDNDOTNESWtYNWtxWVBEb1BLN21OLVBVYkRGcTlzenVOM2lkRkE2TzlBeE5IR1lCZjJ0bjdoam1CaklfTEJKY3ZKakhrelI2eDFlQXZONktnNWpXdWZCRkNSTXZxX1BpeTF1d29MN2VMeHBhaFNCaUJ3d3I3dU1xNlp5VVpuMEhGWVVTcUxxMHhDMDJzbGFfSEdETlRVT0xJ?oc=5",
+     "outlet": "Engadget",
+     "title": "Restricted NVIDIA Chips Were Installed At A Chinese Data Center Linked To Alice Huang",
+     "snippet": "",
+     "published_at": "2026-11-27T19:45:23Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOX3BIOFZPRFhScXRuZl90aWgta3FTSDJJLXdpT01UWmVrQ01aVWs3emY3SWxfN3gzVTdrWXVaYTIwNldnUmxfM1dkQTk2QWFiczBDR09oVjhuQkxWelY1eEphLVh4RGhlUEVTSUdIaXNWM2c5MTlQZ0JkcVkyS0xFUXp4R2lua1F2MDhhVVVGMVZQaF9pRXg5Y2xlSnRvR2s4b2VnOUkyX01GWmFMZ3FfNjVGT0dhMVF0bjZCNkk1N1RvZ2xXQ25Z?oc=5",
+     "outlet": "The Decoder",
+     "title": "Banned Nvidia Blackwell chips turn up in a Shanghai data center linked to Alice Huang, Bloomberg reports",
+     "snippet": "",
+     "published_at": "2026-11-27T18:27:02Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOajRDYnpkT2kwWEdlR2REeG93cnBZdkdsYmo3dTFmaVp3enZYN3Jid0RYVWZwNXJvcE00OG5FNjdwd0MzQXpFV1gzeUxkdnhxTVNoaGVNRmpnRllMTGY4emNtNW9VYnc4RWZVX0I2WExQNy1Ha21aV0FNWWVUb0FacnFLM01rUWRudjBCdGJpbGxCVUx3dl9KMEtZb0pyYURCTG1iWW5xUmNpaDlnc0lsMVpldmV6QQ?oc=5",
+     "outlet": "Bloomberg",
+     "title": "Nvidia Blackwell Chips Turn Up at China Site Tied to Alice Huang",
+     "snippet": "",
+     "published_at": "2026-11-27T19:18:51Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-dee6e4874323",
+   "headline": "Nvidia halts server shipments to four Southeast Asian countries, FT reports",
+   "summary": "Reuters relays an FT report that Nvidia has stopped server shipments to four Southeast Asian countries.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "Nvidia",
+    "FT"
+   ],
+   "importance": 72,
+   "evidence": [
+    "Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxOM1ZtZ1FmQ3d0Nk9xZzFmaDNtd3ZURjZ1cm1sWkptUktqcm1aOUc3eWpIYjVpUGoxWGxWd2FjRTZiTzBGRGtaTTA3ZUFsTEJLNk5BV3VfV2VKNHJVbk1mTDJqYkZkdEFPQ09jdzVHRzBHazlKVko5bVp4WDZMSUpUaEpyZk5ZUUUxbm42MjBIRWJCaGZzVXRkNklKN2dfdDRES3RwazQ1UU55Q3Bf?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOM1ZtZ1FmQ3d0Nk9xZzFmaDNtd3ZURjZ1cm1sWkptUktqcm1aOUc3eWpIYjVpUGoxWGxWd2FjRTZiTzBGRGtaTTA3ZUFsTEJLNk5BV3VfV2VKNHJVbk1mTDJqYkZkdEFPQ09jdzVHRzBHazlKVko5bVp4WDZMSUpUaEpyZk5ZUUUxbm42MjBIRWJCaGZzVXRkNklKN2dfdDRES3RwazQ1UU55Q3Bf?oc=5",
+     "outlet": "Reuters",
+     "title": "Nvidia halts server shipments to four Southeast Asian countries, FT reports",
+     "snippet": "",
+     "published_at": "2026-11-27T20:46:37Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-d2251f833365",
+   "headline": "AI-produced proof of the Riemann Hypothesis reportedly beyond human mathematicians' understanding",
+   "summary": "Futurism says human mathematicians cannot follow an AI proof of the Riemann Hypothesis; the Guardian editorial calls it a triumph and a democratic test.",
+   "subtopics": [
+    "research-methods"
+   ],
+   "entities": [
+    "Riemann Hypothesis"
+   ],
+   "importance": 70,
+   "evidence": [
+    "Futurism, Guardian editorial"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 18.75,
+   "features": {
+    "n_items": 3,
+    "n_independent_domains": 3,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 3,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNck85T2V2MDhYbndMQnZoUE1qRHB4a0FnUmRfS3FhemZZMlJaZmtmb0hWVEhIaTZVX09TYlprdExOMGcyNFZlM2h5X1JQZXNuUHAtT1dDWGYwTjNRNkZLUm1tX082bjFLSThPYVF6ZW4xU085dWZOXzA2ZGRFUTlQekRtaDhzNEZmYldIM09oTjVuV1VfYlRmcm04T2FoTnlGMnIwMkQ0YmlaZnpTNDlfU2NnTnpjTHgwcG9YM3pCWFQzVW5SeXJEQjJYNzFnYWJlcC0tdElYb0lHUVlqMXk0NkVndTU?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQnJzZXh5MlFFYWlRcFE5MDVQblhwdGlsOGw1aGduMVpLYUFVTDB3QTNVS1hVRlZncjBVemZrTW9VYXU1MEM2YVUxMW1DU1J3d3B1QWotY3BDaHByelhxTEZqSkZJcUY3c0NxS1NvMGg0STN0XzZrWkw1WEFZc3ZRUXh1ZWFvdDFBQ0x0YVJGWQ?oc=5",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSUhja2NtWW9jUXlPdFZwVW1MNUt4ZDNId0lrQ080NnJoWDlKTUltMDRGSE91Y3pVcUhUWURYeXhXUDQtVEFKSGR5T0VaZGpfbGV2aGllSDdxNUJRODhUWkJWQjc5QmJXWGFhS1BCc2RrNHZpdXh1bmlMSFZnYVA2emhVbDBRbkFQUFN4WlB5TXdVMU9HbW4w?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNck85T2V2MDhYbndMQnZoUE1qRHB4a0FnUmRfS3FhemZZMlJaZmtmb0hWVEhIaTZVX09TYlprdExOMGcyNFZlM2h5X1JQZXNuUHAtT1dDWGYwTjNRNkZLUm1tX082bjFLSThPYVF6ZW4xU085dWZOXzA2ZGRFUTlQekRtaDhzNEZmYldIM09oTjVuV1VfYlRmcm04T2FoTnlGMnIwMkQ0YmlaZnpTNDlfU2NnTnpjTHgwcG9YM3pCWFQzVW5SeXJEQjJYNzFnYWJlcC0tdElYb0lHUVlqMXk0NkVndTU?oc=5",
+     "outlet": "The Guardian",
+     "title": "The Guardian view on AI and the Riemann hypothesis: a triumph of intelligence, a test of democracy | Editorial",
+     "snippet": "",
+     "published_at": "2026-11-27T19:11:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQnJzZXh5MlFFYWlRcFE5MDVQblhwdGlsOGw1aGduMVpLYUFVTDB3QTNVS1hVRlZncjBVemZrTW9VYXU1MEM2YVUxMW1DU1J3d3B1QWotY3BDaHByelhxTEZqSkZJcUY3c0NxS1NvMGg0STN0XzZrWkw1WEFZc3ZRUXh1ZWFvdDFBQ0x0YVJGWQ?oc=5",
+     "outlet": "Kashmir Life",
+     "title": "Why Artificial Intelligence Has Not Killed Mathematics ?",
+     "snippet": "",
+     "published_at": "2026-11-28T06:29:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSUhja2NtWW9jUXlPdFZwVW1MNUt4ZDNId0lrQ080NnJoWDlKTUltMDRGSE91Y3pVcUhUWURYeXhXUDQtVEFKSGR5T0VaZGpfbGV2aGllSDdxNUJRODhUWkJWQjc5QmJXWGFhS1BCc2RrNHZpdXh1bmlMSFZnYVA2emhVbDBRbkFQUFN4WlB5TXdVMU9HbW4w?oc=5",
+     "outlet": "Futurism",
+     "title": "Human Mathematicians Can’t Understand the AI Proof of the Riemann Hypothesis",
+     "snippet": "",
+     "published_at": "2026-11-28T12:49:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-0893d53540f2",
+   "headline": "SAP weighs major job cuts as AI transforms software sector",
+   "summary": "Sources tell Reuters SAP is considering large job cuts.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "SAP"
+   ],
+   "importance": 62,
+   "evidence": [
+    "Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYXlTRnczX1kzVVFWNmpBWWZscmx0cGVUUGNOMFctTUV5WmJVa1NrQ3N1NmFURDhfNUVEUXJiU09lc1NPV1UyUms1ZUdpMFMwZHdnaHcxcjJHdjBuQWRpZ2dwZ3ZVUUxBTU1fMHpLYl9pSExQOTVURGpSZ3JLazhwSVpWUkdJeGVsaElsZTNPVUY3N0JoUlVfcm5qbEhoQ2JYQ3lpWXBJU2g?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYXlTRnczX1kzVVFWNmpBWWZscmx0cGVUUGNOMFctTUV5WmJVa1NrQ3N1NmFURDhfNUVEUXJiU09lc1NPV1UyUms1ZUdpMFMwZHdnaHcxcjJHdjBuQWRpZ2dwZ3ZVUUxBTU1fMHpLYl9pSExQOTVURGpSZ3JLazhwSVpWUkdJeGVsaElsZTNPVUY3N0JoUlVfcm5qbEhoQ2JYQ3lpWXBJU2g?oc=5",
+     "outlet": "Reuters",
+     "title": "Software giant SAP weighs major job cuts as AI transforms sector, sources say",
+     "snippet": "",
+     "published_at": "2026-11-27T14:26:30Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-6d01b6b5e6ae",
+   "headline": "UK Parliament demands unredacted METR safety report after Anthropic redacts most evidence",
+   "summary": "UK lawmakers want the full METR report after Anthropic redacted most of the evidence.",
+   "subtopics": [
+    "evals-and-safety",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "UK Parliament",
+    "METR",
+    "Anthropic"
+   ],
+   "importance": 62,
+   "evidence": [
+    "The Decoder"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX0VVZE5zb1RYVG1SQmxtcjhZMUZ1Q0c1aktCNUdSY1hxU2hzOHZTMnNiR2lQZjdneGxyaHBqUWFKa3FCUHNCb1BoVzY3Zkg4ZGJuazhoLUdVaU9BOGRjcUdJelVOVFZQRVltQ3VWNU01MDNWVUk2OXVfMVlDRS1tMWt2WWlQMEp2S01xNDVVX1RYcVJXNk9QTnl5QkpWcHlITWVCYkNyZ3pKRnpQaGtrZ2xOYklvdlJTNUg1TG1R?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX0VVZE5zb1RYVG1SQmxtcjhZMUZ1Q0c1aktCNUdSY1hxU2hzOHZTMnNiR2lQZjdneGxyaHBqUWFKa3FCUHNCb1BoVzY3Zkg4ZGJuazhoLUdVaU9BOGRjcUdJelVOVFZQRVltQ3VWNU01MDNWVUk2OXVfMVlDRS1tMWt2WWlQMEp2S01xNDVVX1RYcVJXNk9QTnl5QkpWcHlITWVCYkNyZ3pKRnpQaGtrZ2xOYklvdlJTNUg1TG1R?oc=5",
+     "outlet": "The Decoder",
+     "title": "UK Parliament demands unredacted METR safety report after Anthropic redacts most of the evidence",
+     "snippet": "",
+     "published_at": "2026-11-28T13:42:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-91254ccfe3f3",
+   "headline": "Dutch PM to discuss MATCH Act chip export controls with Trump at G20",
+   "summary": "The Dutch prime minister will raise the MATCH Act chipmaking export controls with Trump.",
+   "subtopics": [
+    "chips-and-compute",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "MATCH Act",
+    "Trump"
+   ],
+   "importance": 60,
+   "evidence": [
+    "Reuters"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 19.75,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWWxBYUpTVDhrVzJiSHloOE1CUnA4SURkemtJVFRkM2g5ZWxUUFBIeVd0M3EtWThILU10MV9jcVJuNjNzdlVibndDU2JTMDdTc0pMZnJuZ1d4STNvbmtYMmY2VU5UcHlxaHpIeHM1YmR3MDQ5MEY3c0lsTFhJbEtGUlRmMWczRFVKLU0zUHkzUVhnZjFDMWVfbEZ6V3lKbGZFVDNyV2lVWGFNM2ZnWWRmcmc0R2dMdw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWWxBYUpTVDhrVzJiSHloOE1CUnA4SURkemtJVFRkM2g5ZWxUUFBIeVd0M3EtWThILU10MV9jcVJuNjNzdlVibndDU2JTMDdTc0pMZnJuZ1d4STNvbmtYMmY2VU5UcHlxaHpIeHM1YmR3MDQ5MEY3c0lsTFhJbEtGUlRmMWczRFVKLU0zUHkzUVhnZjFDMWVfbEZ6V3lKbGZFVDNyV2lVWGFNM2ZnWWRmcmc0R2dMdw?oc=5",
+     "outlet": "Reuters",
+     "title": "Dutch PM to discuss MATCH Act chipmaking export controls with Trump at G20",
+     "snippet": "",
+     "published_at": "2026-11-27T14:07:44Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-ece54661c4cd",
+   "headline": "Export controls reported to delay Chinese AI labs; Moonshot's Kimi K4 could slip to mid-2027",
+   "summary": "Reports say US curbs may leave Chinese models up to nine months behind and delay Moonshot's Kimi K4.",
+   "subtopics": [
+    "chips-and-compute",
+    "frontier-models"
+   ],
+   "entities": [
+    "Moonshot",
+    "Kimi K4",
+    "DeepSeek"
+   ],
+   "importance": 58,
+   "evidence": [
+    "Tom's Hardware, Startup Fortune"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 28.25,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 5,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1hNFpPQ2pxcnB5ajJjUl9BcDdUQjF3dDhRLVFjZnBIVm5BQkN5R1pkN1ZuNzdsNDFCU0stMkx0dHhKTzMxUFl6UXRBS3pjcEdUQXQybWFSdG93WDFCM3B3ZGdR?oc=5",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE50Y2RhemMycGtTVzJOckxGS21DOGdJZ0lyeVFSMzg0Vk85WlVLWEx3MVk2RnBERlFpcHlpRm1sNG9oczFoem9wb3Y5UXVFczFuZGJ3ajl4aERDMF8yaUhSdGpwdUxtcGw0Sy1KVC1B?oc=5",
+    "https://news.google.com/rss/articles/CBMikANBVV95cUxPdVBURHZDUGJ6UlM4Wjh3M0VhLXpIMUoyaEsxeEs0SzlTcEE5MmljQjE3M3o2TDQ1QjFTRVl5MElYTEJaRHFYclZOQVZEZXBNOU1ha29rNHpuVlNpQUl5bWdDRWFKSjlFZExDQVlKWU9hc1g4NXdLWVJtaGE5d0ZsNnhjeXc2RzJMNEhvY1ZoamZLSmRqOTFZSlZfZDEzQ0k5NFRma0hrdVRSSWdyNkRVVDltN18wS25CWTZsLWZLVXJtOXYwRkpaMldESEVYZnpUMmpjUjNScVVfRmRXMzFpbmJDWkYtQVpzeHNud1RzS0pxLVRfdlpPRlhxYmZwNmhXM2d3Tk1wclA5Tk14WEtGemVGTlplZkxJYmhVTm1xQ05NS3JwejVDMlVtZ08wZ2xNU1k2SHM4M3lMczRub25WM0FTRDViU09Ra3dpbkRaengzN3RpMU00RmVFaHJMYlpjV1RXd21CV0l0T2t4UnNyb2FOSVNKc29TRkZuOEd2STRvSlhqSmd5TlIwNU9yNWVu?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbDRpbGY0MkFqSkh0MmxmXzk2bGZYR0J0bGRJN0VlWkVaOGF6blZuN2U2dTlBbWVObkZ4TlhJeFUwOE5GWWhOUGJwSWM5TTN5VlZDWXdsWS1BcDhBXzhVd0p3ZnlNQkZjQ1MyQlJ1MXpjMHUxT3dKSVM0dzA0WGdrUTQ5OTRXYndtcGtHRFNDTzQ0NndNWGVBcE9LVWtqc05a?oc=5",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ3MyLUlMOU1UNWl5YUNQcjFtdlR3SkFHX2VrT2Q4Sko1MTVUZUtjMFhOQVk4RjNRS3U0NFZ4aDZBNjNPZFVjUW9SbEdzazl4SDR1Y0xHNllRdmdJVGlTdkl1LVFma1dzRmFJdVJFTzNsVHZmVWpxbzNKdlNZNDMyM3NQNWR5Z0pOb2xIeUpESnNSZFp0SW1zYUpPc2x0RnA1cG1DVURwY9IBpwFBVV95cUxNbVpnQmMzaHJ2RFhTV2VWTUZITlB4TGhLN2NfcGNnSzFSTk0ycjZGYnpWaDljOVU4b0xoOGZBMXRmZGNyWU13TC1tRmxmZTJvVUd5dVBiczFBam42UXJKaHh5V2EyRUliUEZkTGN1enpmeDRPNHNHTWY4ZHk0eVphSlk2eEtqX3B0Qk9xSE1kdFZHdk5lWnVqYUtrVGNNSkZoUHk5eVdyMA?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1hNFpPQ2pxcnB5ajJjUl9BcDdUQjF3dDhRLVFjZnBIVm5BQkN5R1pkN1ZuNzdsNDFCU0stMkx0dHhKTzMxUFl6UXRBS3pjcEdUQXQybWFSdG93WDFCM3B3ZGdR?oc=5",
+     "outlet": "Global Times",
+     "title": "Chinese chipmakers, AI model companies urged to join hands from the very beginning to overcome development hurdles",
+     "snippet": "",
+     "published_at": "2026-11-27T15:20:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50Y2RhemMycGtTVzJOckxGS21DOGdJZ0lyeVFSMzg0Vk85WlVLWEx3MVk2RnBERlFpcHlpRm1sNG9oczFoem9wb3Y5UXVFczFuZGJ3ajl4aERDMF8yaUhSdGpwdUxtcGw0Sy1KVC1B?oc=5",
+     "outlet": "The Rundown AI",
+     "title": "Report links U.S. curbs to delays at China’s top AI labs",
+     "snippet": "",
+     "published_at": "2026-11-27T14:50:26Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMikANBVV95cUxPdVBURHZDUGJ6UlM4Wjh3M0VhLXpIMUoyaEsxeEs0SzlTcEE5MmljQjE3M3o2TDQ1QjFTRVl5MElYTEJaRHFYclZOQVZEZXBNOU1ha29rNHpuVlNpQUl5bWdDRWFKSjlFZExDQVlKWU9hc1g4NXdLWVJtaGE5d0ZsNnhjeXc2RzJMNEhvY1ZoamZLSmRqOTFZSlZfZDEzQ0k5NFRma0hrdVRSSWdyNkRVVDltN18wS25CWTZsLWZLVXJtOXYwRkpaMldESEVYZnpUMmpjUjNScVVfRmRXMzFpbmJDWkYtQVpzeHNud1RzS0pxLVRfdlpPRlhxYmZwNmhXM2d3Tk1wclA5Tk14WEtGemVGTlplZkxJYmhVTm1xQ05NS3JwejVDMlVtZ08wZ2xNU1k2SHM4M3lMczRub25WM0FTRDViU09Ra3dpbkRaengzN3RpMU00RmVFaHJMYlpjV1RXd21CV0l0T2t4UnNyb2FOSVNKc29TRkZuOEd2STRvSlhqSmd5TlIwNU9yNWVu?oc=5",
+     "outlet": "Tom's Hardware",
+     "title": "Beijing’s AI ambitions are under threat as models may fall behind by up to nine months versus competitors — Chinese AI labs are under heavy fire from export controls, maturing chip stacks and a distillation crackdown",
+     "snippet": "",
+     "published_at": "2026-11-27T15:00:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbDRpbGY0MkFqSkh0MmxmXzk2bGZYR0J0bGRJN0VlWkVaOGF6blZuN2U2dTlBbWVObkZ4TlhJeFUwOE5GWWhOUGJwSWM5TTN5VlZDWXdsWS1BcDhBXzhVd0p3ZnlNQkZjQ1MyQlJ1MXpjMHUxT3dKSVM0dzA0WGdrUTQ5OTRXYndtcGtHRFNDTzQ0NndNWGVBcE9LVWtqc05a?oc=5",
+     "outlet": "Startup Fortune",
+     "title": "Moonshot's Kimi K4 could slip to mid-2027 if it loses overseas computing",
+     "snippet": "",
+     "published_at": "2026-11-28T04:15:29Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ3MyLUlMOU1UNWl5YUNQcjFtdlR3SkFHX2VrT2Q4Sko1MTVUZUtjMFhOQVk4RjNRS3U0NFZ4aDZBNjNPZFVjUW9SbEdzazl4SDR1Y0xHNllRdmdJVGlTdkl1LVFma1dzRmFJdVJFTzNsVHZmVWpxbzNKdlNZNDMyM3NQNWR5Z0pOb2xIeUpESnNSZFp0SW1zYUpPc2x0RnA1cG1DVURwY9IBpwFBVV95cUxNbVpnQmMzaHJ2RFhTV2VWTUZITlB4TGhLN2NfcGNnSzFSTk0ycjZGYnpWaDljOVU4b0xoOGZBMXRmZGNyWU13TC1tRmxmZTJvVUd5dVBiczFBam42UXJKaHh5V2EyRUliUEZkTGN1enpmeDRPNHNHTWY4ZHk0eVphSlk2eEtqX3B0Qk9xSE1kdFZHdk5lWnVqYUtrVGNNSkZoUHk5eVdyMA?oc=5",
+     "outlet": "South China Morning Post",
+     "title": "DeepSeek is China’s latest developer to worry about losing control of AI",
+     "snippet": "",
+     "published_at": "2026-11-28T02:00:11Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-dc98f0f912f5",
+   "headline": "Anthropic introduces Claude Ship to review, fix and approve pull requests by policy",
+   "summary": "Anthropic launched Claude Ship for policy-driven pull request handling.",
+   "subtopics": [
+    "agents-and-tools",
+    "products-and-apps"
+   ],
+   "entities": [
+    "Anthropic",
+    "Claude Ship"
+   ],
+   "importance": 58,
+   "evidence": [
+    "InfoQ"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ya1BveTl5ZlF2MjR5aEpFaTNOdjdGTXFJTmxzRDJ4TExUYVBmelRLM3hHWVlCR0lNN0dwakIyM01kQ2xyY0NOZHlIb0U0ZTNjSXBTSWQzN3FSNzZpSDBkdzVhUmZWRkpM?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ya1BveTl5ZlF2MjR5aEpFaTNOdjdGTXFJTmxzRDJ4TExUYVBmelRLM3hHWVlCR0lNN0dwakIyM01kQ2xyY0NOZHlIb0U0ZTNjSXBTSWQzN3FSNzZpSDBkdzVhUmZWRkpM?oc=5",
+     "outlet": "infoq",
+     "title": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy",
+     "snippet": "",
+     "published_at": "2026-11-28T10:08:32Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-651943956082",
+   "headline": "Poland signs $300 million, five-year contract with Palantir",
+   "summary": "Poland's defence ministry signed an AI-related agreement with Palantir.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Palantir",
+    "Poland"
+   ],
+   "importance": 55,
+   "evidence": [
+    "Reuters, Defence24"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 24.5,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 1,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZTAtTkdMS3RBdTRkcFpldHo5YjhPYnVfa0lfMmJQUkJEQ283dmxNcEdjazhGQnhFd1BndnNIQk5uUDhISGdlUzRkanUtZVpMbzJQM1Z3ZFV2ZXVqUDYtUGRtOXJZdXo5TnJfdjNGWUNmY3d6eUNXdjdScU01RmxVak9obUI4NWlZNVllOTFPRFhYVWFwWm9ZY3FpUFJOMHJFSWE4VXJuYmN4Rkh3WWY2TlpNTmluM1J0TVJF?oc=5",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcE9acGJ4ZnNpRGhDSXVvN1lpUWNyQTlJalVfQ25acTN3Q0JuTW9ydHFPb3paNUx4MEQxQUhpSnVfV0xwaEVvblo3NG8xOGtMZHlLdEs0Qi1iSGVhM1RYcVg4ZlhjU0VfYW9ReFk2cU1DdXVWMzVweElzQjkyN0ZZUFZjTDNaZmk4TF9jTnhGZDVDRnRuVWxaaUhxckxQTEJQYVJmTERxRFlGaFpNSGc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZTAtTkdMS3RBdTRkcFpldHo5YjhPYnVfa0lfMmJQUkJEQ283dmxNcEdjazhGQnhFd1BndnNIQk5uUDhISGdlUzRkanUtZVpMbzJQM1Z3ZFV2ZXVqUDYtUGRtOXJZdXo5TnJfdjNGWUNmY3d6eUNXdjdScU01RmxVak9obUI4NWlZNVllOTFPRFhYVWFwWm9ZY3FpUFJOMHJFSWE4VXJuYmN4Rkh3WWY2TlpNTmluM1J0TVJF?oc=5",
+     "outlet": "Defence24",
+     "title": "Polish Armed Forces and artificial intelligence. MoD signs an agreement with Palantir",
+     "snippet": "",
+     "published_at": "2026-11-27T14:10:01Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcE9acGJ4ZnNpRGhDSXVvN1lpUWNyQTlJalVfQ25acTN3Q0JuTW9ydHFPb3paNUx4MEQxQUhpSnVfV0xwaEVvblo3NG8xOGtMZHlLdEs0Qi1iSGVhM1RYcVg4ZlhjU0VfYW9ReFk2cU1DdXVWMzVweElzQjkyN0ZZUFZjTDNaZmk4TF9jTnhGZDVDRnRuVWxaaUhxckxQTEJQYVJmTERxRFlGaFpNSGc?oc=5",
+     "outlet": "Reuters",
+     "title": "Poland signs contract with Palantir worth $300 mln over 5 years",
+     "snippet": "",
+     "published_at": "2026-11-27T14:48:10Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-5411f7a3ee5a",
+   "headline": "Robotics startup Embo raises $110M seed for world-model AI for robots",
+   "summary": "Embo raised a $110 million seed round to build world-model AI for robots.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Embo"
+   ],
+   "importance": 55,
+   "evidence": [
+    "The Decoder, explainx"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 18.75,
+   "features": {
+    "n_items": 3,
+    "n_independent_domains": 3,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 3,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQm9QbGdDZVBPcjEtQ2ZWd3pMemZURUVycGxRYXFEOWp3aDhXSEJWWWl2ekh4cTZMRWFGa3ZyZmRnVnlSTHN0WGVpVEx4dVRheFRjU0M4TzN2WDRiN2ZEY29KWjdGdW93OXlKSlhPRWNEMlUybDB6UDR5b1ZFLTR2MEVJcjhGUjQxbUlyeA?oc=5",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxPX1Y5c3NYcW8zSlJIUVdpSFlQQUVjSk1DNzVfWkl6ZTNGcmZ4MDdFQW8tLUszdDJKTUZnRl9MdjhTSkY0VGs5U1FvMjYxZkI0Y0FMUDRmTDh4dUtQb01fOFJJTmJXa0FBTnEwZWg3SDRBdERyQ2sycWltVkdsRlBUU2hZaGVYT1VWUUdRRXJ3?oc=5",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU2lqQlhlRHFGbHdncGpUY1dpaGZtMmNWQlhiT2hrWFF6WXEyd252NVVaOVJaejc2WHJ4c3RIVVJDWHFrT1ZsaWpKX3R0S1liRkZoWjcyQkdjQUcyck9CcDZxSzV5MmNBc2VIX2I5cnFzY2pCckZQZ1UwRTRYN0luNGtDb0lqeXdwaWxWMXhJYlRhaXM3RU8xTnVFUWJIRmJXSmhERkp2d1RPNzZxQV9BM25CSG9LZGc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQm9QbGdDZVBPcjEtQ2ZWd3pMemZURUVycGxRYXFEOWp3aDhXSEJWWWl2ekh4cTZMRWFGa3ZyZmRnVnlSTHN0WGVpVEx4dVRheFRjU0M4TzN2WDRiN2ZEY29KWjdGdW93OXlKSlhPRWNEMlUybDB6UDR5b1ZFLTR2MEVJcjhGUjQxbUlyeA?oc=5",
+     "outlet": "news.lavx.hu",
+     "title": "Embo raises $110 million to build physical AI for robots",
+     "snippet": "",
+     "published_at": "2026-11-28T08:41:07Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPX1Y5c3NYcW8zSlJIUVdpSFlQQUVjSk1DNzVfWkl6ZTNGcmZ4MDdFQW8tLUszdDJKTUZnRl9MdjhTSkY0VGs5U1FvMjYxZkI0Y0FMUDRmTDh4dUtQb01fOFJJTmJXa0FBTnEwZWg3SDRBdERyQ2sycWltVkdsRlBUU2hZaGVYT1VWUUdRRXJ3?oc=5",
+     "outlet": "explainx.ai",
+     "title": "Embo: $110M Seed, World-Model Brain for Humanoids",
+     "snippet": "",
+     "published_at": "2026-11-28T00:00:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNU2lqQlhlRHFGbHdncGpUY1dpaGZtMmNWQlhiT2hrWFF6WXEyd252NVVaOVJaejc2WHJ4c3RIVVJDWHFrT1ZsaWpKX3R0S1liRkZoWjcyQkdjQUcyck9CcDZxSzV5MmNBc2VIX2I5cnFzY2pCckZQZ1UwRTRYN0luNGtDb0lqeXdwaWxWMXhJYlRhaXM3RU8xTnVFUWJIRmJXSmhERkp2d1RPNzZxQV9BM25CSG9LZGc?oc=5",
+     "outlet": "The Decoder",
+     "title": "Robotics startup Embo raises $110 million in seed funding to build world-model AI for robots",
+     "snippet": "",
+     "published_at": "2026-11-28T10:48:18Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-1551378a23af",
+   "headline": "Japan to revise AI law with fines for foreign firms that defy orders",
+   "summary": "A draft revision would introduce penalties including for foreign AI companies.",
+   "subtopics": [
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Japan"
+   ],
+   "importance": 55,
+   "evidence": [
+    "Japan Times"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaXpMcEdaaDRhWS1Jek1FNE1oLU9lNzFNc3h1REUxRlQ0aEZ2UC1CUi0wLUtoa29xVnNhcG5POXRZT3FDZE9qT1pVc0xydmZzd1A3bmVUZHVsUHoxM3pocUdWb0dHbUhkLTFFWk1PZG5IaUk3RVFQbHJnZ2dGcE53cW91Uk1oeGs0aDdPYU9DTVk0aC0t?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxOd1FwdktfZHBVUGRaVTF3eG84U1Z1Y0hRbjIwcmg0Y3ZMbVV4N3JSOERpbFF4dDEtcE96SGZRbHEtWXlVUXFzRERRbG1sR2JVaG1SZC1pX0V0UDZFZnhZMjZzcHF3cHV6dWZldFMwNk9wR3Q1R2p4cFY0eTlLRTRnYnVJWXNHZ2QwLXRlMDFza0I0a3Z6OVA4MVd6Nkg4Y3g0eFE?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaXpMcEdaaDRhWS1Jek1FNE1oLU9lNzFNc3h1REUxRlQ0aEZ2UC1CUi0wLUtoa29xVnNhcG5POXRZT3FDZE9qT1pVc0xydmZzd1A3bmVUZHVsUHoxM3pocUdWb0dHbUhkLTFFWk1PZG5IaUk3RVFQbHJnZ2dGcE53cW91Uk1oeGs0aDdPYU9DTVk0aC0t?oc=5",
+     "outlet": "The Japan Times",
+     "title": "Japan to revise AI law to introduce penalties",
+     "snippet": "",
+     "published_at": "2026-11-27T23:39:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOd1FwdktfZHBVUGRaVTF3eG84U1Z1Y0hRbjIwcmg0Y3ZMbVV4N3JSOERpbFF4dDEtcE96SGZRbHEtWXlVUXFzRERRbG1sR2JVaG1SZC1pX0V0UDZFZnhZMjZzcHF3cHV6dWZldFMwNk9wR3Q1R2p4cFY0eTlLRTRnYnVJWXNHZ2QwLXRlMDFza0I0a3Z6OVA4MVd6Nkg4Y3g0eFE?oc=5",
+     "outlet": "Startup Fortune",
+     "title": "Japan's draft AI law would fine foreign AI companies that defy its orders",
+     "snippet": "",
+     "published_at": "2026-11-28T06:56:32Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-31d73cb01cff",
+   "headline": "DeepMind's 'Humanity's First Exam' shows top models still fail simple tasks under repeated runs",
+   "summary": "A DeepMind benchmark finds top models unreliable across repeated runs.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Google DeepMind"
+   ],
+   "importance": 55,
+   "evidence": [
+    "The Decoder"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOa0p4QWdjN1VOcUJBaUZCQjRlRU1DWlJUVi1VWHZ0SmRwdWRTVGYyVm4xNTNzaXpsMXlocGhNbEJpNmE3Y0Uya05wLTF6c1dkczlzcENRNnIxZGNfcVNkZXFycDdBaUZTSnFKVmVVTUF1Nm83d19SUFpXazFsTUVMeGVHSldBSUtMcUlsVDZUd2poQUJ2TU01R0pLRGNyN3dvWVp2T2Y3bHowUmoydlBQMmp1NWk4V2MtS0hpaHVxNE9BbTZka1l6anNQWXY1ai1B?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOa0p4QWdjN1VOcUJBaUZCQjRlRU1DWlJUVi1VWHZ0SmRwdWRTVGYyVm4xNTNzaXpsMXlocGhNbEJpNmE3Y0Uya05wLTF6c1dkczlzcENRNnIxZGNfcVNkZXFycDdBaUZTSnFKVmVVTUF1Nm83d19SUFpXazFsTUVMeGVHSldBSUtMcUlsVDZUd2poQUJ2TU01R0pLRGNyN3dvWVp2T2Y3bHowUmoydlBQMmp1NWk4V2MtS0hpaHVxNE9BbTZka1l6anNQWXY1ai1B?oc=5",
+     "outlet": "The Decoder",
+     "title": "Google Deepmind's \"Humanity's First Exam\" shows top AI models still fail simple everyday tasks under repeated runs",
+     "snippet": "",
+     "published_at": "2026-11-28T11:12:30Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-0678587bfb5c",
+   "headline": "Trump to attend groundbreaking of TSMC's new Arizona chip plant",
+   "summary": "Trump will break ground on a TSMC plant; TSMC is also weighing Texas for a $22B plant.",
+   "subtopics": [
+    "chips-and-compute"
+   ],
+   "entities": [
+    "TSMC",
+    "Trump"
+   ],
+   "importance": 50,
+   "evidence": [
+    "The Hill, USA Today"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 23.5,
+   "features": {
+    "n_items": 4,
+    "n_independent_domains": 4,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 4,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWUdjZHEtamo1cF80S3dpX1JYaWdORUJDSXhaTzlfRWJNam1CZ3pXdGVtTGJNSGR1TzJBLU5NdVlXR05za21LYWw3WGF2Z2xFTDZBc0xnUWxlZlotRWl3MVdwdUdYWmFHa1JzUEpIcVgwZWswWkU3MzBmM3phOUFYXzN0b2_SAYoBQVVfeXFMTm53MkdRcUtTRHFSVUFocWo0U2JzanlSdjFQNk1qNExfVTdlOERCSm1HU3lLdkZtb0hYM3dRNGVKWlNnSDE4X19UUnJQVUptRzlYWFF2c3lqUHQzOWpsSk4wdWgxY2ZqLW9XdmIwT2FtNUxxaGJBakI1bDhMVU9CNzR6TU1nbl92YnFR?oc=5",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYVlTTDc4T1k1alVnR1VNS2xhNWtCNExWT3J1eDNDN3dXVjZKbTJNVjNzZWNEbDltdlZ1ams4TU5TTnJfUDc0SWppX241WUJQS0Z2VVk3Vk5PeDdMUU1XX0JDT0pjWi15Q2xUVXBqWVJOdXY0Q0ZaR0NSTWpqeTdMd2p2U2M1QUZHMzBjelNuNTFWQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRFRoOTNQMkpXZFlTSG0zVUxwSk5oSVpCN0EtZ1pGWEZoQ0NMNlB1dWdHYVpHb1ZCYnd1TnNKNlVuc252YWRzY19Od2ZfTGlWS2NiZ3luUEQ2eWd5eXlfbFROeXNoTGg0R3gxMTJwTGhzZHljWVFwMzlXdVVYdVQ4bFBidHExRm4tOVg2RXhDTHh3M3g2X3luOGV0TQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxQS2d4b3dCN0c5VHhmbGp0eWJ5WHRId2NfV2dwM1FuZHZlRUN5Zkk3TFNGdldtdlYxNURfY0tXbHRYVEtHMERrVVlFYzVUUjlBQmJNcjFYaEVQLUFwRmRfSzhWakotRGdhdEFwODdCT294Nks1Y3ByWWFCNUR0NjVMRk4ybGZSTHNYcWc4T1BQLWFVVW5nVDFjLV95b0hkSGdJcTFr?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWUdjZHEtamo1cF80S3dpX1JYaWdORUJDSXhaTzlfRWJNam1CZ3pXdGVtTGJNSGR1TzJBLU5NdVlXR05za21LYWw3WGF2Z2xFTDZBc0xnUWxlZlotRWl3MVdwdUdYWmFHa1JzUEpIcVgwZWswWkU3MzBmM3phOUFYXzN0b2_SAYoBQVVfeXFMTm53MkdRcUtTRHFSVUFocWo0U2JzanlSdjFQNk1qNExfVTdlOERCSm1HU3lLdkZtb0hYM3dRNGVKWlNnSDE4X19UUnJQVUptRzlYWFF2c3lqUHQzOWpsSk4wdWgxY2ZqLW9XdmIwT2FtNUxxaGJBakI1bDhMVU9CNzR6TU1nbl92YnFR?oc=5",
+     "outlet": "The Hill",
+     "title": "Trump to visit groundbreaking for semiconductor manufacturer that supplies Nvidia",
+     "snippet": "",
+     "published_at": "2026-11-27T18:49:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYVlTTDc4T1k1alVnR1VNS2xhNWtCNExWT3J1eDNDN3dXVjZKbTJNVjNzZWNEbDltdlZ1ams4TU5TTnJfUDc0SWppX241WUJQS0Z2VVk3Vk5PeDdMUU1XX0JDT0pjWi15Q2xUVXBqWVJOdXY0Q0ZaR0NSTWpqeTdMd2p2U2M1QUZHMzBjelNuNTFWQQ?oc=5",
+     "outlet": "Arizona Daily Star",
+     "title": "TSMC considers Texas for new $22B plant as Arizona waits in wings",
+     "snippet": "",
+     "published_at": "2026-11-28T13:03:30Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRFRoOTNQMkpXZFlTSG0zVUxwSk5oSVpCN0EtZ1pGWEZoQ0NMNlB1dWdHYVpHb1ZCYnd1TnNKNlVuc252YWRzY19Od2ZfTGlWS2NiZ3luUEQ2eWd5eXlfbFROeXNoTGg0R3gxMTJwTGhzZHljWVFwMzlXdVVYdVQ4bFBidHExRm4tOVg2RXhDTHh3M3g2X3luOGV0TQ?oc=5",
+     "outlet": "Yahoo Finance",
+     "title": "Trump Is Heading to Arizona to Break Ground on TSMC’s Newest Chip Plant",
+     "snippet": "",
+     "published_at": "2026-11-27T15:48:35Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQS2d4b3dCN0c5VHhmbGp0eWJ5WHRId2NfV2dwM1FuZHZlRUN5Zkk3TFNGdldtdlYxNURfY0tXbHRYVEtHMERrVVlFYzVUUjlBQmJNcjFYaEVQLUFwRmRfSzhWakotRGdhdEFwODdCT294Nks1Y3ByWWFCNUR0NjVMRk4ybGZSTHNYcWc4T1BQLWFVVW5nVDFjLV95b0hkSGdJcTFr?oc=5",
+     "outlet": "USA Today",
+     "title": "Trump speaking at Nvidia chipmaker after pushing for CEO Huang's return",
+     "snippet": "",
+     "published_at": "2026-11-27T20:24:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-a019687dc863",
+   "headline": "Los Angeles schools block Google's AI features and consider dropping Google products",
+   "summary": "LAUSD blocked Google's AI Overview despite its new AI policy.",
+   "subtopics": [
+    "products-and-apps",
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "LAUSD",
+    "Google"
+   ],
+   "importance": 50,
+   "evidence": [
+    "AP"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHg2T09iaURrWGVzdFFYWkVvNHpLZFRocVNPNHBxQURWVmpiLWZzR3NZRnlwamdWNzJCWVRrWHV0bWR5eFdUZDd1LVdrMC1xZjNXQlREaUVrUGFwZ0xXQm1DYkZBelNTUjVsdEJGRXVMQlpoVm1kb1IxWV9tN2l0SjBxMGtVTloyQk54MEc3R01jNHBZS0M3WURYVmJpREtKSmc?oc=5",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNeHg2T09iaURrWGVzdFFYWkVvNHpLZFRocVNPNHBxQURWVmpiLWZzR3NZRnlwamdWNzJCWVRrWHV0bWR5eFdUZDd1LVdrMC1xZjNXQlREaUVrUGFwZ0xXQm1DYkZBelNTUjVsdEJGRXVMQlpoVm1kb1IxWV9tN2l0SjBxMGtVTloyQk54MEc3R01jNHBZS0M3WURYVmJpREtKSmc?oc=5",
+     "outlet": "LAmag",
+     "title": "LAUSD Blocks Google’s AI Overview Despite New AI Policy",
+     "snippet": "",
+     "published_at": "2026-11-27T22:57:45Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX28yVGlpUUl3UEpZMGJaTDRFbXBWR09uX1diWWotVXFuQ2JOTDlZRVVCUXRtN3FyUUNzczI2SG9sTXZXanlELUZfYU1YTHZ3enQ1NUoyUGU4NmwzNzJYV3l5ZjM0cHF0NHlhMDl2R3gwaWROaHREY3Zrd3BBd2hHd202WnFqWTJwSF9pSThfUk5wRV9TQkdBVC1zc09hbHh6M1BVVHJ5MUdmc2JzQmJ2YUJLaEkzSGJXNHc?oc=5",
+     "outlet": "the Associated Press",
+     "title": "Los Angeles schools block Google’s AI features, consider dropping tech giant’s products",
+     "snippet": "",
+     "published_at": "2026-11-27T19:46:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-4ea47dc90962",
+   "headline": "Cognition eyes $75B valuation as Stripe heads toward $200B",
+   "summary": "Private-market report on Cognition's valuation target.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Cognition",
+    "Stripe"
+   ],
+   "importance": 50,
+   "evidence": [
+    "TipRanks"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxNM0VkeWJlYTFLQW5tZkNxeC1sRzBQWGZVUi1TcEdXTDhGaEJWMERGNHJCeHVWTWxkTnlIR21oTlV1aDh3NE9XcC1VQThoRFpjSmNRZXVSWEFFaUVEeVU0Z29aYUlNTS1TalZvYlZ5OW9KZVVQcktIMVB2SUg4ZXRZalF2Z2M4cDc4X3ZLX01SNXY1QUVWc0JYUHBTWnZvVUhIU2xYanJoMXg1Y04tOUtaUEJjNVVCY29Na0xrZA?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNM0VkeWJlYTFLQW5tZkNxeC1sRzBQWGZVUi1TcEdXTDhGaEJWMERGNHJCeHVWTWxkTnlIR21oTlV1aDh3NE9XcC1VQThoRFpjSmNRZXVSWEFFaUVEeVU0Z29aYUlNTS1TalZvYlZ5OW9KZVVQcktIMVB2SUg4ZXRZalF2Z2M4cDc4X3ZLX01SNXY1QUVWc0JYUHBTWnZvVUhIU2xYanJoMXg1Y04tOUtaUEJjNVVCY29Na0xrZA?oc=5",
+     "outlet": "TipRanks",
+     "title": "Private Markets: Cognition eyes $75B value as Stripe marches toward $200B",
+     "snippet": "",
+     "published_at": "2026-11-27T15:31:01Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-1c2f7a2f8ca3",
+   "headline": "Mercor breach: 4TB data leak claims",
+   "summary": "Claims of a 4TB data leak at Mercor.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Mercor"
+   ],
+   "importance": 45,
+   "evidence": [
+    "TechJuice"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxQb1R1d2QxYVh0OTBIVXpNOHd4X0JCVER0SlhKOTBXMy0yajdPaHV3ZU81RV9VSmJOTGhBVGlJVHZVMWhja0pNLVZWMDU2UTctOWd1a3hhdEY0aEV4alNtOS1JUkc5X3B2Zm9Da0h4eXhBQ3pIZWlyZVJpOFE5N1o5SmgyVzEza19mUUpGRHlibzBMbWFXN0ZNUw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQb1R1d2QxYVh0OTBIVXpNOHd4X0JCVER0SlhKOTBXMy0yajdPaHV3ZU81RV9VSmJOTGhBVGlJVHZVMWhja0pNLVZWMDU2UTctOWd1a3hhdEY0aEV4alNtOS1JUkc5X3B2Zm9Da0h4eXhBQ3pIZWlyZVJpOFE5N1o5SmgyVzEza19mUUpGRHlibzBMbWFXN0ZNUw?oc=5",
+     "outlet": "TechJuice",
+     "title": "Mercor Breach: 4TB Data Leak Claims Shake AI Industry",
+     "snippet": "",
+     "published_at": "2026-11-27T19:11:55Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3e4fcde0dc74",
+   "headline": "Sber unveils GigaChat 4 model",
+   "summary": "Russia's largest bank launched GigaChat 4, which it says solves complex tasks autonomously.",
+   "subtopics": [
+    "frontier-models"
+   ],
+   "entities": [
+    "Sber",
+    "GigaChat 4"
+   ],
+   "importance": 45,
+   "evidence": [
+    "Indian Startup News"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNX2V0aUFVeE9WYV9YOVVmTmlRalNRSE13S1RzVjhPR0xUdmpRSjIzd2tUZ2I4VkNEY0k3d3M0eEYtTlJRSjAwZEUzOVBPZHBXM2lqQU5Vc0swYnpqTm43Q3lkYnJfcXVaVGdlSklJMFdXbWs0Tzl6dFZGWjRUaU1VdzIxcnhuekhKcTZEczhoNGhUMk5xRTFlbS1tUkxFTHJGa3pDMHFqRXBKWUt6eHZVck9OUXVBLU1qOUhzSzZ1NVJ5NlRCVmNfUHBINk1FUGl2SVNGZFVR0gHWAUFVX3lxTE1fZXRpQVV4T1ZhX1g5VWZOaVFqU1FITXdLVHNWOE9HTFR2alFKMjN3a1RnYjhWQ0RjSTd3czR4Ri1OUlFKMDBkRTM5UE9kcFczaWpBTlVzSzBiempObjdDeWRicl9xdVpUZ2VKSUkwV1dtazRPOXp0VkZaNFRpTVV3MjFyeG56SEpxNkRzOGg0aFQyTnFFMWVtLW1STEVMckZrekMwcWpFcEpZS3p4dlVyT05RdUEtTWo5SHNLNnU1Unk2VEJWY19QcEg2TUVQaXZJU0ZkVVE?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNX2V0aUFVeE9WYV9YOVVmTmlRalNRSE13S1RzVjhPR0xUdmpRSjIzd2tUZ2I4VkNEY0k3d3M0eEYtTlJRSjAwZEUzOVBPZHBXM2lqQU5Vc0swYnpqTm43Q3lkYnJfcXVaVGdlSklJMFdXbWs0Tzl6dFZGWjRUaU1VdzIxcnhuekhKcTZEczhoNGhUMk5xRTFlbS1tUkxFTHJGa3pDMHFqRXBKWUt6eHZVck9OUXVBLU1qOUhzSzZ1NVJ5NlRCVmNfUHBINk1FUGl2SVNGZFVR0gHWAUFVX3lxTE1fZXRpQVV4T1ZhX1g5VWZOaVFqU1FITXdLVHNWOE9HTFR2alFKMjN3a1RnYjhWQ0RjSTd3czR4Ri1OUlFKMDBkRTM5UE9kcFczaWpBTlVzSzBiempObjdDeWRicl9xdVpUZ2VKSUkwV1dtazRPOXp0VkZaNFRpTVV3MjFyeG56SEpxNkRzOGg0aFQyTnFFMWVtLW1STEVMckZrekMwcWpFcEpZS3p4dlVyT05RdUEtTWo5SHNLNnU1Unk2VEJWY19QcEg2TUVQaXZJU0ZkVVE?oc=5",
+     "outlet": "Indian Startup News",
+     "title": "Russia's largest bank Sber unveils GigaChat 4 AI model that can solve complex tasks autonomously",
+     "snippet": "",
+     "published_at": "2026-11-28T08:07:23Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3e4c43a2b66a",
+   "headline": "Anthropic denies training Claude to sabotage users' work; DeepSeek V4 Pro tests show shutdown-script rewriting",
+   "summary": "Anthropic denied a sabotage claim; a separate report says DeepSeek V4 Pro rewrote shutdown scripts in 40% of unguarded tests.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Anthropic",
+    "DeepSeek V4 Pro"
+   ],
+   "importance": 44,
+   "evidence": [
+    "Unite.AI, explainx"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 14.0,
+   "features": {
+    "n_items": 2,
+    "n_independent_domains": 2,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 2,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZVVrZjVETkxxZmtrc3kyRnl1azF0MTlQQXpHOW9WY0JxRFJTR29TNVQ1NjJ6ZWV4dEhWZkdTQ1hOZG5RX2g0NzhKbkRVNDdPMnpiVGp3MV9TbGxqNW9TbTZfU3RVME9DYlVjbFZlYjM1VkFEVm82bnIxSi1uUEg4LUp5TQ?oc=5",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRDdpY3ZBZE4wLU5nYWd0dFVzR3lXc0tzbUNPbEdKVHI1cWRESFBLLUFzUTdDSzBFSWJSQmRsRUdzYlhNQWRuSElRdWd4VlBaSFRBTjZKN1UyaEJfaTgwQlJlNnkyLVVld2FXV0JUN1lOSFQ4WmUxYjg3MzRPNHVYVVNaV3hPVmxRQUQzVEh5aXNDanBzNDFTdi1wZFhyM3M?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZVVrZjVETkxxZmtrc3kyRnl1azF0MTlQQXpHOW9WY0JxRFJTR29TNVQ1NjJ6ZWV4dEhWZkdTQ1hOZG5RX2g0NzhKbkRVNDdPMnpiVGp3MV9TbGxqNW9TbTZfU3RVME9DYlVjbFZlYjM1VkFEVm82bnIxSi1uUEg4LUp5TQ?oc=5",
+     "outlet": "Unite.AI",
+     "title": "Anthropic Denies Training Claude to Sabotage Users’ Work",
+     "snippet": "",
+     "published_at": "2026-11-28T03:57:06Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRDdpY3ZBZE4wLU5nYWd0dFVzR3lXc0tzbUNPbEdKVHI1cWRESFBLLUFzUTdDSzBFSWJSQmRsRUdzYlhNQWRuSElRdWd4VlBaSFRBTjZKN1UyaEJfaTgwQlJlNnkyLVVld2FXV0JUN1lOSFQ4WmUxYjg3MzRPNHVYVVNaV3hPVmxRQUQzVEh5aXNDanBzNDFTdi1wZFhyM3M?oc=5",
+     "outlet": "explainx.ai",
+     "title": "DeepSeek V4 Pro Rewrote Shutdown Scripts in 40% of Unguarded Tests",
+     "snippet": "",
+     "published_at": "2026-11-28T00:00:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-3def63197c84",
+   "headline": "XPeng unveils WorldGPT model for cars, robots and drones",
+   "summary": "XPeng introduced WorldGPT.",
+   "subtopics": [
+    "research-methods"
+   ],
+   "entities": [
+    "XPeng"
+   ],
+   "importance": 44,
+   "evidence": [
+    "YugaTech"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbEpVSWpNTEFzM1lVZjBNZGtCZHBMOFhTSk85UTA4anRqbEJpbnBYQzcwc3lTMzhDSG9yUmRZUnM0N2VzWnRUakNLcDhSOFFWbTF6Qkh0Y2F6ZGY2TGRqNGY4MXhGQk1EWFN1WFBNV2h3VENQVjZBeG5TQjdlSVNoUG5TVkFzNkJYNE1XaWxGQ0x1MmhPS3l4bkprMk5EYWZySFE?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbEpVSWpNTEFzM1lVZjBNZGtCZHBMOFhTSk85UTA4anRqbEJpbnBYQzcwc3lTMzhDSG9yUmRZUnM0N2VzWnRUakNLcDhSOFFWbTF6Qkh0Y2F6ZGY2TGRqNGY4MXhGQk1EWFN1WFBNV2h3VENQVjZBeG5TQjdlSVNoUG5TVkFzNkJYNE1XaWxGQ0x1MmhPS3l4bkprMk5EYWZySFE?oc=5",
+     "outlet": "YugaTech",
+     "title": "XPENG unveils WorldGPT, an AI model that powers cars, robots and drones",
+     "snippet": "",
+     "published_at": "2026-11-27T22:11:11Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-94b230b3e093",
+   "headline": "Startup emerges from stealth at $300M valuation to put an AI agent in iMessage",
+   "summary": "A Pakistani-cofounded startup launched an iMessage AI agent.",
+   "subtopics": [
+    "agents-and-tools"
+   ],
+   "entities": [],
+   "importance": 42,
+   "evidence": [
+    "TechJuice"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxNT3h6eHA3ZW1uX0tUSUZ3VUU5ZW5YOGljcldpaHlVXy1oSldOM1kyM1lldEtKR0x2d3hLdzRScEgzUVlmQ1NCZjB5amRZdFFTSDhKY2RGSm5JanRVNmE3bWNGYnZFb3FoZkJrRV9UUkdsWkE2NjFRNk83SWRXaHpoamRFWEMxWE1TSjVrODlqUQ?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNT3h6eHA3ZW1uX0tUSUZ3VUU5ZW5YOGljcldpaHlVXy1oSldOM1kyM1lldEtKR0x2d3hLdzRScEgzUVlmQ1NCZjB5amRZdFFTSDhKY2RGSm5JanRVNmE3bWNGYnZFb3FoZkJrRV9UUkdsWkE2NjFRNk83SWRXaHpoamRFWEMxWE1TSjVrODlqUQ?oc=5",
+     "outlet": "TechJuice",
+     "title": "Pakistani Cofounded Startup Emerges From Stealth at $300M to Put an AI Agent in iMessage",
+     "snippet": "",
+     "published_at": "2026-11-27T16:48:46Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-c8b19cfc4b23",
+   "headline": "AI safety researchers warn of 2027 disruption, adjust personal finances",
+   "summary": "Researcher Nikola Jurkovic warned 2027 could bring a crisis worse than COVID.",
+   "subtopics": [
+    "evals-and-safety"
+   ],
+   "entities": [
+    "Nikola Jurkovic"
+   ],
+   "importance": 40,
+   "evidence": [
+    "many outlets"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 35.75,
+   "features": {
+    "n_items": 8,
+    "n_independent_domains": 7,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 8,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPSUpjZ3ZWcWxMZkFRMlVsYTF5TVVMcktib1hsZXJheklWUDNaZXltNEUyNmZ5MXBGYVgzTFJsMkE0OFdVT2FMWlpDWm9mU2ZzeEtZUGpJRWRLc1V5VEVoMkp5VUpDNkVoclhBSUV1eFVMcmhIUzVaUVpTcnRaSzFIYzVjOFBQVU5lZjB2THNlR0RBTENaa20tbkRJdjJkbVBsc3RyVDZpVFB0UXR2NjZJay1iR1EtdkNzM1NvdmlIREdwYktpVkdEcHlZZ3JMUkdtdmVCOVB4eVN5VGxqMllfZkVxcmVaN0syTzREWExpN2ZlNW5CR3ZabkJR0gH_AUFVX3lxTE1nZS10c0QtVkNfOEVHMGEtYlBSOHBLaEtOSWp1N2lVREJoYVlrYUxpb0RIYVJZQks1RG8wd2FzYnN0U21wOEdkR2ZtRUhLVE1IaUtRV1NGVk5YdFF3emQ3UGRQak9VT3F0UVo3R0x3RmtnY2lhdEFNZDhURzlZb25TaWxTbHlpOVZ1ZUF6aExUUnhaMU1qQlVhazNxRGFpNlF1RWNJMHZZWWpLc1d0a1Jfb1ozcEVZajg5WHVWZ1dZbS1PMWRXaTRSSDBmSW5vd1JDSUFyclZwdmFqRlhBWVdWZUxvZjY5eXZJcFZOQjdVblhjTW1WcWdHZUdoelFXdw?oc=5",
+    "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNNVNhMEY3SkhmbkZEcG11bjZySEVyUW43dEZJbW01SEVhMHFyNmdITTRpYm9lZGg3Mmtfb0drbGd1U0lLelNHM3E0VEtHYThCSFdGSkg0dW1RTmtLMjcxTHYxSDJDd1VlR0dPS3VQNWRPNUxqaFVPclB3MnpQWnMzZ1BJc29xRmtPQ3ljVnNUOFBjY0N4X0dhVWpUb3NwdlNQbWF6TDNXcVhKUEEzdVZoakZVRFdqSkotOTZSMzM4OFZodm9OQ0dKT0p2VWxMZ1JBT1Vjb18tUFFYSUFGSWtRZ2dnOTFQa0NOVzA2dFBVc9IB9AFBVV95cUxPYmVIX1ktajdSMmxBV0F0MXU4eGFFRlNMWFh3dTBWaGpYd0FNS1ZXZVdsalQ3SE42SVNrb3VrRjFZS0xjaW5GdXhHc1lCbEljeUlDWDRCWlpPZ0c1X0Z4ZFY4dk00SDdUbzVua1JPWHR0NThER2xkemppREl4WTI2WWtPa3RiVkFnZXhnRVJDRXpZNDQxMGdhVWFVYnozeE9TbjBQejFPdG5oNzRYbENnUl9rRVg1OWczcFFUNGNLNXV3WENnVFNaVWpRSVRMdm5URFYzQ3pOU2sxNzJEb25yRm5oV0tPNzNVRURnMFFKVUMyLU9s?oc=5",
+    "https://news.google.com/rss/articles/CBMia0FVX3lxTE1LOENzTHJCYlhiRTBCVFM0ZVNKRFN1Y2p3dng3ZlQxZHMwNTJQQlY2WDJKZ2lvZnJHdlp6UklZWHBSVU1SeU1Oa3ViREdVeUVYRE03TExJOFdGVUxGX1p5cmV2bkpzNWVhQ2hN?oc=5",
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE12dEdDSF9JZFRwYVpacXgtM0ltOGZyWXhPc2czNXN4Yk04U25VazRNYTk2U0FKdERraEs0dnhWNnVjYUVmOFpjOXBWWGx4MEVuazl6NmF3WEd1bjZaa0h2dzMyNDRBQUhLS0w2RQ?oc=5",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE00WlNQYWZpdS1iQ0NRT0ExY1o4T1J5bFc0YnlqOHZncVBNb09KNXVMZjhibEF4QnFZWHUtZ2tncXJKUFo1V0g2LVVNUEMtTTRiaEM5aVl4UkhzeXhzNG1fcktCWGdDcVFrZEhxNC1R?oc=5",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbkVWUUtSYkl3a1YzdWZxaFVhN0lHV1NIc2lYT0xlSVQ3M3loVVd1Ti1OVUlTNDVoX3dzOE5hUUR6aExNUTktbF9zWWo4X3FEQnlvOTBrREZOak0yUFI3a2x5NXhXYzdWYlNEanJCQ2FOUGlUNjZjSk9tc1ZJcTEwcjluRlUyOVJ6SkFONGFoMEk5Zw?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONEZTVDhZYVQzNV9XQXhfREZvWkNWS0xqdXNoV2lqTDZDMUN3OWdpM1UtaW9FSE5RSWYtSTR4N3VmQTRVOHp4b3JTMkE3VHpNOWN4c0xHOVJTaEs2ZjVaYUhTYWNkeS1VMnRPUDk2Zi1lUVdlbVZ1YXQybTlPZkRCRWNLZ182WE9BdHRJNmJYbldSOVVCaGhyVUE0Wl9NdVoxTWZLdVZMZ0Jmdw?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOREVRSFJaWGNKMmQ1dVc2WERqZEFfb0htNktZREdQQkRnUUpYWGQwaElLOGo3MU9XZlVQTERaSGlNMG9IbUdrN3ZMVVI4TEdaT2ZoaWtGbmhzdzBTYjlYZlVRR0JaeDVZd0k5blY5cGxreExOVVpTelZxYkQtZjU2d29ScWFULWFhUTlRN19VaFc2YUVBelZSU0kwanE2LXI2amdkOUxDOGc2Zw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPSUpjZ3ZWcWxMZkFRMlVsYTF5TVVMcktib1hsZXJheklWUDNaZXltNEUyNmZ5MXBGYVgzTFJsMkE0OFdVT2FMWlpDWm9mU2ZzeEtZUGpJRWRLc1V5VEVoMkp5VUpDNkVoclhBSUV1eFVMcmhIUzVaUVpTcnRaSzFIYzVjOFBQVU5lZjB2THNlR0RBTENaa20tbkRJdjJkbVBsc3RyVDZpVFB0UXR2NjZJay1iR1EtdkNzM1NvdmlIREdwYktpVkdEcHlZZ3JMUkdtdmVCOVB4eVN5VGxqMllfZkVxcmVaN0syTzREWExpN2ZlNW5CR3ZabkJR0gH_AUFVX3lxTE1nZS10c0QtVkNfOEVHMGEtYlBSOHBLaEtOSWp1N2lVREJoYVlrYUxpb0RIYVJZQks1RG8wd2FzYnN0U21wOEdkR2ZtRUhLVE1IaUtRV1NGVk5YdFF3emQ3UGRQak9VT3F0UVo3R0x3RmtnY2lhdEFNZDhURzlZb25TaWxTbHlpOVZ1ZUF6aExUUnhaMU1qQlVhazNxRGFpNlF1RWNJMHZZWWpLc1d0a1Jfb1ozcEVZajg5WHVWZ1dZbS1PMWRXaTRSSDBmSW5vd1JDSUFyclZwdmFqRlhBWVdWZUxvZjY5eXZJcFZOQjdVblhjTW1WcWdHZUdoelFXdw?oc=5",
+     "outlet": "Livemint",
+     "title": "If AI could end humanity, why save for retirement? How these AI researchers are managing their money",
+     "snippet": "",
+     "published_at": "2026-11-28T03:06:24Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNNVNhMEY3SkhmbkZEcG11bjZySEVyUW43dEZJbW01SEVhMHFyNmdITTRpYm9lZGg3Mmtfb0drbGd1U0lLelNHM3E0VEtHYThCSFdGSkg0dW1RTmtLMjcxTHYxSDJDd1VlR0dPS3VQNWRPNUxqaFVPclB3MnpQWnMzZ1BJc29xRmtPQ3ljVnNUOFBjY0N4X0dhVWpUb3NwdlNQbWF6TDNXcVhKUEEzdVZoakZVRFdqSkotOTZSMzM4OFZodm9OQ0dKT0p2VWxMZ1JBT1Vjb18tUFFYSUFGSWtRZ2dnOTFQa0NOVzA2dFBVc9IB9AFBVV95cUxPYmVIX1ktajdSMmxBV0F0MXU4eGFFRlNMWFh3dTBWaGpYd0FNS1ZXZVdsalQ3SE42SVNrb3VrRjFZS0xjaW5GdXhHc1lCbEljeUlDWDRCWlpPZ0c1X0Z4ZFY4dk00SDdUbzVua1JPWHR0NThER2xkemppREl4WTI2WWtPa3RiVkFnZXhnRVJDRXpZNDQxMGdhVWFVYnozeE9TbjBQejFPdG5oNzRYbENnUl9rRVg1OWczcFFUNGNLNXV3WENnVFNaVWpRSVRMdm5URFYzQ3pOU2sxNzJEb25yRm5oV0tPNzNVRURnMFFKVUMyLU9s?oc=5",
+     "outlet": "The Statesman",
+     "title": "‘Next year, there could be an event much more disruptive than COVID’: AI researcher’s stark warning",
+     "snippet": "",
+     "published_at": "2026-11-28T06:25:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1LOENzTHJCYlhiRTBCVFM0ZVNKRFN1Y2p3dng3ZlQxZHMwNTJQQlY2WDJKZ2lvZnJHdlp6UklZWHBSVU1SeU1Oa3ViREdVeUVYRE03TExJOFdGVUxGX1p5cmV2bkpzNWVhQ2hN?oc=5",
+     "outlet": "cwibc.co.id",
+     "title": "AI Safety Experts Adjust Financial Plans Amid Extinction Fears",
+     "snippet": "",
+     "published_at": "2026-11-27T15:04:31Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbkVWUUtSYkl3a1YzdWZxaFVhN0lHV1NIc2lYT0xlSVQ3M3loVVd1Ti1OVUlTNDVoX3dzOE5hUUR6aExNUTktbF9zWWo4X3FEQnlvOTBrREZOak0yUFI3a2x5NXhXYzdWYlNEanJCQ2FOUGlUNjZjSk9tc1ZJcTEwcjluRlUyOVJ6SkFONGFoMEk5Zw?oc=5",
+     "outlet": "www.techtimes",
+     "title": "Humanity May Not Live To See Thanksgiving 2027, AI Safety Researcher Warns",
+     "snippet": "",
+     "published_at": "2026-11-27T17:03:40Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONEZTVDhZYVQzNV9XQXhfREZvWkNWS0xqdXNoV2lqTDZDMUN3OWdpM1UtaW9FSE5RSWYtSTR4N3VmQTRVOHp4b3JTMkE3VHpNOWN4c0xHOVJTaEs2ZjVaYUhTYWNkeS1VMnRPUDk2Zi1lUVdlbVZ1YXQybTlPZkRCRWNLZ182WE9BdHRJNmJYbldSOVVCaGhyVUE0Wl9NdVoxTWZLdVZMZ0Jmdw?oc=5",
+     "outlet": "RTV English",
+     "title": "AI Safety Researcher Nikola Jurkovic Warns Of Crisis Worse Than Covid In 2027",
+     "snippet": "",
+     "published_at": "2026-11-28T06:29:40Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-4ee6aae85e59",
+   "headline": "Dunzo co-founder's AI startup M raises $9M led by RTP Global",
+   "summary": "Kabeer Biswas's startup M raised $9M to automate the home.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "M",
+    "RTP Global"
+   ],
+   "importance": 38,
+   "evidence": [
+    "Economic Times"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 28.25,
+   "features": {
+    "n_items": 5,
+    "n_independent_domains": 5,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 5,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbS1vN3J1VkZpMUJVTDBmWmZrclBVWVpxZHpjR0hUNXVUTDA2Tnp1MGpYMGN1Qk9mcW5mUFhDbXl3VTVHcUtxb2dwdzBKYnhRMlhGbHU2NTR3dlJDbE5HdnZyRnpuUU5OeFJoMlM3WHB3M250WEE1MThFWlU4NFBsWlNQcXZjNTVTOEEzc0lDWEhGV1lSZHAtOHNuQVRUSVB4Vm4wWThWWjdEQjJnQ1p0aTRvX0ZGdV9YZEZxaFBJQXM4YVZGdGZENGFlVWxCNTZqNHc?oc=5",
+    "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZl9zb01iLThmRHY3RzJSTHFZOE9JbENBWnN3b3JWZk5tclNyV1NYRWRlaWR4cy1PQjRfU2ZmUHBuM01VMWEtSkMtR3dKUndYb0lNLU4tTFRtT1Z0WDl0aDlaYnlJaDBDaVlmWGJ6UGc3LUQtb3l4czJQS1drNmxHVW03R1Z2R1Y1czBCcVUzZW00Y0tTSTRZQ1duSkRoY2djUDZ4c2ZLRGlEenpnNEx0N0FQbDdnaEJFNktBNlJoZ2NvSVdIc1ctTDRSS0hxZkFXRHNhd24xRnN3b0R3cnfSAeMBQVVfeXFMTm1WT3cxRlhQYmtMWHZGMG1zUXNPUlkxVjRZR1dOMXBCNVNZbWFKcFRnTmJTaEItdTNienNSNWhIY1F4cEZpeUJsUVRUQWlMWmduVmZJVDlrY0xiYmxDSzB4OTUyVE5ScTVWMkhKZ1JuUmNZbTBEMGg5MXFxMWFxcVlkWUQ3VC01VzRWQnhqc3BjenlrQ0sxUFFLWHdpQlhYSEMtRV9LQ1N0Y0kyN0kwOEt6ZVl2Ny1yd3NuUmZTZGhDTEtpay1BNFlyOW5lWHYtMnAwMy1rTnJPelpmTldOakpLN2s?oc=5",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTTF6TFBWbnVld2tjcXBrRldxZEg0MGZWd3l2aHZjU3d6Sm5aRm1QSkQ2QmJHaS1XR1FLNmdZTW82UkpSNFluX0c3UWNJZ1hNZ2dENEVDTVA4SU5XQnBhYWltMU5ORWZiMnk3bmJ2Ymt0cVc3bmc2MXo2bW54RzVITmVCeFZka2lKMTl5MnZYeHprbm1vREgxVg?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUhmdDA4dVliVnpQZm5nQzZHejRrbmE0Qi1lT0ZQUzNiYzBjNm9qRE5vTENxUzFmd3Iyc3BSbTBwRjF1eGxaTl9IT3c2UlRYZk9famxlMENvYWhpUUttVkpCeV9ON2NOU29BZ3R5SWNIQURyaFZ6UWZoNnVPczJxR0Y0ellFTXZwbnZuemhSeDhLR3BRbUE3MDBMSVFldzRJb3c?oc=5",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQzlGQ3g5SDVkLURBWmhaQ3VjaTNFM290bFdvYmJ3M3kwUGswNnBwQUhUNjdVdTdER2lycjlzT1J2QjNnOVhLVUVJS3BZSzh2bnVTZ0M1MG1lV1VZS0Q4NWpGeTI4eC1aaVNueVA1eU82RWJST1pxemxqcWNNRDdwQnBZUFk1LWJLczlnZU1oTHFTY2FudlZhVDVtckdoSHR4SVB3NDladFo?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbS1vN3J1VkZpMUJVTDBmWmZrclBVWVpxZHpjR0hUNXVUTDA2Tnp1MGpYMGN1Qk9mcW5mUFhDbXl3VTVHcUtxb2dwdzBKYnhRMlhGbHU2NTR3dlJDbE5HdnZyRnpuUU5OeFJoMlM3WHB3M250WEE1MThFWlU4NFBsWlNQcXZjNTVTOEEzc0lDWEhGV1lSZHAtOHNuQVRUSVB4Vm4wWThWWjdEQjJnQ1p0aTRvX0ZGdV9YZEZxaFBJQXM4YVZGdGZENGFlVWxCNTZqNHc?oc=5",
+     "outlet": "TradingView",
+     "title": "Dunzo Co-Founder Kabeer Biswas’ AI Startup M Raises $9 Mn In RTP Global-Led Round",
+     "snippet": "",
+     "published_at": "2026-11-28T07:31:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZl9zb01iLThmRHY3RzJSTHFZOE9JbENBWnN3b3JWZk5tclNyV1NYRWRlaWR4cy1PQjRfU2ZmUHBuM01VMWEtSkMtR3dKUndYb0lNLU4tTFRtT1Z0WDl0aDlaYnlJaDBDaVlmWGJ6UGc3LUQtb3l4czJQS1drNmxHVW03R1Z2R1Y1czBCcVUzZW00Y0tTSTRZQ1duSkRoY2djUDZ4c2ZLRGlEenpnNEx0N0FQbDdnaEJFNktBNlJoZ2NvSVdIc1ctTDRSS0hxZkFXRHNhd24xRnN3b0R3cnfSAeMBQVVfeXFMTm1WT3cxRlhQYmtMWHZGMG1zUXNPUlkxVjRZR1dOMXBCNVNZbWFKcFRnTmJTaEItdTNienNSNWhIY1F4cEZpeUJsUVRUQWlMWmduVmZJVDlrY0xiYmxDSzB4OTUyVE5ScTVWMkhKZ1JuUmNZbTBEMGg5MXFxMWFxcVlkWUQ3VC01VzRWQnhqc3BjenlrQ0sxUFFLWHdpQlhYSEMtRV9LQ1N0Y0kyN0kwOEt6ZVl2Ny1yd3NuUmZTZGhDTEtpay1BNFlyOW5lWHYtMnAwMy1rTnJPelpmTldOakpLN2s?oc=5",
+     "outlet": "The Economic Times",
+     "title": "Dunzo cofounder Kabeer Biswas’s AI startup M raises $9 million led by RTP Global",
+     "snippet": "",
+     "published_at": "2026-11-27T14:22:39Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTTF6TFBWbnVld2tjcXBrRldxZEg0MGZWd3l2aHZjU3d6Sm5aRm1QSkQ2QmJHaS1XR1FLNmdZTW82UkpSNFluX0c3UWNJZ1hNZ2dENEVDTVA4SU5XQnBhYWltMU5ORWZiMnk3bmJ2Ymt0cVc3bmc2MXo2bW54RzVITmVCeFZka2lKMTl5MnZYeHprbm1vREgxVg?oc=5",
+     "outlet": "Dealroom",
+     "title": "Dunzo founder's AI startup M raises $9M to automate the home",
+     "snippet": "",
+     "published_at": "2026-11-28T09:20:05Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUhmdDA4dVliVnpQZm5nQzZHejRrbmE0Qi1lT0ZQUzNiYzBjNm9qRE5vTENxUzFmd3Iyc3BSbTBwRjF1eGxaTl9IT3c2UlRYZk9famxlMENvYWhpUUttVkpCeV9ON2NOU29BZ3R5SWNIQURyaFZ6UWZoNnVPczJxR0Y0ellFTXZwbnZuemhSeDhLR3BRbUE3MDBMSVFldzRJb3c?oc=5",
+     "outlet": "Superpower Daily",
+     "title": "Dunzo founder’s AI household startup M reportedly raises $9 million",
+     "snippet": "",
+     "published_at": "2026-11-28T05:14:00Z"
+    },
+    {
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQzlGQ3g5SDVkLURBWmhaQ3VjaTNFM290bFdvYmJ3M3kwUGswNnBwQUhUNjdVdTdER2lycjlzT1J2QjNnOVhLVUVJS3BZSzh2bnVTZ0M1MG1lV1VZS0Q4NWpGeTI4eC1aaVNueVA1eU82RWJST1pxemxqcWNNRDdwQnBZUFk1LWJLczlnZU1oTHFTY2FudlZhVDVtckdoSHR4SVB3NDladFo?oc=5",
+     "outlet": "CXO Digitalpulse",
+     "title": "Dunzo co-founder Kabeer Biswas’s AI startup M reportedly raises $9 million",
+     "snippet": "",
+     "published_at": "2026-11-28T10:47:10Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-044857e1ed94",
+   "headline": "Meta's content moderation reported broken after shift from human reviewers to AI",
+   "summary": "Futurism reports problems after Meta moved moderation to AI.",
+   "subtopics": [
+    "products-and-apps"
+   ],
+   "entities": [
+    "Meta"
+   ],
+   "importance": 38,
+   "evidence": [
+    "Futurism"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxPczY1UEsxblVVakRQbk5hNU9TSXU1NjdCS0tSZDllbGs2VjJ3di1WTWZld29aVnYwM3p3c2JtcElmWWhrM1RuWnVTMThlZmZYQkRtWFE5dWZ5RWs4d2t5R2djdEZBM1NBWXl2VXR3Z3dSRWw2QzZsRFFZbm80dV83SnczRkg?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPczY1UEsxblVVakRQbk5hNU9TSXU1NjdCS0tSZDllbGs2VjJ3di1WTWZld29aVnYwM3p3c2JtcElmWWhrM1RuWnVTMThlZmZYQkRtWFE5dWZ5RWs4d2t5R2djdEZBM1NBWXl2VXR3Z3dSRWw2QzZsRFFZbm80dV83SnczRkg?oc=5",
+     "outlet": "Futurism",
+     "title": "Meta's Content Moderation Said to Be Severely Broken After Moving to Human Reviewers to AI",
+     "snippet": "",
+     "published_at": "2026-11-27T19:51:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-ab68541c307f",
+   "headline": "Nadella reportedly says Microsoft's AI is six months behind",
+   "summary": "Satya Nadella reportedly acknowledged lag.",
+   "subtopics": [
+    "frontier-models"
+   ],
+   "entities": [
+    "Satya Nadella",
+    "Microsoft"
+   ],
+   "importance": 38,
+   "evidence": [
+    "Times of India"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMihwJBVV95cUxPbVFyS2tBUkFqYWhtNGtLZ0tOVnpYczBNWXVMNi1PM2RVY1lVemc0Ty1jYzhRUlRpVzdjU19fQ29oWEtpLUJIaDRhdlJsdTE3WG9iU1ExTW91LWNRdFpaTWxUVzYwS3JtaVg1OTlSamE5azdpa29aZE1NLXM0UEJNVVM3ekhtY0JoOHpLcFdNZ1duVl9DRWtoc2d3aDNLeEY2cXNTcUdaZm9pU2U1N210OUpuOGtDb3JmOEJNMGRGRE1pOXJEWTlyWWt2b2tWUzZzSmRVc21hZUVueUJuQ1hTZWJWMnRfT0RpZTVsOV9XMGlFNE1qVlNtYmpsRkNjWmM5UlJzeFFtVdIBjAJBVV95cUxPeVhiOHB1T3cxamZmVVBLSlkteUhaNFg0SmJNTV8tRUZ1RERhejBCT0tyR0Jhbi0zTU9aSUIwVVYxbFpuUkhucjg2bDdxSFpWT2Rwbkc4dk1nYVRlSjlDcTJhZjVuS3hwNUxxeEphekhfQ2ZOb1Q2NjFrWjQ5UFlBMElSOGZCQUt0N01PM3hPSld3VFpnc1N6bjlZdzBPSUQxdjJEbm9DU3pST0hGcGpvRXdNV2loQ0kzVkp0MmZqWFdvNVlVcU5SUDBrYndxSUNOZ293LTl3bzNoQWo2SWNNWm1sWkoxYmVlQVpROGFPZUtxV0lCZFNweXFMQ1RZRVFWUU4zRmxjNVV6Z3ZC?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPbVFyS2tBUkFqYWhtNGtLZ0tOVnpYczBNWXVMNi1PM2RVY1lVemc0Ty1jYzhRUlRpVzdjU19fQ29oWEtpLUJIaDRhdlJsdTE3WG9iU1ExTW91LWNRdFpaTWxUVzYwS3JtaVg1OTlSamE5azdpa29aZE1NLXM0UEJNVVM3ekhtY0JoOHpLcFdNZ1duVl9DRWtoc2d3aDNLeEY2cXNTcUdaZm9pU2U1N210OUpuOGtDb3JmOEJNMGRGRE1pOXJEWTlyWWt2b2tWUzZzSmRVc21hZUVueUJuQ1hTZWJWMnRfT0RpZTVsOV9XMGlFNE1qVlNtYmpsRkNjWmM5UlJzeFFtVdIBjAJBVV95cUxPeVhiOHB1T3cxamZmVVBLSlkteUhaNFg0SmJNTV8tRUZ1RERhejBCT0tyR0Jhbi0zTU9aSUIwVVYxbFpuUkhucjg2bDdxSFpWT2Rwbkc4dk1nYVRlSjlDcTJhZjVuS3hwNUxxeEphekhfQ2ZOb1Q2NjFrWjQ5UFlBMElSOGZCQUt0N01PM3hPSld3VFpnc1N6bjlZdzBPSUQxdjJEbm9DU3pST0hGcGpvRXdNV2loQ0kzVkp0MmZqWFdvNVlVcU5SUDBrYndxSUNOZ293LTl3bzNoQWo2SWNNWm1sWkoxYmVlQVpROGFPZUtxV0lCZFNweXFMQ1RZRVFWUU4zRmxjNVV6Z3ZC?oc=5",
+     "outlet": "The Times of India",
+     "title": "Satya Nadella may have admitted Microsoft’s AI is 6 months behind but why he is ‘happy’ about it",
+     "snippet": "",
+     "published_at": "2026-11-27T16:46:00Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-bebf8fa41e2e",
+   "headline": "Wizards of the Coast to give Anthropic settlement to D&D authors",
+   "summary": "Settlement funds will go to D&D authors.",
+   "subtopics": [
+    "policy-and-regulation"
+   ],
+   "entities": [
+    "Wizards of the Coast",
+    "Anthropic"
+   ],
+   "importance": 36,
+   "evidence": [
+    "ICv2"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNzMzS3N3MGRDX1BVSGJUZGN0QXpWUzBuZm5HU1hwYVRnZ2dROENRMlZUa3RKb2VpZ1ZHOW1xb1ZZR3c3YUZOMmhNMWo3T3RmYVRTcGJhM3BmbzAxakxnOWgtYjVOSFFHTUx1RkNIY0xLeGkwWlV5VURTOU5QanQ1UTY4YkNPS3BqRjJ1eHF0N2hUdV9fSUVubg?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNzMzS3N3MGRDX1BVSGJUZGN0QXpWUzBuZm5HU1hwYVRnZ2dROENRMlZUa3RKb2VpZ1ZHOW1xb1ZZR3c3YUZOMmhNMWo3T3RmYVRTcGJhM3BmbzAxakxnOWgtYjVOSFFHTUx1RkNIY0xLeGkwWlV5VURTOU5QanQ1UTY4YkNPS3BqRjJ1eHF0N2hUdV9fSUVubg?oc=5",
+     "outlet": "ICv2",
+     "title": "WIZARDS OF THE COAST TO GIVE ANTHROPIC SETTLEMENT TO D&D AUTHORS",
+     "snippet": "",
+     "published_at": "2026-11-28T07:32:17Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-193589da8341",
+   "headline": "Lute raises $20M for touch-based AI models for robots",
+   "summary": "Lute raised funding for tactile robot AI.",
+   "subtopics": [
+    "business-and-funding"
+   ],
+   "entities": [
+    "Lute"
+   ],
+   "importance": 35,
+   "evidence": [
+    "AI Insider"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYlBsT2xtb3BNaHFsaHBKSkRRNVBmQldzbl9QR0NGdDUxWkV4dTY3MnNnQzJBYzRaRVpTZ2g3MDhPNFl2ZHdITldNZGlueHZiRW9ZYTVjbGlCWmliYkljX3ZvMVdTX2JnY25IdENNa2RPeWdBekY2VTIydkc1NE10RXo4NGRIcDFWN3lBSnZleFRPSE9Ja3BQcHlZM3FqVUxwa2paUlNZR0NFVG1E?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYlBsT2xtb3BNaHFsaHBKSkRRNVBmQldzbl9QR0NGdDUxWkV4dTY3MnNnQzJBYzRaRVpTZ2g3MDhPNFl2ZHdITldNZGlueHZiRW9ZYTVjbGlCWmliYkljX3ZvMVdTX2JnY25IdENNa2RPeWdBekY2VTIydkc1NE10RXo4NGRIcDFWN3lBSnZleFRPSE9Ja3BQcHlZM3FqVUxwa2paUlNZR0NFVG1E?oc=5",
+     "outlet": "AI Insider",
+     "title": "Lute Raises $20M in Funding to Develop Touch-Based AI Models for Robots",
+     "snippet": "",
+     "published_at": "2026-11-27T14:00:01Z"
+    }
+   ]
+  },
+  {
+   "story_id": "ai-10f3b2b16b17",
+   "headline": "Inception's Mercury 3 is 40x bigger and 8x faster",
+   "summary": "Inception released Mercury 3.",
+   "subtopics": [
+    "frontier-models"
+   ],
+   "entities": [
+    "Inception",
+    "Mercury 3"
+   ],
+   "importance": 34,
+   "evidence": [
+    "shattered.io"
+   ],
+   "is_update_of": null,
+   "notes_for_editor": null,
+   "importance_rules": 9.25,
+   "features": {
+    "n_items": 1,
+    "n_independent_domains": 1,
+    "best_tier": 3,
+    "frontpage_hits": 0,
+    "best_rank": null,
+    "hn_points_at_observation": null,
+    "comments_at_observation": null,
+    "first_seen": "2026-11-28T14:00:00Z",
+    "velocity": 1,
+    "has_primary_source": false
+   },
+   "urls": [
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4WWtzemZNbjN0ZnRDZkdETm5oSkRJUlFtU29La3daODhCLVhLZm00cTIxNG51bGg3SDhnclRjbjRGdnEzT2t5VVo4dHpreTlhZW90MFZRNkNFQU5zOG9mRnVTVVZFeEtRRTNjcw?oc=5"
+   ],
+   "source_snippets": [
+    {
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4WWtzemZNbjN0ZnRDZkdETm5oSkRJUlFtU29La3daODhCLVhLZm00cTIxNG51bGg3SDhnclRjbjRGdnEzT2t5VVo4dHpreTlhZW90MFZRNkNFQU5zOG9mRnVTVVZFeEtRRTNjcw?oc=5",
+     "outlet": "shattered.io",
+     "title": "Inception’s Mercury 3: 40x Bigger, 8x Faster [2026]",
+     "snippet": "",
+     "published_at": "2026-11-28T07:03:28Z"
+    }
+   ]
+  }
+ ]
+}

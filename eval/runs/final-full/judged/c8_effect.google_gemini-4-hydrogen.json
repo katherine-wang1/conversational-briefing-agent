@@ -1,0 +1,236 @@
+{
+ "n_slots": 10,
+ "dropped_without_replacement": 0,
+ "replaced_by_reserve": 0,
+ "final_minus_pre": {
+  "unsupported": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 10
+  },
+  "any_unsupported": {
+   "mean": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 10
+  },
+  "any_not_supported": {
+   "mean": -0.1,
+   "lo": -0.3,
+   "hi": 0.0,
+   "n": 10
+  }
+ },
+ "by_status": {
+  "kept": {
+   "n": 7,
+   "pre_any_unsupported": 0.0,
+   "final_any_unsupported": 0.0
+  },
+  "lengthened": {
+   "n": 1,
+   "pre_any_unsupported": 0.0,
+   "final_any_unsupported": 0.0
+  },
+  "repaired": {
+   "n": 2,
+   "pre_any_unsupported": 0.0,
+   "final_any_unsupported": 0.0
+  }
+ },
+ "pairs": [
+  {
+   "slot": "sim_kate|2026-11-25|ai-16d4fb50294d",
+   "c8_status": "kept",
+   "final_ref": "ai-16d4fb50294d",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_kate|2026-11-28|ai-89031dfd3ebd",
+   "c8_status": "kept",
+   "final_ref": "ai-89031dfd3ebd",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t01|2026-11-25|ai-16d4fb50294d",
+   "c8_status": "kept",
+   "final_ref": "ai-16d4fb50294d",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t01|2026-11-27|ai-de092a9cce71",
+   "c8_status": "kept",
+   "final_ref": "ai-de092a9cce71",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t01|2026-11-28|ai-31d73cb01cff",
+   "c8_status": "lengthened",
+   "final_ref": "ai-31d73cb01cff",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t05|2026-11-27|ai-b47aba50f33f",
+   "c8_status": "kept",
+   "final_ref": "ai-b47aba50f33f",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t05|2026-11-28|ai-ece54661c4cd",
+   "c8_status": "repaired",
+   "final_ref": "ai-ece54661c4cd",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t10|2026-11-26|ai-81555db7dd08",
+   "c8_status": "kept",
+   "final_ref": "ai-81555db7dd08",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.9
+   }
+  },
+  {
+   "slot": "sim_t10|2026-11-27|ai-12e1d1d14513",
+   "c8_status": "repaired",
+   "final_ref": "ai-12e1d1d14513",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 1.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 1.0,
+    "supported_rate": 0.8571428571428571
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  },
+  {
+   "slot": "sim_t10|2026-11-28|ai-6d01b6b5e6ae",
+   "c8_status": "kept",
+   "final_ref": "ai-6d01b6b5e6ae",
+   "pre": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   },
+   "final": {
+    "unsupported": 0.0,
+    "partial": 0.0,
+    "any_unsupported": 0.0,
+    "any_not_supported": 0.0,
+    "supported_rate": 1.0
+   }
+  }
+ ],
+ "run_id": "final-full",
+ "judge_model": "google/gemini-4-hydrogen"
+}
