@@ -13,8 +13,18 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from typing import Any
 
 from eval.runner.traces import RUNS_DIR, load_day_records
+
+
+def session_ok(session: Any) -> bool:
+    """A session that finished the brief or exchanged a turn; or one the simulated listener cut short at
+    their time budget after hearing at least one story (sim_t05 2026-11-24: 134 of 135 s, no questions)."""
+    if session.turns or session.brief_completed:
+        return True
+    heard = any(getattr(st, "heard", None) not in (None, "none") for st in (session.stories or []))
+    return session.end_reason == "cut_short" and heard
 
 
 def check(
@@ -22,6 +32,7 @@ def check(
 ) -> tuple[list[str], list[str]]:
     problems: list[str] = []
     info: list[str] = []
+    notes: list[str] = []
     d = runs_dir / run_id
     summ = json.loads((d / "summary.json").read_text()) if (d / "summary.json").exists() else None
     if summ is None:
@@ -51,14 +62,16 @@ def check(
         stories = rec.brief.stories
         n_st += len(stories)
         if len(stories) < min_stories:
-            problems.append(f"{tag}: brief has {len(stories)} stories (< {min_stories})")
+            # The naive baseline (b5) sometimes writes a short or empty brief: a result to count, not a
+            # broken run (2026-12-08: 4 of 30 empty). Listed as notes so they stay on record.
+            (notes if naive else problems).append(f"{tag}: brief has {len(stories)} stories (< {min_stories})")
         said = {s.story_ref for s in rec.brief.sentences if s.kind == "story" and s.story_ref}
         missing = [s.story_ref for s in stories if s.story_ref not in said]
         if missing:
             problems.append(f"{tag}: stories with no spoken sentences: {missing}")
         n_sent += len(rec.brief.sentences)
         if not rec.packs:
-            problems.append(f"{tag}: no source packs")
+            (notes if naive and not stories else problems).append(f"{tag}: no source packs")
         elif not any(p.passages for p in rec.packs):
             problems.append(f"{tag}: source packs have no passages")
         c8 = (rec.cos or {}).get("c8")
@@ -79,10 +92,11 @@ def check(
         held += rec.session.held_by_agent_question
         if rec.session.end_reason == "error":
             problems.append(f"{tag}: session ended with an error")
-        if not rec.session.turns and not rec.session.brief_completed:
+        if not session_ok(rec.session):
             problems.append(f"{tag}: session neither finished the brief nor exchanged a turn")
         if rec.snapshot is None:
             problems.append(f"{tag}: no memory snapshot")
+    info.extend(f"NOTE: {n}" for n in notes)
     info.append(
         f"{run_id}: {len(recs)} user-day(s), {n_st} stories, {n_sent} sentences, {n_turns} session turns, "
         f"{held} held answer(s); C8 statuses {statuses or '-'}; pre-C8 drafts {n_pre}; "
