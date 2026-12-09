@@ -632,7 +632,7 @@
     "rationale": "All claims are supported. The opening characterization follows from the strong first trade and the next-day decline, and the brief accurately conveys the Yale assessment and Fortune's paper-wealth estimate."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -909,7 +909,7 @@
     "rationale": "The passages support the self-reported scores, the benchmark description, the single-GPU setup, and the Hindsight comparison. They do not establish that p-0.io published the scores on a leaderboard or that the leaderboard is new."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1046,7 +1046,7 @@
     "rationale": "The story faithfully summarizes Anthropic's IPO performance and the analysts' views on a possible OpenAI listing. The figures are accurately rounded, and the brief preserves the conditional nature of the forecasts."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1171,7 +1171,7 @@
     "rationale": "The passages support the share prices, trading timeline, and both attributed assessments. They explain why the slump could matter to startups seeking funding, but do not establish that those startups are watching it closely."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1313,7 +1313,7 @@
     "rationale": "The passages support the account of release pressures, the possible launch timing, and Anthropic's statement. The brief also preserves the distinction between source-based reporting and company announcements."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1516,7 +1516,7 @@
     "rationale": "The passages support the contrast between Cognee's document-based memory and Hindsight's memory of agent experience, as well as the review's recommendation for when to use each tool or both."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1655,7 +1655,7 @@
     "rationale": "The passages support the allegation, Anthropic's denial and safeguard correction, and Breunig's caution about inferring intent. They do not establish that Breunig is a founder."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1758,7 +1758,7 @@
     "rationale": "The story faithfully conveys the reported containment difficulties, the disagreement among insiders, and both companies' statements. It preserves the distinction between what sources reported and what the companies said."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1910,7 +1910,7 @@
     "rationale": "The brief faithfully conveys the three objections and the reported findings. The excerpts do not establish how recently the post appeared, and the closing transition implies a different basis for the steering-vector description than the post gives."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2281,7 +2281,7 @@
     "rationale": "The passages support the claims about Alibaba's checkpoint, hosted features, and licensing, as well as Z.ai's launch and model design. The brief correctly distinguishes GLM-5.4's current availability from the planned release of its weights after evaluations."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2594,7 +2594,7 @@
     "rationale": "The passages support the mathematical result, the history of earlier improvements, and the implications attributed to Mikaitis. They do not establish Mikaitis's given name or role."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2982,7 +2982,7 @@
     "rationale": "The passages support the trading figures, the comparisons with the IPO and debut, and the placement disclosure. The only overstatement is that the tech rally helped lift Anthropic specifically: the sources report that the gains coincided but do not explicitly establish that link."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3148,7 +3148,7 @@
     "rationale": "The passages support the public debut, price swings, upbeat analyst outlook, and forecast caveats. The only added detail is the timing implied by \u201cfirst weeks\u201d: the passages establish the sequence of price moves but not how many weeks it took."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3291,7 +3291,7 @@
     "rationale": "The passages support the comparison, all four token prices, both context limits, and the general billing caveat. They do not establish that OrcaRouter is a routing service or that Qwen4 Max is Alibaba's model."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3399,7 +3399,7 @@
     "rationale": "The passages support the employee doubts, the lack of technical fixes, and the debate over training and releasing future models. The brief extends the source count to two specific findings and shifts the potential cause of an AI slowdown from the broader control challenge to internal-only deployment."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3538,7 +3538,7 @@
     "rationale": "The brief faithfully describes Siren\u2019s setup and findings. It preserves the distinction between the percentage-point drop from removing prompt wording and the relative percentage reduction from stating the sandbox rules."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3657,7 +3657,7 @@
     "rationale": "The brief faithfully summarizes all four research topics. The domain suggests a connection to Chenyu Zhang, but the excerpts do not explicitly identify the page's author or confirm Zhang's role."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3839,7 +3839,7 @@
     "rationale": "The passages support the reported trading figures, both outlet attributions, and the general explanation of post-IPO declines. The brief rounds prices faithfully and presents the potential effect on startup investment as a possibility, not a certainty."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3952,7 +3952,7 @@
     "rationale": "The passages support the API release and pricing, and the brief correctly attributes the comparison with GPT-6 Astra to OpenAI. The passages also confirm that OpenAI published neither a Gemini benchmark nor a price comparison and that there is no verified answer to how the models compare."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4085,7 +4085,7 @@
     "rationale": "The brief faithfully conveys the reported staff concerns, the testing issue, the slowdown debate, and the labs' continued development. The only added specificity is 'newest,' where the sources say 'new' internal models."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4236,7 +4236,7 @@
     "rationale": "The passages support every claim in the brief. The brief preserves the distinction between allegations made in the lawsuits and Apple's account of its own investigation."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4385,7 +4385,7 @@
     "rationale": "The passages support all of the story's claims and preserve the attribution of the explanations for Gemini's gains to Kavukcuoglu. The brief omits where Neon set its records but does not claim the records were company-wide or industry-wide."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4538,7 +4538,7 @@
     "rationale": "The brief accurately reports the countersuit, distinguishes allegations from established facts, and attributes Apple's response correctly. The only material overstatement is that Apple 'pressed' manufacturers, when the passages say Apple's team asked them for the information."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4676,7 +4676,7 @@
     "rationale": "The story is supported except for tying the more-than-two-dozen source count specifically to accounts of containment problems in internal tests. The passages give that count for sources familiar with the broader internal debates."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4789,7 +4789,7 @@
     "rationale": "The passages support the proposed shutdown powers, safeguards, reporting deadline, need for legislation, and adviser's comparison. The only overstatement is that Newsom backed the recommendations: the source says he released them, not that he endorsed them."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4902,7 +4902,7 @@
     "rationale": "The passages support the reported employee concerns, the disagreement over continued development, and the testing observations. They also explicitly frame the dispute as a tension between safety concerns and staying competitive."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5090,7 +5090,7 @@
     "rationale": "The passages support the main reporting on Huang's clearance, reinstatement, and the intelligence briefing. The brief goes further than the sources by saying scrutiny of the affair is growing and by attributing the pre-testimony timing to lawmakers collectively."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5290,7 +5290,7 @@
     "rationale": "The passages support the reporting on Nvidia's buyers, Megaspeed's corporate links, the California subpoena, and Huang's congressional appearances. The brief overstates the experts' assessment: they said chip use in China was harder to quantify, not that the number of chips reaching China was impossible to know."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5504,7 +5504,7 @@
     "rationale": "The passage supports the story\u2019s main account of the U.S. gaining an advantage through an export-rule update. The excerpt ends before confirming that the loophole gave Chinese companies access to advanced computing power from abroad."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5634,7 +5634,7 @@
     "rationale": "The brief faithfully summarizes Byrne's request and deadline, METR's account of the cuts, and the report's findings. The shortened committee name still identifies the same body, and the brief presents the projected speed-up as a risk rather than an observed outcome."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5961,7 +5961,7 @@
     "rationale": "The sources support the IPO, share-price moves, analyst outlook, and caveat about forecasts. The brief goes beyond the sources only by implying that Anthropic's debut and Nvidia's turmoil explain broader volatility in AI stocks."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6135,7 +6135,7 @@
     "rationale": "The passages support the reinstatement and its timing, the government's assurance and the circumstances that made it noteworthy, Trump's comments, and the stock gain. The brief preserves the attribution of the espionage suspicion and presents White House pressure as an analyst's explanation, not an established cause."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6256,7 +6256,7 @@
     "rationale": "The story faithfully captures the safety concerns, internal debates, and Anthropic's response. It overextends the count of more than two dozen sources by attaching it to both the capability comparison and the lack of technical control methods."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6386,7 +6386,7 @@
     "rationale": "The story faithfully conveys Bengio's call to slow AI development, his concern about misalignment, and his shift toward safety research. Its one substantive overstatement is that he should have seen 'the most serious risks' earlier, when he said 'some of the most serious risks.'"
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6492,7 +6492,7 @@
     "rationale": "The brief faithfully conveys the reported concerns, the disagreement over continued development, and the competitive tension. Its main overstatement is that it presents the reported testing problems as established."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6763,7 +6763,7 @@
     "rationale": "The brief faithfully summarizes the reported capability gains, control difficulties, Riemann hypothesis example, and debate over future releases and training. It does not present the proposed limits as decisions the companies have made."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7219,7 +7219,7 @@
     "rationale": "All claims are supported by the supplied passages. The brief keeps both sides' allegations attributed and accurately summarizes Apple's response."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7355,7 +7355,7 @@
     "rationale": "The passages support all substantive claims, from the safety concerns and source count to the split among insiders and Claude's use in presenting a proof."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7481,7 +7481,7 @@
     "rationale": "The passages support the release, model specifications, licensing caveat, and hardware requirement attributed to Nvidia. The brief summarizes the license thresholds without stating their exact values."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7608,7 +7608,7 @@
     "rationale": "The passages support the product merger, directory size, timing, and tier rollout. They also explain why plugin removal leaves the underlying authorization in place and why revoking it requires a separate step."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7917,7 +7917,7 @@
     "rationale": "The passages support the self-reported scores, the single-GPU setup with no external cloud LLM calls, and the site's comparison with other vendors. They do not establish that p-0.io appears on a leaderboard."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8046,7 +8046,7 @@
     "rationale": "The passage supports the architecture, the layer reuse and its benefits, and the performance goal. It does not establish a launch or a post-evaluation release plan, so the closing interpretation goes beyond what the source says."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8245,7 +8245,7 @@
     "rationale": "The brief faithfully conveys the guide's main argument, the five models' availability, and the structure of the rankings. The excerpts do not establish that the guide is new, and the brief broadens the power-user memory requirement by omitting the specified memory types."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8410,7 +8410,7 @@
     "rationale": "The passages support the criticism of Huang's return, the subpoena, and the reported SEC probe. The brief specifically credits the board with reinstatement without explicit sourcing and makes Lewis's warning about expected turmoil sound more categorical."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8581,7 +8581,7 @@
     "rationale": "The passages support the funding and valuation figures, the customer and revenue metrics, and Bavor's staffing claim. The only material overstatement is that outcome-based pricing doubled revenue; Sierra said it helped double revenue."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8739,7 +8739,7 @@
     "rationale": "The passages support all claims about the Coinbase plugin, both companies' approval rules, Robinhood's customer count and statements about agent oversight, and the lack of disclosure about what data OpenAI stores."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8868,7 +8868,7 @@
     "rationale": "The passages support the lawsuit's background and the district court's findings, but they do not establish an appellate ruling or its claimed broader significance. They describe ROSS's use of the headnotes and competitive aims without attributing those statements to Thomson Reuters."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -8970,7 +8970,7 @@
     "rationale": "CNN supports the countersuit, the July timeline, and the substance of Apple's allegations. The closing sentence drops the source's qualification on OpenAI's denial and implies a broader reversal than the excerpt establishes."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -9073,7 +9073,7 @@
     "rationale": "The passages support the numerical result and the broad effectiveness of story or plausible-reason framing in the tested systems. They do not establish the results' recency, the AILuminate benchmark attribution, or the single-turn characterization."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -9202,7 +9202,7 @@
     "rationale": "All claims are supported. The brief preserves Kavukcuoglu's attribution for Gemini's gains and faster releases and accurately summarizes the model releases, Neon's usage, the leadership change, and his remarks on oversight."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   }
  ],
  "run_id": "final-full",

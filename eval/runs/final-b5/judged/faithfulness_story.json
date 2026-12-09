@@ -523,7 +523,7 @@
     "rationale": "The brief faithfully conveys the employees' growing concern without presenting the models' unsafe release as an established fact."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -559,7 +559,7 @@
     "rationale": "Both the subject of Anthropic's research and its observation about what AI agents mostly do are supported by the passage."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -642,7 +642,7 @@
     "rationale": "The brief accurately conveys OCHA's statement that escalating violence and severe access restrictions continue to harm civilians in Yemen."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -676,7 +676,7 @@
     "rationale": "The source supports the Yemen displacement figure and timeframe but provides no evidence for the convoy's arrival in Kherson."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -734,7 +734,7 @@
     "rationale": "The WHO excerpt supports the count, reporting window, and both provincial trends. It names the provinces but does not explicitly identify the disease or the country."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -770,7 +770,7 @@
     "rationale": "The passage supports the displacement figure and the ongoing aid, but it does not establish the story's Yemen setting."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -817,7 +817,7 @@
     "rationale": "The brief accurately reports UNAMA's verified count, the locations and reporting period, and the warning that the true count may be higher."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -873,7 +873,7 @@
     "rationale": "The passage supports the death toll, location, overnight timing, and attribution to local sources. It does not establish that the killings happened earlier this month."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -905,7 +905,7 @@
     "rationale": "The source concerns Yemen and provides no evidence for the reported attacks or civilian deaths in either Ukrainian city."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -952,7 +952,7 @@
     "rationale": "The Anthropic passage supports the research topic, the code release, and the Neuronpedia demo on open-weight models."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -999,7 +999,7 @@
     "rationale": "The passage supports the routing change, the token share, and the approximate price comparison."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1057,7 +1057,7 @@
     "rationale": "The UN News passage supports the account of dangerous and restricted access to assistance, as well as the shelling-related disruption at a camp sheltering about 9,500 refugees."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1151,7 +1151,7 @@
     "rationale": "The excerpt supports Catena's identity and the description of the humanitarian crisis. It says he shares patient stories, but does not establish that he is treating patients, locate him in Sudan or the Nuba Mountains, or explicitly connect his account to war."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1272,7 +1272,7 @@
     "rationale": "The brief accurately identifies the agencies, the forecast's scope and time frame, and the countries at greatest risk. It states the forecast more firmly than AP does, and the passage does not establish that the warning came today."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1397,7 +1397,7 @@
     "rationale": "The passage supports the account of the overnight strikes in Ukraine, Zelenskyy\u2019s reported death toll, and NATO\u2019s characterization of the missile incident in Poland. It does not support adding a drone to the Polish incident."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1487,7 +1487,7 @@
     "rationale": "The passage supports the UN humanitarian office's statements about Yemen but provides no evidence for the attributed reports of civilian deaths in Kyiv or Lviv."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1545,7 +1545,7 @@
     "rationale": "The passage supports the pending IPO and the details of the planned share sale. It dates the S-1's release, but not explicitly its formal filing."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1603,7 +1603,7 @@
     "rationale": "The source directly supports both product updates, including the lack of a waitlist and what the new APIs enable."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1768,7 +1768,7 @@
     "rationale": "The passage supports the model development, its stated capability, and the attribution to The Information, but it does not establish the October timing."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1826,7 +1826,7 @@
     "rationale": "The passage supports the platform announcement and the forward-deployed engineering support. The brief overstates the agent count by treating a combined total as agents alone and turns IBM Consulting\u2019s industry expertise into a claim about which industries the platform targets."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1951,7 +1951,7 @@
     "rationale": "The passage supports the Agents API, server-side agent definition, and the shared chat interface for in-process execution and an alternative setup. The excerpt ends before it identifies that alternative as remote execution."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1998,7 +1998,7 @@
     "rationale": "The passage supports the API launch, the model's simultaneous listening and speaking, and its intended uses. The brief makes the causal link between that capability and more natural voice experiences more explicit than the excerpt does."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2056,7 +2056,7 @@
     "rationale": "The passage supports the announcement, the service\u2019s purpose, and its existing use by Gemini. It does not establish that the announcement happened in October."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2125,7 +2125,7 @@
     "rationale": "The story faithfully summarizes Cloudflare's introduction of cf and its statement about the rapid growth in agent use of Wrangler."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2190,7 +2190,7 @@
     "rationale": "The passage supports all three agent capabilities attributed to IBM, but it does not establish that IBM added management features to watsonx Orchestrate or that those features are meant to govern enterprise agents."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2248,7 +2248,7 @@
     "rationale": "Google Cloud's passage supports both the introduction of the Gemini agent and the described capabilities of its new data skills. The brief omits some detail without changing the meaning."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2295,7 +2295,7 @@
     "rationale": "The passages support both the institute's establishment and its intended nonregulatory focus on systemic risks from frontier AI models to national security."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2366,7 +2366,7 @@
     "rationale": "The excerpts support the account of Lutnick stalling and resisting restrictions sought by other officials. They associate the curbs with Trump but do not establish that he backed them three times."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2491,7 +2491,7 @@
     "rationale": "The passages support the committee's formation, the preceding controversy, Huang's resignation, and the contrast between the two reports. The brief is more specific than Reuters about the campaign's goal and turns an analyst forecast tied to Huang's return into a current bipartisan position that holds either way."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2556,7 +2556,7 @@
     "rationale": "The Reuters excerpt supports the claims about the British institute's model access and collaborations. The California excerpt mentions an AI risk report and an adviser but does not substantiate either claim about California's policy steps or Newsom's office."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2612,7 +2612,7 @@
     "rationale": "The passage supports Bonta's title and the filing of the lawsuit. It cuts off before confirming the model-security allegation and does not mention the public-protection allegation."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2726,7 +2726,7 @@
     "rationale": "Axios supports the account of Lutnick stalling the proposed chip curbs. The headline suggests Trump backed them, but the passage does not establish that he did so three times."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2784,7 +2784,7 @@
     "rationale": "The passage confirms all three areas of expansion. It introduces a consequence for Taiwan's supply chain but cuts off before saying what that consequence is."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2865,7 +2865,7 @@
     "rationale": "The passage supports both the extension of the selected export restrictions' suspension and the November 24 date."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2899,7 +2899,7 @@
     "rationale": "The source supports the planned tightening of restrictions but does not establish that it would cover remote access."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2953,7 +2953,7 @@
     "rationale": "CNN reports that Huang is out and that House committees summoned him for a closed-door interview. It does not establish a resignation, a reinstatement, confirmed testimony next week, or reporting by CBS."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3000,7 +3000,7 @@
     "rationale": "The headline supports the claim about renewed momentum, and the article text supports the bipartisan-chamber scope, bill count, and legislative vehicle."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3045,7 +3045,7 @@
     "rationale": "The passage supports the blacklisting and Megaspeed's Singapore base, but it does not establish the claimed customer relationship with Nvidia."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3150,7 +3150,7 @@
     "rationale": "The story accurately summarizes Google's description of its AI Red Team. It names three examples from the source without implying that the list is exhaustive."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3210,7 +3210,7 @@
     "rationale": "The passages support the center's location, the researchers' planned work, and the named co-leads. They do not establish that New York has already launched the center."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3257,7 +3257,7 @@
     "rationale": "The story preserves both Putin's attribution for the continued attacks and Ukraine's stated condition for stopping its strikes."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3351,7 +3351,7 @@
     "rationale": "The passage supports the monthly scale and the move beyond manual user feedback. It does not confirm that the new evaluations are automated."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3414,7 +3414,7 @@
     "rationale": "The excerpt supports InfoQ\u2019s coverage of non-determinism and evals for report generation. It does not establish that InfoQ uses evals itself or that the work involves grounding, release gates, or suspicious activity reports."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3508,7 +3508,7 @@
     "rationale": "The source supports the definition of evals and identifies agents as the current frontier. It also says evals are getting harder to build, but the excerpt does not establish that evaluating agents is why."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3577,7 +3577,7 @@
     "rationale": "The story accurately attributes the broader scope of AI red teaming to Microsoft, and the passage explicitly names all four areas the story lists."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3624,7 +3624,7 @@
     "rationale": "The passage supports the reported evaluation volume and the creation of evaluation systems. It does not establish that the systems were automated or that volume was why Uber needed to move beyond manual feedback."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3667,7 +3667,7 @@
     "rationale": "The InfoQ passage describes why evaluating LLM-generated reports can be difficult. It does not support the ChinaTalk attribution or establish a broader shift from knowledge tests to agents."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3730,7 +3730,7 @@
     "rationale": "The excerpt supports the general topic of non-determinism in AI report writing and the use of evaluations. It does not establish the specific report type or the use of grounding and release gates."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3788,7 +3788,7 @@
     "rationale": "The excerpt supports both stated objections and introduces three difficulties in total. It does not establish that the piece is about returning to individual-neuron analysis or that it answers the objections."
    },
    "model": "openai/gpt-6.2-sol",
-   "cached": false
+   "cached": true
   }
  ],
  "run_id": "final-b5",

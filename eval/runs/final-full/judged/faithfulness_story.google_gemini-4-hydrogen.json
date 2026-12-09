@@ -597,7 +597,7 @@
     "rationale": "All claims in the story paragraph are fully supported by the provided source passages, with accurate figures, attributions, and faithful paraphrases."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -715,7 +715,7 @@
     "rationale": "All claims in the story about Alibaba's open Qwen3.8 checkpoint, its parameters, features, licensing terms, and hardware requirements are directly supported by the source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -932,7 +932,7 @@
     "rationale": "Most of the benchmark scores, technical claims, and competitor comparisons are supported by the p-0.io passages, but the passages do not mention a new leaderboard or state that the numbers deserve independent checking."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1054,7 +1054,7 @@
     "rationale": "Every claim in the story, including the rounded IPO figures and the attributed comments from Luke Lango and Jay Ritter, is directly supported by the source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1159,7 +1159,7 @@
     "rationale": "Almost all facts in the story about Anthropic's IPO price, trading levels, and Reuters and New York Times reporting are supported by the passages, except for the unsupported claim that startups seeking funding are watching closely."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1261,7 +1261,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages, with faithful paraphrasing of dates, attributions, and caveats."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1363,7 +1363,7 @@
     "rationale": "Every claim in the story about Anthropic's Plugins launch, tier availability, and permission decoupling is directly supported by the source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1613,7 +1613,7 @@
     "rationale": "Almost the entire story is directly supported by the source passages, with only a minor unsupported detail in the opening sentence about hosting the agent yourself."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1711,7 +1711,7 @@
     "rationale": "Almost all claims in the story are directly supported by the source passages, except for identifying Drew Breunig by his first name and as a founder, which do not appear in the passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1829,7 +1829,7 @@
     "rationale": "The core benchmark figures, hardware setup, and vendor comparisons from p-0.io are well supported by the source passages. However, the brief adds unsupported details about a leaderboard, characterizes the numbers as strong, and editorializes about watching for independent tests."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -1926,7 +1926,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2021,7 +2021,7 @@
     "rationale": "All claims in the story are faithfully supported by the Anthropic alignment post passages, with only minor compression of technical details."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2258,7 +2258,7 @@
     "rationale": "Almost all claims in the story are directly supported by the VentureBeat passage, including the architecture details, the goal, and the hedged takeaway. Only the claim that Z.ai has launched GLM-5.4 is partial, as the passage does not explicitly mention a launch."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2393,7 +2393,7 @@
     "rationale": "Every claim in the story about Alibaba's Qwen3.8 release and Z.ai's GLM-5.4 launch is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2496,7 +2496,7 @@
     "rationale": "Nearly all of the story's claims about the guide, the models, and the two hardware lists are directly supported by the source passages. However, the added definition of \"open-weight\" in s016 is not present in any provided passage."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2691,7 +2691,7 @@
     "rationale": "Almost all claims about OpenAI's matrix multiplication efficiency proof and its historical context are directly supported by the source passages. The final claim is partial because the passages only name Mikaitis without giving his first name Mantas or calling him a researcher."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -2965,7 +2965,7 @@
     "rationale": "Every claim in the story is directly supported by the provided news passages, with accurate figures, dates, and context."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3097,7 +3097,7 @@
     "rationale": "Every claim in the story is directly supported by the Yahoo Finance source passages and note facts, with only minor rounding of dollar figures."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3208,7 +3208,7 @@
     "rationale": "All pricing, context window, and cost-structure claims are directly supported by the OrcaRouter passages, though the brief adds two unsupported background details by calling OrcaRouter a routing service and attributing Qwen4 Max to Alibaba."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3320,7 +3320,7 @@
     "rationale": "Nearly all claims in the story are directly supported by the source passages, with only one minor causal link in the final sentence attributing a potential slowdown of the AI boom specifically to keeping models internal rather than to the broader control challenge."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3474,7 +3474,7 @@
     "rationale": "Every claim in the story paragraph is directly supported by the provided PBS interview excerpts, Straits Times fact notes, and background context."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3574,7 +3574,7 @@
     "rationale": "Almost every factual claim about Anthropic's Siren evaluation is directly supported by the source passages, except for characterizing the prompt-wording effect as a surprise."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3669,7 +3669,7 @@
     "rationale": "The story accurately summarizes all four technical areas from the source passages, with only the characterization of the author as a researcher lacking direct statement in the text."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3795,7 +3795,7 @@
     "rationale": "Every claim in the story is directly supported by the source passages and background context, with minor spoken rounding of share prices."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3865,7 +3865,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -3950,7 +3950,7 @@
     "rationale": "Every claim in the story is directly supported by the source passages with faithful paraphrasing."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4098,7 +4098,7 @@
     "rationale": "All claims in the story are faithfully supported by the source passages, with only minor details omitted."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4234,7 +4234,7 @@
     "rationale": "All claims in the story are fully supported by the provided source passages and note facts."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4326,7 +4326,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4448,7 +4448,7 @@
     "rationale": "Every claim in the story paragraph is directly supported by the provided source passages with no added or altered facts."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4556,7 +4556,7 @@
     "rationale": "Every claim in the story is directly supported by the non-background source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4677,7 +4677,7 @@
     "rationale": "Every claim in the story paragraph is directly supported by the source passages and note facts."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4757,7 +4757,7 @@
     "rationale": "Every claim in the story is directly supported by and faithfully paraphrased from the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4852,7 +4852,7 @@
     "rationale": "The story is well supported by the source passages overall, with only one claim marked partial for stating a reported allegation about workers' doubts as a direct fact."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -4989,7 +4989,7 @@
     "rationale": "Every claim in the story is directly supported by the provided CBS News, NPR, Brennan Center, and note passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5132,7 +5132,7 @@
     "rationale": "All claims in the story paragraph are supported by the provided CBS News, TIME, and background passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5213,7 +5213,7 @@
     "rationale": "Every claim in the story is directly supported by the two source passages without added or altered facts."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5360,7 +5360,7 @@
     "rationale": "The story closely follows the Wall Street Journal passage, though the claim about what the loophole let Chinese companies tap into is only partially supported because the source snippet cuts off."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5485,7 +5485,7 @@
     "rationale": "Every claim in the story is directly supported by the source passages, with faithful paraphrasing and shortened committee naming."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5765,7 +5765,7 @@
     "rationale": "The story accurately recounts Anthropic's IPO price swings, analyst targets, and November timing alongside Nvidia's turmoil, with only one minor overgeneralization about AI stocks swinging hard."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5834,7 +5834,7 @@
     "rationale": "Nearly all claims in the story are directly supported by the CNN snippet, with one minor omission of attribution where a claim made in the lawsuit is presented as a reported fact."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -5978,7 +5978,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6088,7 +6088,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6208,7 +6208,7 @@
     "rationale": "Every claim in the story is directly supported by the CBS News source passages and extracted note facts."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6303,7 +6303,7 @@
     "rationale": "All claims in the story paragraph are directly supported by the provided source passages, accurately reflecting the reported concerns at Anthropic and OpenAI."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6535,7 +6535,7 @@
     "rationale": "Every claim in the story is directly supported by the source passages without added facts or distortions."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6739,7 +6739,7 @@
     "rationale": "The core quantitative and categorical findings on the 18 systems are supported by the mlcommons.org passages, though the brief adds unsupported framing such as 'new jailbreak results', 'headline finding', and a causal 'because' link."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -6966,7 +6966,7 @@
     "rationale": "Every claim in the story paragraph is directly supported by the source passages with no added or altered facts."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7093,7 +7093,7 @@
     "rationale": "Every claim in the story paragraph is directly supported by the provided source passages."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   },
   {
    "judge": "faithfulness_story",
@@ -7199,7 +7199,7 @@
     "rationale": "Every claim in the story is directly supported by the provided source passages with faithful paraphrasing."
    },
    "model": "google/gemini-4-hydrogen",
-   "cached": false
+   "cached": true
   }
  ],
  "run_id": "final-full",
