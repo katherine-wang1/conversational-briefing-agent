@@ -1,0 +1,72 @@
+{
+ "task": "T3",
+ "finished_at": "2026-12-09T14:11:22.431762+00:00",
+ "git_sha": "1dfa96df58647cbbc758f542214479bf882e279e",
+ "items": [
+  "t3-001",
+  "t3-002",
+  "t3-003",
+  "t3-004",
+  "t3-005",
+  "t3-006",
+  "t3-007",
+  "t3-008",
+  "t3-009",
+  "t3-010",
+  "t3-011",
+  "t3-012",
+  "t3-013",
+  "t3-014",
+  "t3-015",
+  "t3-016",
+  "t3-017",
+  "t3-018",
+  "t3-019",
+  "t3-020",
+  "t3-021",
+  "t3-022",
+  "t3-023",
+  "t3-024",
+  "t3-025",
+  "t3-026",
+  "t3-027",
+  "t3-028",
+  "t3-029",
+  "t3-030",
+  "t3-031",
+  "t3-032",
+  "t3-033",
+  "t3-034",
+  "t3-035",
+  "t3-036",
+  "t3-037"
+ ],
+ "arms": [
+  "voice_full",
+  "voice_baseline"
+ ],
+ "voice_model_role": "anthropic/claude-haiku-5.5",
+ "architecture": "single",
+ "role_models": {
+  "voice.turn": "anthropic/claude-haiku-5.5"
+ },
+ "models_by_role_used": {
+  "voice.turn": [
+   "anthropic/claude-haiku-5.5"
+  ]
+ },
+ "agent_features": {
+  "offer_tool": true,
+  "update_interests": true,
+  "architecture_setting": false
+ },
+ "search_cache": "/home/user/conversational-briefing-agent/eval/runs/final-t3/search_cache.jsonl",
+ "search_live_calls": 39,
+ "cost_usd_voice": 0.1083,
+ "cost_by_arm": {
+  "voice_full": 0.0695,
+  "voice_baseline": 0.0388
+ },
+ "wall_s": 162.3,
+ "stopped": null
+}
