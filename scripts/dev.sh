@@ -4,7 +4,9 @@
 #   ./scripts/dev.sh           set up whatever is missing, then run the API server + worker
 #   ./scripts/dev.sh --reset   also wipe the database first (you onboard again)
 #   ./scripts/dev.sh --demo    run on the shipped demo day (demo/<date>/): no news gathering, only an
-#                              OpenRouter key needed; --demo=demo/2026-12-03 picks a day
+#                              OpenRouter key needed; --demo=demo/2026-12-03 picks a day. Uses its own
+#                              database (briefing_demo) and audio folder: your live data is untouched,
+#                              and --demo --reset wipes only the demo database.
 #
 # Safe to rerun: every step skips work that is already done. Ctrl-C stops everything.
 # Written for bash 3.2 (macOS's /bin/bash) as well as newer bash.
@@ -25,10 +27,13 @@ for arg in "$@"; do
     --reset) RESET=1 ;;
     --demo) DEMO="latest" ;;
     --demo=*) DEMO="${arg#--demo=}" ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
+# A demo day runs in a database of its own, so it never mixes with (or wipes) live data.
+AUDIO_DIR="var/audio"
+if [ -n "$DEMO" ]; then PG_DB="briefing_demo"; AUDIO_DIR="var/audio-demo"; fi
 
 if [ -t 1 ]; then B=$'\033[1m'; R=$'\033[31m'; G=$'\033[32m'; Y=$'\033[33m'; N=$'\033[0m'; else B=; R=; G=; Y=; N=; fi
 step() { printf '%s==> %s%s\n' "$B" "$*" "$N"; }
@@ -59,11 +64,16 @@ STAMP=".venv/.dev-installed"
 if [ ! -x .venv/bin/python ]; then
   "$PY" -m venv .venv
 fi
-if [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ]; then
+if [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ] || [ constraints.txt -nt "$STAMP" ]; then
   echo "  installing (a few minutes the first time)…"
   .venv/bin/pip install -q --upgrade pip >/dev/null 2>&1 || true
-  .venv/bin/pip install -q -e ".[dev,newsroom]" >var/pip-install.log 2>&1 \
-    || { tail -20 var/pip-install.log >&2; die "pip install failed (full log: var/pip-install.log)."; }
+  # Pinned to the versions the submission was tested with (constraints.txt); if a pin has no build
+  # for this platform or Python, fall back to the newest compatible versions.
+  if ! .venv/bin/pip install -q -c constraints.txt -e ".[dev,newsroom]" >var/pip-install.log 2>&1; then
+    warn "pinned install failed (see var/pip-install.log); retrying without pins"
+    .venv/bin/pip install -q -e ".[dev,newsroom]" >>var/pip-install.log 2>&1 \
+      || { tail -20 var/pip-install.log >&2; die "pip install failed (full log: var/pip-install.log)."; }
+  fi
   touch "$STAMP"
   ok "installed"
 else
@@ -104,11 +114,11 @@ else
 fi
 
 if [ "$RESET" = 1 ]; then
-  printf '  %sReset:%s delete every user, brief and digest in the local database? [y/N] ' "$Y" "$N"
+  printf '  %sReset:%s delete every user, brief and digest in the local database "%s"? [y/N] ' "$Y" "$N" "$PG_DB"
   read -r answer || answer=""
   [ -t 0 ] || echo
   case "$answer" in
-    y|Y|yes|YES) envpy drop-db "$PG_ADMIN" "$PG_DB"; rm -rf var/audio; ok "database wiped" ;;
+    y|Y|yes|YES) envpy drop-db "$PG_ADMIN" "$PG_DB"; rm -rf "$AUDIO_DIR"; ok "database $PG_DB wiped" ;;
     *) echo "  keeping the database" ;;
   esac
 fi
@@ -211,6 +221,11 @@ if "$VPY" -c "import socket,sys; s=socket.socket(); sys.exit(s.connect_ex(('127.
 fi
 # The demo day is for this run only (not saved to .env): a plain ./scripts/dev.sh is live again.
 export DEMO_AT
+if [ -n "$DEMO" ]; then  # the demo database and audio folder, for the server and worker of this run only
+  export DATABASE_URL="postgresql://app_rw:app_rw@localhost:5432/${PG_DB}"
+  export DATABASE_ADMIN_URL="postgresql://app_admin:app_admin@localhost:5432/${PG_DB}"
+  export AUDIO_LOCAL_DIR="$AUDIO_DIR"
+fi
 # Only this script's worker runs locally, so jobs still marked 'running' were cut off by the last Ctrl-C.
 envpy requeue "postgresql://postgres:postgres@localhost:5432/${PG_DB}"
 mkdir -p var/logs

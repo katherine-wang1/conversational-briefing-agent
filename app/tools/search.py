@@ -160,7 +160,12 @@ class BraveProvider(_HttpProvider):
 
 _REL_AGE = re.compile(r"^(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago$", re.I)
 _REL_UNITS = {
-    "minute": 60, "hour": 3600, "day": 86400, "week": 7 * 86400, "month": 30 * 86400, "year": 365 * 86400
+    "minute": 60,
+    "hour": 3600,
+    "day": 86400,
+    "week": 7 * 86400,
+    "month": 30 * 86400,
+    "year": 365 * 86400,
 }
 
 
@@ -349,11 +354,16 @@ class StoredDocumentsSearch:
                 and (%(since)s::timestamptz is null or published_at is null or published_at >= %(since)s)
                 and (%(until)s::timestamptz is null or published_at is null or published_at <= %(until)s)
             )
+            , hits as (  -- one hit per article text (a Google News link and its publisher URL share it)
+              select distinct on (md5(text)) url, title, source, published_at, text,
+                     ts_rank_cd(v, to_tsquery('english', %(q)s)) as rank
+              from d where v @@ to_tsquery('english', %(q)s)
+              order by md5(text), (url like 'https://news.google.com/%%'), rank desc
+            )
             select url, title, source, published_at,
                    ts_headline('english', text, to_tsquery('english', %(q)s),
                                'MaxFragments=1, MaxWords=45, MinWords=20, StartSel="", StopSel=""') as snip
-            from d where v @@ to_tsquery('english', %(q)s)
-            order by ts_rank_cd(v, to_tsquery('english', %(q)s)) desc
+            from hits order by rank desc
             limit %(k)s
         """
         params = {"q": q, "now": self.now(), "since": args.since, "until": args.until, "k": args.max_results}

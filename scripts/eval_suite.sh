@@ -38,7 +38,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
-[ -x "$PY" ] || { python3 -m venv .venv && .venv/bin/pip install -q -e ".[dev,newsroom]"; }
+[ -x "$PY" ] || { python3 -m venv .venv && .venv/bin/pip install -q -c constraints.txt -e ".[dev,newsroom]"; }
 : "${EVAL_DRY_RUN:=}"
 [ -n "$EVAL_DRY_RUN" ] || : "${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY}"
 export PYTHONPATH=.
