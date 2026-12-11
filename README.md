@@ -5,15 +5,20 @@ care about. You can interrupt it at any point to ask a question; it answers out 
 citations, then picks the brief back up where you left off. Over time it learns your interests
 from what you ask about, skip and finish.
 
-CS329Z final project (Fall 2026). Midpoint prototype.
+CS329Z final project (Fall 2026).
+
+**Graders: the fastest path is [Quick start](#quick-start) with `./scripts/dev.sh --demo` (one
+OpenRouter key, about 5 minutes to a brief you can interrupt), then one example from the evaluation
+with `scripts/eval_quickstart.sh` ([Reproducing the evaluation](#reproducing-the-evaluation)).**
 
 - [Quick start](#quick-start): one command, then about 5 minutes until your first brief
+- [Reproducing the evaluation](#reproducing-the-evaluation): one eval example, and every paper table
+  from the committed run records
 - [Try it](docs/try-it.md): a short guided tour, including rebuilding a brief after a change
 - [What to try](#what-to-try)
 - [Architecture tour](#architecture)
 - [Manual setup](#manual-setup) (the same steps by hand, or with the hot-reloading web dev server)
 - [Troubleshooting](#troubleshooting)
-- [Reproducing the evaluation](#reproducing-the-evaluation)
 
 ---
 
@@ -23,7 +28,7 @@ CS329Z final project (Fall 2026). Midpoint prototype.
 
 | What | Notes |
 |---|---|
-| **macOS or Linux** with Python 3.12+ and Node.js 20+ | On a Mac: `brew install python@3.12 node` |
+| **macOS or Linux** with Python 3.12+ and Node.js 20+ | On a Mac: `brew install python@3.12 node`. On Windows, use WSL (Ubuntu). |
 | **Postgres 16**, from any one of: Homebrew, Docker, or a server you already run | The script finds a running one, or starts it with Docker, or installs it with Homebrew. |
 | An **OpenRouter API key** (openrouter.ai → Keys) | Runs every model call and the text-to-speech. A full first day costs about **$0.45** (the shared newsroom is most of it), each further brief about $0.10; the script sets a $2 cap. |
 | *Optional:* a **Tavily API key** (tavily.com, free tier) | Live web search. Without it, briefs use only the daily news digest and questions can't search the web. |
@@ -31,14 +36,14 @@ CS329Z final project (Fall 2026). Midpoint prototype.
 
 ### Run it
 
-From the repository root:
+From the repository root, on the shipped demo day (recommended):
 
 ```bash
-./scripts/dev.sh
+./scripts/dev.sh --demo
 ```
 
-The first run installs everything (a few minutes) and asks you to paste your OpenRouter key and,
-optionally, your Tavily key. Both are saved to `.env`. Then it starts the server and the worker and
+or on today's live news: `./scripts/dev.sh`. The first run installs everything (a few minutes) and
+asks you to paste your OpenRouter key and, live only, optionally your Tavily key. Both are saved to `.env`. Then it starts the server and the worker and
 opens **http://localhost:8000**. Reruns start in a few seconds. **Ctrl-C** stops everything.
 
 | Option | What it does |
@@ -58,21 +63,31 @@ with one combined live log (also saved to `var/logs/`).
 |---|---|---|
 | Command | `./scripts/dev.sh --demo` | `./scripts/dev.sh` |
 | Keys | OpenRouter | OpenRouter, plus Tavily (optional) for web search |
-| News | one shipped day ([`demo/`](demo/README.md)), the same news as the paper | today's live feeds |
+| News | one shipped day, **2026-12-03** ([`demo/2026-12-03/`](demo/README.md)): 3 beats, 80 stories, 385 article links | today's live feeds |
 | First brief | about 1–2 minutes after onboarding | about 4 minutes (gathers today's news first) |
-
-> Work in progress: the demo-day mechanism is in place, but no day is shipped in `demo/` yet. What is
-> left before submission: [`docs/reproducibility-checklist.md`](docs/reproducibility-checklist.md).
+| Cost | about $0.10 per brief, a few cents per question | about $0.45 for the first day |
 
 **Demo day.** `--demo` loads one day of news from `demo/<date>/`: each beat's digest, the shared story
 notes, and the list of articles the agent read that day (links, not the articles themselves). It then
-fetches those articles with the agent's own fetch tool and prints how many it got, e.g. *"articles: 60
-of 81 available; 21 could not be fetched (paywalled, moved or offline)"*. From then on the app *lives
+fetches those articles with the agent's own fetch tool and prints how many it got (from a cloud machine on 2026-12-08: **348 of 385**, including 11 of the 12
+articles the reference brief cites; the rest are paywalled, bot-blocked or offline). The first
+`--demo` run takes about a minute longer for this. From then on the app *lives
 on that day*: it gathers no news, builds your brief from that day's digests, and answers questions by
 searching that day's articles, never later news. Paywalled or removed articles are skipped, as they
 would be in a live run; the story notes still carry their facts. `--demo=demo/<date>` picks a day. The demo runs in a
 database of its own (`briefing_demo`), so it never touches your live data, and `--demo --reset` wipes
 only the demo database. A plain `./scripts/dev.sh` is back on live news.
+
+To compare with our run, onboard with the interests of the test account that made the reference
+brief, for example: *"Cognition and other enterprise AI startups, forward-deployed engineering,
+physical AI and world models, AI agents and agent memory research, the big labs like Anthropic and
+OpenAI, Mistral, open-weight models"*. Its brief is in
+[`demo/2026-12-03/reference/brief.md`](demo/2026-12-03/reference/brief.md). Models aren't
+deterministic, so expect overlapping stories and the same grounding (every sentence cites a source),
+not the same words.
+
+**No microphone?** Click **Type instead** to ask questions by typing; answers are still spoken, with
+source links.
 
 ### What to try
 
@@ -80,8 +95,8 @@ only the demo database. A plain `./scripts/dev.sh` is back on live news.
 2. **Onboard:** say what you want to hear about in your own words, for example *"AI agents and agent
    evaluation, voice AI products, humanoid robots, grid-scale battery storage"*. Pick a length and
    depth, then submit. You can do this right away.
-3. **Wait for your first brief: about 3–5 minutes.** The app shows what's happening. First comes
-   *Gathering today's news*: on a fresh database the worker builds today's shared digest for three
+3. **Wait for your first brief: about 1–2 minutes on the demo day, 3–5 minutes live.** The app
+   shows what's happening. Live, first comes *Gathering today's news*: on a fresh database the worker builds today's shared digest for three
    beats (AI, energy, physical AI) from live feeds. Then *Writing your brief*: it extracts your
    interests, plans and runs searches, picks the stories, writes a script where every sentence
    cites a source passage, checks the claims, and renders the audio.
@@ -177,8 +192,11 @@ to run the web app with Vite's hot-reloading dev server on port 5173.
 From the repository root:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev,newsroom]"
+python3 -m venv .venv && .venv/bin/pip install -c constraints.txt -e ".[dev,newsroom]"
 ```
+
+`constraints.txt` pins the exact versions we tested with (Python 3.13). If a pin has no build for your
+platform, drop `-c constraints.txt`.
 
 The `newsroom` extra installs the local embedding model the worker uses to cluster news stories.
 On first use the worker downloads the model (about 65 MB).
@@ -297,28 +315,75 @@ onboard right away: the first brief waits for today's news by itself.
 
 ## Reproducing the evaluation
 
-The evaluation replays collected news days (`eval/days/`) through the real agent with simulated users,
-then grades the runs. The full plan, arms and status are in [`docs/eval-plan.md`](docs/eval-plan.md).
+The evaluation replays collected news days (`eval/days/`, headlines and links from each beat's feeds)
+through the real agent with simulated users, then grades the runs. The plan, arms and metrics are in
+[`docs/eval-plan.md`](docs/eval-plan.md); the paper's tables are in [`report/tables/`](report/tables/).
 
-**One example, no API key:** grade the committed evaluation run (one simulated user-day) with the
-same graders as the paper's tables:
+### One example from the evaluation
+
+**On the real agent** (needs only `OPENROUTER_API_KEY`; about 2–4 minutes and $0.20). This runs one
+simulated user (`sim_kate`) through one collected day (2026-11-21, AI beat), the same pipeline as the
+paper's `full` arm: newsroom digest and story notes, onboarding, the brief with its claim check, a
+simulated spoken session with interruptions, and the memory update. Then it grades the run with the
+paper's T1/T2 graders:
+
+```bash
+export OPENROUTER_API_KEY=sk-or-...
+scripts/eval_quickstart.sh run
+```
+
+It prints a JSON summary (`"days_ok": 1`) and then the grader tables: relevance to the simulated
+user's hidden interests, importance recall, topic entropy, brief length, cost, and how many stories
+the claim check repaired or dropped. One user-day has no confidence interval (`[x, x]`). Ours, for
+comparison (two runs from a clean clone): relevance 0.29–0.34, importance recall 0.50, cost $0.09–0.11
+for the user-day; models aren't deterministic, so yours will differ a little. If the run stops with
+`Segmentation fault` (a native crash we saw once in three runs), run the command again; each run
+starts clean. The run's files (brief, simulated conversation, per-turn tool use, memory snapshot) are in
+`eval/runs/quickstart-full/`. Without a Tavily key the agent's web search returns nothing, as in the
+paper's final runs; with `SEARCH_API_KEY` set it searches.
+
+**No key at all:** grade a committed run (one simulated user-day) with the same graders:
 
 ```bash
 scripts/eval_quickstart.sh grade
 ```
 
-**One example on the real agent** (needs `OPENROUTER_API_KEY`; about 4 minutes and $0.20): run one
-simulated user through one collected day (newsroom, brief, a simulated spoken session, memory update),
-then grade it:
+### Every table in the paper, from the committed runs (no key, a few seconds)
 
 ```bash
-scripts/eval_quickstart.sh run
+scripts/eval_tables.sh                                   # -> report/tables-rebuilt/
+diff -r -I '^Generated' report/tables report/tables-rebuilt   # no differences
 ```
 
-The run's files (brief, simulated conversation, per-turn tool use, memory snapshot) are in
-`eval/runs/quickstart-full/`. The whole evaluation (every arm, the judges, the tables in
-`report/tables/`) is `scripts/eval_suite.sh`; `scripts/eval_check.sh` is a ~10-minute check that the
-harness still runs on the current agent.
+| Paper | File | Built from |
+|---|---|---|
+| T1 story selection (relevance, importance recall, Kate's labels, entropy, length, cost) | `t1_selection.md` | `eval/runs/final-{full,b1,b5}/` (5 users × 6 days, 2026-11-24 to 29), `eval/labels/` |
+| T2 grounding (judge-supported claims, claim-check repairs) | `t2_grounding.md`, `t2_grounding_judge2.md` (second judge) | `eval/runs/final-full/judged/`, `final-b5/judged/` |
+| T2 targeted re-judging of claim-check changes | `t2_c8_targeted.md` | committed only: rebuilding it calls the judges |
+| Cost | `cost_t1_t2.md` | the runs' model-call ledgers |
+| T3 spoken answers | `t3_answers.md`, `t3_paired.md` | `eval/runs/final-t3/` |
+| T4 conversation control | `t4_control.md` | `eval/runs/final-t4-r{1,2,3}/` |
+
+The committed run records keep every score, judgment, claim, headline and link, but **no article
+text** (the repository is public): passages, search snippets and note sources are blanked, and feed
+snippets in `eval/days/` are cut to 300 characters. Rebuilding the tables doesn't need the text;
+re-judging or re-running T3/T4 on the committed contexts does, so those need a fresh run.
+
+### The whole evaluation
+
+`scripts/eval_suite.sh` runs every arm, the judges and the tables (about $23 on OpenRouter and 1–2
+hours; `EVAL_DRY_RUN=1` prints the commands and the projected cost). `scripts/eval_check.sh` is a ~10-minute, ~$0.55 check
+that the harness still runs on the current agent.
+
+### Models
+
+Set in [`config/models.yaml`](config/models.yaml), all through OpenRouter (checked 2026-12-11):
+`anthropic/claude-sonnet-5.5` writes the brief and the newsroom digest; every other agent role and the
+simulated users use `anthropic/claude-haiku-5.5` (the `dev_default` there); the judges use
+`openai/gpt-6.2-sol` (second T2 judge: `google/gemini-4-hydrogen`), a different model family from the
+agent. If OpenRouter retires one of these, change that role's line in `config/models.yaml`.
+`LLM_SPEND_CAP_USD` caps each model client's spend: `./scripts/dev.sh` sets it to $2 in `.env`,
+`scripts/eval_check.sh` to $3.
 
 ---
 
@@ -400,12 +465,15 @@ step 2), then rerun the migrate command and restart. To also clear rendered audi
 | `config/` | agent settings (`agent.yaml`), model choices per role (`models.yaml`), sources, experiments |
 | `supabase/migrations/` | database schema and row-level security |
 | `web/` | the web app (PWA) and its mock backend |
-| `eval/` | archive collection, simulated users, graders, judges, labelling, runner |
-| `scripts/` | `dev.sh` (one-command local setup and run) and its `.env` / database helper |
+| `eval/` | archive collection, simulated users, graders, judges, labelling, runner; `eval/days/` collected days, `eval/runs/` the paper's run records |
+| `report/tables/` | the paper's tables (rebuild: `scripts/eval_tables.sh`) |
+| `demo/` | shipped demo day(s) for `./scripts/dev.sh --demo` ([`demo/README.md`](demo/README.md)) |
+| `constraints.txt` | exact Python package versions we tested with |
+| `scripts/` | `dev.sh` (one-command local setup and run), `demo_day.py`, `eval_quickstart.sh`, `eval_tables.sh`, `eval_suite.sh` |
 | `tests/` | Python tests |
 | `docs/` | design docs, deploy guide, status, smoke-test results |
 
 ## Deploying
 
 The hosted setup (Supabase for Postgres/Auth/Storage, Railway for the web and worker services) is
-described in [`docs/deploy.md`](docs/deploy.md). It is not needed to run the prototype.
+described in [`docs/deploy.md`](docs/deploy.md). It is not needed to run the system locally.

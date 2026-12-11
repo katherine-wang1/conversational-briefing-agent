@@ -64,11 +64,16 @@ STAMP=".venv/.dev-installed"
 if [ ! -x .venv/bin/python ]; then
   "$PY" -m venv .venv
 fi
-if [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ]; then
+if [ ! -f "$STAMP" ] || [ pyproject.toml -nt "$STAMP" ] || [ constraints.txt -nt "$STAMP" ]; then
   echo "  installing (a few minutes the first time)…"
   .venv/bin/pip install -q --upgrade pip >/dev/null 2>&1 || true
-  .venv/bin/pip install -q -e ".[dev,newsroom]" >var/pip-install.log 2>&1 \
-    || { tail -20 var/pip-install.log >&2; die "pip install failed (full log: var/pip-install.log)."; }
+  # Pinned to the versions the submission was tested with (constraints.txt); if a pin has no build
+  # for this platform or Python, fall back to the newest compatible versions.
+  if ! .venv/bin/pip install -q -c constraints.txt -e ".[dev,newsroom]" >var/pip-install.log 2>&1; then
+    warn "pinned install failed (see var/pip-install.log); retrying without pins"
+    .venv/bin/pip install -q -e ".[dev,newsroom]" >>var/pip-install.log 2>&1 \
+      || { tail -20 var/pip-install.log >&2; die "pip install failed (full log: var/pip-install.log)."; }
+  fi
   touch "$STAMP"
   ok "installed"
 else
