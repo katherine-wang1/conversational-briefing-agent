@@ -30,7 +30,7 @@ import type { ClientSettings } from "../lib/settings";
 import { Store } from "../lib/store";
 import { clearProgress, loadProgress, saveProgress } from "./progress";
 import { SessionSocket } from "./socket";
-import { isResumeCommand, isStopCommand } from "./stop";
+import { isStopCommand } from "./stop";
 
 export type Phase =
   | "idle" // nothing loaded / not started
@@ -487,14 +487,8 @@ export class Conversation {
         this.hold("voice stop");
         return;
       }
-      const back = this.s.pendingResume ?? this.s.interruptedAt?.segment_id ?? null;
-      if (back && isResumeCommand(text)) {
-        // "Go on" / "back to the brief": resume now, at the interrupted sentence (VO-11).
-        this.endOfSpeechAt = null;
-        debugLog.add("stt", `"${text}" taken as resume`);
-        this.resumeBrief(back, true);
-        return;
-      }
+      // Everything else, "go on" and "skip this one" included, goes to the server: its router decides
+      // (one list for voice and typed input) and answers with `resume_brief{immediate}` for a command.
       this.sendUserText(text, endTs);
       return;
     }
@@ -648,7 +642,7 @@ export class Conversation {
         this.answers.push(m);
         break;
       case "resume_brief":
-        this.onResumeBrief(m.segment_id);
+        this.onResumeBrief(m.segment_id, !!m.immediate);
         break;
       case "bookmark_created":
         this.patch({ openQuestions: this.s.openQuestions + 1 });
@@ -688,9 +682,17 @@ export class Conversation {
     this.patch({ transcript: lines });
   }
 
-  private onResumeBrief(segmentId: string) {
+  private onResumeBrief(segmentId: string, immediate = false) {
     if (this.s.phase === "playing") return; // already back in the brief
     this.patch({ pendingResume: segmentId });
+    if (immediate && !this.s.held) {
+      // The server's router took the listener's words as a command ("go on", "skip this one"): play now.
+      this.clearThinkingTimer();
+      this.endOfSpeechAt = null;
+      debugLog.add("info", `server: back to the brief at ${segmentId} (asked for)`);
+      this.resumeBrief(segmentId, false);
+      return;
+    }
     if (!this.answers.busy && this.s.phase !== "thinking" && this.s.phase !== "listening") this.afterAnswer();
   }
 
@@ -738,12 +740,13 @@ export class Conversation {
   }
 
   /** Hold everything (the feedback sheet, the stop control, opening the menu, headphones pause):
-   * the brief pauses at its position, answer audio stops and any listening is dropped, locally.
-   * Nothing is sent to the voice session, and nothing resumes by itself; the listener resumes
-   * ("Resume the brief", or play on the headphones). */
+   * the brief pauses at its position, answer audio stops and any listening is dropped, locally and at
+   * once. The server is told (`control: stop`) so a turn in flight ends there too and nothing resumes
+   * by itself; the listener resumes ("Resume the brief", or play on the headphones). */
   hold(why = "feedback"): void {
     const phase = this.s.phase;
     if (phase === "idle" || phase === "ready" || phase === "ended" || phase === "open_floor") return;
+    this.socket?.send({ type: "control", action: "stop" });
     this.clearResumeTimer();
     this.clearThinkingTimer();
     if (phase === "playing") {

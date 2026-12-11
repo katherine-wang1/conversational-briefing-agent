@@ -1,0 +1,52 @@
+INFO:     Started server process [72032]
+INFO:     Waiting for application startup.
+INFO:app:voice model ledger: JSONL + llm_calls
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64081 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64083 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64085 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64089 - "WebSocket /ws/session/se_01m951fmrsn6n1af1sw7sawdaz?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64085 - "GET /api/briefs/today HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64085 - "GET /api/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64085 - "GET /sw.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64085 - "POST /api/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64085 - "GET /media/00000000-0000-4000-8000-000000000001/br_01m94t3qgp4x1z7wrc4vatvnap/s002.wav HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:64091 - "WebSocket /ws/session/se_01m951sjnypxspxecbgb7dgywb?token=dev" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64087 - "GET /vad/vad.worklet.bundle.min.js HTTP/1.1" 304 Not Modified
+INFO:httpx:HTTP Request: GET https://openrouter.ai/api/v1/models "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m951v2tf5dge04jkvemtenh4: coverage partly -> answer_offer (coverage partly: answer from the evidence, offer a search for the rest)
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m951vj9nxhap6rnec972cn64: coverage partly -> answer_offer (coverage partly: answer from the evidence, offer a search for the rest)
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+WARNING:app.speech.openrouter_audio:tts output rejected (attempt 1): transcript 8 words off
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m951wqgr9mxzb6kxymhm96c5: coverage none_needed -> control (control resume_brief)
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m951y2h6c98vnq68v9ev39fn: coverage partly -> answer_offer (coverage partly: answer from the evidence, offer a search for the rest)
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m951yvvvtwaqcmajdfnjrt7r: coverage none_needed -> act (nothing to answer)
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:app.agents.voice.session:voice turn t_01m9520ya3q5qd8jfxxwxgdnw5: coverage partly -> answer_offer (coverage partly: answer from the evidence, offer a search for the rest)
+INFO:httpx:HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"

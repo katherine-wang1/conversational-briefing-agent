@@ -55,7 +55,8 @@ export interface UtteranceAudio {
   end_of_speech_ts?: number | null;
 }
 
-export type ControlAction = "skip" | "next" | "resume" | "end" | "play";
+/** `stop`: the client stopped playback itself; the server ends any turn in flight and holds. */
+export type ControlAction = "skip" | "next" | "resume" | "end" | "play" | "stop";
 
 export interface Control {
   type: "control";
@@ -75,7 +76,7 @@ export type ClientMessage = ClientHello | Playback | Interrupt | Utterance | Utt
 export interface StateMsg {
   type: "state";
   state: SessionState;
-  /** The agent's last answer ended with a question: the brief stays paused until the listener answers. */
+  /** The server's dialogue holds the brief (an open offer or question, or a stop): it stays paused. */
   awaiting_reply?: boolean;
 }
 
@@ -107,6 +108,9 @@ export interface TtsChunk {
 export interface ResumeBrief {
   type: "resume_brief";
   segment_id: string;
+  /** The listener asked for it ("go on", "skip this one", "start this story again"): play it now.
+   * Absent / false: the auto-resume after an answer (wait the quiet window first). */
+  immediate?: boolean;
 }
 
 export interface BookmarkCreated {
@@ -146,7 +150,7 @@ export const SERVER_FIELDS: Record<ServerMessage["type"], readonly string[]> = {
   state: ["type", "state", "awaiting_reply"],
   transcript: ["type", "role", "text", "turn_id", "citations", "sources"],
   tts_chunk: ["type", "seq", "format", "data_b64", "sentence_id"],
-  resume_brief: ["type", "segment_id"],
+  resume_brief: ["type", "segment_id", "immediate"],
   bookmark_created: ["type", "question_id"],
   error: ["type", "code", "message"],
   debug: ["type", "kind", "text", "ts", "data"],

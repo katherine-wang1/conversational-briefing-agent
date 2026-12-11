@@ -1,0 +1,15 @@
+# Quick check (scripts/eval_check.sh, docs/eval-plan.md § Freeze): one persona, one day, arm `full`, the
+# whole loop (newsroom + notes, onboarding, brief with story-level C8, simulated session, memory update),
+# then the story-level judge on its stories. Confirms the harness still runs after an agent change.
+# Not a result. The script runs it in a fresh runs directory each time.
+run_id: check-full
+experiment: full
+seed: 1
+window: {start: 2026-11-27, days: 1, slice: test}
+users: [sim_kate]
+panel_split: all
+beats: [ai]
+concurrency: 1
+newsroom_hour_utc: 14
+brief_time_utc: "15:00"
+reuse: {}

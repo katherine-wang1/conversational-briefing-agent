@@ -1,0 +1,70 @@
+t3-002 voice_baseline: 992 chars, tools ['quick_search'], $0.0023 (total $0.002)
+t3-001 voice_full: 1680 chars, tools ['quick_search'], $0.0063 (total $0.009)
+t3-002 voice_full: 868 chars, tools ['quick_search', 'offer'], $0.0015 (total $0.010)
+t3-001 voice_baseline: 1522 chars, tools ['quick_search'], $0.0010 (total $0.011)
+{
+ "task": "T3",
+ "finished_at": "2026-12-08T14:10:59.166795+00:00",
+ "git_sha": "d232ffe3782036583ae8b3de5fc812a8de95ef3b",
+ "items": [
+  "t3-001",
+  "t3-002"
+ ],
+ "arms": [
+  "voice_full",
+  "voice_baseline"
+ ],
+ "voice_model_role": "anthropic/claude-haiku-5.5",
+ "architecture": "single",
+ "role_models": {
+  "voice.turn": "anthropic/claude-haiku-5.5"
+ },
+ "models_by_role_used": {
+  "voice.turn": [
+   "anthropic/claude-haiku-5.5"
+  ]
+ },
+ "agent_features": {
+  "offer_tool": true,
+  "update_interests": true,
+  "architecture_setting": false
+ },
+ "search_cache": "/home/user/conversational-briefing-agent/eval/runs/check/20261208T140652Z/t3/search_cache.jsonl",
+ "search_live_calls": 4,
+ "cost_usd_voice": 0.0111,
+ "cost_by_arm": {
+  "voice_baseline": 0.0033,
+  "voice_full": 0.0078
+ },
+ "wall_s": 17.5,
+ "stopped": null
+}
+| metric | voice_baseline | voice_full |
+|---|---|---|
+| architecture | single | single |
+| models | voice.turn=anthropic/claude-haiku-5.5 | voice.turn=anthropic/claude-haiku-5.5 |
+| n | 2 | 2 |
+| judge_correct_supported | 0 | 1 |
+| judge_unsupported | 1 | 1 |
+| judge_incorrect | 1 | 0 |
+| judge_abstained | 0 | 0 |
+| grounded_rate_of_answers | 0.0 | 0.5 |
+| answered | 0 | 1 |
+| partial | 2 | 1 |
+| deflected | 0 | 0 |
+| offered_search_without_call | 0 | 0 |
+| offered_via_tool | 0 | 1 |
+| deflected_with_offer | 0 | 0 |
+| claimed_action_without_tool | 0 | 0 |
+| quick_search_calls | 2 | 2 |
+| get_story_calls | 0 | 0 |
+| refused_calls | 0 | 0 |
+| offer_check | state | state |
+| voice_cost_usd | 0.0033 | 0.0078 |
+| mean_wall_s | 7.57 | 8.33 |
+| median_first_sentence_ms | 1845 | 2027 |
+| p90_first_sentence_ms | 2236 | 2449 |
+| median_first_content_ms | 5821 | 4289 |
+| p90_first_content_ms | 6065 | 6130 |
+
+judge cost $0.0694

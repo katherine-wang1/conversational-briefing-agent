@@ -1,0 +1,147 @@
+{
+ "at": "2026-12-01T23:27:06.692896+00:00",
+ "backfill": false,
+ "sources": {
+  "anthropic_news": {
+   "n": 29,
+   "s": 0.58
+  },
+  "arxiv_cs_cl": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.CL+AND+submittedDate:%5B202611282327+TO+202612012327%5D&start=0&max"
+  },
+  "arxiv_cs_ai": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+submittedDate:%5B202611282327+TO+202612012327%5D&start=0&max"
+  },
+  "arxiv_cs_lg": {
+   "n": 0,
+   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://export.arxiv.org/api/query?search_query=cat:cs.LG+AND+submittedDate:%5B202611282327+TO+202612012327%5D&start=0&max"
+  },
+  "hf_papers": {
+   "n": 50,
+   "s": 0.91
+  },
+  "hn_front": {
+   "n": 30,
+   "s": 1.06
+  },
+  "deepmind_blog": {
+   "n": 100,
+   "s": 0.48
+  },
+  "openai_news": {
+   "n": 1434,
+   "s": 1.09
+  },
+  "hf_blog": {
+   "n": 922,
+   "s": 0.57
+  },
+  "techcrunch_ai": {
+   "n": 20,
+   "s": 0.51
+  },
+  "nvidia_blog": {
+   "n": 18,
+   "s": 0.7
+  },
+  "techmeme": {
+   "n": 13,
+   "s": 1.44
+  },
+  "verge_ai": {
+   "n": 10,
+   "s": 0.44
+  },
+  "mit_tr_ai": {
+   "n": 10,
+   "s": 0.43
+  },
+  "ars_ai": {
+   "n": 20,
+   "s": 0.54
+  },
+  "wsj_tech": {
+   "n": 40,
+   "s": 0.37
+  },
+  "import_ai": {
+   "n": 20,
+   "s": 0.59
+  },
+  "nyt_tech": {
+   "n": 20,
+   "s": 0.51
+  },
+  "the_information": {
+   "n": 20,
+   "s": 0.44
+  },
+  "guardian_ai": {
+   "n": 20,
+   "s": 0.43
+  },
+  "ft_tech": {
+   "n": 25,
+   "s": 0.59
+  },
+  "bbc_tech": {
+   "n": 21,
+   "s": 0.47
+  },
+  "wired_ai": {
+   "n": 10,
+   "s": 0.39
+  },
+  "bloomberg_tech": {
+   "n": 20,
+   "s": 0.85
+  },
+  "meta_ai_blog": {
+   "n": 6,
+   "s": 1.84
+  },
+  "ieee_ai": {
+   "n": 30,
+   "s": 0.61
+  },
+  "gn_reuters_ai": {
+   "n": 100,
+   "s": 0.92
+  },
+  "gn_axios_ai": {
+   "n": 56,
+   "s": 0.87
+  },
+  "gn_ap_ai": {
+   "n": 100,
+   "s": 0.96
+  },
+  "gn_ai_models": {
+   "n": 54,
+   "s": 0.78
+  },
+  "gn_ai_labs": {
+   "n": 100,
+   "s": 0.92
+  },
+  "gn_ai": {
+   "n": 100,
+   "s": 0.94
+  },
+  "gn_ai_policy": {
+   "n": 76,
+   "s": 0.79
+  },
+  "gn_ai_chips": {
+   "n": 100,
+   "s": 0.87
+  },
+  "gn_ai_funding": {
+   "n": 28,
+   "s": 0.66
+  }
+ },
+ "observations": 3602
+}

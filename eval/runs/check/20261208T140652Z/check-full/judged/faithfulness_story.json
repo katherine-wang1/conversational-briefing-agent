@@ -1,0 +1,978 @@
+{
+ "level": "story",
+ "brief_ids": [
+  "b_241c6534279d93b3"
+ ],
+ "claims": 68,
+ "supported": 63,
+ "partial": 4,
+ "unsupported": 1,
+ "supported_rate": 0.9264705882352942,
+ "story_mean_supported_rate": 0.9277056277056278,
+ "per_story": {
+  "b_241c6534279d93b3:ai-5bb80aaf0e40": {
+   "claims": 11,
+   "supported": 10,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9090909090909091
+  },
+  "b_241c6534279d93b3:ai-88942110e199": {
+   "claims": 10,
+   "supported": 10,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_241c6534279d93b3:u:db63a7f02d48": {
+   "claims": 15,
+   "supported": 13,
+   "partial": 1,
+   "unsupported": 1,
+   "supported_rate": 0.8666666666666667
+  },
+  "b_241c6534279d93b3:ai-d7e1e68620bf": {
+   "claims": 15,
+   "supported": 14,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9333333333333333
+  },
+  "b_241c6534279d93b3:ai-de092a9cce71": {
+   "claims": 10,
+   "supported": 10,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_241c6534279d93b3:u:ebc86becc2d3": {
+   "claims": 7,
+   "supported": 6,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.8571428571428571
+  }
+ },
+ "flagged_sids": [
+  "b_241c6534279d93b3:s004",
+  "b_241c6534279d93b3:s007",
+  "b_241c6534279d93b3:s009",
+  "b_241c6534279d93b3:s021",
+  "b_241c6534279d93b3:s016"
+ ],
+ "results": [
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-5bb80aaf0e40",
+   "output": {
+    "claims": [
+     {
+      "claim": "Nvidia reportedly told its manufacturing partners to stop shipping AI servers to Singapore, Thailand, Malaysia and Indonesia.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "n:ai-5bb80aaf0e40:f0"
+      ],
+      "rationale": "The passage reports the same instruction, type of server and four destinations.",
+      "label": "supported"
+     },
+     {
+      "claim": "Dell was among the manufacturing partners Nvidia reportedly told to pause shipments.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The passage explicitly names Dell as one of the partners given the instruction.",
+      "label": "supported"
+     },
+     {
+      "claim": "Supermicro was among the manufacturing partners Nvidia reportedly told to pause shipments.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The passage explicitly names Supermicro as one of the partners given the instruction.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's shipment pause has no specified end date.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "n:ai-5bb80aaf0e40:f2"
+      ],
+      "rationale": "The reported pause is for an unspecified period.",
+      "label": "supported"
+     },
+     {
+      "claim": "The shipment pause is in effect while Nvidia checks whether its regional partners meet U.S. export requirements.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:100-386"
+      ],
+      "rationale": "The passage says Nvidia paused shipments as it assessed its regional partners' compliance.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's shipment pause followed the closure of the loophole.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "n:ai-5bb80aaf0e40:f4"
+      ],
+      "rationale": "The passage expressly says the pause followed the U.S. move to close the loophole.",
+      "label": "supported"
+     },
+     {
+      "claim": "The U.S. Commerce Department closed the loophole earlier this month.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:415-590"
+      ],
+      "rationale": "The passage identifies the Commerce Department as the agency that closed the loophole and gives the same timing.",
+      "label": "supported"
+     },
+     {
+      "claim": "The loophole let Chinese companies rent advanced American chips in data centers outside China.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "def376c575f0b284439e95afc27e45c1:410-626",
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:415-590"
+      ],
+      "rationale": "The passages establish remote access to advanced American chips, but describe the transaction as renting computing capacity from centers equipped with the chips, not necessarily renting the chips themselves.",
+      "label": "partial"
+     },
+     {
+      "claim": "The Institute for Progress estimates that remote data centers of the kind Chinese companies use outside China supply about 24 percent of China's AI computing power.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "372b62ba533ae0bbb5461e4fe9d9f7b5:591-740"
+      ],
+      "rationale": "The passage gives the same estimate and attributes it to the Institute for Progress.",
+      "label": "supported"
+     },
+     {
+      "claim": "The shipment pause has meaningful stakes for Chinese AI labs that use remote computing capacity.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "n:ai-5bb80aaf0e40:ctx",
+       "n:ai-5bb80aaf0e40:f6"
+      ],
+      "rationale": "The background says the pause could disrupt Chinese AI labs that rent computing capacity from the affected centers, and the estimate shows why remote capacity matters.",
+      "label": "supported"
+     },
+     {
+      "claim": "The shipment pause has meaningful stakes for data centers that serve Chinese AI labs.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "n:ai-5bb80aaf0e40:ctx",
+       "def376c575f0b284439e95afc27e45c1:0-185"
+      ],
+      "rationale": "The passages describe potential disruption to the affected data centers and identify Chinese AI labs among their customers.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the reported shipment pause, the export-compliance review, the loophole closure, and the estimate of China's reliance on remote computing. The one imprecision is that the sources describe renting computing capacity on advanced chips, not necessarily renting the chips themselves."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-88942110e199",
+   "output": {
+    "claims": [
+     {
+      "claim": "OpenAI fixed a billing bug.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:0-249"
+      ],
+      "rationale": "InfoWorld reports that OpenAI corrected the billing error.",
+      "label": "supported"
+     },
+     {
+      "claim": "The billing bug undercounted usage of OpenAI's GPT-6.2 Astra and Sol models.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:0-249",
+       "74cedb5155a867a131246b8ae0027f22:150-324"
+      ],
+      "rationale": "Both passages identify Astra and Sol as the models whose usage was undercounted.",
+      "label": "supported"
+     },
+     {
+      "claim": "The fix means subscribers using GPT-6.2 Astra or Sol will reach their usage limits sooner for the same work.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:0-249"
+      ],
+      "rationale": "InfoWorld says the same workloads now consume more of subscribers' allowances, causing them to reach their limits sooner.",
+      "label": "supported"
+     },
+     {
+      "claim": "An OpenAI staffer said on X that users will reach GPT-6.2 Astra usage limits 40 percent faster than last week.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:150-324",
+       "74cedb5155a867a131246b8ae0027f22:542-645",
+       "n:ai-88942110e199:f3"
+      ],
+      "rationale": "The passages identify OpenAI staffer Tibo Sottiaux as the person posting on X and attribute the 40 percent Astra comparison to him.",
+      "label": "supported"
+     },
+     {
+      "claim": "An OpenAI staffer said on X that users will reach GPT-6.2 Sol usage limits 25 percent faster than last week.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:150-324",
+       "74cedb5155a867a131246b8ae0027f22:542-645",
+       "n:ai-88942110e199:f3"
+      ],
+      "rationale": "The passages identify Sottiaux as the OpenAI staffer posting on X and give his 25 percent comparison for Sol.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI will not retroactively charge customers for the usage difference caused by the billing bug.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:775-906"
+      ],
+      "rationale": "InfoWorld reports that OpenAI will not charge customers retrospectively for the difference in past usage.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI is adding one banked usage reset for Go, Plus, Pro, and Business subscribers.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:965-1106"
+      ],
+      "rationale": "Sottiaux announced one banked reset for everyone on the four named plans.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI is offering the banked usage reset as an apology for the billing mistake.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "74cedb5155a867a131246b8ae0027f22:965-1106"
+      ],
+      "rationale": "Sottiaux explicitly described the reset as a token of apology.",
+      "label": "supported"
+     },
+     {
+      "claim": "Models other than GPT-6.2 Astra and Sol were unaffected by the billing bug.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "d496f70949f557019bb782addfffdf2e:775-906"
+      ],
+      "rationale": "InfoWorld reports that OpenAI said other models were not affected.",
+      "label": "supported"
+     },
+     {
+      "claim": "Teams that budgeted using launch-week figures may need to recalculate their cost estimates under the corrected usage metering.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "n:ai-88942110e199:ctx"
+      ],
+      "rationale": "The background passage explains the budgeting impact and says analysts recommend retesting launch-week cost-per-task figures under the corrected metering.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The reporting supports the billing correction, both model-specific comparisons, and OpenAI's response. The background passage supports the hedged budgeting implication."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:u:db63a7f02d48",
+   "output": {
+    "claims": [
+     {
+      "claim": "Revolut is a British fintech.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:2342-2502"
+      ],
+      "rationale": "The passage identifies Revolut as a British fintech.",
+      "label": "supported"
+     },
+     {
+      "claim": "Revolut says it moved about 2,000 engineers from Claude Code to GLM.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:76-235",
+       "2505bac2f712d268b89fad7e170cd4f1:2342-2502"
+      ],
+      "rationale": "One passage attributes the move from Claude Code to Revolut, and the other identifies GLM as the destination.",
+      "label": "supported"
+     },
+     {
+      "claim": "Claude Code is an Anthropic product.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [],
+      "rationale": "The passages mention Claude Code and Anthropic but do not identify Anthropic as the provider of Claude Code.",
+      "label": "unsupported"
+     },
+     {
+      "claim": "GLM is an open-weight model.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:2342-2502"
+      ],
+      "rationale": "The passage explicitly describes GLM as open-weight.",
+      "label": "supported"
+     },
+     {
+      "claim": "GLM comes from Z.ai.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:2342-2502"
+      ],
+      "rationale": "The passage names Z.ai as the source of GLM.",
+      "label": "supported"
+     },
+     {
+      "claim": "Revolut says it cut its AI coding costs by roughly 90 percent.",
+      "sids": [
+       "s007"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:76-235",
+       "2505bac2f712d268b89fad7e170cd4f1:467-659"
+      ],
+      "rationale": "The passages attribute a roughly 90 percent reduction in AI coding costs to Revolut's reporting.",
+      "label": "supported"
+     },
+     {
+      "claim": "An open-weight model's developer publishes the model's trained numerical weights.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:1032-1322"
+      ],
+      "rationale": "The passage says open models publish their weights and defines those weights as trained numbers.",
+      "label": "supported"
+     },
+     {
+      "claim": "Publishing an open-weight model's weights lets any company run the model on its own hardware.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:1032-1322"
+      ],
+      "rationale": "The passage expressly links publishing the weights to companies being able to download and run the model on their own hardware.",
+      "label": "supported"
+     },
+     {
+      "claim": "Revolut runs GLM on 56 Nvidia chips.",
+      "sids": [
+       "s008"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:467-659"
+      ],
+      "rationale": "The passage specifies 56 Nvidia B200 GPUs.",
+      "label": "supported"
+     },
+     {
+      "claim": "Closed models stay on their developers' own servers.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:1032-1322"
+      ],
+      "rationale": "The passage says the developer chooses the servers, which can be its own or a third-party cloud. The brief narrows that to the developer's own servers.",
+      "label": "partial"
+     },
+     {
+      "claim": "Closed models are sold per use.",
+      "sids": [
+       "s009"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:1032-1322"
+      ],
+      "rationale": "The passage explicitly says closed models are sold per use.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open models now process 19 percent of AI tokens across US companies.",
+      "sids": [
+       "s010"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:236-458"
+      ],
+      "rationale": "The passage gives the same token share and scope.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open models account for only 4 percent of AI spending across US companies.",
+      "sids": [
+       "s010"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:236-458"
+      ],
+      "rationale": "The passage puts open models' share of spending at 4 percent.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open models cost US companies far less per token than closed models.",
+      "sids": [
+       "s010"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:662-828"
+      ],
+      "rationale": "The passage puts the cost per million tokens at about $0.13 for open models versus $0.70 for closed models.",
+      "label": "supported"
+     },
+     {
+      "claim": "The lower per-token cost of open models explains why their share of US companies' AI spending is much smaller than their share of AI tokens.",
+      "sids": [
+       "s010"
+      ],
+      "passage_ids": [
+       "2505bac2f712d268b89fad7e170cd4f1:236-458",
+       "2505bac2f712d268b89fad7e170cd4f1:662-828"
+      ],
+      "rationale": "The passages give both shares and explicitly connect lower per-token prices to the rise in token share and the fall in spending share.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support Revolut's reported switch and savings, its hardware setup, and the gap between open models' token and spending shares. They do not identify Anthropic as the provider of Claude Code, and they say closed models run on servers the developer chooses, not necessarily servers it owns."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-d7e1e68620bf",
+   "output": {
+    "claims": [
+     {
+      "claim": "Sierra is a customer service AI startup.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:ctx"
+      ],
+      "rationale": "The background describes Sierra as an enterprise AI startup that builds customer service agents.",
+      "label": "supported"
+     },
+     {
+      "claim": "Bret Taylor co-founded Sierra.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:0-191"
+      ],
+      "rationale": "The passage identifies Taylor as a Sierra co-founder.",
+      "label": "supported"
+     },
+     {
+      "claim": "Bret Taylor was previously a co-CEO of Salesforce.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:0-191"
+      ],
+      "rationale": "The passage calls Taylor a former Salesforce co-CEO.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra raised $1.75 billion in its latest funding round.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:0-191"
+      ],
+      "rationale": "The passage reports that Sierra secured $1.75 billion in its Series F round.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra's latest funding round valued it at $30 billion.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "1f63fc1a79bf0caecc9e8ebf713883f3:742-849"
+      ],
+      "rationale": "The passage gives a $30 billion valuation for the round.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra's latest funding round doubled its valuation from the previous round.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f0",
+       "n:ai-d7e1e68620bf:f1"
+      ],
+      "rationale": "The new valuation was $30 billion, twice the previous round's $15 billion valuation.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra's previous funding round took place less than six months before its latest round.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f1"
+      ],
+      "rationale": "The passage explicitly places the two rounds less than six months apart.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says it serves nearly half of Fortune 50 companies.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f3"
+      ],
+      "rationale": "The passage attributes that customer reach figure to Sierra.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its run-rate revenue doubled.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f4"
+      ],
+      "rationale": "The passage says Sierra reported a doubling of run-rate revenue.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its run-rate revenue reached $400 million.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f4"
+      ],
+      "rationale": "The passage gives $400 million as the resulting run-rate revenue figure Sierra reported.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its run-rate revenue doubled over five months.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f4"
+      ],
+      "rationale": "The passage gives five months as the period over which Sierra said its run-rate revenue doubled.",
+      "label": "supported"
+     },
+     {
+      "claim": "Sierra says its outcome-based pricing helped double its run-rate revenue.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f4"
+      ],
+      "rationale": "The passage attributes that explanation for the revenue growth to Sierra.",
+      "label": "supported"
+     },
+     {
+      "claim": "Clay Bavor co-founded Sierra.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "n:ai-d7e1e68620bf:f7"
+      ],
+      "rationale": "The passage identifies Bavor as a co-founder.",
+      "label": "supported"
+     },
+     {
+      "claim": "Clay Bavor argues that most Sierra customers are reassigning contact center staff rather than replacing them.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:981-1105"
+      ],
+      "rationale": "The passage attributes this staffing claim to Bavor.",
+      "label": "supported"
+     },
+     {
+      "claim": "The next year of hiring data will test Clay Bavor's claim that most Sierra customers are reassigning contact center staff rather than replacing them.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "eb1f05f8a13f87158cd7ac97d86064f0:981-1105"
+      ],
+      "rationale": "The passage establishes the staffing claim being discussed, but it does not link that claim to next year's hiring data or show that hiring data will distinguish reassignment from replacement.",
+      "label": "partial"
+     }
+    ],
+    "rationale": "The passages support the funding and valuation figures, Sierra's attributed customer and revenue claims, and Bavor's attributed staffing claim. The closing prediction that the next year of hiring data will test Bavor's claim adds a link the passages do not establish."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:ai-de092a9cce71",
+   "output": {
+    "claims": [
+     {
+      "claim": "US chip restrictions are slowing Chinese AI development.",
+      "sids": [
+       "s028"
+      ],
+      "passage_ids": [
+       "n:ai-de092a9cce71:f0",
+       "727242d2b6902d21da84c244319b2dec:0-286"
+      ],
+      "rationale": "Both passages identify US restrictions on advanced chips as a factor slowing Chinese AI development.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anti-distillation defenses are slowing Chinese AI development.",
+      "sids": [
+       "s028"
+      ],
+      "passage_ids": [
+       "n:ai-de092a9cce71:f0",
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:330-468"
+      ],
+      "rationale": "The Reuters summary identifies anti-distillation efforts as another factor slowing Chinese AI development, and Shattered identifies the defenses as a source of pressure.",
+      "label": "supported"
+     },
+     {
+      "claim": "Z.AI previously targeted the end of 2026 for the release of its next flagship model.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:1208-1443"
+      ],
+      "rationale": "The passage explicitly gives the end of 2026 as the original target for training and release.",
+      "label": "supported"
+     },
+     {
+      "claim": "The release of Z.AI's next flagship model could slip to early 2027 or later.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:1208-1443",
+       "n:ai-de092a9cce71:f4"
+      ],
+      "rationale": "Both passages say the launch could move to the first quarter of 2027 or later.",
+      "label": "supported"
+     },
+     {
+      "claim": "Moonshot AI expects the interval between major model releases to grow from six months to a year or longer if it loses access to overseas computing.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "n:ai-de092a9cce71:f5",
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:1491-1652"
+      ],
+      "rationale": "The passages give the same baseline and projected interval, and the Reuters account describes it as Moonshot's internal expectation if it loses access to overseas computing services entirely.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic said it had identified nearly 200 million exchanges linked to suspected distillation.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f7"
+      ],
+      "rationale": "Both passages give the same count and describe the exchanges with Claude as linked to suspected distillation campaigns.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic named Alibaba among the developers it blamed for the suspected distillation.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f7"
+      ],
+      "rationale": "Both passages list Alibaba among the developers Anthropic blamed.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic named Moonshot AI among the developers it blamed for the suspected distillation.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f7"
+      ],
+      "rationale": "Both passages list Moonshot among the developers Anthropic blamed.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic named Z.AI among the developers it blamed for the suspected distillation.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f7"
+      ],
+      "rationale": "Both passages list Z.AI among the developers Anthropic blamed.",
+      "label": "supported"
+     },
+     {
+      "claim": "The release-timing claims about Z.AI and Moonshot AI come from unnamed sources rather than on-record statements.",
+      "sids": [
+       "s032"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:2445-2626"
+      ],
+      "rationale": "The passage says every timing statement came from sources and that the Reuters report carried no on-record quotation from a named speaker.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the two reported factors slowing Chinese AI development, both companies' timing projections, and Anthropic's account of suspected distillation. The brief preserves the uncertainty around the release schedules and notes that the timing claims came from unnamed sources."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_241c6534279d93b3:u:ebc86becc2d3",
+   "output": {
+    "claims": [
+     {
+      "claim": "Open-weight models have publicly available trained parameters, and people can download, run, and fine-tune the models.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:480-700"
+      ],
+      "rationale": "The passage defines open-weight models in those terms.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open-weight models are experiencing a surge in popularity.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:480-700",
+       "9a054c7b0d5fc808af87b696e18080e3:2482-2748"
+      ],
+      "rationale": "SiliconANGLE calls the models an overnight sensation and reports a sharp rise in their share of observed token traffic.",
+      "label": "supported"
+     },
+     {
+      "claim": "Vercel reported that open-weight models' share of observed token traffic rose from 7 percent last December to 56 percent in August.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:2482-2748"
+      ],
+      "rationale": "SiliconANGLE cites Vercel's AI Gateway report for those exact figures and months.",
+      "label": "supported"
+     },
+     {
+      "claim": "Open-weight models held eight of the ten busiest spots on OpenRouter's ranking in August.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:2482-2748"
+      ],
+      "rationale": "The passage gives the same count and month and specifies that the ranking was by token volume.",
+      "label": "supported"
+     },
+     {
+      "claim": "DevRev says it gets almost the same accuracy on enterprise tasks from open-weight models as from frontier models.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:2282-2421"
+      ],
+      "rationale": "The quote makes the same accuracy comparison, but the excerpt identifies the speaker only as 'he' and does not connect him to DevRev.",
+      "label": "partial"
+     },
+     {
+      "claim": "Enterprises previously followed a practice of paying a premium for access to the top frontier model.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:72-395"
+      ],
+      "rationale": "The passage describes choosing the premier frontier model and paying its subscription premium as the prevailing enterprise strategy during the first three years of the generative AI boom.",
+      "label": "supported"
+     },
+     {
+      "claim": "The reported near-parity in accuracy on enterprise tasks calls into question the practice of paying a premium for the top model by default.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "9a054c7b0d5fc808af87b696e18080e3:72-395",
+       "9a054c7b0d5fc808af87b696e18080e3:2282-2421"
+      ],
+      "rationale": "The reported accuracy comparison gives a direct reason to question the default premium without implying that frontier models are never worth it.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the definition, usage figures, ranking, and the implication for paying a premium by default. They also support the substance of the accuracy comparison, but do not establish that it came from DevRev."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  }
+ ],
+ "run_id": "check-full",
+ "variant": "final",
+ "judge_model": "openai/gpt-6.2-sol",
+ "owners": {
+  "b_241c6534279d93b3": [
+   "sim_kate",
+   "2026-11-27"
+  ]
+ },
+ "sample": {
+  "n": 6,
+  "pool": 6,
+  "per_arm": 60,
+  "seed": 20261205,
+  "unit": "story slot entering C8",
+  "stratified_by": [
+   "persona",
+   "day"
+  ],
+  "cells": 1,
+  "slots": [
+   "sim_kate|2026-11-27|ai-5bb80aaf0e40",
+   "sim_kate|2026-11-27|ai-88942110e199",
+   "sim_kate|2026-11-27|ai-b33d786b2650",
+   "sim_kate|2026-11-27|ai-d7e1e68620bf",
+   "sim_kate|2026-11-27|ai-de092a9cce71",
+   "sim_kate|2026-11-27|u:ebc86becc2d3"
+  ]
+ },
+ "rates": {
+  "unsupported": {
+   "mean": 0.16666666666666666,
+   "lo": 0.0,
+   "hi": 0.5,
+   "n": 6
+  },
+  "partial": {
+   "mean": 0.6666666666666666,
+   "lo": 0.3333333333333333,
+   "hi": 1.0,
+   "n": 6
+  },
+  "any_unsupported": {
+   "mean": 0.16666666666666666,
+   "lo": 0.0,
+   "hi": 0.5,
+   "n": 6
+  },
+  "any_not_supported": {
+   "mean": 0.6666666666666666,
+   "lo": 0.3333333333333333,
+   "hi": 1.0,
+   "n": 6
+  },
+  "supported_rate": {
+   "mean": 0.9277056277056278,
+   "lo": 0.8825396825396825,
+   "hi": 0.9737373737373738,
+   "n": 6
+  }
+ }
+}

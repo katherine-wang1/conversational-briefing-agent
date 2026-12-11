@@ -43,8 +43,8 @@ def test_prompt_version_and_transcript_review_rules():
         "Your first sentence answers the exact question asked",  # (a) answer first
         "repeats or rephrases a question",  # (b) rephrase = search now
         "even if you already searched earlier in this conversation",  # (b) live 2026-12-01
-        "Never ask them to confirm again",  # (c) yes means do it
-        "unless you called the tool for it in this turn",  # live 2026-12-01: claimed an unsaved interest
+        "yes runs exactly what you offered",  # (c) yes means do it (now resolved in code)
+        "unless a tool result in this turn says so",  # live 2026-12-01: claimed an unsaved interest
         "is a request\n  for news",  # (d) news, not definitions
         "There are no background searches",  # (e)
         "Add no characterisation that isn't in your sources",  # (f)
@@ -54,7 +54,7 @@ def test_prompt_version_and_transcript_review_rules():
         # live 2026-12-02 (docs/feedback/2026-12-02-run2)
         "Never talk about the listener in the third person",  # reasoning said aloud
         "Don't ask which story they meant after answering",
-        "call navigate(resume_brief) at once and say nothing",  # "continue with the brief" retold the story
+        "call navigate at once and say nothing",  # "continue with the brief" retold the story
         "Don't restate those facts",  # answers repeated the brief
         "Don't fill the answer by repeating the brief",
         "explain it in one or two plain sentences of general",  # 2026-12-03: refused to define a PBC
@@ -174,3 +174,54 @@ def test_prompt_reads_interest_requests_by_intent():
         'never as a priority level the list doesn\'t state ("at high priority")',
     ):
         assert rule in text, rule
+
+
+# ---- one tool per state change (Option A, docs/design/agent-root-causes.md cluster 3) -------------------
+
+
+def test_note_preference_is_delivery_only():
+    from app.agents.voice.tools import PREFERENCE_KINDS
+
+    spec = next(t for t in VOICE_TOOLS if t.name == "note_preference")
+    assert spec.parameters["properties"]["kind"]["enum"] == PREFERENCE_KINDS
+    assert PREFERENCE_KINDS == ["delivery_feedback", "time_available"]
+    assert "story_id" not in spec.parameters["properties"]
+    item = next(t for t in VOICE_TOOLS if t.name == "update_interests").parameters["properties"]["changes"]
+    assert "story_id" in item["items"]["properties"]
+
+
+async def test_old_interest_kinds_on_note_preference_are_rejected():
+    model = ScriptedModel([[tool_call("note_preference", kind="more_like", value="chips")], "Okay."])
+    h = harness(model)
+    await open_floor(h)
+    await h.s.handle(Utterance(text="more like this"))
+    await h.settle()
+    tool_msg = next(m for m in model.requests[1].messages if m.role == "tool")
+    assert tool_msg.content.startswith("<tool_error>kind must be one of")
+    assert not h.store.signals
+
+
+async def test_a_story_reaction_is_an_interests_change_with_the_story_as_provenance():
+    model = ScriptedModel(
+        [[tool_call("update_interests", changes=[{"op": "more", "label": "batteries", "story_id": "st1"}])]]
+    )
+    h = harness(model)
+    await open_floor(h)
+    await h.s.handle(Utterance(text="more like this one"))
+    await h.settle()
+    sig = [s for s in h.store.signals if s["payload"].get("applied")]
+    got = [(s["type"], s["interest_hint"], s["story_ref"]) for s in sig]
+    assert got == [("more_like", "batteries", "st1")]
+    assert any(i.label == "batteries" for i in h.store.interests)
+
+
+async def test_a_story_reaction_with_a_foreign_story_id_changes_nothing():
+    model = ScriptedModel(
+        [[tool_call("update_interests", changes=[{"op": "more", "label": "x", "story_id": "nope"}])], "Okay."]
+    )
+    h = harness(model)
+    await open_floor(h)
+    await h.s.handle(Utterance(text="more like this"))
+    await h.settle()
+    assert h.store.interests == INTERESTS
+    assert not h.store.signals

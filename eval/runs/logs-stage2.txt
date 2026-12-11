@@ -1,0 +1,21 @@
+OK: frozen paths match eval-final
+== 1/5 arm full (newsroom + notes for Nov 24-29, then 5 personas x 6 days)
+   final-full: already ran (delete eval/runs/final-full/ to redo)
+== 2/5 arms b1, b5 (in parallel)
+   final-b1: already ran (delete eval/runs/final-b1/ to redo)
+   final-b5: already ran (delete eval/runs/final-b5/ to redo)
+== pilot: T2 judges on 10 stories per arm (openai/gpt-6.2-sol google/gemini-4-hydrogen), then stop
+final-full [final] 10 of 176 slots judged by openai/gpt-6.2-sol: unsupported/story 0.100 [0.000, 0.300], any unsupported 0.100 [0.000, 0.300], supported rate 0.965 [0.938, 0.992]
+final-full [pre_c8] 10 of 176 slots judged by openai/gpt-6.2-sol: unsupported/story 0.100 [0.000, 0.300], any unsupported 0.100 [0.000, 0.300], supported rate 0.954 [0.924, 0.983]
+final-full C8 effect (openai/gpt-6.2-sol): final − pre, unsupported claims/story 0.000 [0.000, 0.000], stories with any unsupported 0.000 [0.000, 0.000]; 0 dropped, 0 replaced
+final-b5 [final] 10 of 133 slots judged by openai/gpt-6.2-sol: unsupported/story 0.600 [0.000, 1.300], any unsupported 0.300 [0.000, 0.600], supported rate 0.664 [0.458, 0.870]
+final-full [final] 10 of 176 slots judged by google/gemini-4-hydrogen: unsupported/story 0.100 [0.000, 0.300], any unsupported 0.100 [0.000, 0.300], supported rate 0.975 [0.925, 1.000]
+final-full [pre_c8] 10 of 176 slots judged by google/gemini-4-hydrogen: unsupported/story 0.100 [0.000, 0.300], any unsupported 0.100 [0.000, 0.300], supported rate 0.975 [0.925, 1.000]
+final-full C8 effect (google/gemini-4-hydrogen): final − pre, unsupported claims/story 0.000 [0.000, 0.000], stories with any unsupported 0.000 [0.000, 0.000]; 0 dropped, 0 replaced
+final-b5 [final] 10 of 133 slots judged by google/gemini-4-hydrogen: unsupported/story 0.500 [0.100, 1.000], any unsupported 0.400 [0.100, 0.700], supported rate 0.550 [0.300, 0.817]
+T2 pilot: 10 stories per arm, measured $0.56
+   google/gemini-4-hydrogen: $0.51 over 21 calls
+   openai/gpt-6.2-sol: $0.05 over 10 calls
+   projected at --per-arm 40: $2.24 in all ($1.68 still to spend)
+   projected at --per-arm 60: $3.35 in all ($2.79 still to spend)
+Pilot done. Pick EVAL_T2_PER_ARM, then run the suite again without EVAL_STAGE (the arms are not rerun).

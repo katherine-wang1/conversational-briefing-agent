@@ -1,0 +1,27 @@
+| metric | voice_baseline | voice_full |
+|---|---|---|
+| architecture | single | single |
+| models | voice.turn=anthropic/claude-haiku-5.5 | voice.turn=anthropic/claude-haiku-5.5 |
+| n | 2 | 2 |
+| judge_correct_supported | 0 | 1 |
+| judge_unsupported | 1 | 1 |
+| judge_incorrect | 1 | 0 |
+| judge_abstained | 0 | 0 |
+| grounded_rate_of_answers | 0.0 | 0.5 |
+| answered | 0 | 1 |
+| partial | 2 | 1 |
+| deflected | 0 | 0 |
+| offered_search_without_call | 0 | 0 |
+| offered_via_tool | 0 | 1 |
+| deflected_with_offer | 0 | 0 |
+| claimed_action_without_tool | 0 | 0 |
+| quick_search_calls | 2 | 2 |
+| get_story_calls | 0 | 0 |
+| refused_calls | 0 | 0 |
+| offer_check | state | state |
+| voice_cost_usd | 0.0033 | 0.0078 |
+| mean_wall_s | 7.57 | 8.33 |
+| median_first_sentence_ms | 1845 | 2027 |
+| p90_first_sentence_ms | 2236 | 2449 |
+| median_first_content_ms | 5821 | 4289 |
+| p90_first_content_ms | 6065 | 6130 |

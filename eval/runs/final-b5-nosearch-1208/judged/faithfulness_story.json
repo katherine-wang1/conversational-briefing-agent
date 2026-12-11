@@ -1,0 +1,183 @@
+{
+ "level": "story",
+ "brief_ids": [],
+ "claims": 0,
+ "supported": 0,
+ "partial": 0,
+ "unsupported": 0,
+ "supported_rate": null,
+ "story_mean_supported_rate": null,
+ "per_story": {},
+ "flagged_sids": [],
+ "results": [],
+ "run_id": "final-b5",
+ "variant": "final",
+ "judge_model": "openai/gpt-6.2-sol",
+ "owners": {
+  "b_7d842006ab31926b": [
+   "sim_kate",
+   "2026-11-24"
+  ],
+  "b_352af24a2166d720": [
+   "sim_kate",
+   "2026-11-25"
+  ],
+  "b_e1c89b6eda066070": [
+   "sim_kate",
+   "2026-11-26"
+  ],
+  "b_21c0d3083bb462bd": [
+   "sim_kate",
+   "2026-11-27"
+  ],
+  "b_65d2fba9b7db1161": [
+   "sim_kate",
+   "2026-11-28"
+  ],
+  "b_45fcb1820fd98cc3": [
+   "sim_kate",
+   "2026-11-29"
+  ],
+  "b_b72fd5ede8190a00": [
+   "sim_t01",
+   "2026-11-24"
+  ],
+  "b_0044179bfc2832a9": [
+   "sim_t01",
+   "2026-11-25"
+  ],
+  "b_de2d39ea285b76f1": [
+   "sim_t01",
+   "2026-11-26"
+  ],
+  "b_f8669c2750e1b8c4": [
+   "sim_t01",
+   "2026-11-27"
+  ],
+  "b_248b7e8e711581ab": [
+   "sim_t01",
+   "2026-11-28"
+  ],
+  "b_bf0feb4503220efc": [
+   "sim_t01",
+   "2026-11-29"
+  ],
+  "b_0dbfe1868fba8b50": [
+   "sim_t03",
+   "2026-11-24"
+  ],
+  "b_34247f0176db14d9": [
+   "sim_t03",
+   "2026-11-25"
+  ],
+  "b_fd115b3981feaade": [
+   "sim_t03",
+   "2026-11-26"
+  ],
+  "b_27e9e782ff3f6511": [
+   "sim_t03",
+   "2026-11-27"
+  ],
+  "b_c64a1668acab3f69": [
+   "sim_t03",
+   "2026-11-28"
+  ],
+  "b_359331039727900a": [
+   "sim_t03",
+   "2026-11-29"
+  ],
+  "b_204e95b69294b057": [
+   "sim_t05",
+   "2026-11-24"
+  ],
+  "b_758ca4fc27d65611": [
+   "sim_t05",
+   "2026-11-25"
+  ],
+  "b_bcf461af4d7c1d72": [
+   "sim_t05",
+   "2026-11-26"
+  ],
+  "b_564185dd79618143": [
+   "sim_t05",
+   "2026-11-27"
+  ],
+  "b_7e72babe101e3c02": [
+   "sim_t05",
+   "2026-11-28"
+  ],
+  "b_8166c41e651f3cfb": [
+   "sim_t05",
+   "2026-11-29"
+  ],
+  "b_1520e6d6538d9c40": [
+   "sim_t10",
+   "2026-11-24"
+  ],
+  "b_d43d430e246d5020": [
+   "sim_t10",
+   "2026-11-25"
+  ],
+  "b_5b7c01745aaeb614": [
+   "sim_t10",
+   "2026-11-26"
+  ],
+  "b_82ae8bd811b21332": [
+   "sim_t10",
+   "2026-11-27"
+  ],
+  "b_d496635c17c82119": [
+   "sim_t10",
+   "2026-11-28"
+  ],
+  "b_23fdb6c75cb43e85": [
+   "sim_t10",
+   "2026-11-29"
+  ]
+ },
+ "sample": {
+  "n": 0,
+  "pool": 0,
+  "per_arm": 10,
+  "seed": 20261205,
+  "unit": "final story",
+  "stratified_by": [
+   "persona",
+   "day"
+  ],
+  "cells": 0,
+  "slots": []
+ },
+ "rates": {
+  "unsupported": {
+   "mean": null,
+   "lo": null,
+   "hi": null,
+   "n": 0
+  },
+  "partial": {
+   "mean": null,
+   "lo": null,
+   "hi": null,
+   "n": 0
+  },
+  "any_unsupported": {
+   "mean": null,
+   "lo": null,
+   "hi": null,
+   "n": 0
+  },
+  "any_not_supported": {
+   "mean": null,
+   "lo": null,
+   "hi": null,
+   "n": 0
+  },
+  "supported_rate": {
+   "mean": null,
+   "lo": null,
+   "hi": null,
+   "n": 0
+  }
+ }
+}

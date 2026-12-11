@@ -1,0 +1,47 @@
+{
+ "arms": {
+  "voice_baseline": {
+   "n": 5,
+   "failed_runs": 0,
+   "judge_correct_supported": 2,
+   "judge_unsupported": 2,
+   "judge_incorrect": 0,
+   "judge_abstained": 1,
+   "grounded_rate_of_answers": 0.5,
+   "answered": 2,
+   "partial": 3,
+   "deflected": 0,
+   "empty": 0,
+   "offered_search_without_call": 2,
+   "deflected_with_offer": 2,
+   "claimed_action_without_tool": 0,
+   "quick_search_calls": 1,
+   "get_story_calls": 0,
+   "voice_cost_usd": 0.0086,
+   "mean_wall_s": 2.5
+  },
+  "voice_full": {
+   "n": 5,
+   "failed_runs": 0,
+   "judge_correct_supported": 4,
+   "judge_unsupported": 0,
+   "judge_incorrect": 0,
+   "judge_abstained": 1,
+   "grounded_rate_of_answers": 1.0,
+   "answered": 2,
+   "partial": 3,
+   "deflected": 0,
+   "empty": 0,
+   "offered_search_without_call": 2,
+   "deflected_with_offer": 2,
+   "claimed_action_without_tool": 0,
+   "quick_search_calls": 1,
+   "get_story_calls": 0,
+   "voice_cost_usd": 0.0173,
+   "mean_wall_s": 3.15
+  }
+ },
+ "judge_model": "openai/gpt-6.2-sol",
+ "judge_cost_usd": 0.1981,
+ "evidence": "compact"
+}

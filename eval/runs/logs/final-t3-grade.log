@@ -1,0 +1,29 @@
+| metric | voice_baseline | voice_full |
+|---|---|---|
+| architecture | single | single |
+| models | voice.turn=anthropic/claude-haiku-5.5 | voice.turn=anthropic/claude-haiku-5.5 |
+| n | 37 | 37 |
+| judge_correct_supported | 17 | 20 |
+| judge_unsupported | 14 | 10 |
+| judge_incorrect | 3 | 3 |
+| judge_abstained | 3 | 4 |
+| grounded_rate_of_answers | 0.5 | 0.606 |
+| answered | 17 | 23 |
+| partial | 20 | 14 |
+| deflected | 0 | 0 |
+| offered_search_without_call | 2 | 3 |
+| offered_via_tool | 1 | 0 |
+| deflected_with_offer | 2 | 2 |
+| claimed_action_without_tool | 1 | 1 |
+| quick_search_calls | 25 | 17 |
+| get_story_calls | 0 | 0 |
+| refused_calls | 0 | 0 |
+| offer_check | state | state |
+| voice_cost_usd | 0.0388 | 0.0695 |
+| mean_wall_s | 4.84 | 3.73 |
+| median_first_sentence_ms | 1112 | 1170 |
+| p90_first_sentence_ms | 1579 | 1647 |
+| median_first_content_ms | 1419 | 1427 |
+| p90_first_content_ms | 6805 | 6415 |
+
+judge cost $0.9976

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { AudioOutput } from "../audio/output";
 import { DEFAULT_SETTINGS } from "../lib/settings";
 import { Conversation, type ConvState } from "./conversation";
-import { isResumeCommand, isStopCommand, routePausesPlayback, stopControl } from "./stop";
+import { isStopCommand, routePausesPlayback, stopControl } from "./stop";
 
 const base = { pendingResume: null, interruptedAt: null, held: false };
 
@@ -91,13 +91,13 @@ function makeConv() {
 }
 
 describe("Conversation stop / resume", () => {
-  it("stop while the brief plays: paused at its sentence, held, nothing sent", () => {
+  it("stop while the brief plays: paused at its sentence, held, the server told to hold", () => {
     const { conv, sent, player, set } = makeConv();
     set({ phase: "playing", segmentIndex: 2 });
     conv.stop();
     expect(player.pause).toHaveBeenCalled();
     expect(conv.state.get()).toMatchObject({ phase: "paused", held: true, pendingResume: "s2" });
-    expect(sent).toEqual([]);
+    expect(sent).toEqual([{ type: "control", action: "stop" }]);
   });
 
   it("stop while answering: answer audio stops, back to the interrupted sentence later", () => {
@@ -106,7 +106,7 @@ describe("Conversation stop / resume", () => {
     conv.stop();
     expect(out.stop).toHaveBeenCalled();
     expect(conv.state.get()).toMatchObject({ phase: "paused", held: true, pendingResume: "s1", interruptedAt: null });
-    expect(sent).toEqual([]);
+    expect(sent).toEqual([{ type: "control", action: "stop" }]); // the server ends the turn in flight
   });
 
   it("resume after a stop plays the brief from the paused sentence", () => {
@@ -114,7 +114,10 @@ describe("Conversation stop / resume", () => {
     set({ phase: "playing", segmentIndex: 2 });
     conv.stop();
     conv.resume();
-    expect(sent).toEqual([{ type: "control", action: "resume" }]);
+    expect(sent).toEqual([
+      { type: "control", action: "stop" },
+      { type: "control", action: "resume" },
+    ]);
     expect(player.playFrom).toHaveBeenCalledWith(2, 0);
     expect(conv.state.get()).toMatchObject({ phase: "playing", held: false });
   });
@@ -160,13 +163,6 @@ describe("Conversation stop / resume", () => {
 });
 
 describe("VO-11: conversation-aware resume", () => {
-  it("takes bare resume commands, not questions that start like one", () => {
-    for (const t of ["go on", "Okay, go on.", "continue please", "back to the brief", "let's keep going"])
-      expect(isResumeCommand(t), t).toBe(true);
-    for (const t of ["go on about Nvidia", "continue with the Ergo comparison", "sure", "tell me more", ""])
-      expect(isResumeCommand(t), t).toBe(false);
-  });
-
   it("offers Resume, not Pause, while the agent waits for a reply", () => {
     const base = { phase: "paused" as const, pendingResume: null, interruptedAt: { segment_id: "s3", offset_ms: 0 } };
     expect(stopControl(base, true)?.action).toBe("pause"); // about to resume by itself
@@ -221,14 +217,39 @@ describe("Conversation: conversation-aware resume (VO-11)", () => {
     expect(sent.filter((m) => m.action === "resume")).toEqual([]);
   });
 
-  it("'go on' resumes at once, at the interrupted sentence, without asking the model", async () => {
+  it("'go on' goes to the server's router; its immediate resume_brief plays at once", async () => {
     const { conv, player, sent, set, internals } = makeConv();
     set({ phase: "listening", interruptedAt: { segment_id: "s2", offset_ms: 0 }, awaitingReply: true, speechDetected: true });
     internals.stt = { finish: async () => "Okay, go on.", abort: vi.fn(), error: null };
     conv.finishListeningNow();
-    await vi.waitFor(() => expect(conv.state.get().phase).toBe("playing"));
+    await vi.waitFor(() => expect(sent.some((m) => m.type === "utterance")).toBe(true));
+    expect(player.playFrom).not.toHaveBeenCalled(); // the client no longer decides
+    server(internals, conv, { type: "resume_brief", segment_id: "s2", immediate: true });
     expect(player.playFrom).toHaveBeenCalledWith(2, 0);
-    expect(sent).toEqual([{ type: "control", action: "resume" }]);
-    expect(conv.state.get().awaitingReply).toBe(false);
+    expect(conv.state.get()).toMatchObject({ phase: "playing", awaitingReply: false });
+  });
+
+  it("an auto-resume (not immediate) still waits the quiet window", () => {
+    vi.useFakeTimers();
+    try {
+      const { conv, player, set, internals } = makeConv();
+      set({ phase: "answering", interruptedAt: { segment_id: "s2", offset_ms: 900 } });
+      server(internals, conv, { type: "resume_brief", segment_id: "s2" });
+      answered(internals, conv);
+      expect(player.playFrom).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(DEFAULT_SETTINGS.resume_quiet_ms + 100);
+      expect(player.playFrom).toHaveBeenCalledWith(2, 0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("an immediate resume_brief never overrides a stop", () => {
+    const { conv, player, set, internals } = makeConv();
+    set({ phase: "answering", interruptedAt: { segment_id: "s1", offset_ms: 0 } });
+    conv.stop();
+    server(internals, conv, { type: "resume_brief", segment_id: "s1", immediate: true });
+    expect(player.playFrom).not.toHaveBeenCalled();
+    expect(conv.state.get()).toMatchObject({ phase: "paused", held: true });
   });
 });

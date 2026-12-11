@@ -95,6 +95,7 @@ class MemorySessionStore:
             self.signals.append(
                 {
                     "type": SIGNAL_FOR_OP[a.op],
+                    "story_ref": a.story_ref,
                     "interest_hint": a.label,
                     "explicit": True,
                     "strength": 1.0,

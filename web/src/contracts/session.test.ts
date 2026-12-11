@@ -52,7 +52,7 @@ describe("session contract mirror", () => {
   it("control actions match", () => {
     const lit = src.match(/action: Literal\[([^\]]*)\]/)![1];
     const actions = [...lit.matchAll(/"(\w+)"/g)].map((m) => m[1]);
-    expect(actions.sort()).toEqual(["end", "next", "play", "resume", "skip"]);
+    expect(actions.sort()).toEqual(["end", "next", "play", "resume", "skip", "stop"]);
   });
 });
 

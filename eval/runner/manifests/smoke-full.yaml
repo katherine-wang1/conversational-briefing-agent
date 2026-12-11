@@ -1,0 +1,11 @@
+# EP-4 smoke (docs/eval-plan.md): one user, one rebuilt day, full arm. Checks the harness against the
+# real agent; not a result.
+run_id: smoke-full-s1
+experiment: full
+seed: 1
+window: {start: 2026-11-20, days: 1, slice: test}
+users: [sim_t01]
+beats: [ai, energy, physical_ai]
+concurrency: 1
+newsroom_hour_utc: 14
+brief_time_utc: "15:00"

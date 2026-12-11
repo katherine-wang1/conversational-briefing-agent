@@ -40,9 +40,7 @@ from app.agents.memory.edit import render_interests
 from app.agents.newsroom.note_store import NoteStore
 from app.agents.voice.citations import CitationIndex
 from app.agents.voice.context import (
-    is_bare_reply,
     is_meta_sentence,
-    is_resume_command,
     note_cite_id,
     position_line,
     prefix_messages,
@@ -52,6 +50,23 @@ from app.agents.voice.context import (
     stored_cite_id,
     turn_messages,
     voice_prompt,
+)
+from app.agents.voice.dialogue import (
+    ACTION_TOOLS,
+    ActionOutcome,
+    AnswerDecision,
+    ControlAction,
+    ControlDecision,
+    DialogueState,
+    Offer,
+    ReplyDecision,
+    TurnPlan,
+    confirmation,
+    merge_confirmations,
+    offer_from_args,
+    offer_note,
+    plan_reply,
+    route,
 )
 from app.agents.voice.store import SessionStore
 from app.agents.voice.tools import (
@@ -94,14 +109,14 @@ log = logging.getLogger(__name__)
 Send = Callable[[Any], Awaitable[None]]
 
 
-# Tools that only record something and return nothing the answer needs.
-RECORD_TOOLS = frozenset(
-    {"session_feedback", "note_preference", "save_for_later", "bookmark_question", "update_interests"}
-)
+# Tools that record or change something and return nothing the answer needs (actions).
+RECORD_TOOLS = ACTION_TOOLS
 # Tools that fetch something for the answer. The sentence the model says right before calling one is
 # its plan ("Let me look that up."), not an answer: it is held and discarded (ARCH-1); the session
 # says its own filler while a search runs.
 LOOKUP_TOOLS = frozenset({"quick_search", "get_story"})
+# Nothing the model says right before (or after, in the same round) one of these is spoken.
+SILENT_BEFORE = LOOKUP_TOOLS | ACTION_TOOLS | {"navigate"}
 
 
 @dataclass
@@ -119,6 +134,9 @@ class VoiceConfig:
     tts_group_sentences: int = 3
     tts_group_words: int = 45
     resume_prompt: str = "Back to the brief?"
+    # Hold the brief after an answer whose last sentence is a question but that opened no offer (the
+    # model didn't use the offer tool). A safety net, logged as "fallback hold"; the offer is the state.
+    question_hold_fallback: bool = True
     voice: str | None = None
 
     @classmethod
@@ -191,8 +209,10 @@ class VoiceSession:
         self.position: dict[str, Any] | None = None  # last playback {segment_id, offset_ms}
         self.interrupted_at: dict[str, Any] | None = None
         self.brief_completed = False
-        # The agent's last answer ended with this question (VO-11): no auto-resume until it's answered.
-        self.awaiting_reply: str | None = None
+        # What the conversation is waiting for (open offer, fallback question, stopped): holds the brief.
+        self.dialogue = DialogueState()
+        # The last thing the listener heard was an answer, not the brief ("say that again" means it).
+        self._answer_last = False
         self.furthest_idx = -1
         self.history: list[tuple[str, str]] = []
         self.turn_seq = 0
@@ -209,6 +229,22 @@ class VoiceSession:
         # Live log ("under the hood"): off until the client sends debug_subscribe.
         self.debug = False
         self._debug_cost = 0.0
+        self._last_applied: list[InterestChange] = []  # the last update_interests call's applied changes
+        # An offer a "yes" resolved, until the turn starts its offered call: if that turn is cancelled first
+        # (a barge-in, a second "yes", stop), the offer is open again rather than lost.
+        self._accepted_offer: Offer | None = None
+
+    @property
+    def awaiting_reply(self) -> str | None:
+        """What the held brief is waiting on, in words (the open offer's question); None when nothing is
+        open. A view of `dialogue` (kept for clients of the old field)."""
+        return self.dialogue.hold_text
+
+    @awaiting_reply.setter
+    def awaiting_reply(self, question: str | None) -> None:
+        """Replaying a recorded conversation: the agent's last turn asked this, with no structured offer."""
+        self.dialogue.clear()
+        self.dialogue.open_question = question or None
 
     # ---- plumbing -----------------------------------------------------------------------------------
 
@@ -232,7 +268,7 @@ class VoiceSession:
         prev = self.state
         self.state = state
         await self.debug_event("state", f"{prev} → {state}", prev=prev, state=state)
-        await self.send(StateMsg(state=state, awaiting_reply=self.awaiting_reply is not None))
+        await self.send(StateMsg(state=state, awaiting_reply=self.dialogue.hold_reason is not None))
         if state in ("OPEN_FLOOR", "LISTENING"):
             self._arm_idle()
         elif self._idle_task:
@@ -241,7 +277,10 @@ class VoiceSession:
     def _arm_idle(self) -> None:
         if self._idle_task:
             self._idle_task.cancel()
-        if self.cfg.idle_end_s > 0:
+            self._idle_task = None
+        # Stopped (pause control, headphones, a sheet open): the listener resumes when they want; a paused
+        # session never ends as idle (it used to stay PLAYING_BRIEF on the server, with no idle timer).
+        if self.cfg.idle_end_s > 0 and not self.dialogue.stopped:
             self._idle_task = asyncio.create_task(self._idle_timer())
 
     async def _idle_timer(self) -> None:
@@ -407,22 +446,29 @@ class VoiceSession:
             await self._play_from(start or (self._sids[0] if self._sids else None))
         elif msg.action == "resume":
             await self._cancel_tasks()
-            await self._resume()
+            await self._resume(immediate=True)
         elif msg.action in ("skip", "next"):
             await self._cancel_tasks()
+            self.dialogue.clear()
             await self._skip_story()
+        elif msg.action == "stop":
+            # The client stopped playback itself (stop control, "stop", headphones pause, a sheet opened):
+            # end any turn in flight and hold until the listener resumes.
+            await self._stop()
 
     # ---- brief playback -------------------------------------------------------------------------------
 
-    async def _play_from(self, sid: str | None, *, announce: bool = False) -> None:
+    async def _play_from(self, sid: str | None, *, announce: bool = False, immediate: bool = False) -> None:
         if sid is None or sid not in self._sids:
             self.brief_completed = True
             await self.set_state("OPEN_FLOOR")
             return
         self.interrupted_at = None
+        self._answer_last = False
+        self.dialogue.clear()
         self._note_position(sid, 0)
         if announce:
-            await self.send(ResumeBrief(segment_id=sid))
+            await self.send(ResumeBrief(segment_id=sid, immediate=immediate))
         await self.set_state("PLAYING_BRIEF")
         if self.text_mode and self.brief:
             for s in self.brief.sentences[self._sids.index(sid) :]:
@@ -431,13 +477,13 @@ class VoiceSession:
                     TranscriptMsg(role="agent", text=text, turn_id=s.sid, citations=s.cites or cites)
                 )
 
-    async def _resume(self) -> None:
-        self.awaiting_reply = None
+    async def _resume(self, *, immediate: bool = False) -> None:
+        self.dialogue.clear()
         sid = (self.interrupted_at or self.position or {}).get("segment_id")
         if sid is None or self.brief_completed:
             await self.set_state("OPEN_FLOOR")
             return
-        await self._play_from(sid, announce=True)
+        await self._play_from(sid, announce=True, immediate=immediate)
 
     async def _skip_story(self) -> None:
         sid = self._current_sid()
@@ -451,7 +497,7 @@ class VoiceSession:
                 if s.story_ref and s.story_ref != story:
                     nxt = s.sid
                     break
-        await self._play_from(nxt, announce=True)
+        await self._play_from(nxt, announce=True, immediate=True)
 
     # ---- turns ------------------------------------------------------------------------------------------
 
@@ -468,24 +514,58 @@ class VoiceSession:
                 except (asyncio.CancelledError, Exception):  # noqa: BLE001
                     pass
         self._turn_task = self._resume_task = None
+        if self._accepted_offer is not None:
+            # The "yes" turn ended before its offered call ran: the offer is still open.
+            self.dialogue.open_offer = self._accepted_offer
+            self._accepted_offer = None
 
     async def _start_turn(self, text: str, end_of_speech_ts: float | None, stt: str = "client") -> None:
         if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
             self.interrupted_at = dict(self.position)  # implicit interrupt (barge-in)
         await self._cancel_tasks()
-        if is_resume_command(text) and self.interrupted_at and not self.brief_completed:
-            # "Go on" / "back to the brief": resume at the interrupted sentence, no model call (VO-11).
-            self.awaiting_reply = None
-            await self.debug_event("info", f'"{text}" taken as resume', resume=True)
-            self.history.append(("user", text))
-            await self._resume()
-            return
-        self._turn_task = asyncio.create_task(self._run_turn(text, end_of_speech_ts))
+        decision = route(text, self.dialogue, after_answer=self._answer_last)
+        if isinstance(decision, ControlDecision):
+            # A control command ("go on", "skip this one", "start this story again", "stop"): done in code,
+            # no model call (VO-11; one router for voice and typed input, Option A item 4).
+            if await self._control(decision.action, None, text=text):
+                return
+            decision = route("", self.dialogue)  # not possible here (e.g. nothing to resume): the model
+        plan: TurnPlan | None = None
+        note = ""
+        asked = ""
+        if isinstance(decision, ReplyDecision):
+            # A bare yes / no to what is open: resolved here, never sent to the model as a new question.
+            plan = plan_reply(decision)
+            what = (
+                decision.offer.describe() if decision.offer else f"question {self.dialogue.open_question!r}"
+            )
+            await self.debug_event("info", f'"{text}" = {decision.kind} to {what}'[:300], reply=decision.kind)
+            if decision.offer is None and decision.kind == "accept":
+                asked = self.dialogue.open_question or ""
+        elif isinstance(decision, AnswerDecision):
+            note = offer_note(decision.open_offer)
+            asked = decision.open_question or ""
+        self.dialogue.clear()  # whatever was open is answered (or superseded) by this utterance
+        if plan is not None and plan.calls and isinstance(decision, ReplyDecision):
+            self._accepted_offer = decision.offer
+        self._turn_task = asyncio.create_task(
+            self._run_turn(
+                text, end_of_speech_ts, plan=plan, note=note or (plan.note if plan else ""), asked=asked
+            )
+        )
 
-    async def _run_turn(self, text: str, end_of_speech_ts: float | None) -> None:
+    async def _run_turn(
+        self,
+        text: str,
+        end_of_speech_ts: float | None,
+        *,
+        plan: TurnPlan | None = None,
+        note: str = "",
+        asked: str = "",
+    ) -> None:
         t0 = time.time()
         turn_id = new_id("t")
-        asked, self.awaiting_reply = self.awaiting_reply, None
+        plan = plan or TurnPlan()
         await self.set_state("THINKING")
         target = self._story_of(self._current_sid()) if not self.brief_completed else None
         await self.store.add_turn(
@@ -509,6 +589,9 @@ class VoiceSession:
         self.history.append(("user", text))
 
         spoken: list[str] = []
+        # The same sentences with their [p:...] markers: the history the model sees next turn keeps
+        # its citations (it copied uncited history before: 0 of 49 sentences cited, root-cause doc).
+        spoken_cited: list[str] = []
         citations: list[str] = []
         nav: list[tuple[str, str | None]] = []
         timings: dict[str, Any] = {}
@@ -597,6 +680,7 @@ class VoiceSession:
                 await self.set_state("SPEAKING_ANSWER")
             n_sent += 1
             spoken.append(clean)
+            spoken_cited.append(_with_cites(clean, cites))
             citations.extend(c for c in cites if c not in citations)
             sources = self.citations.resolve_many(cites)
             await self.send(
@@ -641,23 +725,25 @@ class VoiceSession:
                         said.append(r)
 
         async def discard_preamble(held: list[str], tool_calls: list[ToolCall]) -> None:
-            """Drop the held sentence(s) when the next event is a lookup call (they were its plan) or a
-            return to the brief (a wind-up like "Back to the Nvidia story now." before the brief itself
-            says it, live 2026-12-02)."""
+            """Drop the held sentence(s) when the next event is a tool call that acts or looks up: a lookup's
+            plan ("Let me look that up."), an action's announcement ("Noted, I'll weight it higher.": an
+            action is confirmed only after its result, from the result), or a wind-up before a navigation
+            ("Back to the Nvidia story now." before the brief itself says it, live 2026-12-02)."""
             names = [c.name for c in tool_calls]
-            to_brief = any(
-                c.name == "navigate" and c.arguments.get("action") == "resume_brief" for c in tool_calls
-            )
-            if not held or not (to_brief or any(n in LOOKUP_TOOLS for n in names)):
+            if held and "offer" in names and _asks(held[-1]):
+                # the offer's own question, said by the session from the offer itself
+                await self.debug_event(
+                    "drop", f"not said (the offer says it): {held[-1][:200]}", turn_id=turn_id
+                )
+                held.pop()
+            if not held or not any(n in SILENT_BEFORE for n in names):
                 return
             for h in held:
                 log.info("voice turn %s: dropped the plan before %s: %r", turn_id, ", ".join(names), h[:200])
-                note = f"not said (plan before {', '.join(names)}): {h[:200]}"
+                note = f"not said (said before {', '.join(names)} ran): {h[:200]}"
                 await self.debug_event("drop", note, turn_id=turn_id)
             held.clear()
 
-        if asked and is_bare_reply(text):
-            await self.debug_event("info", f'"{text}" answers: {asked[:120]}', answers=asked)
         messages = turn_messages(
             self._prefix,
             self.history[:-1],
@@ -665,13 +751,87 @@ class VoiceSession:
             text,
             self.open_questions,
             render_interests(self.interests),
-            asked=asked or "",
+            asked=asked,
+            note=note,
         )
         budget = TokenBudget(input_tokens=self.cfg.turn_input_tokens, searches=self.cfg.max_quick_searches)
         searches = 0
         filler_said = False
+        pending_confirm: list[str] = []  # confirmations of this turn's actions, said if the model doesn't
+        said_before_next = 0
+        offered: Offer | None = None  # an offer the model made this turn (opened once its question is said)
+
+        async def run_calls(calls: list[ToolCall], said: list[str]) -> list[ActionOutcome]:
+            """Run the tool calls of one round (or of the turn plan), in order, and add them and their
+            results to the model's messages."""
+            nonlocal searches, filler_said, offered
+            messages.append(Message(role="assistant", content=" ".join(said), tool_calls=calls))
+            outcomes: list[ActionOutcome] = []
+            for call in calls:
+                sid_arg = self._valid_story(call.arguments.get("story_id") or call.arguments.get("story_ref"))
+                if sid_arg:
+                    story_hits.add(sid_arg)
+                await self.debug_event(
+                    "tool",
+                    f"tool call {call.name}({_args_summary(call.arguments)})",
+                    name=call.name,
+                    turn_id=turn_id,
+                )
+                if call.name == "offer":
+                    offer, err = offer_from_args(call.arguments, self._valid_story)
+                    if offer is None:
+                        result = f"<tool_error>{err}</tool_error>"
+                    else:
+                        offered = offer.model_copy(update={"turn_id": turn_id})
+                        result = (
+                            "offer open: your question is spoken for you and the brief waits for their reply."
+                            " Say nothing more."
+                        )
+                elif call.name == "quick_search":
+                    if searches >= self.cfg.max_quick_searches:
+                        result = "<tool_error>quick_search limit reached for this turn</tool_error>"
+                    else:
+                        searches += 1
+                        if not filler_said:
+                            filler_said = True
+                            await speak(self.cfg.filler, alone=True)
+                        result = await self._quick_search(str(call.arguments.get("query", "")), budget)
+                else:
+                    self._last_applied = []
+                    result = await self._run_voice_tool(call, turn_id, nav)
+                failed = result.startswith("<tool_error>")
+                if call.name in ACTION_TOOLS:
+                    conf = None if failed else confirmation(call.name, call.arguments, self._last_applied)
+                    outcomes.append(
+                        ActionOutcome(
+                            name=call.name,
+                            args=call.arguments,
+                            ok=not failed,
+                            result=result,
+                            confirmation=conf,
+                        )
+                    )
+                    if conf:
+                        result += (
+                            f'\nDone. Tell the listener in one short sentence, for example: "{conf}"'
+                            " Then answer anything else they asked."
+                        )
+                messages.append(Message(role="tool", tool_call_id=call.id, content=result))
+            return outcomes
+
         try:
-            for round_no in range(self.cfg.max_tool_rounds):
+            call_model = plan.call_model
+            if plan.calls:  # decided before the model: e.g. the action the listener just said yes to
+                self._accepted_offer = None  # running it: from here the offer is resolved
+                planned = await run_calls(plan.calls, [])
+                pending_confirm = merge_confirmations(planned)
+                said_before_next = n_sent
+                lead = True
+                if any(not o.ok for o in planned):
+                    call_model = True  # a failed action is never confirmed: the model says what happened
+            for line in plan.say:
+                await speak(line)
+            for round_no in range(self.cfg.max_tool_rounds if call_model else 0):
                 req = ChatRequest(
                     role="voice.turn",
                     messages=messages,
@@ -683,7 +843,6 @@ class VoiceSession:
                 )
                 splitter = SentenceSplitter()
                 round_said: list[str] = []  # what was actually said this round (the model's history)
-                said_before = n_sent
                 calls: list[ToolCall] = []
                 rt0 = time.time()
                 first_ms: int | None = None
@@ -691,6 +850,10 @@ class VoiceSession:
                 # part of the answer and is said; a lookup tool call means it was the plan for that call
                 # ("Let me look that up.") and is dropped. Costs only the gap to the next token.
                 held: list[str] = []
+                # Text streamed after a tool call in the same round: said only once the round is known
+                # not to act (an action's "Done, I've added it." would otherwise be said before it ran).
+                after_call: list[str] = []
+                streamed_call = False
                 async for ev in self.model.stream(req):
                     if first_ms is None and ev.type in ("text_delta", "tool_call"):
                         first_ms = int((time.time() - rt0) * 1000)
@@ -698,12 +861,19 @@ class VoiceSession:
                         await self._debug_model(ev.response, round_no, first_ms)
                     if ev.type == "text_delta" and ev.text:
                         for s in splitter.feed(ev.text):
+                            if calls:
+                                after_call.append(s)
+                                continue
                             await release(held, round_said)
                             held.append(s)
                     elif ev.type == "tool_call" and ev.tool_call:
-                        await take_rest(held, round_said, splitter)
+                        if calls:
+                            after_call.extend(r for r in splitter.flush() if r.strip())
+                        else:
+                            await take_rest(held, round_said, splitter)
                         await discard_preamble(held, [ev.tool_call])
                         calls.append(ev.tool_call)
+                        streamed_call = True
                     elif ev.type == "done" and ev.response:
                         if "ttft_ms" not in timings:
                             timings["model_latency_ms"] = ev.response.latency_ms
@@ -712,47 +882,47 @@ class VoiceSession:
                                 calls.append(c)
                     elif ev.type == "error":
                         raise RuntimeError(ev.error or "model error")
-                await take_rest(held, round_said, splitter)
+                if streamed_call:
+                    after_call.extend(r for r in splitter.flush() if r.strip())
+                else:
+                    await take_rest(held, round_said, splitter)
                 await discard_preamble(held, calls)
                 await release(held, round_said)
+                if after_call:
+                    if any(c.name == "offer" for c in calls):
+                        after_call = [a for a in after_call if not _asks(a)]  # the offer's question is said
+                    if any(c.name in SILENT_BEFORE for c in calls):
+                        for a in after_call:
+                            await self.debug_event("drop", f"not said (after {calls[0].name}): {a[:200]}")
+                    else:
+                        for a in after_call:
+                            if await speak(a):
+                                round_said.append(a)
                 await flush_audio()  # the round's audio goes out before any tool runs
                 if not calls:
                     break
                 lead = True  # a tool call is a pause: the next sentence is voiced alone again
-                messages.append(Message(role="assistant", content=" ".join(round_said), tool_calls=calls))
-                tool_failed = False
-                for call in calls:
-                    sid_arg = self._valid_story(
-                        call.arguments.get("story_id") or call.arguments.get("story_ref")
-                    )
-                    if sid_arg:
-                        story_hits.add(sid_arg)
-                    await self.debug_event(
-                        "tool",
-                        f"tool call {call.name}({_args_summary(call.arguments)})",
-                        name=call.name,
-                        turn_id=turn_id,
-                    )
-                    if call.name == "quick_search":
-                        if searches >= self.cfg.max_quick_searches:
-                            result = "<tool_error>quick_search limit reached for this turn</tool_error>"
-                        else:
-                            searches += 1
-                            if not filler_said:
-                                filler_said = True
-                                await speak(self.cfg.filler, alone=True)
-                            result = await self._quick_search(str(call.arguments.get("query", "")), budget)
-                    else:
-                        result = await self._run_voice_tool(call, turn_id, nav)
-                    tool_failed = tool_failed or result.startswith("<tool_error>")
-                    messages.append(Message(role="tool", tool_call_id=call.id, content=result))
-                if nav:
+                outcomes = await run_calls(calls, round_said)
+                if nav:  # the brief speaks next, at once (immediate resume): nothing more is said
                     break
-                # Already spoke this round and only recorded something (feedback, a preference, a
-                # bookmark): the turn is done. Another round would say the acknowledgement again
-                # (live 2026-11-30: "Got it, I've noted that." twice).
-                if n_sent > said_before and not tool_failed and all(c.name in RECORD_TOOLS for c in calls):
+                # The next round speaks after the results: it confirms what was done and answers anything
+                # else they asked. If it says nothing (or there is no next round: an offer in the same
+                # round), the confirmations derived from the results are said.
+                pending_confirm = merge_confirmations(outcomes) or pending_confirm
+                said_before_next = n_sent
+                if offered is not None:
                     break
+            if pending_confirm and n_sent == said_before_next:
+                for line in pending_confirm:
+                    await speak(line)
+            if offered is not None:
+                # The offer is open once its question has been said: from now on the brief waits for the
+                # reply, and a bare yes / no is resolved against it in code.
+                await speak(offered.ask)
+                self.dialogue.open_offer = offered
+                await self.debug_event(
+                    "info", f"offer open: {offered.describe()}"[:300], offer=offered.action
+                )
         except asyncio.CancelledError:
             aborted = True
             raise
@@ -779,12 +949,19 @@ class VoiceSession:
                 )
             answer = " ".join(spoken)
             if answer:
-                self.history.append(("agent", answer))
-            # An answer that ends by asking the listener something keeps the brief paused (VO-11).
-            # Live 2026-12-01: "Which one would you like…? You offered both, and…" asks, then explains.
-            if not aborted:
-                q = next((x for x in reversed(spoken[-2:]) if x.rstrip().endswith("?")), None)
-                self.awaiting_reply = q.strip() if q else None
+                self.history.append(("agent", " ".join(spoken_cited)))
+                self._answer_last = True
+            # Fallback only (the state is the open offer): an answer whose last sentence asks the listener
+            # something but opened no offer still holds the brief, so a question is never talked over.
+            if (
+                not aborted
+                and self.dialogue.open_offer is None
+                and self.cfg.question_hold_fallback
+                and spoken
+                and _asks(spoken[-1])
+            ):
+                self.dialogue.open_question = spoken[-1].strip()
+                await self.debug_event("info", f"fallback hold (question, no offer): {spoken[-1][:200]}")
             await asyncio.shield(
                 self._finish_turn(turn_id, answer, citations, timings, aborted, target, story_hits)
             )
@@ -819,37 +996,17 @@ class VoiceSession:
 
     async def _after_turn(self, nav: list[tuple[str, str | None]]) -> None:
         for action, story in nav:
-            if action == "end_session":
-                await self.end("natural" if self.brief_completed else "cut_short")
-                return
-            if action == "resume_brief":
-                await self._resume()
-                return
-            if action in ("skip_story", "next_story"):
-                if story and self.brief:
-                    first = next((s.sid for s in self.brief.sentences if s.story_ref == story), None)
-                    self.interrupted_at = (
-                        {"segment_id": first, "offset_ms": 0} if first else self.interrupted_at
-                    )
-                await self._skip_story() if action == "skip_story" else await self._next_story(story)
-                return
-            if action == "repeat":
-                sid = self._current_sid()
-                story_ref = story or self._story_of(sid)
-                first = (
-                    next((s.sid for s in self.brief.sentences if s.story_ref == story_ref), sid)
-                    if self.brief
-                    else sid
-                )
-                await self._play_from(first, announce=True)
+            if await self._navigate(action, story):  # type: ignore[arg-type]
                 return
         if self.interrupted_at and not self.brief_completed:
-            if self.awaiting_reply:
-                # The answer asked the listener something: hold the brief until they answer, say
-                # "go on", or resume it themselves (VO-11; live 2026-12-01 run 2: "Sure" landed as an
-                # interruption of the next story because the brief had already resumed).
+            if self.dialogue.hold_reason is not None:
+                # Something is open (an offer, or a fallback question): hold the brief until the listener
+                # answers, says "go on", or resumes it themselves (VO-11; live 2026-12-01 run 2: "Sure"
+                # landed as an interruption of the next story because the brief had already resumed).
                 await self.debug_event(
-                    "info", f"brief held: waiting for a reply to: {self.awaiting_reply[:120]}"
+                    "info",
+                    f"brief held ({self.dialogue.hold_reason}): {(self.dialogue.hold_text or '')[:120]}",
+                    hold=self.dialogue.hold_reason,
                 )
                 await self.set_state("OPEN_FLOOR")
             elif self.cfg.auto_resume:
@@ -860,11 +1017,102 @@ class VoiceSession:
         else:
             await self.set_state("OPEN_FLOOR")
 
+    async def _control(self, action: ControlAction, story: str | None, *, text: str | None = None) -> bool:
+        """Run a control command decided by the router. False when it can't apply here (nothing to resume,
+        no brief): the utterance then goes to the model."""
+        if action != "stop" and action != "end_session" and not self._can_navigate(action):
+            return False
+        await self.debug_event(
+            "info", f'"{text}" taken as {action}' if text else f"control {action}", control=action
+        )
+        if text is not None:
+            turn_id = new_id("t")
+            self.history.append(("user", text))
+            await self.store.add_turn(
+                {
+                    "id": turn_id + "u",
+                    "seq": self._next_seq(),
+                    "role": "user",
+                    "text": text,
+                    "action": f"control:{action}",
+                    "story_ref": self._story_of(self._current_sid()),
+                    "playback_pos": self.interrupted_at,
+                }
+            )
+            await self.send(TranscriptMsg(role="user", text=text, turn_id=turn_id + "u"))
+        if action == "stop":
+            await self._stop()
+            return True
+        return await self._navigate(action, story)
+
+    def _can_navigate(self, action: str) -> bool:
+        if not self.brief or self.brief_completed:
+            return False
+        if action == "resume_brief":
+            return self.interrupted_at is not None
+        return self._current_sid() is not None
+
+    async def _stop(self) -> None:
+        """The listener stopped: cancel what's running, keep the position, resume only when asked. An open
+        offer stays open (stopping, or opening the menu, does not answer it: a later "yes" still runs it)."""
+        await self._cancel_tasks()
+        if self.state == "PLAYING_BRIEF" and self.interrupted_at is None and self.position:
+            self.interrupted_at = dict(self.position)
+            await self.store.update_session(position=self.interrupted_at)
+        self.dialogue.stopped = True
+        self._arm_idle()  # cancels the idle timer: it may already be armed when the state is unchanged
+        await self.set_state("OPEN_FLOOR")
+
+    async def _navigate(self, action: str, story: str | None) -> bool:
+        """Brief navigation, whoever decided it (the router, the model's navigate call, a client control).
+        The listener asked for it: the client plays it at once (`resume_brief.immediate`)."""
+        self.dialogue.clear()
+        if action == "end_session":
+            await self.end("natural" if self.brief_completed else "cut_short")
+            return True
+        if action == "resume_brief":
+            await self._resume(immediate=True)
+            return True
+        if action in ("skip_story", "next_story"):
+            if story and self.brief:
+                first = next((s.sid for s in self.brief.sentences if s.story_ref == story), None)
+                self.interrupted_at = {"segment_id": first, "offset_ms": 0} if first else self.interrupted_at
+            await self._skip_story() if action == "skip_story" else await self._next_story(story)
+            return True
+        if action == "previous_story":
+            await self._previous_story()
+            return True
+        if action == "repeat":
+            sid = self._current_sid()
+            story_ref = story or self._story_of(sid)
+            first = (
+                next((s.sid for s in self.brief.sentences if s.story_ref == story_ref), sid)
+                if self.brief
+                else sid
+            )
+            await self._play_from(first, announce=True, immediate=True)
+            return True
+        return False
+
+    async def _previous_story(self) -> None:
+        sid = self._current_sid()
+        story = self._story_of(sid)
+        if not self.brief or sid not in self._sids:
+            await self._resume(immediate=True)
+            return
+        refs: list[str] = []
+        for x in self.brief.sentences[: self._sids.index(sid)]:
+            if x.story_ref and x.story_ref != story and x.story_ref not in refs:
+                refs.append(x.story_ref)
+        target = refs[-1] if refs else story
+        first = next((x.sid for x in self.brief.sentences if x.story_ref == target), sid)
+        await self._play_from(first, announce=True, immediate=True)
+
     async def _next_story(self, story: str | None) -> None:
         if story and self.brief:
             first = next((s.sid for s in self.brief.sentences if s.story_ref == story), None)
             if first:
-                await self._play_from(first, announce=True)
+                await self._play_from(first, announce=True, immediate=True)
                 return
         await self._skip_story()
 
@@ -978,7 +1226,7 @@ class VoiceSession:
             )
             await self._signal("bookmark", story_ref=story, explicit=True, turn_id=turn_id, question_id=qid)
             await self.send(BookmarkCreated(question_id=qid))
-            return "bookmarked; tell the listener you'll follow up in the next brief"
+            return "bookmarked; it will be researched before the next brief"
         if call.name == "save_for_later":
             if story is None:
                 return "<tool_error>story_id is required</tool_error>"
@@ -994,7 +1242,7 @@ class VoiceSession:
                 secs = _seconds(value)
                 if secs:
                     await self.store.update_session(time_available_s=secs)
-            await self._signal(kind, story_ref=story, explicit=True, turn_id=turn_id, value=value)
+            await self._signal(kind, explicit=True, turn_id=turn_id, value=value)
             return "noted"
         if call.name == "update_interests":
             return await self._update_interests(a.get("changes"), turn_id)
@@ -1013,7 +1261,7 @@ class VoiceSession:
                 story_ref=story,
                 turn_id=turn_id,
             )
-            return "feedback saved; acknowledge it in one short sentence, then carry on"
+            return "feedback saved"
         if call.name == "navigate":
             action = a.get("action")
             if action not in NAV_ACTIONS:
@@ -1033,6 +1281,13 @@ class VoiceSession:
             if not label and not c.get("interest_id"):
                 return "<tool_error>each change needs a label (or an interest_id)</tool_error>"
             kind = c.get("kind") if c.get("kind") in ("topic", "entity", "keep_posted") else "topic"
+            story = self._valid_story(c.get("story_id"))
+            if c.get("story_id") and story is None:
+                bad = str(c.get("story_id"))[:40]
+                return (
+                    f"<tool_error>unknown story_id {bad!r}: use one from the brief or stored list"
+                    "</tool_error>"
+                )
             changes.append(
                 InterestChange(
                     op=c["op"],
@@ -1040,6 +1295,7 @@ class VoiceSession:
                     interest_id=str(c["interest_id"])[:80] if c.get("interest_id") else None,
                     kind=kind,
                     subtopic=str(c["subtopic"])[:80] if c.get("subtopic") else None,
+                    story_ref=story,
                 )
             )
         try:
@@ -1049,6 +1305,7 @@ class VoiceSession:
             await self.debug_event("error", "update_interests failed")
             return "<tool_error>couldn't save that change right now; tell the listener</tool_error>"
         self.interests = list(interests)
+        self._last_applied = list(applied)
         done = "; ".join(_change_text(a) for a in applied) or "nothing (no matching interest)"
         await self.debug_event(
             "memory",
@@ -1057,10 +1314,7 @@ class VoiceSession:
             turn_id=turn_id,
             changes=[a.model_dump(include={"op", "interest_id", "label", "after"}) for a in applied],
         )
-        return (
-            f"applied: {done}. The listener's interests are now: {render_interests(self.interests)}."
-            " Confirm in one sentence what changed."
-        )
+        return f"applied: {done}. The listener's interests are now: {render_interests(self.interests)}."
 
     # ---- end ----------------------------------------------------------------------------------------------
 
@@ -1098,6 +1352,20 @@ def _change_text(c: InterestChange) -> str:
         "unpin": "unpinned",
     }[c.op]
     return f"{verb} {c.label}"
+
+
+def _with_cites(sentence: str, cites: list[str]) -> str:
+    """'Gridline led it.' + ['p2'] -> 'Gridline led it [p:p2].' (the form the prompt asks for)."""
+    if not cites:
+        return sentence
+    marks = " ".join(f"[p:{c}]" for c in cites)
+    body = sentence.rstrip()
+    end = len(body.rstrip(".!?\"'”’)"))
+    return f"{body[:end]} {marks}{body[end:]}"
+
+
+def _asks(sentence: str) -> bool:
+    return sentence.rstrip().rstrip("\"'”’)").endswith("?")
 
 
 def _args_summary(args: dict[str, Any]) -> str:

@@ -1,0 +1,1311 @@
+[
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Anthropic and OpenAI researchers separately found weaknesses in some internet-protecting cryptography while testing unreleased models.",
+    "passage_ids": [
+     "93a73f8c941cd123445bb05201fae266:0-170"
+    ]
+   },
+   {
+    "text": "The weaknesses are in the underlying mathematics and have always existed.",
+    "passage_ids": [
+     "93a73f8c941cd123445bb05201fae266:171-354"
+    ]
+   },
+   {
+    "text": "The findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.",
+    "passage_ids": [
+     "93a73f8c941cd123445bb05201fae266:171-354"
+    ]
+   },
+   {
+    "text": "The companies reported the weaknesses promptly to the US government and have worked closely with it on disclosure timing.",
+    "passage_ids": [
+     "93a73f8c941cd123445bb05201fae266:355-584"
+    ]
+   },
+   {
+    "text": "Anthropic and OpenAI are bringing forward migration of their own systems to the first half of 2027, with critical systems finishing earlier.",
+    "passage_ids": [
+     "93a73f8c941cd123445bb05201fae266:1102-1290"
+    ]
+   },
+   {
+    "text": "The companies have restricted access to the findings and are not publishing their methods or exact discovery timelines.",
+    "passage_ids": [
+     "93a73f8c941cd123445bb05201fae266:1724-1884"
+    ]
+   },
+   {
+    "text": "OpenAI and Anthropic researchers separately found weaknesses in some internet-protecting cryptography while testing unreleased models.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:0-170"
+    ]
+   },
+   {
+    "text": "The weaknesses are in the underlying mathematics and have always existed.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:171-354"
+    ]
+   },
+   {
+    "text": "The findings do not affect NIST\u2019s post-quantum standards and are not an immediate threat to the public.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:171-354"
+    ]
+   },
+   {
+    "text": "The companies reported the weaknesses promptly to the US government.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:355-584"
+    ]
+   },
+   {
+    "text": "OpenAI and Anthropic support speeding up the move to post-quantum cryptography.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:685-890"
+    ]
+   },
+   {
+    "text": "OpenAI and Anthropic plan to complete migration of their own systems to post-quantum cryptography by the first half of 2027, with critical systems finishing earlier.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:1171-1358"
+    ]
+   },
+   {
+    "text": "The companies have restricted access to the findings and are not publishing their methods or exact discovery timelines.",
+    "passage_ids": [
+     "4f74d0be62886077cb1d859622bdec2c:1815-1975"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Anthropic and OpenAI confirm their models found weaknesses in internet cryptography, accelerate post-quantum migration to H1 2027",
+  "passages": [
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": null,
+    "text": "In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet.",
+    "doc_id": "93a73f8c941cd123445bb05201fae266",
+    "source": "anthropic.com",
+    "char_end": 170,
+    "char_start": 0,
+    "passage_id": "93a73f8c941cd123445bb05201fae266:0-170",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": null,
+    "text": "The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST\u2019s post-quantum standards and they aren\u2019t an immediate threat to the public.",
+    "doc_id": "93a73f8c941cd123445bb05201fae266",
+    "source": "anthropic.com",
+    "char_end": 354,
+    "char_start": 171,
+    "passage_id": "93a73f8c941cd123445bb05201fae266:171-354",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": null,
+    "text": "We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly.",
+    "doc_id": "93a73f8c941cd123445bb05201fae266",
+    "source": "anthropic.com",
+    "char_end": 584,
+    "char_start": 355,
+    "passage_id": "93a73f8c941cd123445bb05201fae266:355-584",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": null,
+    "text": "We strongly support the government\u2019s call to speed up the move to post-quantum cryptography\u2014the new standards rely on different math principles that do not share the same weaknesses.",
+    "doc_id": "93a73f8c941cd123445bb05201fae266",
+    "source": "anthropic.com",
+    "char_end": 844,
+    "char_start": 662,
+    "passage_id": "93a73f8c941cd123445bb05201fae266:662-844",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": null,
+    "text": "Anthropic and OpenAI are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027, with critical systems finishing migration earlier.",
+    "doc_id": "93a73f8c941cd123445bb05201fae266",
+    "source": "anthropic.com",
+    "char_end": 1290,
+    "char_start": 1102,
+    "passage_id": "93a73f8c941cd123445bb05201fae266:1102-1290",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": null,
+    "text": "We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines.",
+    "doc_id": "93a73f8c941cd123445bb05201fae266",
+    "source": "anthropic.com",
+    "char_end": 1884,
+    "char_start": 1724,
+    "passage_id": "93a73f8c941cd123445bb05201fae266:1724-1884",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "kind": null,
+    "text": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet.",
+    "doc_id": "4f74d0be62886077cb1d859622bdec2c",
+    "source": "openai.com",
+    "char_end": 170,
+    "char_start": 0,
+    "passage_id": "4f74d0be62886077cb1d859622bdec2c:0-170",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "kind": null,
+    "text": "The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST\u2019s post-quantum standards and they aren\u2019t an immediate threat to the public.",
+    "doc_id": "4f74d0be62886077cb1d859622bdec2c",
+    "source": "openai.com",
+    "char_end": 354,
+    "char_start": 171,
+    "passage_id": "4f74d0be62886077cb1d859622bdec2c:171-354",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "kind": null,
+    "text": "We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly.",
+    "doc_id": "4f74d0be62886077cb1d859622bdec2c",
+    "source": "openai.com",
+    "char_end": 584,
+    "char_start": 355,
+    "passage_id": "4f74d0be62886077cb1d859622bdec2c:355-584",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "kind": null,
+    "text": "We strongly support the government\u2019s call(opens in a new window) to speed up the move to post-quantum cryptography\u2014the new standards rely on different math principles that do not share the same weaknesses.",
+    "doc_id": "4f74d0be62886077cb1d859622bdec2c",
+    "source": "openai.com",
+    "char_end": 890,
+    "char_start": 685,
+    "passage_id": "4f74d0be62886077cb1d859622bdec2c:685-890",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "kind": null,
+    "text": "OpenAI and Anthropic are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027 with critical systems finishing migration earlier.",
+    "doc_id": "4f74d0be62886077cb1d859622bdec2c",
+    "source": "openai.com",
+    "char_end": 1358,
+    "char_start": 1171,
+    "passage_id": "4f74d0be62886077cb1d859622bdec2c:1171-1358",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "kind": null,
+    "text": "We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines.",
+    "doc_id": "4f74d0be62886077cb1d859622bdec2c",
+    "source": "openai.com",
+    "char_end": 1975,
+    "char_start": 1815,
+    "passage_id": "4f74d0be62886077cb1d859622bdec2c:1815-1975",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_fact",
+    "text": "Anthropic and OpenAI said in a joint statement that researchers testing unreleased models separately found weaknesses in some cryptography that protects the internet.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "anthropic.com",
+    "char_end": 166,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_fact",
+    "text": "The two companies said the weaknesses are in the underlying mathematics and have always existed.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "anthropic.com",
+    "char_end": 96,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_fact",
+    "text": "The companies said the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "anthropic.com",
+    "char_end": 122,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_fact",
+    "text": "The companies said they promptly reported the weaknesses to the US government and have worked closely with it since.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "anthropic.com",
+    "char_end": 116,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/ckreg03197ygo",
+    "kind": "note_fact",
+    "text": "The US National Security Agency said on Wednesday that the discoveries could pose a significant threat to online security.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "bbc.co.uk",
+    "char_end": 122,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/ckreg03197ygo",
+    "kind": "note_fact",
+    "text": "The NSA stressed there was no immediate and widespread threat, while eight major tech firms urged organisations to update their security systems as soon as possible.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "bbc.co.uk",
+    "char_end": 165,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_fact",
+    "text": "The companies said they strongly support the government's call to speed up the move to post-quantum cryptography, whose new standards rely on different math principles.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "anthropic.com",
+    "char_end": 168,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_fact",
+    "text": "The companies said they have restricted access to the findings, tightened security around their most capable models, and are not publishing their methods or exact discovery timelines.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "anthropic.com",
+    "char_end": 183,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://anthropic.com/news/joint-statement-cryptography",
+    "kind": "note_context",
+    "text": "Encryption protects data such as bank transfers and private messages by using hard mathematical problems that ordinary computers cannot solve in practice. Post-quantum cryptography is a set of newer encryption methods designed to resist attacks from future quantum computers, which could in principle break today's systems. NIST, the US National Institute of Standards and Technology, sets cryptographic standards, and the NSA advises organisations on security. The findings show AI testing can uncover weaknesses in widely used encryption, which could affect organisations and users who rely on it. The companies and the NSA are urging faster migration to post-quantum cryptography, with the labs targeting the first half of 2027 for their own systems.",
+    "doc_id": "note:ai-fc950ddc705f",
+    "source": "background",
+    "char_end": 753,
+    "char_start": 0,
+    "passage_id": "n:ai-fc950ddc705f:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-fc950ddc705f",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "deep",
+  "facts": [
+   {
+    "text": "AI startup Cognition raised more than $3 billion at a $78 billion valuation, according to a Bloomberg News headline.",
+    "passage_ids": [
+     "609c597253a6ff1deb25689d51a69510:0-94"
+    ]
+   },
+   {
+    "text": "AI startup Cognition raised more than $3 billion at a new $78 billion valuation, according to Bloomberg News.",
+    "passage_ids": [
+     "800a535010c64c37a609d56c65e2fca2:0-94"
+    ]
+   }
+  ],
+  "related": [
+   {
+    "headline": "Cognition raises $3B+ at $78B valuation, run rate hits $1.4B",
+    "shown_on": "2026-12-04",
+    "story_ref": "ai-283048479416"
+   }
+  ],
+  "headline": "Cognition raises over $3B at $78B valuation",
+  "passages": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5",
+    "kind": null,
+    "text": "AI Startup Cognition Raises More Than $3 Billion In New $78 Billion Valuation - Bloomberg News",
+    "doc_id": "609c597253a6ff1deb25689d51a69510",
+    "source": "tradingview.com",
+    "char_end": 94,
+    "char_start": 0,
+    "passage_id": "609c597253a6ff1deb25689d51a69510:0-94",
+    "published_at": "2026-12-02T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNMTRheGJhZmF1dlRvdVdjanB5amtRZW5kMi1Vc2h3UnBVbUp1T1RTYXZBVVMxcEd4RldZRERObWFxRGRaRDZYSk5MRjlIX3FUOWlvTXNDVGRLVHNpX3g4T0czdWd6Q3VJTEpJNmdMU0ZlYkt0MU5KaXBVdU1Ka0F5TEc2Z010dy1oRjJJQUc0a1pSS0s3MENJbWMtWWU0S3g4bHdXX2daMllWR05JOGRxa3RQNWloWjNuNUdFbFdXUzMtRUo5N2FrTS1FWktab0hiRkFNU09vZG1YZHp3UzhDMzRVbWFsMGd0T1BZMlQ3c0Ezdw?oc=5",
+    "kind": null,
+    "text": "Read the full articleGet unlimited access to articles from Reuters and every other news source on TradingView.",
+    "doc_id": "609c597253a6ff1deb25689d51a69510",
+    "source": "tradingview.com",
+    "char_end": 205,
+    "char_start": 95,
+    "passage_id": "609c597253a6ff1deb25689d51a69510:95-205",
+    "published_at": "2026-12-02T16:00:00-08:00"
+   },
+   {
+    "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_FWN47E26C:0-ai-startup-cognition-raises-more-than-3-billion-in-new-78-billion-valuation-bloomberg-news/",
+    "kind": null,
+    "text": "AI Startup Cognition Raises More Than $3 Billion In New $78 Billion Valuation - Bloomberg News",
+    "doc_id": "800a535010c64c37a609d56c65e2fca2",
+    "source": "tradingview.com",
+    "char_end": 94,
+    "char_start": 0,
+    "passage_id": "800a535010c64c37a609d56c65e2fca2:0-94",
+    "published_at": "2026-12-02T16:00:00-08:00"
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "kind": "note_fact",
+    "text": "Bloomberg reports that Cognition AI has raised more than $3 billion at a $78 billion valuation.",
+    "doc_id": "note:ai-3970de638ce6",
+    "source": "Bloomberg",
+    "char_end": 95,
+    "char_start": 0,
+    "passage_id": "n:ai-3970de638ce6:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "kind": "note_fact",
+    "text": "Bloomberg reports the round was led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed Venture Partners.",
+    "doc_id": "note:ai-3970de638ce6",
+    "source": "Bloomberg",
+    "char_end": 128,
+    "char_start": 0,
+    "passage_id": "n:ai-3970de638ce6:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "kind": "note_fact",
+    "text": "Bloomberg reports the round was set to be announced on Thursday.",
+    "doc_id": "note:ai-3970de638ce6",
+    "source": "Bloomberg",
+    "char_end": 64,
+    "char_start": 0,
+    "passage_id": "n:ai-3970de638ce6:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+    "kind": "note_fact",
+    "text": "Bloomberg reports the valuation includes the money raised.",
+    "doc_id": "note:ai-3970de638ce6",
+    "source": "Bloomberg",
+    "char_end": 58,
+    "char_start": 0,
+    "passage_id": "n:ai-3970de638ce6:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://tradingview.com/news/reuters.com,2026:newsml_FWN47E26C:0-ai-startup-cognition-raises-more-than-3-billion-in-new-78-billion-valuation-bloomberg-news",
+    "kind": "note_context",
+    "text": "Cognition AI Inc. is an artificial intelligence coding company based in San Francisco. Startups in this field build AI tools that help software developers write and manage code. A valuation is the estimated total worth of a company, typically set by the price investors pay for shares in a funding round. The round places Cognition among the most valuable startups, according to Bloomberg. It signals strong investor interest in AI coding tools.",
+    "doc_id": "note:ai-3970de638ce6",
+    "source": "background",
+    "char_end": 445,
+    "char_start": 0,
+    "passage_id": "n:ai-3970de638ce6:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-3970de638ce6",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "deep",
+  "facts": [],
+  "related": [],
+  "headline": "Amazon Introduces FAR-1 Robotics AI Model Already Running on 500 Robots",
+  "passages": [
+   {
+    "url": "https://theaiinsider.tech/2026/12/05/amazon-introduces-far-1-robotics-ai-model-already-running-on-500-robots",
+    "kind": null,
+    "text": "Amazon\u2018s Frontier AI & Robotics (FAR) group has introduced FAR-1, a new AI model designed to help robots understand and navigate the physical world, with the technology already powering about 500 robots in production.",
+    "doc_id": "4ea701a72564886fe7fe1a5613a6ae97",
+    "source": "theaiinsider.tech",
+    "char_end": 918,
+    "char_start": 701,
+    "passage_id": "4ea701a72564886fe7fe1a5613a6ae97:701-918",
+    "published_at": "2026-12-05T00:00:00Z"
+   }
+  ],
+  "reaction": null,
+  "story_ref": "u:e5477b744279",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [],
+  "related": [],
+  "headline": "Cognition Hits US$78bn Valuation with AWS Data Centre Push | AI Magazine",
+  "passages": [
+   {
+    "url": "https://aimagazine.com/artificial-intelligence-ai/articles/cognition-hits-us78bn-valuation-with-aws-data-centre-push",
+    "kind": null,
+    "text": "The scale of these deployments was highlighted during the AWS Partner Keynote by Dr. Ruba Borno, Vice President at AWS, who detailed how automotive manufacturer Mercedes-Benz applied the technology to an enterprise migration project.\n\nAccording to the presentation, Mercedes-Benz used Devin to migrat",
+    "doc_id": "snip:33d7f64ee9138671e9751b665b2a4439",
+    "source": "aimagazine.com",
+    "char_end": 300,
+    "char_start": 0,
+    "passage_id": "snip:33d7f64ee9138671e9751b665b2a4439:0-300",
+    "published_at": "2026-12-04T12:38:50Z"
+   }
+  ],
+  "reaction": null,
+  "story_ref": "u:2a65d7647b05",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "deep",
+  "facts": [],
+  "related": [],
+  "headline": "Cognition Valuation Climbs as Devin Security Work Surges",
+  "passages": [
+   {
+    "url": "https://www.govconwire.com/articles/cognition-3b-funding-78b-valuation",
+    "kind": null,
+    "text": "Within the federal offering is the Devin AI software engineering agent. Cognition said fleets of Devins running in parallel can complete legacy software upgrades five to 40 times faster than human engineers.\n\nThe federal deployment runs on AWS GovCloud through a dedicated enterprise portal. Cognitio",
+    "doc_id": "snip:735528de88c039636c8b8fd805e8bce1",
+    "source": "govconwire.com",
+    "char_end": 300,
+    "char_start": 0,
+    "passage_id": "snip:735528de88c039636c8b8fd805e8bce1:0-300",
+    "published_at": "2026-12-04T10:50:18Z"
+   }
+  ],
+  "reaction": null,
+  "story_ref": "u:cd079120e30b",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "China demonstrated humanoid robot soldiers performing simulated combat missions alongside four-legged robotic wolves.",
+    "passage_ids": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:85-287"
+    ]
+   },
+   {
+    "text": "The robot soldiers performed tasks including tactical communications, planting explosives, and entering buildings during urban combat.",
+    "passage_ids": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:468-827"
+    ]
+   },
+   {
+    "text": "The humanoid robots are designed to significantly reduce risks to military personnel.",
+    "passage_ids": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:828-1024"
+    ]
+   },
+   {
+    "text": "Three prototypes of the robot soldier were developed for engineering operations, chemical defence and reconnaissance.",
+    "passage_ids": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166"
+    ]
+   },
+   {
+    "text": "Wang Xiaosen of NORINCO said the robot soldier has situational awareness capabilities using optical and radar sensors and mechanical hands.",
+    "passage_ids": [
+     "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778"
+    ]
+   },
+   {
+    "text": "China's newest humanoid robot soldier walks on two legs, wears body armor, and waves a pack of four-legged robots forward when the area is safe.",
+    "passage_ids": [
+     "f7d8b937e2019172f0a23deba18199d4:0-154"
+    ]
+   },
+   {
+    "text": "The robot was shown in CCTV military channel footage at a Chinese ordnance testing ground ahead of Airshow China in Zhuhai.",
+    "passage_ids": [
+     "f7d8b937e2019172f0a23deba18199d4:498-635"
+    ]
+   },
+   {
+    "text": "The robot is linked to the robot wolves over optical fiber, 5G, and frequency pairing.",
+    "passage_ids": [
+     "f7d8b937e2019172f0a23deba18199d4:636-758"
+    ]
+   },
+   {
+    "text": "Current prototypes are reportedly assigned roles as combat engineers, chemical defense troops, and scouts.",
+    "passage_ids": [
+     "f7d8b937e2019172f0a23deba18199d4:1000-1106"
+    ]
+   },
+   {
+    "text": "The smallest robot wolf is designed for unmanned demolition and can reportedly carry explosives for suicide attacks.",
+    "passage_ids": [
+     "f7d8b937e2019172f0a23deba18199d4:1107-1254"
+    ]
+   },
+   {
+    "text": "Military expert Song Zhongping says the robot still appears to need human control and is not yet fully autonomous.",
+    "passage_ids": [
+     "f7d8b937e2019172f0a23deba18199d4:1674-1833"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "China unveils humanoid 'robot soldier' commanding robot wolves ahead of Zhuhai air show",
+  "passages": [
+   {
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ldEQ3dHRFWG93bEJxWUdmaGZhRXNWd29aMjVreDFCd2lsRWpfSGFSdGtxdDJzcnVMMTRQQUxPbVJ0am1oMjNwWkN6QTItT2lxMjVOLQ?oc=5",
+    "kind": null,
+    "text": "China has demonstrated humanoid \"robot soldiers\" carrying out simulated combat missions alongside four-legged robotic \"wolves\", showcasing a new generation of coordinated unmanned ground combat systems.",
+    "doc_id": "5032b0f8bad23c703f1ddb22c9944b1d",
+    "source": "azernews.az",
+    "char_end": 287,
+    "char_start": 85,
+    "passage_id": "5032b0f8bad23c703f1ddb22c9944b1d:85-287",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ldEQ3dHRFWG93bEJxWUdmaGZhRXNWd29aMjVreDFCd2lsRWpfSGFSdGtxdDJzcnVMMTRQQUxPbVJ0am1oMjNwWkN6QTItT2lxMjVOLQ?oc=5",
+    "kind": null,
+    "text": "During demonstrations at a testing ground, the robot soldiers joined a ground-based unmanned combat group comprising other robotic systems, including four-legged robotic wolves. They showcased their capabilities in tactical communications, crawling to plant explosives, entering buildings during urban combat operations and performing other battlefield tasks.",
+    "doc_id": "5032b0f8bad23c703f1ddb22c9944b1d",
+    "source": "azernews.az",
+    "char_end": 827,
+    "char_start": 468,
+    "passage_id": "5032b0f8bad23c703f1ddb22c9944b1d:468-827",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ldEQ3dHRFWG93bEJxWUdmaGZhRXNWd29aMjVreDFCd2lsRWpfSGFSdGtxdDJzcnVMMTRQQUxPbVJ0am1oMjNwWkN6QTItT2lxMjVOLQ?oc=5",
+    "kind": null,
+    "text": "Equipped with fully developed upper and lower limbs, the humanoid robots can imitate human movements and are designed to significantly reduce risks to military personnel in real combat situations.",
+    "doc_id": "5032b0f8bad23c703f1ddb22c9944b1d",
+    "source": "azernews.az",
+    "char_end": 1024,
+    "char_start": 828,
+    "passage_id": "5032b0f8bad23c703f1ddb22c9944b1d:828-1024",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ldEQ3dHRFWG93bEJxWUdmaGZhRXNWd29aMjVreDFCd2lsRWpfSGFSdGtxdDJzcnVMMTRQQUxPbVJ0am1oMjNwWkN6QTItT2lxMjVOLQ?oc=5",
+    "kind": null,
+    "text": "Three different prototypes of the robot soldier have been developed for engineering operations, chemical defence and reconnaissance missions.",
+    "doc_id": "5032b0f8bad23c703f1ddb22c9944b1d",
+    "source": "azernews.az",
+    "char_end": 1166,
+    "char_start": 1025,
+    "passage_id": "5032b0f8bad23c703f1ddb22c9944b1d:1025-1166",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ldEQ3dHRFWG93bEJxWUdmaGZhRXNWd29aMjVreDFCd2lsRWpfSGFSdGtxdDJzcnVMMTRQQUxPbVJ0am1oMjNwWkN6QTItT2lxMjVOLQ?oc=5",
+    "kind": null,
+    "text": "\"With optical and radar sensors, the robot can navigate independently, conduct patrols and monitor important areas. Secondly, it is equipped with mechanical hands offering multiple degrees of freedom, allowing it to intervene in dangerous situations,\" Wang said.",
+    "doc_id": "5032b0f8bad23c703f1ddb22c9944b1d",
+    "source": "azernews.az",
+    "char_end": 1778,
+    "char_start": 1516,
+    "passage_id": "5032b0f8bad23c703f1ddb22c9944b1d:1516-1778",
+    "published_at": "2026-11-30T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5",
+    "kind": null,
+    "text": "China\u2019s newest soldier walks on two legs, wears body armor, and waves a pack of four-legged robots forward when the coast is clear, Global Times reported.",
+    "doc_id": "f7d8b937e2019172f0a23deba18199d4",
+    "source": "nextgendefense.com",
+    "char_end": 154,
+    "char_start": 0,
+    "passage_id": "f7d8b937e2019172f0a23deba18199d4:0-154",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5",
+    "kind": null,
+    "text": "In the video, the robot squats on one leg and waves toward three robot wolves behind it, a signal that the area ahead is safe to advance.",
+    "doc_id": "f7d8b937e2019172f0a23deba18199d4",
+    "source": "nextgendefense.com",
+    "char_end": 635,
+    "char_start": 498,
+    "passage_id": "f7d8b937e2019172f0a23deba18199d4:498-635",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5",
+    "kind": null,
+    "text": "It reportedly carries a communications node that links it to the quadrupeds over optical fiber, 5G, and frequency pairing.",
+    "doc_id": "f7d8b937e2019172f0a23deba18199d4",
+    "source": "nextgendefense.com",
+    "char_end": 758,
+    "char_start": 636,
+    "passage_id": "f7d8b937e2019172f0a23deba18199d4:636-758",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5",
+    "kind": null,
+    "text": "Current prototypes are reportedly assigned roles as combat engineers, chemical defense troops, and scouts.",
+    "doc_id": "f7d8b937e2019172f0a23deba18199d4",
+    "source": "nextgendefense.com",
+    "char_end": 1106,
+    "char_start": 1000,
+    "passage_id": "f7d8b937e2019172f0a23deba18199d4:1000-1106",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5",
+    "kind": null,
+    "text": "The smallest wolf, shown in public for the first time, is designed for unmanned demolition and can reportedly carry explosives for suicide attacks.",
+    "doc_id": "f7d8b937e2019172f0a23deba18199d4",
+    "source": "nextgendefense.com",
+    "char_end": 1254,
+    "char_start": 1107,
+    "passage_id": "f7d8b937e2019172f0a23deba18199d4:1107-1254",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdWhQZkJLSEZBUGYtN0NvakZvYUN1Qko1SnJGaUZudnp2OTh0T1dUVWpNRldoMjBfMjNxR3h5b3VyeUZpU0l2NUljOWtZZjJTOG0teTlSQUJDZUU3b0V0T3RZbnN1ZExJTHNhdlJEX1l3bVBodEhhS3BxQmcyZUdoMHV2YW5ZUQ?oc=5",
+    "kind": null,
+    "text": "Military expert Song Zhongping told Global Times the robot in the video still appears to need human control to avoid obstacles and is not yet fully autonomous.",
+    "doc_id": "f7d8b937e2019172f0a23deba18199d4",
+    "source": "nextgendefense.com",
+    "char_end": 1833,
+    "char_start": 1674,
+    "passage_id": "f7d8b937e2019172f0a23deba18199d4:1674-1833",
+    "published_at": "2026-12-04T16:00:00-08:00"
+   },
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "kind": "note_fact",
+    "text": "China demonstrated humanoid 'robot soldiers' carrying out simulated combat missions alongside four-legged robotic 'wolves'.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "azernews.az",
+    "char_end": 123,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "kind": "note_fact",
+    "text": "The humanoid robots were unveiled publicly for the first time ahead of Airshow China in Zhuhai.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "azernews.az",
+    "char_end": 95,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "kind": "note_fact",
+    "text": "During demonstrations the robot soldiers showed tactical communications, crawling to plant explosives, and entering buildings during urban combat.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "azernews.az",
+    "char_end": 146,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "kind": "note_fact",
+    "text": "Norinco representative Wang Xiaosen said the robot has optical and radar sensors for independent navigation, patrols and monitoring important areas.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "azernews.az",
+    "char_end": 148,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://nextgendefense.com/chinas-humanoid-robot-soldier-leads-robot-wolf-pack",
+    "kind": "note_fact",
+    "text": "Military expert Song Zhongping told Global Times the robot still appears to need human control to avoid obstacles and is not yet fully autonomous.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "nextgendefense.com",
+    "char_end": 146,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "kind": "note_fact",
+    "text": "Three robot soldier prototypes have been developed for engineering operations, chemical defence and reconnaissance missions.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "azernews.az",
+    "char_end": 124,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://nextgendefense.com/chinas-humanoid-robot-soldier-leads-robot-wolf-pack",
+    "kind": "note_fact",
+    "text": "According to Global Times, the smallest robot wolf is designed for unmanned demolition and can reportedly carry explosives for suicide attacks.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "nextgendefense.com",
+    "char_end": 143,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://wisevoter.com/world/2026/12/06/china-humanoid-robot-soldier-zhuhai-air-show",
+    "kind": "note_fact",
+    "text": "Norinco, a state-backed weapons maker, publicly unveiled the humanoid robot soldier prototype at the Zhuhai air show on Thursday, December 4, 2026.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "wisevoter.com",
+    "char_end": 147,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://azernews.az/region/268735.html",
+    "kind": "note_context",
+    "text": "Norinco, formally China North Industries Group Corporation, is a state-owned Chinese weapons manufacturer that produces military equipment and vehicles. Airshow China is China's largest military air show, held biennially in Zhuhai. Teleoperation means a human remotely controls a machine's movements, often through a wearable device. The displays show China publicly positioning humanoid and quadruped robots as core military tools meant to reduce risks to human soldiers, which matters for observers assessing future force structures amid the US-China military and technology rivalry. Analysts quoted in the sources say practical battlefield effectiveness has not been demonstrated.",
+    "doc_id": "note:physical_ai-3d30cdd036c8",
+    "source": "background",
+    "char_end": 683,
+    "char_start": 0,
+    "passage_id": "n:physical_ai-3d30cdd036c8:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "physical_ai-3d30cdd036c8",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Discovery Loop was founded in August by Sanjay, Oriol, Quoc and the author.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:0-80"
+    ]
+   },
+   {
+    "text": "Discovery Loop closed an oversubscribed seed round raising $1.2 billion.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:469-643"
+    ]
+   },
+   {
+    "text": "The seed round was led by Radical Ventures and Khosla Ventures.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:469-643"
+    ]
+   },
+   {
+    "text": "The founding team is 43 people.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:1346-1440"
+    ]
+   },
+   {
+    "text": "Discovery Loop has run more than 5,000 automated improvement loops.",
+    "passage_ids": [
+     "603259eee4ef2355884208a2d61facea:2681-2875"
+    ]
+   },
+   {
+    "text": "Discovery Loop, an AI startup led by former Google chief scientist Jeff Dean, raised $1.2 billion in a seed round.",
+    "passage_ids": [
+     "4668a19045596de1bc8f5aa02e991b06:0-97"
+    ]
+   }
+  ],
+  "related": [
+   {
+    "headline": "Jeff Dean's startup Discovery Loop raises $1.2B seed round",
+    "shown_on": "2026-12-03",
+    "story_ref": "ai-d1a0ebb81dc9"
+   }
+  ],
+  "headline": "Jeff Dean's Discovery Loop raises $1.2B seed round led by Radical",
+  "passages": [
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "In August, Sanjay, Oriol, Quoc and I founded Discovery Loop (discoveryloop.com).",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 80,
+    "char_start": 0,
+    "passage_id": "603259eee4ef2355884208a2d61facea:0-80",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "We closed our oversubscribed seed round to raise $1.2 billion, led by Radical Ventures and Khosla Ventures, joined by Lightspeed, Kleiner Perkins, Doerr Capital and Alphabet.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 643,
+    "char_start": 469,
+    "passage_id": "603259eee4ef2355884208a2d61facea:469-643",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "Today, our founding team is 43 people, spanning decades of experience and early-career talent.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 1440,
+    "char_start": 1346,
+    "passage_id": "603259eee4ef2355884208a2d61facea:1346-1440",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": null,
+    "text": "Discovery Loop now has run more than 5,000 automated improvement loops, with agents working to improve many different aspects of our models, infrastructure and subproblems for future directions.",
+    "doc_id": "603259eee4ef2355884208a2d61facea",
+    "source": "discoveryloop.com",
+    "char_end": 2875,
+    "char_start": 2681,
+    "passage_id": "603259eee4ef2355884208a2d61facea:2681-2875",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPY0JzdEJZT05PeV9YWUVTOTN1M043YU81YWJMSXFXRTRSY200VnJLc3dFc3ZzYXFYbS1Kbmg1Skp2Zkl0Zm1lWjJ2ZS1GTHZpZFJDbzJjQ3Fvb3N2SlhyeFNuWENhc3hCbnZ0cXpzWUVRa2sxUDJhX3AzWHBNa3hnNXhJeXdFQUM3UWY3SkY3UlctQlJjcnZaaklQbWJpUW05T19QY0dObkE2Nm5GekZjYzNhRkE3YTlFTk9XUGRnV21uMnprZVJUV3FSTmZhQ3g5QmNxa0g5eTQyTlFpRFlDbkNlQ3l1Tm41b2xCX3pVU2lZVE4xb0hBZi1B?oc=5",
+    "kind": null,
+    "text": "Ex-Google chief scientist Jeff Dean's AI startup Discovery Loop raises $1.2 billion in seed round",
+    "doc_id": "4668a19045596de1bc8f5aa02e991b06",
+    "source": "tradingview.com",
+    "char_end": 97,
+    "char_start": 0,
+    "passage_id": "4668a19045596de1bc8f5aa02e991b06:0-97",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Discovery Loop closed an oversubscribed seed round raising $1.2 billion, according to the company's blog.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 105,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The round was led by Radical Ventures and Khosla Ventures, per the company.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 75,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Discovery Loop was founded in August by Jeff Dean with Sanjay, Oriol, and Quoc, according to the company's blog post.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 117,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Discovery Loop is a Public Benefit Corporation whose stated aim is to bring the benefits of science and technology to the world much faster.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 140,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The company says its founding team has grown to 43 people.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 58,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The round includes more than 200 individual investors, including Geoffrey Hinton, Yann LeCun and Vint Cerf, according to the company.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 133,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "The company says it has run more than 5,000 automated improvement loops with AI agents working on its models and infrastructure.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 128,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_fact",
+    "text": "Dean says the company is at least 10x as productive per person as what he has seen elsewhere, based on various metrics.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "discoveryloop.com",
+    "char_end": 119,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://discoveryloop.com/blog/our-seed-round",
+    "kind": "note_context",
+    "text": "Jeff Dean is a well-known computer scientist who was chief scientist at Google before leaving to start a company. A public benefit corporation is a for-profit company legally required to pursue a stated public benefit goal. A seed round is an early funding round used to build a company's first team and infrastructure. The large seed round and high-profile backers signal major investor confidence in a startup aiming to use AI to speed up scientific and engineering research. The company has said it has shared early results with a small group of outside companies.",
+    "doc_id": "note:ai-ce8bbd3ba31b",
+    "source": "background",
+    "char_end": 567,
+    "char_start": 0,
+    "passage_id": "n:ai-ce8bbd3ba31b:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-ce8bbd3ba31b",
+  "reaction_passage_ids": []
+ },
+ {
+  "depth": "standard",
+  "facts": [
+   {
+    "text": "Nvidia's top lawyer contradicted CEO Jensen Huang during closed-door Congressional questioning, according to lawmakers.",
+    "passage_ids": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:12-156"
+    ]
+   },
+   {
+    "text": "House Foreign Affairs Committee head Brian Mast said Huang's 'I don't know' or 'I don't recall' answers were not appropriate for the company's CEO.",
+    "passage_ids": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:399-553"
+    ]
+   },
+   {
+    "text": "Mast said General Counsel Tim Teter answered almost all the same questions as Huang and knew the answers in a forthright way.",
+    "passage_ids": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:554-692"
+    ]
+   },
+   {
+    "text": "Lawmakers remain concerned Huang avoided questions about his affair with a woman suspected of being a Chinese spy.",
+    "passage_ids": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:693-854"
+    ]
+   },
+   {
+    "text": "Huang's public hearing will allow questions about his two alleged extramarital affairs; China has denied espionage claims.",
+    "passage_ids": [
+     "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615"
+    ]
+   },
+   {
+    "text": "Huang failed to settle issues around Nvidia\u2019s reporting of revenue, his own security clearance, and the government\u2019s role in his reinstatement.",
+    "passage_ids": [
+     "0924b22abc76a465bdcc9765360cfa5f:1264-1434"
+    ]
+   },
+   {
+    "text": "Lawmakers left the hearings with new questions that will lead to more document requests, subpoenas, and hearings.",
+    "passage_ids": [
+     "0924b22abc76a465bdcc9765360cfa5f:1071-1248"
+    ]
+   },
+   {
+    "text": "Commerce Secretary Howard Lutnick is scheduled to testify on December 17.",
+    "passage_ids": [
+     "0924b22abc76a465bdcc9765360cfa5f:1435-1678"
+    ]
+   },
+   {
+    "text": "Huang said the supply chain for Nvidia GPUs is large and complex, and he essentially admitted he doesn't know where Nvidia's GPUs end up.",
+    "passage_ids": [
+     "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+     "0924b22abc76a465bdcc9765360cfa5f:2660-2857"
+    ]
+   }
+  ],
+  "related": [],
+  "headline": "Jensen Huang's congressional testimony deepens Nvidia's chip-smuggling and China scrutiny",
+  "passages": [
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": null,
+    "text": "Nvidia's top lawyer contradicted his company's boss Jensen Huang during closed-door Congressional questioning on Wednesday, lawmakers have said.",
+    "doc_id": "96d5362fe51f1cff3e96a5f37ca29d6b",
+    "source": "bbc.co.uk",
+    "char_end": 156,
+    "char_start": 12,
+    "passage_id": "96d5362fe51f1cff3e96a5f37ca29d6b:12-156",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": null,
+    "text": "\"It's very clear the answer of 'I don't know' or 'I don't recall' should not have been the answer for the CEO of the company,\" Republican Brian Mast said.",
+    "doc_id": "96d5362fe51f1cff3e96a5f37ca29d6b",
+    "source": "bbc.co.uk",
+    "char_end": 553,
+    "char_start": 399,
+    "passage_id": "96d5362fe51f1cff3e96a5f37ca29d6b:399-553",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": null,
+    "text": "Mast said Teter faced \"almost all of the same questions\" as Huang. \"He again knew all of the answers in a very forthright way,\" Mast said.",
+    "doc_id": "96d5362fe51f1cff3e96a5f37ca29d6b",
+    "source": "bbc.co.uk",
+    "char_end": 692,
+    "char_start": 554,
+    "passage_id": "96d5362fe51f1cff3e96a5f37ca29d6b:554-692",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": null,
+    "text": "Lawmakers have said they remain concerned that Huang avoided questions about his affair with a woman suspected of being a spy for China in his private testimony.",
+    "doc_id": "96d5362fe51f1cff3e96a5f37ca29d6b",
+    "source": "bbc.co.uk",
+    "char_end": 854,
+    "char_start": 693,
+    "passage_id": "96d5362fe51f1cff3e96a5f37ca29d6b:693-854",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": null,
+    "text": "The hearing, unlike the 12-hour interview he gave on Tuesday, will be public and livestreamed, allowing both Democrats and Republicans to question him about his two alleged extramarital affairs - including with alleged Chinese spy Alice Huang (no relation). China has denied any espionage claims.",
+    "doc_id": "96d5362fe51f1cff3e96a5f37ca29d6b",
+    "source": "bbc.co.uk",
+    "char_end": 1615,
+    "char_start": 1319,
+    "passage_id": "96d5362fe51f1cff3e96a5f37ca29d6b:1319-1615",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": null,
+    "text": "On Wednesday evening, the Senate Banking Committee released a three-page opening statement that Huang planned to offer before the panel.",
+    "doc_id": "96d5362fe51f1cff3e96a5f37ca29d6b",
+    "source": "bbc.co.uk",
+    "char_end": 2048,
+    "char_start": 1912,
+    "passage_id": "96d5362fe51f1cff3e96a5f37ca29d6b:1912-2048",
+    "published_at": "2026-12-01T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": null,
+    "text": "This week, Jensen Huang failed at containment. Testifying before Congress was never going to be comfortable, but the best version would have provided a simple explanation of what went wrong and how Nvidia planned to fix it.",
+    "doc_id": "0924b22abc76a465bdcc9765360cfa5f",
+    "source": "techcrunch.com",
+    "char_end": 1070,
+    "char_start": 847,
+    "passage_id": "0924b22abc76a465bdcc9765360cfa5f:847-1070",
+    "published_at": "2026-12-03T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": null,
+    "text": "Instead, lawmakers left the week\u2019s hearings with a number of new questions to investigate, questions that will lead to more document requests, more subpoenas, and more hearings.",
+    "doc_id": "0924b22abc76a465bdcc9765360cfa5f",
+    "source": "techcrunch.com",
+    "char_end": 1248,
+    "char_start": 1071,
+    "passage_id": "0924b22abc76a465bdcc9765360cfa5f:1071-1248",
+    "published_at": "2026-12-03T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": null,
+    "text": "Huang failed to settle issues around Nvidia\u2019s reporting of revenue, his own security clearance, and, perhaps most damning, the government\u2019s role in his own reinstatement.",
+    "doc_id": "0924b22abc76a465bdcc9765360cfa5f",
+    "source": "techcrunch.com",
+    "char_end": 1434,
+    "char_start": 1264,
+    "passage_id": "0924b22abc76a465bdcc9765360cfa5f:1264-1434",
+    "published_at": "2026-12-03T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": null,
+    "text": "Commerce Secretary Howard Lutnick is already scheduled to testify on December 17, but as Democrats take the reins in the new Congress, they are likely to spend months digging into each issue, teasing out Nvidia\u2019s problems through most of 2027.",
+    "doc_id": "0924b22abc76a465bdcc9765360cfa5f",
+    "source": "techcrunch.com",
+    "char_end": 1678,
+    "char_start": 1435,
+    "passage_id": "0924b22abc76a465bdcc9765360cfa5f:1435-1678",
+    "published_at": "2026-12-03T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": null,
+    "text": "Ultimately, Huang\u2019s answer was that the chain of custody for Nvidia GPUs is very complex.",
+    "doc_id": "0924b22abc76a465bdcc9765360cfa5f",
+    "source": "techcrunch.com",
+    "char_end": 2153,
+    "char_start": 2064,
+    "passage_id": "0924b22abc76a465bdcc9765360cfa5f:2064-2153",
+    "published_at": "2026-12-03T16:00:00-08:00"
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": null,
+    "text": "Huang essentially admitted that he doesn\u2019t know where Nvidia\u2019s GPUs end up, so Congress is likely to try to find out for itself, with help from any relevant business records it can get from Nvidia.",
+    "doc_id": "0924b22abc76a465bdcc9765360cfa5f",
+    "source": "techcrunch.com",
+    "char_end": 2857,
+    "char_start": 2660,
+    "passage_id": "0924b22abc76a465bdcc9765360cfa5f:2660-2857",
+    "published_at": "2026-12-03T16:00:00-08:00"
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_fact",
+    "text": "Nvidia's top lawyer Tim Teter contradicted CEO Jensen Huang during closed-door congressional questioning, according to lawmakers.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "bbc.co.uk",
+    "char_end": 129,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f0",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_fact",
+    "text": "House Foreign Affairs Committee chair Brian Mast said there were \"absolutely\" contradictions between Teter's and Huang's testimonies.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "bbc.co.uk",
+    "char_end": 133,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f1",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_fact",
+    "text": "Mast said the answers 'I don't know' or 'I don't recall' should not have been given by the company's CEO.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "bbc.co.uk",
+    "char_end": 105,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f2",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_fact",
+    "text": "Huang did not deny in his private testimony that some US-made powerful chips had been diverted to China, according to lawmakers present.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "bbc.co.uk",
+    "char_end": 136,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f3",
+    "published_at": null
+   },
+   {
+    "url": "https://theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next",
+    "kind": "note_fact",
+    "text": "Huang testified publicly before the Senate Banking Committee on Thursday, where senators questioned him for more than three hours.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "theguardian.com",
+    "char_end": 130,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f4",
+    "published_at": null
+   },
+   {
+    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
+    "kind": "note_fact",
+    "text": "Huang said his company complies fully with export controls but sells chips to computer companies whose supply chain is large and complex.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "techcrunch.com",
+    "char_end": 137,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f5",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_fact",
+    "text": "Huang said he did not believe Singapore-based data centre company MegaSpeed was diverting chips to China, according to his planned opening statement.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "bbc.co.uk",
+    "char_end": 149,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f6",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_fact",
+    "text": "Alice Huang, alleged to be a Chinese spy, had been an executive at MegaSpeed at the time of their alleged affair; China has denied espionage claims.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "bbc.co.uk",
+    "char_end": 148,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:f7",
+    "published_at": null
+   },
+   {
+    "url": "https://bbc.co.uk/news/articles/cw1l0r63np6qo",
+    "kind": "note_context",
+    "text": "Nvidia is a US chipmaker whose advanced AI chips are subject to US export bans on sales to China. Congressional committees question executives in closed-door interviews and public hearings, and can issue subpoenas to compel documents or testimony. Huang's testimony concerns alleged smuggling of Nvidia's Blackwell chips into China and his personal relationship with Alice Huang, who is alleged to be a Chinese spy. The inquiry could expose Nvidia to further legal and regulatory consequences and threatens Huang's leadership, with investors and the company directly affected. Lawmakers from both parties say national security is at stake, and scrutiny of the Trump administration's role in Huang's reinstatement may follow.",
+    "doc_id": "note:ai-29c0f32acdfe",
+    "source": "background",
+    "char_end": 724,
+    "char_start": 0,
+    "passage_id": "n:ai-29c0f32acdfe:ctx",
+    "published_at": null
+   }
+  ],
+  "reaction": null,
+  "story_ref": "ai-29c0f32acdfe",
+  "reaction_passage_ids": []
+ }
+]

@@ -1,0 +1,52 @@
+{
+  "beats": [
+    "ai"
+  ],
+  "brief_time_utc": "15:00",
+  "cache_namespace": null,
+  "concurrency": 5,
+  "cos_lead_min": 60,
+  "experiment": "b5_naive",
+  "experiment_cfg": {
+    "description": "One LLM call with the search tool + profile text writes the brief; memory appends explicit statements to profile text.",
+    "flags": {
+      "claim_check": true,
+      "hn_signal": true,
+      "memory": "learn",
+      "newsroom_impl": null,
+      "newsroom_separation": true,
+      "personalization": true,
+      "pipeline": "naive",
+      "prefetch": true,
+      "session_ctx_weighting": true
+    },
+    "id": "b5_naive",
+    "selection_overrides": {}
+  },
+  "followup_delay_h": 2,
+  "git_sha": "9c938d8dda1660323f3b3b0b6ed89462674e087e",
+  "models": "config/models.yaml",
+  "newsroom_hour_utc": 14,
+  "panel": "eval/sim/profiles/panel_v1/*.yaml",
+  "panel_split": "all",
+  "reuse": {
+    "briefs_from": null,
+    "day_wise_counterfactual_from": null,
+    "digests_from": "final-full-digests",
+    "reuse_scores_from": null
+  },
+  "run_id": "final-b5",
+  "seed": 1,
+  "users": [
+    "sim_kate",
+    "sim_t01",
+    "sim_t03",
+    "sim_t05",
+    "sim_t10"
+  ],
+  "window": {
+    "days": 6,
+    "slice": "test",
+    "start": "2026-11-24"
+  }
+}

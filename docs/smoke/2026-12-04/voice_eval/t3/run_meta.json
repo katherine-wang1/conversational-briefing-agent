@@ -1,0 +1,25 @@
+{
+ "task": "T3",
+ "finished_at": "2026-12-04T22:25:45.077991+00:00",
+ "git_sha": "a0bfd9fdab0e268b33b636b4cbec075a7fabcf3e",
+ "items": [
+  "t3-005",
+  "t3-011",
+  "t3-023",
+  "t3-031",
+  "t3-034"
+ ],
+ "arms": [
+  "voice_full",
+  "voice_baseline"
+ ],
+ "voice_model_role": "anthropic/claude-haiku-5.5",
+ "search_live_calls": 2,
+ "cost_usd_voice": 0.0259,
+ "cost_by_arm": {
+  "voice_full": 0.0173,
+  "voice_baseline": 0.0086
+ },
+ "wall_s": 20.9,
+ "stopped": null
+}

@@ -1,0 +1,1760 @@
+{
+ "level": "story",
+ "brief_ids": [
+  "b_0cb98983f8233e25",
+  "b_0e0b4cc3b149c617",
+  "b_31ab8bbb836046d3",
+  "b_3cbb224cc49ef739",
+  "b_5d9088cebda140ee",
+  "b_68319a11da0fa969",
+  "b_6b7505556ef5ef3d",
+  "b_a9c1663b7c29e6a9",
+  "b_c086ab365dd2f7b1",
+  "b_d425af1d92345825"
+ ],
+ "claims": 117,
+ "supported": 109,
+ "partial": 7,
+ "unsupported": 1,
+ "supported_rate": 0.9316239316239316,
+ "story_mean_supported_rate": 0.9383119658119657,
+ "per_story": {
+  "b_0e0b4cc3b149c617:ai-16d4fb50294d": {
+   "claims": 13,
+   "supported": 10,
+   "partial": 3,
+   "unsupported": 0,
+   "supported_rate": 0.7692307692307693
+  },
+  "b_0cb98983f8233e25:ai-89031dfd3ebd": {
+   "claims": 14,
+   "supported": 14,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_5d9088cebda140ee:ai-16d4fb50294d": {
+   "claims": 12,
+   "supported": 11,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9166666666666666
+  },
+  "b_c086ab365dd2f7b1:ai-de092a9cce71": {
+   "claims": 9,
+   "supported": 9,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_d425af1d92345825:ai-b47aba50f33f": {
+   "claims": 16,
+   "supported": 14,
+   "partial": 2,
+   "unsupported": 0,
+   "supported_rate": 0.875
+  },
+  "b_6b7505556ef5ef3d:ai-81555db7dd08": {
+   "claims": 15,
+   "supported": 14,
+   "partial": 1,
+   "unsupported": 0,
+   "supported_rate": 0.9333333333333333
+  },
+  "b_31ab8bbb836046d3:ai-6d01b6b5e6ae": {
+   "claims": 12,
+   "supported": 12,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_68319a11da0fa969:ai-31d73cb01cff": {
+   "claims": 8,
+   "supported": 8,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_a9c1663b7c29e6a9:ai-ece54661c4cd": {
+   "claims": 9,
+   "supported": 9,
+   "partial": 0,
+   "unsupported": 0,
+   "supported_rate": 1.0
+  },
+  "b_3cbb224cc49ef739:ai-12e1d1d14513": {
+   "claims": 9,
+   "supported": 8,
+   "partial": 0,
+   "unsupported": 1,
+   "supported_rate": 0.8888888888888888
+  }
+ },
+ "flagged_sids": [
+  "b_0e0b4cc3b149c617:s023",
+  "b_5d9088cebda140ee:s031",
+  "b_d425af1d92345825:s013",
+  "b_d425af1d92345825:s014",
+  "b_6b7505556ef5ef3d:s001",
+  "b_3cbb224cc49ef739:s025"
+ ],
+ "results": [
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0e0b4cc3b149c617:ai-16d4fb50294d",
+   "output": {
+    "claims": [
+     {
+      "claim": "Federal investigators are now probing how Nvidia chips may have reached China.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:1970-2213",
+       "n:ai-16d4fb50294d:f3",
+       "n:ai-16d4fb50294d:ctx"
+      ],
+      "rationale": "The sources connect suspected Nvidia chip transfers to an export-control investigation, but CBS says the probe's status is unclear. Only the background passage says federal investigators are examining the matter now.",
+      "label": "partial"
+     },
+     {
+      "claim": "Congress is now probing how Nvidia chips may have reached China.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:726-846",
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:321-547",
+       "n:ai-16d4fb50294d:ctx"
+      ],
+      "rationale": "The Brennan Center says legislative investigations are beginning and quotes a senator raising concerns about chip export controls. It does not specify that Congress is investigating how the chips reached China.",
+      "label": "partial"
+     },
+     {
+      "claim": "The inquiry into possible Nvidia chip transfers to China has reached Nvidia CEO Jensen Huang.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:726-846",
+       "65629c6a40243bccbff6dd24d75a1e2f:1052-1337",
+       "n:ai-16d4fb50294d:ctx"
+      ],
+      "rationale": "Huang is set to testify as legislative investigations begin, but the passages do not specify that his testimony concerns how the chips reached China. The attorney general did not say whether federal investigators interviewed him.",
+      "label": "partial"
+     },
+     {
+      "claim": "Jensen Huang resigned as Nvidia's CEO.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548"
+      ],
+      "rationale": "CBS says Huang resigned as Nvidia's chief executive.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board reinstated Jensen Huang as CEO after his resignation.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548"
+      ],
+      "rationale": "CBS reports that Nvidia's board reinstated Huang after he resigned.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board reinstated Jensen Huang following direct appeals from President Trump.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548",
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:897-1180"
+      ],
+      "rationale": "CBS explicitly says the reinstatement followed direct appeals from Trump, and the Brennan Center describes Trump contacting the board to press for Huang's return.",
+      "label": "supported"
+     },
+     {
+      "claim": "President Trump said he assured Nvidia's board that Jensen Huang posed no security threat.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548",
+       "n:ai-16d4fb50294d:f2"
+      ],
+      "rationale": "CBS says Trump said he offered the board an assurance that Huang posed no national security threat.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang reportedly had an affair with Alice Huang.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:163-320",
+       "n:ai-16d4fb50294d:f3"
+      ],
+      "rationale": "Both passages describe the reported affair.",
+      "label": "supported"
+     },
+     {
+      "claim": "Alice Huang is a businesswoman.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:605-806"
+      ],
+      "rationale": "CBS identifies Alice Huang as a businesswoman.",
+      "label": "supported"
+     },
+     {
+      "claim": "The New York Times reports that spy agencies are certain Alice Huang worked with Chinese intelligence.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:163-320"
+      ],
+      "rationale": "The Brennan Center attributes that assessment and its level of certainty to New York Times reporting.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang still holds a security clearance.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:0-114"
+      ],
+      "rationale": "CBS reports that multiple sources familiar with the matter say Huang still holds a clearance.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang is set to testify before Congress.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:726-846"
+      ],
+      "rationale": "The passage describes Huang's upcoming testimony in the context of legislative investigations and explicitly frames it as a test for Congress.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang's testimony is scheduled for December 3.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:726-846"
+      ],
+      "rationale": "The passage explicitly says Huang is set to testify December 3.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The sources support the leadership changes, the attributed reports about Alice Huang and the security clearance, and the scheduled testimony. The opening overstates what is known about the current scope of the investigations and how directly the chip-transfer inquiry involves Jensen Huang."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_0cb98983f8233e25:ai-89031dfd3ebd",
+   "output": {
+    "claims": [
+     {
+      "claim": "OpenAI countersued Apple.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:12-134"
+      ],
+      "rationale": "The BBC passage explicitly reports that OpenAI countersued Apple.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI accused Apple of stealing trade secrets.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:12-134"
+      ],
+      "rationale": "The passage identifies trade-secret theft as OpenAI's allegation, not an established fact.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI's countersuit reverses the roles in a legal dispute Apple started.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "367f29c1a26750fac834cb5c76175f8e:776-1108"
+      ],
+      "rationale": "Decrypt describes the counterclaims as flipping the script on a dispute Apple started.",
+      "label": "supported"
+     },
+     {
+      "claim": "Apple filed its original lawsuit in July.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:135-356"
+      ],
+      "rationale": "The BBC passage dates Apple's original filing to July.",
+      "label": "supported"
+     },
+     {
+      "claim": "Apple sued OpenAI.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:135-356"
+      ],
+      "rationale": "The passage identifies OpenAI as a defendant in Apple's original lawsuit.",
+      "label": "supported"
+     },
+     {
+      "claim": "Apple sued two former Apple employees.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:135-356"
+      ],
+      "rationale": "The passage says Apple also sued two OpenAI employees who had previously worked for Apple.",
+      "label": "supported"
+     },
+     {
+      "claim": "Apple's original lawsuit alleged a pattern of theft of proprietary information.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:135-356"
+      ],
+      "rationale": "The passage describes Apple's allegation in those terms.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI filed its countersuit in California.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:357-589"
+      ],
+      "rationale": "The passage gives California as the filing location.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI filed its countersuit on Friday.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:357-589"
+      ],
+      "rationale": "The passage says the countersuit was filed on Friday.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI alleges in its countersuit that Apple gained confidential information by hiring a former OpenAI employee.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:357-589"
+      ],
+      "rationale": "The passage directly attributes this allegation to the countersuit.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI alleges in its countersuit that Apple discouraged hardware suppliers from working on future OpenAI devices.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:357-589"
+      ],
+      "rationale": "The passage states the same allegation about hardware suppliers.",
+      "label": "supported"
+     },
+     {
+      "claim": "Apple called OpenAI's counterclaims a transparent attempt to distract from Apple's own case.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "ca6fb889873c51a1a0ca71d983601983:590-712"
+      ],
+      "rationale": "Apple described the counterclaims as a transparent attempt to distract from the substance of its own case.",
+      "label": "supported"
+     },
+     {
+      "claim": "Competition over AI hardware underlies the legal dispute between OpenAI and Apple.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "n:ai-89031dfd3ebd:ctx",
+       "367f29c1a26750fac834cb5c76175f8e:776-1108"
+      ],
+      "rationale": "The background identifies AI hardware competition as the context for the dispute, and Decrypt ties Apple's allegations to the development of a competing device.",
+      "label": "supported"
+     },
+     {
+      "claim": "OpenAI says its AI devices could compete with Apple in a market Apple considers its own turf.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "n:ai-89031dfd3ebd:f6"
+      ],
+      "rationale": "The note says OpenAI claims its AI-enabled devices could outcompete Apple on what Apple views as its own turf, which supports the weaker wording that they could compete.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The sources support the litigation timeline, both sides' allegations and responses, and the AI hardware rivalry framing. The brief attributes the disputed claims to the companies rather than presenting them as established facts."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_5d9088cebda140ee:ai-16d4fb50294d",
+   "output": {
+    "claims": [
+     {
+      "claim": "Jensen Huang is Nvidia's chief executive.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:0-114"
+      ],
+      "rationale": "CBS News identifies Huang as Nvidia's CEO.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang still holds a security clearance.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:0-114"
+      ],
+      "rationale": "CBS News reports that multiple sources familiar with the matter say Huang still holds a clearance.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang resigned as Nvidia's chief executive two weeks ago.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548"
+      ],
+      "rationale": "CBS News gives the same role and timing for Huang's resignation.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board reinstated Jensen Huang as chief executive on Monday.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548"
+      ],
+      "rationale": "CBS News says the company's board reinstated Huang on Monday.",
+      "label": "supported"
+     },
+     {
+      "claim": "Nvidia's board reinstated Jensen Huang after President Trump appealed to it.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:298-548"
+      ],
+      "rationale": "CBS News says the reinstatement followed direct appeals from Trump.",
+      "label": "supported"
+     },
+     {
+      "claim": "President Trump said he gave Nvidia's board enough assurance.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:1019-1180"
+      ],
+      "rationale": "The passage quotes Trump's reply: \u201cI gave them enough assurance.\u201d",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang reportedly had an affair with a businesswoman.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "n:ai-16d4fb50294d:f3"
+      ],
+      "rationale": "The passage reports an affair with businesswoman Alice Huang, and the brief preserves that it was reported.",
+      "label": "supported"
+     },
+     {
+      "claim": "The company of the businesswoman with whom Jensen Huang reportedly had an affair is suspected of moving advanced Nvidia chips to China.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "n:ai-16d4fb50294d:f3"
+      ],
+      "rationale": "The passage says Alice Huang's company is suspected of transferring advanced Nvidia chips to China.",
+      "label": "supported"
+     },
+     {
+      "claim": "A source says Jensen Huang never received a defensive security briefing after the reported affair.",
+      "sids": [
+       "s031"
+      ],
+      "passage_ids": [
+       "65629c6a40243bccbff6dd24d75a1e2f:605-806",
+       "n:ai-16d4fb50294d:f4"
+      ],
+      "rationale": "A source says Huang received no briefing after being alerted to Alice Huang's alleged ties to China, not that the reported affair was the event after which he received no briefing.",
+      "label": "partial"
+     },
+     {
+      "claim": "The Justice Department has overseen a criminal investigation into Megaspeed.",
+      "sids": [
+       "s032"
+      ],
+      "passage_ids": [
+       "n:ai-16d4fb50294d:f5"
+      ],
+      "rationale": "The passage confirms the department's oversight of the criminal investigation into Megaspeed.",
+      "label": "supported"
+     },
+     {
+      "claim": "The status of the criminal investigation into Megaspeed is unclear.",
+      "sids": [
+       "s032"
+      ],
+      "passage_ids": [
+       "n:ai-16d4fb50294d:f6"
+      ],
+      "rationale": "The passage explicitly says the status of the Megaspeed probe is unclear.",
+      "label": "supported"
+     },
+     {
+      "claim": "Senator John Kennedy says the Commerce Department appears to have let China get around export controls.",
+      "sids": [
+       "s033"
+      ],
+      "passage_ids": [
+       "817b3b1a8d0aca4ed9bef9b9dbb94bfb:321-547"
+      ],
+      "rationale": "Kennedy said Commerce appeared to have allowed the Chinese Communist Party to circumvent U.S. export controls on advanced chips.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the story's main facts and attributions. The one mismatch is \u201cafterward\u201d: the source ties the lack of a briefing to Huang being alerted about alleged ties to China, whereas the brief makes it sound as though the reference point was the reported affair."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_c086ab365dd2f7b1:ai-de092a9cce71",
+   "output": {
+    "claims": [
+     {
+      "claim": "U.S. chip restrictions are slowing Chinese AI labs.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:168-329",
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:330-468",
+       "n:ai-de092a9cce71:f4"
+      ],
+      "rationale": "The passages identify U.S. computing restrictions as a source of pressure behind the reported schedule problems and specify that the restrictions cover access to computing power from advanced U.S. chips.",
+      "label": "supported"
+     },
+     {
+      "claim": "New defenses against distillation are slowing Chinese AI labs.",
+      "sids": [
+       "s026"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:168-329",
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:330-468"
+      ],
+      "rationale": "The passages identify new anti-distillation defenses at OpenAI and Anthropic as the other source of pressure behind the reported schedule problems.",
+      "label": "supported"
+     },
+     {
+      "claim": "Z.AI's next flagship model has fallen behind schedule.",
+      "sids": [
+       "s027"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:1208-1443",
+       "n:ai-de092a9cce71:f1"
+      ],
+      "rationale": "The passages say the next flagship model has slipped behind its internal schedule and that its launch has been delayed.",
+      "label": "supported"
+     },
+     {
+      "claim": "Z.AI's next flagship model could launch in early 2027 or later.",
+      "sids": [
+       "s027"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:1208-1443",
+       "n:ai-de092a9cce71:f2"
+      ],
+      "rationale": "The reported possibility is a launch in the first quarter of 2027 or later, which the brief faithfully paraphrases.",
+      "label": "supported"
+     },
+     {
+      "claim": "Moonshot AI expects the gap between its major releases to grow from six months to a year or longer if it loses access to overseas computing.",
+      "sids": [
+       "s028"
+      ],
+      "passage_ids": [
+       "n:ai-de092a9cce71:f3",
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:1444-1652"
+      ],
+      "rationale": "The passages give the same internal expectation, release intervals, and condition about losing access to overseas computing.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic made its statement about suspected distillation in September.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f5"
+      ],
+      "rationale": "Both passages date Anthropic's statement to September.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic said it had identified nearly 200 million Claude exchanges linked to suspected distillation.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f5"
+      ],
+      "rationale": "Both passages report the same count, identify Claude as the model involved, and preserve Anthropic's characterization of the distillation as suspected.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic attributed the suspected distillation linked to the Claude exchanges to Chinese developers.",
+      "sids": [
+       "s029"
+      ],
+      "passage_ids": [
+       "727242d2b6902d21da84c244319b2dec:2035-2261",
+       "n:ai-de092a9cce71:f5"
+      ],
+      "rationale": "The passages say Anthropic blamed Chinese developers and name several examples, which the brief does not need to list.",
+      "label": "supported"
+     },
+     {
+      "claim": "The claims about Z.AI's launch timing and Moonshot AI's release intervals come from unnamed sources rather than on-record statements.",
+      "sids": [
+       "s030"
+      ],
+      "passage_ids": [
+       "b21f10e8d4ad4eb72aa9ff1646ae42db:2445-2626",
+       "n:ai-de092a9cce71:f2"
+      ],
+      "rationale": "The reporting says all timing claims came from sources rather than named company spokespeople, and it attributes the Z.AI launch projection to two unidentified people familiar with the matter.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The brief faithfully summarizes the reported pressures on Chinese AI labs and preserves the uncertainty and sourcing of the release projections. It also retains Anthropic's attribution and makes clear that the distillation was suspected."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_d425af1d92345825:ai-b47aba50f33f",
+   "output": {
+    "claims": [
+     {
+      "claim": "Nvidia Blackwell chips were installed at a data center in Shanghai.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "dda7f93dc162094a43b03a6896e9a3d2:72-324",
+       "8ad59135ce8827a6e70fed204cb91eff:250-462"
+      ],
+      "rationale": "Bloomberg reports the installation in Shanghai, and Gizmodo identifies the hardware as GB300 and GB200 Blackwell racks.",
+      "label": "supported"
+     },
+     {
+      "claim": "The Blackwell chips installed at the Shanghai data center were Nvidia's most advanced chips.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:250-462",
+       "n:ai-b47aba50f33f:ctx"
+      ],
+      "rationale": "The report calls the installed Blackwell platforms powerful, and the background places Blackwell processors among Nvidia's most advanced AI chips. Neither establishes the absolute ranking claimed.",
+      "label": "partial"
+     },
+     {
+      "claim": "The Shanghai data center is linked to Alice Huang.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "dda7f93dc162094a43b03a6896e9a3d2:72-324"
+      ],
+      "rationale": "Bloomberg explicitly describes the data center as linked to Alice Huang.",
+      "label": "supported"
+     },
+     {
+      "claim": "Alice Huang is a former Nvidia executive.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "n:ai-b47aba50f33f:f6"
+      ],
+      "rationale": "The Gizmodo story note identifies Alice Huang as a former Nvidia executive.",
+      "label": "supported"
+     },
+     {
+      "claim": "Alice Huang had an affair with Jensen Huang.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "dda7f93dc162094a43b03a6896e9a3d2:72-324"
+      ],
+      "rationale": "Bloomberg states that Alice Huang had an extramarital affair with Jensen Huang.",
+      "label": "supported"
+     },
+     {
+      "claim": "Jensen Huang is Nvidia's chief executive.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "dda7f93dc162094a43b03a6896e9a3d2:72-324",
+       "n:ai-b47aba50f33f:f6"
+      ],
+      "rationale": "The passages identify Jensen Huang as Nvidia's CEO.",
+      "label": "supported"
+     },
+     {
+      "claim": "Alice Huang's affair with Jensen Huang has fueled a controversy surrounding Nvidia.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "dda7f93dc162094a43b03a6896e9a3d2:72-324"
+      ],
+      "rationale": "Bloomberg describes the affair as being at the heart of the controversy surrounding Nvidia.",
+      "label": "supported"
+     },
+     {
+      "claim": "A serial number in documents pointed to the Blackwell hardware installed at the Shanghai data center.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:250-462",
+       "n:ai-b47aba50f33f:f2"
+      ],
+      "rationale": "The passages say a serial number in the documents was used to identify the installed hardware.",
+      "label": "supported"
+     },
+     {
+      "claim": "The documents containing the serial number were filed with Chinese regulators.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:250-462"
+      ],
+      "rationale": "Gizmodo says the documents were submitted to Chinese regulators.",
+      "label": "supported"
+     },
+     {
+      "claim": "The documents containing the serial number were filed last November.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:250-462",
+       "n:ai-b47aba50f33f:f2"
+      ],
+      "rationale": "The passages give November as the filing month but do not specify the year or establish that it was the most recent November.",
+      "label": "partial"
+     },
+     {
+      "claim": "The Shanghai data center project has been tied to Megaspeed.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:596-770"
+      ],
+      "rationale": "Gizmodo ties development of the data center to Megaspeed.",
+      "label": "supported"
+     },
+     {
+      "claim": "Megaspeed is based in Singapore.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:596-770"
+      ],
+      "rationale": "Gizmodo describes Megaspeed as Singapore-based.",
+      "label": "supported"
+     },
+     {
+      "claim": "Megaspeed is one of Nvidia's largest customers in Southeast Asia.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:596-770"
+      ],
+      "rationale": "Gizmodo explicitly gives Megaspeed that regional ranking.",
+      "label": "supported"
+     },
+     {
+      "claim": "U.S. officials filed paperwork seeking to add Megaspeed to a trade blacklist.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:1258-1416"
+      ],
+      "rationale": "Gizmodo reports that U.S. officials filed the paperwork, not that the blacklisting was already complete.",
+      "label": "supported"
+     },
+     {
+      "claim": "The U.S. filing to blacklist Megaspeed was recent.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:1258-1416"
+      ],
+      "rationale": "Gizmodo reports the filing as having occurred on Monday, which the brief conveys as recent without giving a specific date.",
+      "label": "supported"
+     },
+     {
+      "claim": "Blacklisting Megaspeed may leave some loopholes open.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "8ad59135ce8827a6e70fed204cb91eff:1258-1416"
+      ],
+      "rationale": "Gizmodo says the move could prove ineffective given other loopholes, supporting the brief's caveat.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the installation, the links to Alice Huang and Megaspeed, and the U.S. blacklist filing. The brief goes beyond them by calling the installed chips Nvidia's most advanced and by specifying 'last November' when the sources give only the month."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_6b7505556ef5ef3d:ai-81555db7dd08",
+   "output": {
+    "claims": [
+     {
+      "claim": "Anthropic's IPO price was $83 per share.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f0"
+      ],
+      "rationale": "The passage identifies $83 per share as Anthropic's IPO offering price.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's stock fell below its IPO price.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f0"
+      ],
+      "rationale": "The passage explicitly says the stock fell below its offering price.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's stock fell below its IPO price just days after its debut.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "6cf714c47be062861b55f9de637fdcc1:89-304",
+       "n:ai-81555db7dd08:f3"
+      ],
+      "rationale": "The passages establish that the stock fell below its IPO price after the debut, but they do not give the date it first crossed below that price or establish the elapsed time.",
+      "label": "partial"
+     },
+     {
+      "claim": "Anthropic's stock had a strong first day of trading relative to its IPO price.",
+      "sids": [
+       "s001"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f0",
+       "6cf714c47be062861b55f9de637fdcc1:89-304"
+      ],
+      "rationale": "The shares first traded at $111.50 and closed at $97.17, both well above the $83 offering price.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's first public trade took place on November 19.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f1"
+      ],
+      "rationale": "The passage gives November 19 as the date of the first public trade.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's first public trade was at $111.50 per share.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f1"
+      ],
+      "rationale": "The passage gives $111.50 as the first public trade price.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares closed their first trading day at $97.17.",
+      "sids": [
+       "s002"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f2"
+      ],
+      "rationale": "The passage gives $97.17 as the first-day closing price.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares weakened after their first trading day.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "6cf714c47be062861b55f9de637fdcc1:89-304"
+      ],
+      "rationale": "The passage says the stock weakened after its first-day close.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares were down 2% on Wednesday morning.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f3"
+      ],
+      "rationale": "The passage reports a 2% decline in Wednesday morning trading.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic shares traded at about $80 on Wednesday morning.",
+      "sids": [
+       "s003"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f3"
+      ],
+      "rationale": "The reported Wednesday morning price was $80.26, which rounds to about $80.",
+      "label": "supported"
+     },
+     {
+      "claim": "Newly listed stocks often jump on their first trading day.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "6cf714c47be062861b55f9de637fdcc1:552-751"
+      ],
+      "rationale": "The passage says pressures on newly public stocks often push their prices high on the first trading day.",
+      "label": "supported"
+     },
+     {
+      "claim": "Newly listed stocks often fade in the weeks after their first-day jump.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "6cf714c47be062861b55f9de637fdcc1:552-751"
+      ],
+      "rationale": "The passage describes prices often going lower in the days and weeks after the first trading day.",
+      "label": "supported"
+     },
+     {
+      "claim": "Insider selling after lock-ups expire can put additional downward pressure on newly listed stocks.",
+      "sids": [
+       "s004"
+      ],
+      "passage_ids": [
+       "6cf714c47be062861b55f9de637fdcc1:2880-3052"
+      ],
+      "rationale": "The passage says significant insider sales after lock-ups expire can add supply and push the stock price down.",
+      "label": "supported"
+     },
+     {
+      "claim": "Anthropic's share-price slide is being read as a test of Wall Street's appetite for AI companies.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:ctx"
+      ],
+      "rationale": "The background explicitly describes the slide as a test of whether Wall Street's bets on AI companies can hold up.",
+      "label": "supported"
+     },
+     {
+      "claim": "The New York Times says Anthropic's share-price slide could make Silicon Valley more cautious about funding younger companies.",
+      "sids": [
+       "s005"
+      ],
+      "passage_ids": [
+       "n:ai-81555db7dd08:f6"
+      ],
+      "rationale": "The passage attributes to The New York Times the possibility that the slide could slow Silicon Valley investment in younger companies.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The prices, trading direction, general IPO pattern, and interpretations are supported. The passages establish that the drop below the offering price came after the debut, but not that it happened just days later."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_31ab8bbb836046d3:ai-6d01b6b5e6ae",
+   "output": {
+    "claims": [
+     {
+      "claim": "The UK Parliament wants Anthropic to hand over an unredacted safety report.",
+      "sids": [
+       "s013"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:97-190"
+      ],
+      "rationale": "The passage directly states that the UK Parliament wants the unredacted AI safety report.",
+      "label": "supported"
+     },
+     {
+      "claim": "Liam Byrne chairs the House of Commons business committee.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:191-333"
+      ],
+      "rationale": "The passage identifies Byrne as chair of the House of Commons Business, Innovation, Science and Trade Committee.",
+      "label": "supported"
+     },
+     {
+      "claim": "Liam Byrne addressed the letter to Anthropic's head of UK and Ireland.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "n:ai-6d01b6b5e6ae:f0",
+       "n:ai-6d01b6b5e6ae:f1"
+      ],
+      "rationale": "The passages identify Byrne as the letter's author and Pip White, Anthropic's head of UK and Ireland, as its recipient.",
+      "label": "supported"
+     },
+     {
+      "claim": "Liam Byrne's letter requested the complete version of METR's report.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "n:ai-6d01b6b5e6ae:f0",
+       "2c77501abe77cae73f47fd42229f1648:392-541"
+      ],
+      "rationale": "The passages say Byrne requested a complete, unredacted copy of the METR report.",
+      "label": "supported"
+     },
+     {
+      "claim": "METR's report was dated November 5.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:392-541"
+      ],
+      "rationale": "The passage identifies it as METR's November 5 report.",
+      "label": "supported"
+     },
+     {
+      "claim": "METR evaluates AI systems.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "n:ai-6d01b6b5e6ae:ctx"
+      ],
+      "rationale": "The background passage identifies METR as an organization that evaluates advanced AI systems.",
+      "label": "supported"
+     },
+     {
+      "claim": "METR's report examined how quickly AI research at Anthropic was accelerating.",
+      "sids": [
+       "s014"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:392-541"
+      ],
+      "rationale": "The passage says the report examined how quickly Anthropic's AI research and development was accelerating in October.",
+      "label": "supported"
+     },
+     {
+      "claim": "METR says Anthropic cut major parts of the report.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:542-725"
+      ],
+      "rationale": "The passage attributes this statement about the cuts to METR.",
+      "label": "supported"
+     },
+     {
+      "claim": "METR says Anthropic cut much of the evidence METR considered most informative.",
+      "sids": [
+       "s015"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:542-725"
+      ],
+      "rationale": "The passage says the cuts included much of the evidence METR called most informative.",
+      "label": "supported"
+     },
+     {
+      "claim": "METR's report described a substantial risk that AI development at Anthropic could speed up by a factor of 1.3 to 3.",
+      "sids": [
+       "s016"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:862-1027"
+      ],
+      "rationale": "The passage gives the same risk assessment and the same range for a possible further speedup.",
+      "label": "supported"
+     },
+     {
+      "claim": "Most of the evidence in METR's report was redacted.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:1028-1162"
+      ],
+      "rationale": "The passage says Anthropic redacted most of the evidence.",
+      "label": "supported"
+     },
+     {
+      "claim": "The redactions mean the public must rely on the evaluators' judgment more than would be ideal.",
+      "sids": [
+       "s017"
+      ],
+      "passage_ids": [
+       "2c77501abe77cae73f47fd42229f1648:1028-1162",
+       "n:ai-6d01b6b5e6ae:ctx"
+      ],
+      "rationale": "The article gives this consequence as METR's assessment, and the background also explains that heavy redaction leaves readers relying largely on the evaluators' judgment.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The passages support the parliamentary request, the letter's recipient, the report's scope and risk estimate, and the extent and consequence of the redactions. The closing sentence paraphrases METR's assessment of what the redactions mean for the public."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_68319a11da0fa969:ai-31d73cb01cff",
+   "output": {
+    "claims": [
+     {
+      "claim": "Google DeepMind has introduced an AI benchmark called Humanity's First Exam.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:115-221",
+       "263cd486d3d0990912ba352fd637939b:221-374",
+       "263cd486d3d0990912ba352fd637939b:375-542"
+      ],
+      "rationale": "The source identifies Humanity's First Exam as DeepMind's benchmark and reports early results, supporting that DeepMind has put the benchmark forward.",
+      "label": "supported"
+     },
+     {
+      "claim": "Humanity's First Exam measures AI model reliability rather than peak performance.",
+      "sids": [
+       "s018"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:115-221",
+       "n:ai-31d73cb01cff:f0"
+      ],
+      "rationale": "Both passages describe reliability, not peak performance, as the benchmark's purpose.",
+      "label": "supported"
+     },
+     {
+      "claim": "The name Humanity's First Exam plays off Humanity's Last Exam.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:375-542",
+       "n:ai-31d73cb01cff:f3"
+      ],
+      "rationale": "The passages explicitly identify Humanity's Last Exam as the reference behind the name.",
+      "label": "supported"
+     },
+     {
+      "claim": "Humanity's Last Exam uses highly complex tasks.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:375-542",
+       "n:ai-31d73cb01cff:f4"
+      ],
+      "rationale": "Both passages describe the tasks as highly complex.",
+      "label": "supported"
+     },
+     {
+      "claim": "Humanity's Last Exam tests peak performance.",
+      "sids": [
+       "s019"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:375-542",
+       "n:ai-31d73cb01cff:f4"
+      ],
+      "rationale": "Both passages explicitly identify peak performance as what the test measures.",
+      "label": "supported"
+     },
+     {
+      "claim": "Early results from Humanity's First Exam show that top AI models can solve nearly every task family at least once.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:221-374",
+       "n:ai-31d73cb01cff:f1"
+      ],
+      "rationale": "The passages report the same early finding and qualify it as success at least once per task family.",
+      "label": "supported"
+     },
+     {
+      "claim": "No tested top AI model stays error-free across all repeated runs and variations in Humanity's First Exam.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:221-374",
+       "n:ai-31d73cb01cff:f2"
+      ],
+      "rationale": "The passages report that no model remained error-free across all runs and variations.",
+      "label": "supported"
+     },
+     {
+      "claim": "The failures across repeated runs and variations suggest that an AI model's best-case performance can overstate its dependability for everyday work.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "263cd486d3d0990912ba352fd637939b:221-374",
+       "n:ai-31d73cb01cff:ctx"
+      ],
+      "rationale": "The results passage reports the gap between one-time success and consistency, and the background passage explicitly draws the same qualified conclusion about everyday tasks.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The story faithfully describes the benchmark's purpose, its naming contrast, and the early results. Its qualified takeaway about everyday dependability is explicitly supported by the background passage."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_a9c1663b7c29e6a9:ai-ece54661c4cd",
+   "output": {
+    "claims": [
+     {
+      "claim": "U.S. limits on computing access are slowing work at China's leading AI labs.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:0-177",
+       "n:ai-ece54661c4cd:f0"
+      ],
+      "rationale": "The passages identify U.S. computing-access limits as one of the factors slowing work at China's leading AI labs.",
+      "label": "supported"
+     },
+     {
+      "claim": "Tighter safeguards against AI distillation are slowing work at China's leading AI labs.",
+      "sids": [
+       "s020"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:0-177",
+       "n:ai-ece54661c4cd:f0"
+      ],
+      "rationale": "The passages identify tighter anti-distillation safeguards as another factor slowing the labs' work.",
+      "label": "supported"
+     },
+     {
+      "claim": "AI distillation means training one model on answers produced by another model.",
+      "sids": [
+       "s021"
+      ],
+      "passage_ids": [
+       "n:ai-ece54661c4cd:ctx"
+      ],
+      "rationale": "The background passage gives this definition directly.",
+      "label": "supported"
+     },
+     {
+      "claim": "Tighter safeguards at OpenAI and Anthropic partly delayed the launch of Zhipu's GLM-5.5.",
+      "sids": [
+       "s022"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:338-474",
+       "n:ai-ece54661c4cd:f3"
+      ],
+      "rationale": "Both passages say the two companies' tighter safeguards partly held up GLM-5.5.",
+      "label": "supported"
+     },
+     {
+      "claim": "Zhipu had planned to launch GLM-5.5 in November.",
+      "sids": [
+       "s022"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:338-474",
+       "n:ai-ece54661c4cd:f3"
+      ],
+      "rationale": "Both passages identify November as the planned launch month.",
+      "label": "supported"
+     },
+     {
+      "claim": "Kimi K4 is Moonshot's next flagship model.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:475-638",
+       "n:ai-ece54661c4cd:f1"
+      ],
+      "rationale": "The passages identify K4 as Moonshot's next Kimi flagship.",
+      "label": "supported"
+     },
+     {
+      "claim": "The release of Moonshot's Kimi K4 could slip to the middle of 2027.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:475-638",
+       "n:ai-ece54661c4cd:f1"
+      ],
+      "rationale": "The passages report mid-2027 as a possible delayed release date, not a certainty.",
+      "label": "supported"
+     },
+     {
+      "claim": "A delay in the release of Kimi K4 could stretch Moonshot's release cycle from six months to a year or more.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "2363307b6405c40f7b079358793bd541:475-638",
+       "n:ai-ece54661c4cd:f2"
+      ],
+      "rationale": "The source explicitly links the possible delay to a release cycle stretching from six months to at least a year.",
+      "label": "supported"
+     },
+     {
+      "claim": "Slower releases could leave developers who build on Chinese open models with fewer capable options.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "n:ai-ece54661c4cd:ctx"
+      ],
+      "rationale": "The background passage explicitly describes this possible consequence for developers who use Chinese open-weight models.",
+      "label": "supported"
+     }
+    ],
+    "rationale": "The reporting passages support the slowdown, the factors behind it, and the release details. The background passage supports both the definition of distillation and the brief's conditional implication for developers."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  },
+  {
+   "judge": "faithfulness_story",
+   "role": "judge.faithfulness_story",
+   "prompt_version": "2",
+   "prompt_sha": "fea90df3ee70",
+   "item_id": "b_3cbb224cc49ef739:ai-12e1d1d14513",
+   "output": {
+    "claims": [
+     {
+      "claim": "Scott Aaronson is a complexity theorist.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "fdc9ebac39e28b9045351928f31f9a7d:108-263"
+      ],
+      "rationale": "The passage identifies Aaronson as a complexity theorist.",
+      "label": "supported"
+     },
+     {
+      "claim": "Scott Aaronson is a former OpenAI researcher.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "fdc9ebac39e28b9045351928f31f9a7d:108-263"
+      ],
+      "rationale": "The passage identifies Aaronson as a former OpenAI researcher.",
+      "label": "supported"
+     },
+     {
+      "claim": "Scott Aaronson wrote about what AI's recent mathematical breakthroughs might mean.",
+      "sids": [
+       "s023"
+      ],
+      "passage_ids": [
+       "fdc9ebac39e28b9045351928f31f9a7d:108-263"
+      ],
+      "rationale": "The passage describes Aaronson's blog post as discussing what AI's recent math breakthroughs might mean.",
+      "label": "supported"
+     },
+     {
+      "claim": "Scott Aaronson argues that proving the Riemann hypothesis probably would not change anyone's daily life.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "fdc9ebac39e28b9045351928f31f9a7d:264-357"
+      ],
+      "rationale": "The passage explicitly attributes this qualified prediction to Aaronson.",
+      "label": "supported"
+     },
+     {
+      "claim": "Scott Aaronson says the ideas behind work like proving the Riemann hypothesis could lead to new applications in science and engineering.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "fdc9ebac39e28b9045351928f31f9a7d:358-498",
+       "n:ai-12e1d1d14513:f2"
+      ],
+      "rationale": "The passages describe the possibility of new applications in both fields, and the fact note attributes the point to Aaronson.",
+      "label": "supported"
+     },
+     {
+      "claim": "It is anyone's guess which applications might emerge from the ideas behind work like proving the Riemann hypothesis.",
+      "sids": [
+       "s024"
+      ],
+      "passage_ids": [
+       "fdc9ebac39e28b9045351928f31f9a7d:358-498"
+      ],
+      "rationale": "The passage explicitly says it is anyone's guess which applications might result.",
+      "label": "supported"
+     },
+     {
+      "claim": "The New York Times published a podcast episode on how AI is transforming mathematics.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "n:ai-12e1d1d14513:f4"
+      ],
+      "rationale": "The fact note identifies the publication as a New York Times podcast episode and gives its title.",
+      "label": "supported"
+     },
+     {
+      "claim": "The New York Times quoted someone saying that AI has given us answers without insight or understanding.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [
+       "pub:5429f92d5e1b:0-137",
+       "n:ai-12e1d1d14513:f5"
+      ],
+      "rationale": "The publisher summary and fact note both give the quoted remark.",
+      "label": "supported"
+     },
+     {
+      "claim": "The person quoted as saying that AI has given us answers without insight or understanding was a guest on the New York Times podcast.",
+      "sids": [
+       "s025"
+      ],
+      "passage_ids": [],
+      "rationale": "The passages reproduce the quote but do not identify the speaker as a podcast guest.",
+      "label": "unsupported"
+     }
+    ],
+    "rationale": "The passages support Aaronson's background and the account of his argument, as well as the New York Times podcast and the quoted remark. They do not establish that the person quoted was a podcast guest."
+   },
+   "model": "openai/gpt-6.2-sol",
+   "cached": false
+  }
+ ],
+ "run_id": "final-full",
+ "variant": "pre_c8",
+ "judge_model": "openai/gpt-6.2-sol",
+ "owners": {
+  "b_8c011191b7f55707": [
+   "sim_kate",
+   "2026-11-24"
+  ],
+  "b_0e0b4cc3b149c617": [
+   "sim_kate",
+   "2026-11-25"
+  ],
+  "b_1d4d3d4d78963393": [
+   "sim_kate",
+   "2026-11-26"
+  ],
+  "b_191eb5078184af40": [
+   "sim_kate",
+   "2026-11-27"
+  ],
+  "b_0cb98983f8233e25": [
+   "sim_kate",
+   "2026-11-28"
+  ],
+  "b_dd30c1081392dc0f": [
+   "sim_kate",
+   "2026-11-29"
+  ],
+  "b_ff8b717d6cae8af9": [
+   "sim_t01",
+   "2026-11-24"
+  ],
+  "b_5d9088cebda140ee": [
+   "sim_t01",
+   "2026-11-25"
+  ],
+  "b_bdf40c75198a0d04": [
+   "sim_t01",
+   "2026-11-26"
+  ],
+  "b_c086ab365dd2f7b1": [
+   "sim_t01",
+   "2026-11-27"
+  ],
+  "b_68319a11da0fa969": [
+   "sim_t01",
+   "2026-11-28"
+  ],
+  "b_42c6eac44eb8bd7e": [
+   "sim_t01",
+   "2026-11-29"
+  ],
+  "b_85791f88575118e8": [
+   "sim_t03",
+   "2026-11-24"
+  ],
+  "b_78cabbdd967d27a8": [
+   "sim_t03",
+   "2026-11-25"
+  ],
+  "b_72fb67340f316773": [
+   "sim_t03",
+   "2026-11-26"
+  ],
+  "b_772bd9db0f758228": [
+   "sim_t03",
+   "2026-11-27"
+  ],
+  "b_de4bba7436e915c4": [
+   "sim_t03",
+   "2026-11-28"
+  ],
+  "b_174c99c8670d40a5": [
+   "sim_t03",
+   "2026-11-29"
+  ],
+  "b_a9da919c782e2bf0": [
+   "sim_t05",
+   "2026-11-24"
+  ],
+  "b_aaf69185ff294771": [
+   "sim_t05",
+   "2026-11-25"
+  ],
+  "b_8a900aeb02561c26": [
+   "sim_t05",
+   "2026-11-26"
+  ],
+  "b_d425af1d92345825": [
+   "sim_t05",
+   "2026-11-27"
+  ],
+  "b_a9c1663b7c29e6a9": [
+   "sim_t05",
+   "2026-11-28"
+  ],
+  "b_4658bca01f0dfd7c": [
+   "sim_t05",
+   "2026-11-29"
+  ],
+  "b_18b0c520a462189e": [
+   "sim_t10",
+   "2026-11-24"
+  ],
+  "b_192c8637433c7183": [
+   "sim_t10",
+   "2026-11-25"
+  ],
+  "b_6b7505556ef5ef3d": [
+   "sim_t10",
+   "2026-11-26"
+  ],
+  "b_3cbb224cc49ef739": [
+   "sim_t10",
+   "2026-11-27"
+  ],
+  "b_31ab8bbb836046d3": [
+   "sim_t10",
+   "2026-11-28"
+  ],
+  "b_a4e4c5ea76c271e4": [
+   "sim_t10",
+   "2026-11-29"
+  ]
+ },
+ "sample": {
+  "n": 10,
+  "pool": 165,
+  "per_arm": 10,
+  "seed": 20261205,
+  "unit": "story slot entering C8",
+  "stratified_by": [
+   "persona",
+   "day"
+  ],
+  "cells": 10,
+  "slots": [
+   "sim_kate|2026-11-25|ai-16d4fb50294d",
+   "sim_kate|2026-11-28|ai-89031dfd3ebd",
+   "sim_t01|2026-11-25|ai-16d4fb50294d",
+   "sim_t01|2026-11-27|ai-de092a9cce71",
+   "sim_t01|2026-11-28|ai-31d73cb01cff",
+   "sim_t05|2026-11-27|ai-b47aba50f33f",
+   "sim_t05|2026-11-28|ai-ece54661c4cd",
+   "sim_t10|2026-11-26|ai-81555db7dd08",
+   "sim_t10|2026-11-27|ai-12e1d1d14513",
+   "sim_t10|2026-11-28|ai-6d01b6b5e6ae"
+  ],
+  "reused_from_final": 7,
+  "judged": 3
+ },
+ "rates": {
+  "unsupported": {
+   "mean": 0.1,
+   "lo": 0.0,
+   "hi": 0.3,
+   "n": 10
+  },
+  "partial": {
+   "mean": 0.7,
+   "lo": 0.1,
+   "hi": 1.4,
+   "n": 10
+  },
+  "any_unsupported": {
+   "mean": 0.1,
+   "lo": 0.0,
+   "hi": 0.3,
+   "n": 10
+  },
+  "any_not_supported": {
+   "mean": 0.5,
+   "lo": 0.2,
+   "hi": 0.8,
+   "n": 10
+  },
+  "supported_rate": {
+   "mean": 0.9383119658119657,
+   "lo": 0.887991452991453,
+   "hi": 0.9805555555555555,
+   "n": 10
+  }
+ }
+}

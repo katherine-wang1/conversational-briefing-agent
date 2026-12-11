@@ -51,7 +51,8 @@ class UtteranceAudio(Strict):
 
 class Control(Strict):
     type: Literal["control"] = "control"
-    action: Literal["skip", "next", "resume", "end", "play"]
+    # stop (additive): the client stopped playback; the server ends any turn in flight and holds.
+    action: Literal["skip", "next", "resume", "end", "play", "stop"]
 
 
 class DebugSubscribe(Strict):
@@ -73,8 +74,8 @@ ClientMessage = Annotated[
 class StateMsg(Strict):
     type: Literal["state"] = "state"
     state: SessionState
-    # The agent's last answer ended with a question to the listener: the brief stays paused until they
-    # answer or ask for it (VO-11). Nothing resumes by itself.
+    # The dialogue holds the brief (an open offer or question, or the listener stopped): it stays paused
+    # until they answer or ask for it (VO-11). Nothing resumes by itself.
     awaiting_reply: bool = False
 
 
@@ -107,6 +108,9 @@ class TtsChunk(Strict):
 class ResumeBrief(Strict):
     type: Literal["resume_brief"] = "resume_brief"
     segment_id: str
+    # Additive: the listener asked for this ("go on", "skip this one", a navigate call): play it now.
+    # False: the auto-resume after an answer (the client waits its quiet window first).
+    immediate: bool = False
 
 
 class BookmarkCreated(Strict):

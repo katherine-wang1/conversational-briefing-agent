@@ -1,0 +1,71 @@
+{
+ "at": "2026-12-06T03:05:28.813069+00:00",
+ "backfill": false,
+ "sources": {
+  "techcrunch_robotics": {
+   "n": 20,
+   "s": 0.43
+  },
+  "robot_report": {
+   "n": 15,
+   "s": 0.51
+  },
+  "nvidia_blog": {
+   "n": 18,
+   "s": 0.6
+  },
+  "robotics247": {
+   "n": 24,
+   "s": 0.64
+  },
+  "hn_front": {
+   "n": 0,
+   "s": 0.63
+  },
+  "techcrunch_transportation": {
+   "n": 20,
+   "s": 0.54
+  },
+  "ieee_transport": {
+   "n": 30,
+   "s": 0.96
+  },
+  "ieee_robotics": {
+   "n": 30,
+   "s": 1.09
+  },
+  "gn_pa_av": {
+   "n": 76,
+   "s": 0.61
+  },
+  "robotics_business_review": {
+   "n": 15,
+   "s": 1.01
+  },
+  "gn_pa_robots": {
+   "n": 47,
+   "s": 0.89
+  },
+  "gn_reuters_robotics": {
+   "n": 100,
+   "s": 0.92
+  },
+  "gn_pa_drones": {
+   "n": 47,
+   "s": 0.67
+  },
+  "gn_pa_physical_ai": {
+   "n": 54,
+   "s": 0.73
+  },
+  "gn_pa_automation": {
+   "n": 23,
+   "s": 0.76
+  },
+  "arxiv_cs_ro": {
+   "n": 106,
+   "s": 2.38
+  }
+ },
+ "observations": 625
+}

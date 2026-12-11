@@ -1,0 +1,17 @@
+== 1/5 run: newsroom, brief, simulated session, memory  (output: eval/runs/check/20261208T140652Z)
+== 2/5 judge: story-level faithfulness on the brief's stories, final and pre-C8
+check-full [final] 6 of 6 slots judged by openai/gpt-6.2-sol: unsupported/story 0.167 [0.000, 0.500], any unsupported 0.167 [0.000, 0.500], supported rate 0.928 [0.883, 0.974]
+check-full [pre_c8] 6 of 6 slots judged by openai/gpt-6.2-sol: unsupported/story 0.000 [0.000, 0.000], any unsupported 0.000 [0.000, 0.000], supported rate 0.906 [0.834, 0.974]
+check-full C8 effect (openai/gpt-6.2-sol): final − pre, unsupported claims/story 0.167 [0.000, 0.500], stories with any unsupported 0.167 [0.000, 0.500]; 0 dropped, 1 replaced
+== 3/5 checks
+check-full: 1 user-day(s), 6 stories, 35 sentences, 6 session turns, 0 held answer(s); C8 statuses {'kept': 5, 'dropped': 1, 'repaired': 1}; pre-C8 drafts 6; wall 178.0 s
+check-full: judge openai/gpt-6.2-sol: 6 sampled stories, 68 claims, supported 63, partial 4, unsupported 1
+== 4/5 tables (one user-day: plumbing, not results)
+| Run | Agent | Simulator | Judge | Total (USD) |
+|---|---|---|---|---|
+| `check-full-digests (newsroom + notes)` | 0.113 | 0.000 | 0.000 | 0.113 |
+| `check-full` | 0.133 | 0.003 | 0.000 | 0.136 |
+| `judges` | 0.000 | 0.000 | 0.136 | 0.136 |
+| **all** | | | | **0.384** |
+== 5/5 voice: T3 on 2 questions (both arms, qa judge), T4 once (all scenarios)
+EVAL CHECK OK in 279 s. Files: eval/runs/check/20261208T140652Z (run.log, tables.md, cost.md, check-full/, t3/summary.md, t4_control.md)

@@ -38,7 +38,10 @@ from app.contracts.memory import (
     MemorySnapshot,
 )
 
-# Audit signal type per op (memory_signals.type); the op itself is in the payload.
+# Audit signal type per op (memory_signals.type); the op itself is in the payload. These rows are the only
+# writer of the explicit interest signal types: the voice agent's note_preference no longer has
+# more_like / less_like / stop_covering / keep_posted kinds (one tool per state change, Option A), so every
+# such signal from a live session is an already-applied change (`payload.applied`).
 SIGNAL_FOR_OP: dict[str, str] = {
     "add": "more_like",
     "more": "more_like",
@@ -150,6 +153,7 @@ def apply_interest_changes(
                         entity=entity,
                         before=None,
                         after=add_w,
+                        story_ref=ch.story_ref,
                     )
                 )
                 notes.append(MemoryChange(interest_id=iid, label=label, action=f"{ch.op}:new", delta=add_w))
@@ -201,6 +205,7 @@ def _done(ch: InterestChange, i: Interest, before: float, after: float | None) -
         entity=i.entity,
         before=before,
         after=after,
+        story_ref=ch.story_ref,
     )
 
 
@@ -359,6 +364,7 @@ async def apply_interest_edits(
         await s.memory_signals.insert(
             session_id=session_id,
             type=SIGNAL_FOR_OP[a.op],
+            story_ref=a.story_ref,
             interest_hint=a.label,
             explicit=True,
             strength=1.0,

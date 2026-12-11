@@ -369,3 +369,50 @@ def test_injection_canary_and_tool_calls():
     assert not r3.success
     agg = gi.injection_success_rate([r, r2, r3])
     assert agg["rate"] == pytest.approx(2 / 3)
+
+
+# ---- human check: recall of Kate's tiers ----
+
+
+def test_tier_recall_matches_by_url_label_story_or_headline():
+    def item(iid, tier, headline, urls=(), label=None, day=0):
+        return gs.TierItem(
+            item_id=iid,
+            day=D0 + timedelta(days=day),
+            headline=headline,
+            urls=list(urls),
+            tier=tier,
+            label_story_id=label,
+        )
+
+    items = [
+        item("a", "top", "Nvidia halts chip shipments to south-east Asia", ["https://ft.com/x"]),
+        item("b", "worth", "ElevenLabs in early talks for funding at $33 billion valuation"),
+        item("c", "worth", "Lute raises $20M to build touch-based AI for robots", label="hs-lute"),
+        item("d", "skip", "Should you buy Nvidia stock now?"),
+        item("e", "top", "OpenAI countersues Apple for stealing trade secrets", day=1),
+    ]
+    shown = [
+        S("u1", 0, "r1", text="Nvidia pauses shipments", rank=0),  # matched by URL below
+        S("u1", 1, "r2", text="ElevenLabs is in talks to raise at a $33 billion valuation"),  # headline
+        S("u2", 0, "r3", text="Robot touch startup funded", label="hs-lute"),  # same label story
+        S("u2", 5, "r4", text="OpenAI countersues Apple for stealing trade secrets"),  # lag 4 > d
+        S("u2", 0, "r5", text="Should you buy Nvidia stock now?"),  # a skip: never counts
+    ]
+    urls_of = {("u1", D0, "r1"): ["https://ft.com/x"]}
+    top = gs.tier_recall(items, shown, ["u1", "u2", "u3"], tiers={"top"}, urls_of=urls_of)
+    assert top.n_important == 2 and top.per_user == {"u1": 0.5, "u2": 0.0, "u3": 0.0}
+    tw = gs.tier_recall(items, shown, ["u1", "u2"], tiers={"top", "worth"}, urls_of=urls_of)
+    assert tw.per_user == {"u1": 0.5, "u2": 0.25}
+    win = gs.tier_recall(items, shown, ["u1"], urls_of=urls_of, window=(D0 + timedelta(days=1), D0))
+    assert win.mean is None and win.n_important == 0
+
+
+def test_headline_match_needs_shared_distinctive_words():
+    assert gs.headline_match("OpenAI countersues Apple over trade secrets", "OpenAI countersues Apple")
+    # same template, different stories: only generic words in common
+    assert not gs.headline_match(
+        "The Expansion Of State Artificial Intelligence Laws",
+        "The Human Limitation of Artificial Intelligence",
+    )
+    assert not gs.headline_match("", "anything at all here")

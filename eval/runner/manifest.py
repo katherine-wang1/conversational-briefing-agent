@@ -59,6 +59,9 @@ class RunManifest(_M):
     beats: list[str] = ["ai"]
     concurrency: int = Field(default=6, ge=1)
     newsroom_hour_utc: int = 6
+    # Brief time for every user ("HH:MM" UTC); overrides each profile's brief_time. The Dec 2026
+    # evaluation collects days at 14:00 UTC and briefs at 15:00 UTC (7 am Pacific), after the news.
+    brief_time_utc: str | None = None
     cos_lead_min: int = 60
     followup_delay_h: int = 2
     reuse: Reuse = Reuse()

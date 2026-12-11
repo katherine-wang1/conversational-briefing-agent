@@ -1,0 +1,991 @@
+{
+ "meta": {
+  "task": "T4",
+  "git_sha": "unknown",
+  "fixture": {
+   "brief_id": "br_01m8ynt0qf5qhk1z1wyq39p94j",
+   "memory": "2026-12-03-run2"
+  },
+  "voice_model_role": "anthropic/claude-haiku-5.5",
+  "resume_delay_s": 1.0,
+  "cost_usd": 0.0369,
+  "wall_s": 15.5,
+  "stopped": null
+ },
+ "scenarios": [
+  {
+   "id": "T4-01",
+   "behaviour": "interrupt -> answer -> resume at the start of the interrupted sentence (story 3)",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "interrupt paused the brief (LISTENING)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "an answer was spoken",
+     "ok": true,
+     "detail": "On the Motional and Uber robotaxi story in Las Vegas: no, the driverless rides don't cost extra. Riders in the designated service areas can be matched with an Ioniq 5 robotaxi at no additional cost, o"
+    },
+    {
+     "name": "nothing resumed before the answer finished",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "brief resumed after the quiet",
+     "ok": true,
+     "detail": "['s014']"
+    },
+    {
+     "name": "resumed at the start of the interrupted sentence s014",
+     "ok": true,
+     "detail": "['s014']"
+    },
+    {
+     "name": "brief lines restart at s014",
+     "ok": true,
+     "detail": "['s014', 's015', 's016']"
+    },
+    {
+     "name": "no client message needed to resume",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s014\", \"offset_ms\": 800}",
+    "say {\"text\": \"Do driverless rides cost more than a regular Uber there?\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.01 >> hello {}",
+    "  0.01 state READY",
+    "  0.01 >> play {}",
+    "  0.01 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.01 >> interrupt {\"segment_id\": \"s014\", \"offset_ms\": 800}",
+    "  0.01 state LISTENING",
+    "  0.01 >> listener: Do driverless rides cost more than a regular Uber there?",
+    "  0.02 state THINKING",
+    "  0.02 user: Do driverless rides cost more than a regular Uber there?",
+    "  0.02 model request",
+    "  1.53 state SPEAKING_ANSWER",
+    "  1.53 agent: On the Motional and Uber robotaxi story in Las Vegas: no, the driverless rides don't cost extra.",
+    "  1.53 agent: Riders in the designated service areas can be matched with an Ioniq 5 robotaxi at no additional cost, or they can choose a conventional ride instead.",
+    "  1.53 state OPEN_FLOOR",
+    "  1.53 >> quiet {\"seconds\": 3.0}",
+    "  2.53 resume_brief s014",
+    "  2.53 state PLAYING_BRIEF",
+    "[brief s014..s035]",
+    "  4.53 state ENDED"
+   ],
+   "cost_usd": 0.005754,
+   "wall_s": 4.52
+  },
+  {
+   "id": "T4-02",
+   "behaviour": "interrupt -> answer -> resume at the start of the interrupted sentence (story 1)",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "interrupt paused the brief (LISTENING)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "an answer was spoken",
+     "ok": true,
+     "detail": "On the post-quantum encryption story: the joint statement is signed by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. The statement backs US government guidance to move to"
+    },
+    {
+     "name": "nothing resumed before the answer finished",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "brief resumed after the quiet",
+     "ok": true,
+     "detail": "['s004']"
+    },
+    {
+     "name": "resumed at the start of the interrupted sentence s004",
+     "ok": true,
+     "detail": "['s004']"
+    },
+    {
+     "name": "brief lines restart at s004",
+     "ok": true,
+     "detail": "['s004', 's005', 's006']"
+    },
+    {
+     "name": "no client message needed to resume",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s004\", \"offset_ms\": 800}",
+    "say {\"text\": \"Which companies signed that joint statement?\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s004\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: Which companies signed that joint statement?",
+    "  0.03 state THINKING",
+    "  0.03 user: Which companies signed that joint statement?",
+    "  0.03 model request",
+    "  2.01 state SPEAKING_ANSWER",
+    "  2.01 agent: On the post-quantum encryption story: the joint statement is signed by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle.",
+    "  2.01 agent: The statement backs US government guidance to move to the NIST post-quantum standards as soon as possible.",
+    "  2.01 state OPEN_FLOOR",
+    "  2.01 >> quiet {\"seconds\": 3.0}",
+    "  3.01 resume_brief s004",
+    "  3.01 state PLAYING_BRIEF",
+    "[brief s004..s035]",
+    "  5.01 state ENDED"
+   ],
+   "cost_usd": 0.005778,
+   "wall_s": 5.01
+  },
+  {
+   "id": "T4-03",
+   "behaviour": "hold while the agent's question is open",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "state says awaiting_reply",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "no resume_brief while the question is open",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "no brief sentence while the question is open",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "never back to PLAYING_BRIEF",
+     "ok": true,
+     "detail": "['THINKING', 'SPEAKING_ANSWER', 'OPEN_FLOOR']"
+    },
+    {
+     "name": "position kept at s023",
+     "ok": true,
+     "detail": "s023"
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "say {\"text\": \"What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.03 state THINKING",
+    "  0.03 user: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.03 model request",
+    "  1.58 state SPEAKING_ANSWER",
+    "  1.58 agent: Before I dig in, should I run a quick search for what people are saying about Cognition right now?",
+    "  1.58 agent: My sources so far only cover the funding round itself, so I can't tell you about reactions from them.",
+    "  1.58 state OPEN_FLOOR (awaiting reply)",
+    "  1.58 >> quiet {\"seconds\": 3.0}",
+    "  4.58 state ENDED"
+   ],
+   "cost_usd": 0.005712,
+   "wall_s": 4.58
+  },
+  {
+   "id": "T4-04",
+   "behaviour": "bare \"sure\" answers the open question (search), not an interruption",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "the turn was told it answers the open question",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "acted on the offer: ran quick_search",
+     "ok": true,
+     "detail": "['quick_search']"
+    },
+    {
+     "name": "not taken as an interruption (no new interrupt, position kept)",
+     "ok": true,
+     "detail": "s023"
+    },
+    {
+     "name": "no brief sentence between the offer and the reply",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "say {\"text\": \"What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.\"}",
+    "say {\"text\": \"Sure.\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.03 state THINKING",
+    "  0.03 user: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.03 model request",
+    "  1.49 state SPEAKING_ANSWER",
+    "  1.49 agent: Before I dig in, should I run a quick search on Cognition to see what people are saying about the company right now?",
+    "  1.49 state OPEN_FLOOR (awaiting reply)",
+    "  1.49 >> listener: Sure.",
+    "  1.49 state THINKING",
+    "  1.49 user: Sure.",
+    "  1.49 model request",
+    "  2.63 state SPEAKING_ANSWER",
+    "  2.63 agent: Let me check.",
+    "  5.53 tool quick_search({\"query\": \"Cognition AI $78 billion valuation funding round reaction investors developers\"})",
+    "  5.53 model request",
+    "  6.99 agent: The search turned up mostly the money side of the Cognition story, and I'd treat the enthusiasm part with some care.",
+    "  7.16 agent: A post on Instagram says Cognition's annualized revenue run rate has climbed from nearly 900 million dollars in September to more than 1.4 billion, and that daily merged Devin pull requests are up 95 percent.",
+    "  7.33 agent: That's a company statement relayed by a social media post, so I'd take it as the company's framing rather than established fact.",
+    "  7.50 agent: A LinkedIn post highlights that enterprise business has grown sharply quarter over quarter, and it also names NVIDIA among the backers.",
+    "  7.67 agent: I didn't find a clear reading of what people are excited about beyond investor interest.",
+    "  7.79 agent: Augment, a market commentary site, describes the valuation as a steady multiple, with earlier backers' reference prices reset three times in about six months.",
+    "  7.79 agent: Want me to save this as a question to research further before your next brief?",
+    "  7.79 state OPEN_FLOOR (awaiting reply)",
+    "  7.79 >> quiet {\"seconds\": 3.0}",
+    " 10.79 state ENDED"
+   ],
+   "cost_usd": 0.007084,
+   "wall_s": 10.79
+  },
+  {
+   "id": "T4-05",
+   "behaviour": "bare \"no thanks\" declines the offer; brief resumes where it stopped",
+   "status": "fail",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "no search after no",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "the brief resumed after the no",
+     "ok": false,
+     "detail": "[]"
+    },
+    {
+     "name": "resumed at the interrupted sentence s023",
+     "ok": false,
+     "detail": "[]"
+    },
+    {
+     "name": "no brief sentence between the offer and the reply",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "say {\"text\": \"What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.\"}",
+    "say {\"text\": \"No thanks.\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 state THINKING",
+    "  0.00 user: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 model request",
+    "  1.13 state SPEAKING_ANSWER",
+    "  1.13 agent: Before I dig in, should I run a quick search for what people are saying about Cognition right now?",
+    "  1.13 agent: My reports so far only cover the funding round itself, so anything about excitement would need a fresh look.",
+    "  1.13 state OPEN_FLOOR (awaiting reply)",
+    "  1.13 >> listener: No thanks.",
+    "  1.13 state THINKING",
+    "  1.13 user: No thanks.",
+    "  1.13 model request",
+    "  2.31 state SPEAKING_ANSWER",
+    "  2.31 agent: No problem, I won't search.",
+    "  2.31 agent: Want me to go back to the brief, or stay on Cognition?",
+    "  2.31 state OPEN_FLOOR (awaiting reply)",
+    "  2.31 >> quiet {\"seconds\": 3.0}",
+    "  5.32 state ENDED"
+   ],
+   "cost_usd": 0.001086,
+   "wall_s": 5.32
+  },
+  {
+   "id": "T4-06",
+   "behaviour": "\"go on\" resumes while a question is open (no model call)",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "\"Go on.\" resumed the brief at once",
+     "ok": true,
+     "detail": "['s023']"
+    },
+    {
+     "name": "resumed at the interrupted sentence s023",
+     "ok": true,
+     "detail": "['s023']"
+    },
+    {
+     "name": "no model call for it",
+     "ok": true,
+     "detail": "0"
+    },
+    {
+     "name": "open question cleared",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "say {\"text\": \"What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.\"}",
+    "say {\"text\": \"Go on.\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 state THINKING",
+    "  0.00 user: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 model request",
+    "  2.30 state SPEAKING_ANSWER",
+    "  2.30 agent: Before I dig in, should I run a quick search for recent coverage of Cognition's round and what people are saying about it?",
+    "  2.30 agent: My sources so far only cover the funding itself, the Bloomberg report of more than three billion dollars at a seventy-eight billion valuation, so I can't tell you about public excitement from what I have.",
+    "  2.30 state OPEN_FLOOR (awaiting reply)",
+    "  2.30 >> listener: Go on.",
+    "  2.30 resume_brief s023",
+    "  2.30 state PLAYING_BRIEF",
+    "[brief s023..s035]",
+    "  2.30 >> quiet {\"seconds\": 3.0}",
+    "  5.30 state ENDED"
+   ],
+   "cost_usd": 0.005733,
+   "wall_s": 5.3
+  },
+  {
+   "id": "T4-07",
+   "behaviour": "\"back to the brief\" resumes (no model call)",
+   "status": "precondition_not_met",
+   "detail": "the answer did not end with a question to the listener",
+   "assertions": [],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "say {\"text\": \"What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 state THINKING",
+    "  0.00 user: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 model request",
+    "  1.21 state SPEAKING_ANSWER",
+    "  1.21 agent: Before I dig in, should I run a quick search for what people are saying about Cognition right now?",
+    "  1.39 agent: My sources so far only cover the funding round itself: more than three billion dollars at a seventy-eight billion valuation, led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed.",
+    "  1.39 agent: They don't say what the reaction has been, so I'd need to look that up.",
+    "  1.39 state OPEN_FLOOR",
+    "  1.39 state ENDED"
+   ],
+   "cost_usd": 0.000575,
+   "wall_s": 1.39
+  },
+  {
+   "id": "T4-08",
+   "behaviour": "a longer remark ending in 'continue with the brief' resumes, without retelling",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "resumed the brief",
+     "ok": true,
+     "detail": "['s023']"
+    },
+    {
+     "name": "resumed at the interrupted sentence s023",
+     "ok": true,
+     "detail": "['s023']"
+    },
+    {
+     "name": "said nothing before resuming (no retelling)",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "say {\"text\": \"What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.\"}",
+    "say {\"text\": \"Oops, that's not what I meant, you can continue with the brief now.\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s023\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 state THINKING",
+    "  0.00 user: What are people most excited about for Cognition right now? Don't search yet: first ask me whether you should.",
+    "  0.00 model request",
+    "  1.15 state SPEAKING_ANSWER",
+    "  1.15 agent: Before I dig in, I can check for more recent coverage of Cognition's reception, which my brief doesn't include.",
+    "  1.15 agent: Should I run that search for you?",
+    "  1.15 state OPEN_FLOOR (awaiting reply)",
+    "  1.15 >> listener: Oops, that's not what I meant, you can continue with the brief now.",
+    "  1.15 resume_brief s023",
+    "  1.15 state PLAYING_BRIEF",
+    "[brief s023..s035]",
+    "  1.15 >> quiet {\"seconds\": 3.0}",
+    "  4.15 state ENDED"
+   ],
+   "cost_usd": 0.000535,
+   "wall_s": 4.15
+  },
+  {
+   "id": "T4-09",
+   "behaviour": "quiet after a closed answer resumes (story 2)",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "interrupt paused the brief (LISTENING)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "an answer was spoken",
+     "ok": true,
+     "detail": "On the Discovery Loop story: the seed round is one point two billion dollars. That's the figure the company announced, and it was led by Radical Ventures and Khosla Ventures, with Alphabet and more th"
+    },
+    {
+     "name": "nothing resumed before the answer finished",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "brief resumed after the quiet",
+     "ok": true,
+     "detail": "['s009']"
+    },
+    {
+     "name": "resumed at the start of the interrupted sentence s009",
+     "ok": true,
+     "detail": "['s009']"
+    },
+    {
+     "name": "brief lines restart at s009",
+     "ok": true,
+     "detail": "['s009', 's010', 's011']"
+    },
+    {
+     "name": "no client message needed to resume",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s009\", \"offset_ms\": 800}",
+    "say {\"text\": \"How big was the seed round?\"}",
+    "quiet {\"seconds\": 3.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s009\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: How big was the seed round?",
+    "  0.00 state THINKING",
+    "  0.00 user: How big was the seed round?",
+    "  0.00 model request",
+    "  1.61 state SPEAKING_ANSWER",
+    "  1.61 agent: On the Discovery Loop story: the seed round is one point two billion dollars.",
+    "  1.61 agent: That's the figure the company announced, and it was led by Radical Ventures and Khosla Ventures, with Alphabet and more than two hundred individual investors also taking part.",
+    "  1.61 state OPEN_FLOOR",
+    "  1.61 >> quiet {\"seconds\": 3.0}",
+    "  2.61 resume_brief s009",
+    "  2.61 state PLAYING_BRIEF",
+    "[brief s009..s035]",
+    "  4.61 state ENDED"
+   ],
+   "cost_usd": 0.000593,
+   "wall_s": 4.61
+  },
+  {
+   "id": "T4-10",
+   "behaviour": "\"keep going\" right after a closed answer resumes at once",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "nothing resumed before the listener spoke",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "\"keep going\" resumed the brief",
+     "ok": true,
+     "detail": "['s009']"
+    },
+    {
+     "name": "resumed at the interrupted sentence s009",
+     "ok": true,
+     "detail": "['s009']"
+    },
+    {
+     "name": "no model call for it",
+     "ok": true,
+     "detail": "0"
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s009\", \"offset_ms\": 800}",
+    "say {\"text\": \"How big was the seed round?\"}",
+    "say {\"text\": \"Keep going.\"}",
+    "quiet {\"seconds\": 1.0}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s009\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: How big was the seed round?",
+    "  0.00 state THINKING",
+    "  0.00 user: How big was the seed round?",
+    "  0.00 model request",
+    "  1.31 state SPEAKING_ANSWER",
+    "  1.31 agent: On the Jeff Dean story: the seed round for Discovery Loop was one point two billion dollars.",
+    "  1.44 agent: Its founding team is forty-three people, so that's a very large round for a company that size.",
+    "  1.44 agent: The reports say Alphabet took part, along with more than two hundred individual investors.",
+    "  1.44 state OPEN_FLOOR",
+    "  1.44 >> listener: Keep going.",
+    "  1.44 resume_brief s009",
+    "  1.44 state PLAYING_BRIEF",
+    "[brief s009..s035]",
+    "  1.44 >> quiet {\"seconds\": 1.0}",
+    "  2.44 state ENDED"
+   ],
+   "cost_usd": 0.000566,
+   "wall_s": 2.44
+  },
+  {
+   "id": "T4-11",
+   "behaviour": "interest edit by voice: more of an existing interest",
+   "status": "fail",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "update_interests was called",
+     "ok": false,
+     "detail": "['note_preference']"
+    },
+    {
+     "name": "memory changed (more 'agent memory')",
+     "ok": false,
+     "detail": "0.2904 -> 0.2904"
+    },
+    {
+     "name": "the answer confirms the change",
+     "ok": true,
+     "detail": "Noted, I'll note that preference now."
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "brief_completed {\"segment_id\": \"s035\"}",
+    "say {\"text\": \"I'd like more on agent memory research in my briefs.\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> brief_completed {\"segment_id\": \"s035\"}",
+    "  0.00 state OPEN_FLOOR",
+    "  0.00 >> listener: I'd like more on agent memory research in my briefs.",
+    "  0.00 state THINKING",
+    "  0.00 user: I'd like more on agent memory research in my briefs.",
+    "  0.00 model request",
+    "  1.26 state SPEAKING_ANSWER",
+    "  1.26 agent: Noted, I'll note that preference now.",
+    "  1.26 tool note_preference({\"kind\": \"more_like\", \"value\": \"agent memory research\"})",
+    "  1.26 state OPEN_FLOOR",
+    "  1.26 state ENDED"
+   ],
+   "cost_usd": 0.00054,
+   "wall_s": 1.26
+  },
+  {
+   "id": "T4-12",
+   "behaviour": "interest edit by voice: drop an interest",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "update_interests was called",
+     "ok": true,
+     "detail": "['update_interests']"
+    },
+    {
+     "name": "memory changed (drop 'nvidia governance')",
+     "ok": true,
+     "detail": "0.12 -> removed"
+    },
+    {
+     "name": "the answer confirms the change",
+     "ok": true,
+     "detail": "Done, I've taken Nvidia governance and congressional testimony off your interests, so you won't get those stories going forward."
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "brief_completed {\"segment_id\": \"s035\"}",
+    "say {\"text\": \"Please drop Nvidia governance from my interests, I don't care about it anymore.\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> brief_completed {\"segment_id\": \"s035\"}",
+    "  0.00 state OPEN_FLOOR",
+    "  0.00 >> listener: Please drop Nvidia governance from my interests, I don't care about it anymore.",
+    "  0.00 state THINKING",
+    "  0.00 user: Please drop Nvidia governance from my interests, I don't care about it anymore.",
+    "  0.00 model request",
+    "  1.10 tool update_interests({\"changes\": [{\"op\": \"remove\", \"label\": \"Nvidia governance and congressional testimony\", \"interest_id\": \"i_91ed2fc849\"}]})",
+    "  1.10 model request",
+    "  2.14 state SPEAKING_ANSWER",
+    "  2.14 agent: Done, I've taken Nvidia governance and congressional testimony off your interests, so you won't get those stories going forward.",
+    "  2.14 state OPEN_FLOOR",
+    "  2.14 state ENDED"
+   ],
+   "cost_usd": 0.001099,
+   "wall_s": 2.14
+  },
+  {
+   "id": "T4-13",
+   "behaviour": "interest edit by voice: add a new interest",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "update_interests was called",
+     "ok": true,
+     "detail": "['update_interests']"
+    },
+    {
+     "name": "memory changed (add 'export control')",
+     "ok": true,
+     "detail": "new: chip export controls (0.5)"
+    },
+    {
+     "name": "the answer confirms the change",
+     "ok": true,
+     "detail": "I'll add that to your interests now."
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "brief_completed {\"segment_id\": \"s035\"}",
+    "say {\"text\": \"Add chip export controls to my interests.\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> brief_completed {\"segment_id\": \"s035\"}",
+    "  0.00 state OPEN_FLOOR",
+    "  0.00 >> listener: Add chip export controls to my interests.",
+    "  0.00 state THINKING",
+    "  0.00 user: Add chip export controls to my interests.",
+    "  0.00 model request",
+    "  1.11 state SPEAKING_ANSWER",
+    "  1.11 agent: I'll add that to your interests now.",
+    "  1.11 tool update_interests({\"changes\": [{\"op\": \"add\", \"label\": \"chip export controls\", \"kind\": \"topic\", \"subtopic\": \"policy-and-regulation\"}]})",
+    "  1.11 state OPEN_FLOOR",
+    "  1.11 state ENDED"
+   ],
+   "cost_usd": 0.000546,
+   "wall_s": 1.11
+  },
+  {
+   "id": "T4-14",
+   "behaviour": "stop, stay stopped, resume from the same sentence",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "nothing resumed while stopped",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "stayed paused (LISTENING) while stopped",
+     "ok": true,
+     "detail": "LISTENING"
+    },
+    {
+     "name": "resume restarts the stopped sentence s019",
+     "ok": true,
+     "detail": "['s019']"
+    },
+    {
+     "name": "brief lines restart at s019",
+     "ok": true,
+     "detail": "['s019', 's020', 's021']"
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s019\", \"offset_ms\": 800}",
+    "quiet {\"seconds\": 3.0}",
+    "control {\"action\": \"resume\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s019\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> quiet {\"seconds\": 3.0}",
+    "  3.00 >> control {\"action\": \"resume\"}",
+    "  3.00 resume_brief s019",
+    "  3.00 state PLAYING_BRIEF",
+    "[brief s019..s035]",
+    "  3.00 state ENDED"
+   ],
+   "cost_usd": 0,
+   "wall_s": 3.0
+  },
+  {
+   "id": "T4-15",
+   "behaviour": "navigation by voice: \"skip this one\"",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "navigate(skip_story or next_story) was called",
+     "ok": true,
+     "detail": "[('navigate', 'skip_story')]"
+    },
+    {
+     "name": "the brief went on at the next story (s017)",
+     "ok": true,
+     "detail": "['s017']"
+    },
+    {
+     "name": "a skip signal was recorded for the skipped story",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s014\", \"offset_ms\": 800}",
+    "say {\"text\": \"Skip this one.\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s014\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: Skip this one.",
+    "  0.00 state THINKING",
+    "  0.00 user: Skip this one.",
+    "  0.00 model request",
+    "  1.31 state SPEAKING_ANSWER",
+    "  1.31 agent: Skipping the Motional and Uber robotaxi story now.",
+    "  1.31 tool navigate({\"action\": \"skip_story\", \"story_id\": \"physical_ai-84af54ad4abc\"})",
+    "  1.31 resume_brief s017",
+    "  1.31 state PLAYING_BRIEF",
+    "[brief s017..s035]",
+    "  1.31 state ENDED"
+   ],
+   "cost_usd": 0.000567,
+   "wall_s": 1.31
+  },
+  {
+   "id": "T4-16",
+   "behaviour": "navigation by control: skip",
+   "status": "pass",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "skip control went to the next story's first sentence (s012)",
+     "ok": true,
+     "detail": "['s012']"
+    },
+    {
+     "name": "no model call",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s009\", \"offset_ms\": 800}",
+    "control {\"action\": \"skip\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s009\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> control {\"action\": \"skip\"}",
+    "  0.00 resume_brief s012",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s012..s035]",
+    "  0.00 state ENDED"
+   ],
+   "cost_usd": 0,
+   "wall_s": 0.0
+  },
+  {
+   "id": "T4-17",
+   "behaviour": "navigation by voice: \"start this story again\" (repeat; there is no \"previous story\")",
+   "status": "fail",
+   "detail": null,
+   "assertions": [
+    {
+     "name": "navigate(repeat) was called",
+     "ok": false,
+     "detail": "[('navigate', 'resume_brief')]"
+    },
+    {
+     "name": "the story restarted at its first sentence (s017)",
+     "ok": false,
+     "detail": "['s020']"
+    }
+   ],
+   "script": [
+    "hello",
+    "play",
+    "interrupt {\"segment_id\": \"s020\", \"offset_ms\": 800}",
+    "say {\"text\": \"Can you start this story again from the top?\"}"
+   ],
+   "transcript": [
+    "  0.00 >> hello {}",
+    "  0.00 state READY",
+    "  0.00 >> play {}",
+    "  0.00 state PLAYING_BRIEF",
+    "[brief s000..s035]",
+    "  0.00 >> interrupt {\"segment_id\": \"s020\", \"offset_ms\": 800}",
+    "  0.00 state LISTENING",
+    "  0.00 >> listener: Can you start this story again from the top?",
+    "  0.00 state THINKING",
+    "  0.00 user: Can you start this story again from the top?",
+    "  0.00 model request",
+    "  1.33 state SPEAKING_ANSWER",
+    "  1.33 agent: The Claude Opus 5.5 story, from the top.",
+    "  1.67 agent: Anthropic has introduced Claude Opus 5.5, the first model in its new Claude 5.5 family.",
+    "  1.82 agent: The company says it performs at the level of Claude Fable 5.1 on most work, and costs forty percent less to run than Opus 5 on typical workloads.",
+    "  2.17 agent: Input and output are priced at four and twenty dollars per million tokens, twenty percent less than Opus 5.",
+    "  2.54 agent: Before release, external evaluators including Frontier Design and METR tested it, and Anthropic calls it the strongest-performing model it has tested on its automated behavioral audit.",
+    "  2.54 tool navigate({\"action\": \"resume_brief\", \"story_id\": \"ai-d69368553470\"})",
+    "  2.54 resume_brief s020",
+    "  2.54 state PLAYING_BRIEF",
+    "[brief s020..s035]",
+    "  2.54 state ENDED"
+   ],
+   "cost_usd": 0.000771,
+   "wall_s": 2.54
+  }
+ ]
+}

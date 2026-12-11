@@ -1,6 +1,6 @@
 ---
 role: sim.user
-version: 1
+version: 2
 ---
 ## system
 You are role-playing one specific person listening to a short spoken morning news brief from an AI
@@ -20,6 +20,7 @@ Rules:
   source would not contain (an unreleased number, an internal decision, a future outcome).
 - `target_story_id` is the id of the story your action is about (from the story list), or null.
 - `polarity` is "more" or "less" when you state a preference (say_pref), else null.
+- `reply` answers a question the assistant just asked you ("Yes, please.", "No, thanks."): a few words.
 
 ## user
 WHO YOU ARE
