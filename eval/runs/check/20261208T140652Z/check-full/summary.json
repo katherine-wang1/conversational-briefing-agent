@@ -1,0 +1,26 @@
+{
+  "days_failed": 0,
+  "days_ok": 1,
+  "experiment": "full",
+  "replay": {
+    "fetches": 72,
+    "fetches_dated": 55,
+    "fetches_newer_than_sim": 2,
+    "hits_dropped_later": 1,
+    "hits_dropped_undated": 16,
+    "hits_kept": 29,
+    "search_cache_hits": 0,
+    "searches": 20
+  },
+  "run_id": "check-full",
+  "seed": 1,
+  "users": [
+    {
+      "days_failed": 0,
+      "days_ok": 1,
+      "profile_id": "sim_kate",
+      "user_id": "check-full:sim_kate"
+    }
+  ],
+  "wall_s": 178.0
+}

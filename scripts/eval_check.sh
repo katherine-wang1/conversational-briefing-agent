@@ -5,7 +5,7 @@
 # (cos.c8_pre), a simulated spoken session, the memory update; then the story-level judge
 # (faithfulness_story) on the brief's stories, final and pre-C8 (check_run fails if either is missing),
 # and the T1/T2 tables for that one run;
-# then T3 on 2 of Kate's questions (both arms, qa judge) and one T4 run of the 17 scenarios.
+# then T3 on 2 of Kate's questions (both arms, qa judge) and one T4 run of all scenarios (28 on eval-final).
 # Fails loudly (non-zero exit, PROBLEM lines) if any step breaks or comes back empty.
 #
 #   scripts/eval_check.sh                 # fresh output dir eval/runs/check/<UTC time>/
@@ -51,7 +51,7 @@ x grep -q "Relevance to hidden interests" "$OUT/tables.md" || fail "no T1 table"
 x grep -q "Unsupported claims per story" "$OUT/tables.md" || fail "no T2 table"
 x $RUN -m eval.analysis.run_costs --ledger-dir "$OUT" --runs check-full --out "$OUT/cost.md"
 
-echo "== 5/5 voice: T3 on 2 questions (both arms, qa judge), T4 once (17 scenarios)"
+echo "== 5/5 voice: T3 on 2 questions (both arms, qa judge), T4 once (all scenarios)"
 QA_JUDGE=$($PY -c "from app.config import loader; print(loader.models().for_role('judge.qa').model)")
 x $RUN -m eval.voice_eval.t3 run --out "$OUT/t3" --limit 2 --spend-cap 0.5 > "$OUT/t3.log" 2>&1 \
   || { tail -30 "$OUT/t3.log"; fail "T3 run (log: $OUT/t3.log)"; }
@@ -65,8 +65,10 @@ sys.exit(0 if len(ok) == 4 else f'T3: {len(ok)} of 4 answers answered and judged
 x $RUN -m eval.voice_eval.t4 run --out "$OUT/t4" --spend-cap 1 > "$OUT/t4.log" 2>&1 \
   || { tail -30 "$OUT/t4.log"; fail "T4 run (log: $OUT/t4.log)"; }
 x $PY -c "import json, sys
+from eval.voice_eval.t4 import scenarios
+want = len(scenarios())
 sc = json.load(open('$OUT/t4/results.json'))['scenarios']
 err = [s['id'] for s in sc if s['status'] == 'error']
-sys.exit(0 if len(sc) == 17 and not err else f'T4: {len(sc)} scenarios, errors in {err}')" || fail "T4 check"
+sys.exit(0 if len(sc) == want and not err else f'T4: {len(sc)} of {want} scenarios, errors in {err}')" || fail "T4 check"
 x $RUN -m eval.voice_eval.t4 summarize --runs "$OUT/t4" --out "$OUT/t4_control.md" > /dev/null || fail "T4 table"
 echo "EVAL CHECK OK in $(( $(date +%s) - t0 )) s${EVAL_DRY_RUN:+ (dry run: nothing ran)}. Files: $OUT (run.log, tables.md, cost.md, check-full/, t3/summary.md, t4_control.md)"

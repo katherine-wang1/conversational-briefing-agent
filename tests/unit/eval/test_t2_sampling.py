@@ -289,3 +289,20 @@ def test_projection_from_ledger(tmp_path):
     assert sp == {"a/x": {"usd": 0.2, "calls": 1.0}, "b/y": {"usd": 0.3, "calls": 1.0}}
     out = jr.projection(sp, 10, [60])
     assert "measured $0.50" in out and "--per-arm 60: $3.00" in out
+
+
+def test_main_builds_a_client_per_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    # Each run is its own asyncio.run; a client reused across loops crashed with "Event loop is closed".
+    made: list[object] = []
+    seen: list[object] = []
+    monkeypatch.setattr(jr, "judge_client", lambda *a, **k: made.append(object()) or made[-1])
+    monkeypatch.setattr(jr, "assert_not_agent_family", lambda m: None)
+
+    async def fake_run(client, r, **kw):  # noqa: ANN001, ANN003
+        seen.append(client)
+        return {}
+
+    monkeypatch.setattr(jr, "judge_run", fake_run)
+    monkeypatch.setenv("EVAL_LEDGER_DIR", str(tmp_path))
+    assert jr.main(["--runs", "a", "b", "--models", "x/y", "--runs-dir", str(tmp_path)]) == 0
+    assert len(made) == 2 and seen == made

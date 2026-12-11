@@ -11,7 +11,7 @@
 #     4. checks, then tables into report/tables/ (numbers only, no prose)
 #   T3 spoken answers (eval.voice_eval.t3): both arms on all questions -> eval/runs/final-t3/, graded by
 #     the qa judge -> report/tables/t3_answers.md
-#   T4 conversation control (eval.voice_eval.t4): the 17 scenarios 3 times (the voice model varies run
+#   T4 conversation control (eval.voice_eval.t4): all scenarios (28 on eval-final) 3 times (the voice model varies run
 #     to run) -> eval/runs/final-t4-r{1,2,3}/, pass rate per scenario across the runs ->
 #     report/tables/t4_control.md
 #
@@ -71,9 +71,18 @@ run_arm() {  # run_arm <manifest-stem> <run_id>
     --sim-client eval.runner.real:sim_client > "$RUNS/logs/$2.log" 2>&1
 }
 
+search_alive() {  # search_alive <run_id>: fail if every live search came back empty (dead search key)
+  x $PY -c "import json, sys
+r = json.load(open('$RUNS/$1/summary.json')).get('replay') or {}
+live = (r.get('searches') or 0) - (r.get('search_cache_hits') or 0)
+got = sum(r.get(k) or 0 for k in ('hits_kept', 'hits_dropped_later', 'hits_dropped_undated'))
+sys.exit(f'$1: {live} live searches, no hits at all (search key over its limit?)' if live > 0 and got == 0 else 0)"
+}
+
 # ---- T1 / T2 ------------------------------------------------------------------------------------
 echo "== 1/5 arm full (newsroom + notes for Nov 24-29, then 5 personas x 6 days)"
 run_arm final-full final-full || { tail -30 "$RUNS/logs/final-full.log"; fail "final-full"; }
+search_alive final-full || fail "search returned nothing in final-full"
 
 echo "== 2/5 arms b1, b5 (in parallel)"
 pids=()
@@ -82,6 +91,7 @@ rc=0
 for i in 0 1; do wait "${pids[$i]}" || { rc=1; echo "   arm ${i} failed"; }; done
 for a in b1 b5; do [ -n "$EVAL_DRY_RUN" ] || [ -f "$RUNS/final-$a/summary.json" ] || echo "   see $RUNS/logs/final-$a.log"; done
 [ "$rc" = 0 ] || fail "an arm failed (logs in $RUNS/logs/)"
+for a in b1 b5; do search_alive "final-$a" || fail "search returned nothing in final-$a"; done
 
 STORY_JUDGE=$(role_model judge.faithfulness_story) || fail "judge.faithfulness_story role"
 T2_JUDGES=("$STORY_JUDGE"); [ -z "$T2_SECOND_JUDGE" ] || T2_JUDGES+=("$T2_SECOND_JUDGE")
@@ -106,7 +116,10 @@ x $RUN -m eval.analysis.check_run --run final-b1 || fail "checks (b1)"
 
 echo "== 5/5 tables -> $TABLES/"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-b1 final-b5 --ref final-full --labels "$LABELS" \
-  --kate-labels "$KATE" --group t1 --out "$TABLES/t1_selection.md" > /dev/null || fail "T1 table"
+  --kate-labels "$KATE" --group t1 --out "$TABLES/t1_selection.md" \
+  --exclude final-b5=relevance,importance_recall,topic_entropy \
+  --exclude-note "b5 picks stories by open web search, outside the newsroom pool the labels and subtopics are defined on: its stories carry no subtopics and no candidate URLs, so subtopic relevance, coverage-label importance recall (URL match) and topic entropy can't be computed for it. Kate-label recall falls back to headline matching and is measured." \
+  > /dev/null || fail "T1 table"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-full:pre_c8 final-b5 --ref final-full \
   --group t2 --out "$TABLES/t2_grounding.md" > /dev/null || fail "T2 table"
 if [ -n "$T2_SECOND_JUDGE" ]; then
@@ -114,6 +127,8 @@ if [ -n "$T2_SECOND_JUDGE" ]; then
     --group t2 --judge-suffix ".${T2_SECOND_JUDGE//\//_}" --out "$TABLES/t2_grounding_judge2.md" > /dev/null \
     || fail "T2 table (second judge)"
 fi
+x $RUN -m eval.analysis.c8_targeted --run final-full --models "${T2_JUDGES[@]}" \
+  --out "$TABLES/t2_c8_targeted.md" > /dev/null || fail "C8 targeted judging"  # every C8-changed story, pre and post
 x $RUN -m eval.analysis.run_costs --runs final-full final-b1 final-b5 --out "$TABLES/cost_t1_t2.md" > /dev/null
 echo "   T1/T2 done in $(( $(date +%s) - t0 )) s: $TABLES/t1_selection.md, t2_grounding.md, cost_t1_t2.md"
 
@@ -150,7 +165,8 @@ else
     || { tail -30 "$RUNS/logs/final-t3-grade.log"; fail "T3 grade"; }
   fi
   x t3_table || fail "T3 table"
-  echo "== T4 conversation control: ${#T4_RUNS[@]} runs of the 17 scenarios"
+  x $RUN -m eval.analysis.t3_paired --run "$RUNS/final-t3" --out "$TABLES/t3_paired.md" > /dev/null || fail "T3 paired"
+  echo "== T4 conversation control: ${#T4_RUNS[@]} runs of the T4 scenarios"
   t4_dirs=()
   for i in "${T4_RUNS[@]}"; do
     d="$RUNS/final-t4-r$i"; t4_dirs+=("$d")

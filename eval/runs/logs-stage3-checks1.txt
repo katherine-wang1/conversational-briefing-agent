@@ -1,0 +1,32 @@
+OK: frozen paths match eval-final
+== 1/5 arm full (newsroom + notes for Nov 24-29, then 5 personas x 6 days)
+   final-full: already ran (delete eval/runs/final-full/ to redo)
+== 2/5 arms b1, b5 (in parallel)
+   final-b1: already ran (delete eval/runs/final-b1/ to redo)
+   final-b5: already ran (delete eval/runs/final-b5/ to redo)
+== 3/5 judge: story-level faithfulness on 60 sampled stories per arm (openai/gpt-6.2-sol google/gemini-4-hydrogen)
+final-full [final] 60 of 176 slots judged by openai/gpt-6.2-sol: unsupported/story 0.217 [0.100, 0.350], any unsupported 0.167 [0.083, 0.267], supported rate 0.929 [0.907, 0.949]
+final-full [pre_c8] 60 of 176 slots judged by openai/gpt-6.2-sol: unsupported/story 0.317 [0.150, 0.517], any unsupported 0.200 [0.100, 0.300], supported rate 0.913 [0.885, 0.939]
+final-full C8 effect (openai/gpt-6.2-sol): final − pre, unsupported claims/story -0.100 [-0.233, 0.000], stories with any unsupported -0.033 [-0.083, 0.000]; 0 dropped, 0 replaced
+final-b5 [final] 60 of 133 slots judged by openai/gpt-6.2-sol: unsupported/story 0.617 [0.383, 0.867], any unsupported 0.350 [0.233, 0.467], supported rate 0.681 [0.601, 0.756]
+final-full [final] 60 of 176 slots judged by google/gemini-4-hydrogen: unsupported/story 0.217 [0.083, 0.383], any unsupported 0.150 [0.067, 0.250], supported rate 0.941 [0.912, 0.966]
+final-full [pre_c8] 60 of 176 slots judged by google/gemini-4-hydrogen: unsupported/story 0.283 [0.133, 0.467], any unsupported 0.183 [0.100, 0.283], supported rate 0.929 [0.894, 0.960]
+final-full C8 effect (google/gemini-4-hydrogen): final − pre, unsupported claims/story -0.067 [-0.217, 0.067], stories with any unsupported -0.033 [-0.100, 0.033]; 0 dropped, 0 replaced
+final-b5 [final] 60 of 133 slots judged by google/gemini-4-hydrogen: unsupported/story 0.433 [0.283, 0.600], any unsupported 0.333 [0.217, 0.450], supported rate 0.656 [0.572, 0.735]
+== 4/5 checks
+final-full: 30 user-day(s), 174 stories, 1108 sentences, 164 session turns, 18 held answer(s); C8 statuses {'kept': 138, 'lengthened': 15, 'repaired': 21, 'dropped': 2}; pre-C8 drafts 176; wall 1054.58 s
+final-full: judge openai/gpt-6.2-sol: 60 sampled stories, 716 claims, supported 669, partial 34, unsupported 13
+PROBLEM: final-full sim_t05 2026-11-24: session neither finished the brief nor exchanged a turn
+final-b5: 30 user-day(s), 133 stories, 225 sentences, 118 session turns, 13 held answer(s); C8 statuses -; pre-C8 drafts 0; wall 393.92 s
+final-b5: judge openai/gpt-6.2-sol: 60 sampled stories, 229 claims, supported 157, partial 35, unsupported 37
+PROBLEM: final-b5 sim_kate 2026-11-25: brief has 2 stories (< 3)
+PROBLEM: final-b5 sim_kate 2026-11-26: brief has 0 stories (< 3)
+PROBLEM: final-b5 sim_kate 2026-11-26: no source packs
+PROBLEM: final-b5 sim_t01 2026-11-26: brief has 0 stories (< 3)
+PROBLEM: final-b5 sim_t01 2026-11-26: no source packs
+PROBLEM: final-b5 sim_t01 2026-11-28: brief has 0 stories (< 3)
+PROBLEM: final-b5 sim_t01 2026-11-28: no source packs
+PROBLEM: final-b5 sim_t03 2026-11-26: brief has 0 stories (< 3)
+PROBLEM: final-b5 sim_t03 2026-11-26: no source packs
+PROBLEM: final-b5 sim_t10 2026-11-25: brief has 2 stories (< 3)
+EVAL SUITE FAILED: checks (judged arms)
