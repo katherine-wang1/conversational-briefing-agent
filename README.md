@@ -335,8 +335,10 @@ scripts/eval_quickstart.sh run
 It prints a JSON summary (`"days_ok": 1`) and then the grader tables: relevance to the simulated
 user's hidden interests, importance recall, topic entropy, brief length, cost, and how many stories
 the claim check repaired or dropped. One user-day has no confidence interval (`[x, x]`). Ours, for
-comparison (two runs from a clean clone): relevance 0.29–0.34, importance recall 0.50, cost $0.09–0.11
-for the user-day; models aren't deterministic, so yours will differ a little. If the run stops with
+comparison (three runs from a clean clone): relevance 0.29–0.34, importance recall 0.00–0.50, cost
+$0.09–0.11 for the user-day. Models aren't deterministic, so yours will differ a little. Importance
+recall swings the most: one day has only a few hindsight-important stories, so briefing one more or one
+fewer moves it a lot. If the run stops with
 `Segmentation fault` (a native crash we saw once in three runs), run the command again; each run
 starts clean. The run's files (brief, simulated conversation, per-turn tool use, memory snapshot) are in
 `eval/runs/quickstart-full/`. Without a Tavily key the agent's web search returns nothing, as in the
@@ -352,8 +354,12 @@ scripts/eval_quickstart.sh grade
 
 ```bash
 scripts/eval_tables.sh                                   # -> report/tables-rebuilt/
-diff -r -I '^Generated' report/tables report/tables-rebuilt   # no differences
+diff -r -I '^Generated' report/tables report/tables-rebuilt
 ```
+
+The diff shows no differences in the six rebuilt tables. It lists only two files as
+`Only in report/tables`: `t2_c8_targeted.md` (rebuilding it calls the judges) and `t3_answers.md` (a copy
+of `eval/runs/final-t3/summary.md`).
 
 | Paper | File | Built from |
 |---|---|---|
