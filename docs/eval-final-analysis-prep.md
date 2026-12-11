@@ -195,3 +195,14 @@ pass, `summary.md` for counts), taxonomy v1.1 change log in `docs/failure-taxono
   So they're newsroom-ranking misses, not personalisation. full's other miss is one user on the
   chip-curbs story (digest rank 2).
 - **Spend so far:** valid run $13.78 + C8 targeted $2.02 = $15.80; all in ≈ $23.47.
+
+## 6. Corrections (2026-12-11, found by the fresh synthesis read)
+
+- §3j T4-18 is wrong: no offer state was opened. The model spoke the offer in words without the offer
+  tool, so the brief resumed over it (`report/failures/t4.csv`, `eval/runs/final-t4-r*/results.json`).
+- §2 T2 table mixes estimators: its gemini column comes from the user-cluster tables, but its sol column
+  comes from the story-bootstrap JSONs. Use the tables. Sol from `report/tables/t2_grounding.md`: full
+  0.167 [0.017, 0.317], b5 0.340.
+- §5 b5 defect: "after day 1" is imprecise. The damage falls mainly on sim_kate and sim_t01 (profile_text
+  = bookmark ids only). sim_t05's profile_text was empty (falls back to the interest list), and sim_t03
+  and sim_t10 kept some interest signal ("more like" lines).
