@@ -610,3 +610,18 @@ worked examples for the paper (RUN-K3).
 ## Change log
 
 - v1 (2026-12-01): first version from the development evidence listed at the top.
+- v1.1 (2026-12-11, eval-final first-pass sort, `report/failures/`): subcategories added rather than
+  stretching existing ones.
+  - `news.missed:not_in_digest` / `news.missed:ranked_low`: the two causes in the `news.missed`
+    definition, named. `ranked_low` here means in the 30-story digest but below what a brief reaches.
+  - `sel.bad_query:profile_lost`: the b5 baseline's search plan has no interests to work from, because
+    `app/agents/cos/naive.py` uses `memory.profile_text` when it's non-empty, and after day 1 that holds
+    only session notes ("- bookmark: <id>"). The baseline then briefs off-beat world news.
+  - `voice.untracked_offer`: an offer spoken in words without the offer tool, so no offer state opens and
+    the brief resumes over it (T4-18).
+  - `write.unsupported:source_metadata`: supported only by the cited page's title or publish date, which
+    the judge doesn't see. `write.unsupported:world_knowledge`: a background fact from the model's own
+    knowledge.
+  - `voice.ungrounded_answer:brief_contents` (false statements about what the brief or stored set holds)
+    and `voice.ungrounded_answer:background_knowledge`; the `write.unsupported` subtypes `extrapolation` and
+    `attribution` are reused for voice answers.
