@@ -145,3 +145,53 @@ j. **T4-18**: a consistent failure. The offer was opened as state but the brief 
 - T3 per answer: `eval/runs/final-t3/results.csv`, `graded.jsonl`
 - T4 per scenario: `eval/runs/final-t4-r{1,2,3}/results.md`
 - Logs: `eval/runs/logs/`, `eval/runs/logs-stage{2,3}.txt`
+
+## 5. Update 2026-12-11 (supersedes parts of §2–3 above)
+
+New tables and files: `report/tables/t2_c8_targeted.md`, `report/tables/t3_paired.md`,
+`report/tables/t1_selection.md` (regenerated with b5 rescoped), `report/failures/` (error analysis first
+pass, `summary.md` for counts), taxonomy v1.1 change log in `docs/failure-taxonomy.md`.
+
+- **T1 rescope (replaces §3a).** b5's relevance, coverage-label importance recall and topic entropy are
+  shown as "not measurable". Its stories carry no subtopics and no candidate URLs, and they come from
+  open web search rather than the newsroom pool the labels are defined on. b5's Kate-label recall stays
+  (URL, then coverage-label story, then headline match). It is 0 for Top stories, and that's real: with
+  pack URLs and headlines checked, b5 still briefs none of them.
+- **b5 baseline defect (new; frozen code, not patched).** `app/agents/cos/naive.py:profile_text` uses
+  `memory.profile_text` when it's non-empty. After day 1 that field holds only session notes (e.g.
+  sim_kate: "- bookmark: 0a3be5…"), so b5's model never sees the interest list. On 8 of 30 user-days b5
+  briefed no AI stories at all (world/humanitarian news; one brief says "Your profile gave me little to go
+  on"). 34 of 133 b5 stories fall on those days. So b5 understates a naive baseline. It affects T1
+  (selection) much more than T2 (grounding is judged per story, whatever the topic). A fix needs a new tag
+  (eval-final.1) and a b5 rerun (~$2.5 + ~$3 T2 judging): Kate's call, not taken.
+- **C8, measured properly (replaces §3g).** All 176 slots that entered C8: 138 unchanged (byte-identical,
+  Δ = 0), 36 changed (21 repaired, 15 lengthened), 2 dropped. Among the 36 changed, stories with ≥ 1
+  unsupported claim:
+
+  | Judge | Before → after | Conditional Δ | Population Δ (all 174 spoken) |
+  |---|---|---|---|
+  | sol | 0.44 → 0.25 | −0.19 [−0.33, −0.06] | −0.040 [−0.075, −0.006] |
+  | gemini | 0.36 → 0.22 | −0.14 [−0.28, 0.00] | −0.029 [−0.057, 0.000] |
+
+  Both dropped drafts had an unsupported claim (both judges). Cost $2.02.
+- **T3 paired (refines §3i).** 37 questions:
+  - correct and supported: both 13, baseline only 4, full only 7, McNemar p = 0.55;
+  - unsupported: both 7, baseline only 7, full only 3, p = 0.34.
+
+  Not a significant difference at this n.
+- **T3 judge undercounts correct answers (new).** The first-pass sort finds 12 of 35 flagged T3 answers
+  (6 per arm) are grader errors. Mostly the `qa` judge marks plain-language definitions of general terms
+  unsupported, though the voice prompt allows them (`app/agents/voice/prompts/voice.turn.md:110`); also
+  "I've saved that question" after a real `bookmark_question` call. Spot-checked: t3-029, t3-023.
+- **T2 judge reliability (new).** In the first-pass sort, 10 of 43 flagged sentences are grader errors
+  (5 each judge); 9 of the 12 single-judge full-arm flags are. Real full-arm failures: 8 sentences
+  (6 `write`, 2 `src` pack facts, none from the shared story notes). Real b5 failures: mostly
+  `write.unsupported:source_metadata`, where facts come from the cited page's title or date that its
+  passage lacks (spot-checked: "backing such curbs three times").
+- **T1 errors (new).** full and b1 miss the same four of your eight in-window Top stories:
+  - Palo Alto was never in the digest;
+  - SpaceX, ElevenLabs and Mercor were at digest ranks 6, 14–15 and 19.
+
+  So they're newsroom-ranking misses, not personalisation. full's other miss is one user on the
+  chip-curbs story (digest rank 2).
+- **Spend so far:** valid run $13.78 + C8 targeted $2.02 = $15.80; all in ≈ $23.47.
