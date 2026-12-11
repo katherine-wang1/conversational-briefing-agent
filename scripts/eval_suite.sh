@@ -116,7 +116,10 @@ x $RUN -m eval.analysis.check_run --run final-b1 || fail "checks (b1)"
 
 echo "== 5/5 tables -> $TABLES/"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-b1 final-b5 --ref final-full --labels "$LABELS" \
-  --kate-labels "$KATE" --group t1 --out "$TABLES/t1_selection.md" > /dev/null || fail "T1 table"
+  --kate-labels "$KATE" --group t1 --out "$TABLES/t1_selection.md" \
+  --exclude final-b5=relevance,importance_recall,topic_entropy \
+  --exclude-note "b5 picks stories by open web search, outside the newsroom pool the labels and subtopics are defined on: its stories carry no subtopics and no candidate URLs, so subtopic relevance, coverage-label importance recall (URL match) and topic entropy can't be computed for it. Kate-label recall falls back to headline matching and is measured." \
+  > /dev/null || fail "T1 table"
 x $RUN -m eval.analysis.compare_arms --runs final-full final-full:pre_c8 final-b5 --ref final-full \
   --group t2 --out "$TABLES/t2_grounding.md" > /dev/null || fail "T2 table"
 if [ -n "$T2_SECOND_JUDGE" ]; then
@@ -124,6 +127,8 @@ if [ -n "$T2_SECOND_JUDGE" ]; then
     --group t2 --judge-suffix ".${T2_SECOND_JUDGE//\//_}" --out "$TABLES/t2_grounding_judge2.md" > /dev/null \
     || fail "T2 table (second judge)"
 fi
+x $RUN -m eval.analysis.c8_targeted --run final-full --models "${T2_JUDGES[@]}" \
+  --out "$TABLES/t2_c8_targeted.md" > /dev/null || fail "C8 targeted judging"  # every C8-changed story, pre and post
 x $RUN -m eval.analysis.run_costs --runs final-full final-b1 final-b5 --out "$TABLES/cost_t1_t2.md" > /dev/null
 echo "   T1/T2 done in $(( $(date +%s) - t0 )) s: $TABLES/t1_selection.md, t2_grounding.md, cost_t1_t2.md"
 
@@ -160,6 +165,7 @@ else
     || { tail -30 "$RUNS/logs/final-t3-grade.log"; fail "T3 grade"; }
   fi
   x t3_table || fail "T3 table"
+  x $RUN -m eval.analysis.t3_paired --run "$RUNS/final-t3" --out "$TABLES/t3_paired.md" > /dev/null || fail "T3 paired"
   echo "== T4 conversation control: ${#T4_RUNS[@]} runs of the T4 scenarios"
   t4_dirs=()
   for i in "${T4_RUNS[@]}"; do

@@ -84,3 +84,16 @@ def test_naive_arm_short_briefs_are_notes_not_problems(monkeypatch, tmp_path: Pa
             assert not problems and len(notes) == 3  # two short briefs, one with no packs
         else:
             assert len(problems) == 3 and not notes
+
+
+def test_compare_shows_excluded_metrics_as_not_measurable() -> None:
+    from eval.analysis.compare_arms import compare
+
+    units = {
+        "a": {"relevance": {("u1", 0): 0.5, ("u2", 0): 0.4}},
+        "b": {"relevance": {("u1", 0): 0.1, ("u2", 0): 0.2}},
+    }
+    md = compare(["a", "b"], "a", units, n_resamples=50, metrics=["relevance"],
+                 exclude={"b": {"relevance"}}, exclude_note="why")
+    assert "| `b` | not measurable |" in md and "`b`: relevance. why" in md
+    assert "| `a` | 0.450" in md

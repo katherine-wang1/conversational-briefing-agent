@@ -283,13 +283,19 @@ def compare(
     units: dict[str, dict[str, Units]],
     n_resamples: int = 10_000,
     metrics: list[str] | None = None,
+    exclude: dict[str, set[str]] | None = None,
+    exclude_note: str = "",
 ) -> str:
+    exclude = exclude or {}
     lines = [
         f"Generated {datetime.now():%Y-%m-%d %H:%M} by `eval/analysis/compare_arms.py`. 95% CIs: cluster "
         f"bootstrap over users ({n_resamples} resamples). Δ vs `{ref}`: paired on the same (user, unit); "
         "p: user-level sign-flip test.",
         "",
     ]
+    if exclude:
+        what = "; ".join(f"`{r}`: {', '.join(sorted(ms))}" for r, ms in sorted(exclude.items()))
+        lines += [f"Not measurable, shown as such: {what}. {exclude_note}".rstrip(), ""]
     for key, title in METRICS:
         if metrics is not None and key not in metrics:
             continue
@@ -302,6 +308,9 @@ def compare(
             "|---|---|---|---|---|---|",
         ]
         for r in runs:
+            if key in exclude.get(r, set()):
+                lines.append(f"| `{r}` | not measurable | — | — | — | — |")
+                continue
             vals = units[r].get(key, {})
             ci = cluster_bootstrap(_by_user(vals), n_resamples=n_resamples)
             if r == ref or not vals or not units[ref].get(key):
@@ -333,7 +342,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--judge-suffix", default="", help="T2: a second judge's files, e.g. .google_gemini-4-hydrogen"
     )
+    ap.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="RUN=METRIC[,METRIC]",
+        help="show these metrics as not measurable for RUN (e.g. a run whose stories have no subtopics)",
+    )
+    ap.add_argument("--exclude-note", default="", help="why, printed under the table header")
     a = ap.parse_args(argv)
+    exclude: dict[str, set[str]] = {}
+    for x in a.exclude:
+        r, _, ms = x.partition("=")
+        exclude.setdefault(r, set()).update(m for m in ms.split(",") if m)
     profiles = {p.id: p for p in load_panel()}
     labels = [json.loads(x) for x in a.labels.read_text().splitlines() if x] if a.labels else None
     kate = load_kate_items(a.kate_items, a.kate_labels, labels) if a.kate_labels else None
@@ -349,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         for r in a.runs
     }
-    md = compare(a.runs, a.ref, units, a.resamples, GROUPS[a.group])
+    md = compare(a.runs, a.ref, units, a.resamples, GROUPS[a.group], exclude, a.exclude_note)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(md + "\n")

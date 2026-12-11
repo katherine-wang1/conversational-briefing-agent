@@ -1,4 +1,6 @@
-Generated 2026-12-09 14:08 by `eval/analysis/compare_arms.py`. 95% CIs: cluster bootstrap over users (10000 resamples). Δ vs `final-full`: paired on the same (user, unit); p: user-level sign-flip test.
+Generated 2026-12-11 02:03 by `eval/analysis/compare_arms.py`. 95% CIs: cluster bootstrap over users (10000 resamples). Δ vs `final-full`: paired on the same (user, unit); p: user-level sign-flip test.
+
+Not measurable, shown as such: `final-b5`: importance_recall, relevance, topic_entropy. b5 picks stories by open web search, outside the newsroom pool the labels and subtopics are defined on: its stories carry no subtopics and no candidate URLs, so subtopic relevance, coverage-label importance recall (URL match) and topic entropy can't be computed for it. Kate-label recall falls back to headline matching and is measured.
 
 ### Relevance to hidden interests (code; 0–1)
 
@@ -6,7 +8,7 @@ Generated 2026-12-09 14:08 by `eval/analysis/compare_arms.py`. 95% CIs: cluster 
 |---|---|---|---|---|---|
 | `final-full` | 0.392 [0.279, 0.536] | 5 | 30 | — | — |
 | `final-b1` | 0.209 [0.136, 0.284] | 5 | 30 | -0.184 [-0.323, -0.089] | 0.062 |
-| `final-b5` | 0.065 [0.022, 0.108] | 5 | 26 | -0.353 [-0.459, -0.233] | 0.062 |
+| `final-b5` | not measurable | — | — | — | — |
 
 ### Importance recall, d=2 (share of hindsight-important stories briefed)
 
@@ -14,7 +16,7 @@ Generated 2026-12-09 14:08 by `eval/analysis/compare_arms.py`. 95% CIs: cluster 
 |---|---|---|---|---|---|
 | `final-full` | 0.148 [0.104, 0.193] | 5 | 5 | — | — |
 | `final-b1` | 0.222 [0.222, 0.222] | 5 | 5 | 0.074 [0.030, 0.119] | 0.124 |
-| `final-b5` | 0.000 [0.000, 0.000] | 5 | 5 | -0.148 [-0.193, -0.104] | 0.062 |
+| `final-b5` | not measurable | — | — | — | — |
 
 ### Human check: recall of Kate's Top stories, d=2 (share briefed)
 
@@ -38,7 +40,7 @@ Generated 2026-12-09 14:08 by `eval/analysis/compare_arms.py`. 95% CIs: cluster 
 |---|---|---|---|---|---|
 | `final-full` | 2.393 [2.136, 2.650] | 5 | 5 | — | — |
 | `final-b1` | 2.168 [2.167, 2.169] | 5 | 5 | -0.225 [-0.482, 0.033] | 0.242 |
-| `final-b5` | 0.000 [0.000, 0.000] | 5 | 5 | -2.393 [-2.650, -2.136] | 0.062 |
+| `final-b5` | not measurable | — | — | — | — |
 
 ### Latent interests surfaced (share)
 
