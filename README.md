@@ -352,8 +352,12 @@ scripts/eval_quickstart.sh grade
 
 ```bash
 scripts/eval_tables.sh                                   # -> report/tables-rebuilt/
-diff -r -I '^Generated' report/tables report/tables-rebuilt   # no differences
+diff -r -I '^Generated' report/tables report/tables-rebuilt
 ```
+
+The diff shows no differences in the six rebuilt tables. It lists only two files as
+`Only in report/tables`: `t2_c8_targeted.md` (rebuilding it calls the judges) and `t3_answers.md` (a copy
+of `eval/runs/final-t3/summary.md`).
 
 | Paper | File | Built from |
 |---|---|---|
